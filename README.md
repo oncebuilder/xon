@@ -1,10 +1,84 @@
-# XON
+<h1 align="center">⚡ XON</h1>
 
-HTML that does things. You add plain-word attributes to ordinary HTML, and the page reacts. No build step, no dependencies, one script tag.
+<p align="center">
+  <strong>HTML that does things.</strong><br>
+  Add plain-word attributes to ordinary HTML and the page reacts.<br>
+  No build step. No dependencies. One script tag.
+</p>
 
-Code, downloads and issues: [github.com/oncebuilder/xon](https://github.com/oncebuilder/xon). Version 2.0.0, MIT licence.
+<p align="center">
+  <a href="https://github.com/oncebuilder/xon/releases/tag/v2.0.0"><img src="https://img.shields.io/github/v/release/oncebuilder/xon?label=release&color=brightgreen" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT licence"></a>
+  <img src="https://img.shields.io/badge/core-27%20KB%20gzip-informational" alt="Core size: 27 KB gzip">
+  <img src="https://img.shields.io/badge/build%20step-none-success" alt="No build step">
+  <img src="https://img.shields.io/badge/tests-1470%20passing-success" alt="1470 tests passing">
+  <a href="https://github.com/oncebuilder/xon/issues"><img src="https://img.shields.io/github/issues/oncebuilder/xon" alt="GitHub issues"></a>
+  <a href="https://github.com/oncebuilder/xon/stargazers"><img src="https://img.shields.io/github/stars/oncebuilder/xon?style=social" alt="GitHub stars"></a>
+</p>
 
-## A 60-second example
+<p align="center">
+  <a href="#-why-xon">Why XON</a> •
+  <a href="#-installation">Installation</a> •
+  <a href="#-quick-start">Quick start</a> •
+  <a href="#-examples">Examples</a> •
+  <a href="#-three-levels">Three levels</a> •
+  <a href="#-parts">Parts</a> •
+  <a href="#-speed">Speed</a> •
+  <a href="#-security">Security</a> •
+  <a href="#-documentation">Docs</a>
+</p>
+
+<p align="center">
+  <a href="https://xonjs.com">🌐 Website</a> •
+  <a href="docs/index.md">📚 Documentation</a> •
+  <a href="bench/RESULTS.md">📊 Benchmark</a> •
+  <a href="https://github.com/oncebuilder/xon/issues/new">🐛 Report a bug</a>
+</p>
+
+---
+
+## ✨ Why XON?
+
+XON lets you build interactive pages with the HTML you already know. A button that opens a menu, a link that loads a page without a reload, a form that shows the server's answer, a list that follows your data — each one is a single attribute.
+
+- 🧩 **Plain words first.** `data-toggle`, `data-load-into`, `data-each`, `data-show-result-in` — attributes that say what they do. Valid HTML, works without JavaScript where it can.
+- ⚡ **Fast.** Among ten libraries measured, XON is the fastest or tied for fastest at building lists, and 3.5–15× faster than Alpine, htmx and petite-vue on list work. See [Speed](#-speed).
+- 🪶 **Small core, parts on demand.** The core stays small; extra features download only when a page uses them.
+- 🔒 **Secure by default.** Markup can only call what your script offered, and can only write when a person clicks or submits. Works under a strict Content Security Policy and Trusted Types.
+- ♿ **Accessible by default.** XON sets the ARIA states, manages focus and respects "reduce motion".
+- 🖥️ **Server-first.** Your server sends HTML; XON puts pieces of it in place. Any server language.
+- 🔣 **A short syntax when you want it.** Every plain word has a compact symbol form inside `data-xon`.
+
+## 📦 Installation
+
+### CDN
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/oncebuilder/xon@2.0.0/dist/xon.min.js" defer></script>
+```
+
+Parts load from the `parts/` folder next to the core automatically, so the CDN needs nothing else.
+
+### Download
+
+Download the [latest release](https://github.com/oncebuilder/xon/releases/latest) and copy the `dist/` folder to your site:
+
+```bash
+curl -L -o xon.zip https://github.com/oncebuilder/xon/archive/refs/tags/v2.0.0.zip
+unzip xon.zip && cp -r xon-2.0.0/dist ./xon
+```
+
+```html
+<script src="/xon/xon.min.js" defer></script>
+```
+
+Keep `dist/parts/` next to `xon.min.js` — that is where the core finds its parts.
+
+### npm
+
+Coming soon. Until then, use the CDN or the download.
+
+## 🚀 Quick start
 
 Put one script tag in the `<head>` of your page (and your own script after it):
 
@@ -78,11 +152,98 @@ attr #answer role = status
 
 (The blocks above are a test: every example in these docs runs in a real browser before a release.)
 
-## XON only downloads what your page uses
+## 📖 Examples
 
-The core file is small and stays small. Everything optional is a **part**: a separate file in the folder `parts/` next to the core. The first time your page uses an attribute or a tag that belongs to a part, XON downloads that one file. A page that never uses it never downloads it.
+### Counter
 
-You do nothing to make this work. Keep the folder `parts/` next to the core: `dist/parts/xon.<name>.min.js` goes with `dist/xon.min.js` (the readable `parts/xon.<name>.js` goes with the readable `xon.js`). Copy the whole folder, so every part a page may ask for is there.
+```html xon-example=readme-counter
+<p>Clicked <strong id="count" data-text="counter.clicks"></strong> times.</p>
+<button type="button" id="add" data-on-click="addOne">Add one</button>
+```
+
+```js xon-example=readme-counter
+xon.data('counter', { clicks: 0 });
+function addOne() { xon.data('counter').clicks++; }
+xon.use(addOne);
+```
+
+```text xon-expect=readme-counter
+text #count = 0
+click #add
+text #count = 1
+click #add
+text #count = 2
+```
+
+### Live form fields
+
+```html xon-example=readme-model
+<label for="name">Name</label>
+<input id="name" data-model="user.name">
+<p>Hello, <strong id="hello" data-text="user.name"></strong>.</p>
+```
+
+```js xon-example=readme-model
+xon.data('user', { name: 'Ada' });
+```
+
+```text xon-expect=readme-model
+text #hello = Ada
+fill #name Grace
+text #hello = Grace
+```
+
+### Components
+
+Write a component once as an HTML file — the file name is the tag name:
+
+```html
+<!-- components/price-box.html -->
+<div class="box">
+  <h3>{title}</h3>
+  <p class="price">{price}</p>
+  <slot></slot>
+</div>
+```
+
+Use it anywhere:
+
+```html
+<price-box title="Starter" price="£9">Good for one site.</price-box>
+```
+
+Ten accessible components ship with XON: tabs, accordion, dialog, menu, toast, tooltip, combobox, date, pagination and table. See [docs/ui.md](docs/ui.md).
+
+More examples in the [guide](docs/guide.md) — every one of them runs as a test before each release.
+
+## 🎚️ Three levels
+
+You can stop at any level. Each one is a different spelling of the same engine, so you can mix them on one page.
+
+| Level | You write | Example |
+| --- | --- | --- |
+| 1. Plain words | attributes that say what they do | `data-toggle="menu"`, `data-text="cart.count"`, `data-load="/news"` |
+| 2. Your own functions | a function in your script, named in the HTML | `data-on-click="addToCart"` and `xon.use(addToCart)` |
+| 3. Symbols | one compact attribute, `data-xon` | `data-xon="@click#get:/news~>#list\|append"` |
+
+| Symbol | Means |
+| --- | --- |
+| `@` | event |
+| `$` | call a function |
+| `#` | load or include |
+| `~>` | target |
+| `~/` | route |
+| `\|` | how to insert |
+| `.` | modifier |
+| `:` | binding |
+| `%` | template |
+| `&` | classic forms |
+
+The guide goes through the levels in order: [docs/guide.md](docs/guide.md). Every symbol and its plain-word twin: [docs/symbols.md](docs/symbols.md).
+
+## 🧱 Parts
+
+The core file is small and stays small. Everything optional is a **part**: a separate file in the folder `parts/` next to the core. The first time your page uses an attribute or a tag that belongs to a part, XON downloads that one file. A page that never uses it never downloads it — you do nothing to make this work.
 
 | Part (file) | What it adds | Loaded by |
 | --- | --- | --- |
@@ -104,19 +265,34 @@ You do nothing to make this work. Keep the folder `parts/` next to the core: `di
 
 More in [docs/parts.md](docs/parts.md).
 
-## Three levels
+## 📊 Speed
 
-You can stop at any level. Each one is a different spelling of the same engine, so you can mix them on one page.
+Measured in Chrome 143, cold pages, median of 7 runs (other library ÷ XON; under 1.5× counts as a tie). Full method, all scenarios and caveats: [bench/RESULTS.md](bench/RESULTS.md).
 
-| Level | You write | Example |
-| --- | --- | --- |
-| 1. Plain words | attributes that say what they do | `data-toggle="menu"`, `data-text="cart.count"`, `data-load="/news"` |
-| 2. Your own functions | a function in your script, named in the HTML | `data-on-click="addToCart"` and `xon.use(addToCart)` |
-| 3. Symbols | one compact attribute, `data-xon` | `data-xon="@click#get:/news~>#list\|append"` |
+| Scenario | XON | Faster than | Tie | Slower than |
+| --- | ---: | --- | --- | --- |
+| Create 1,000 rows | 28.3 ms | Alpine 12×, htmx 5.7×, petite-vue 3.5×, Preact 1.9×, React 1.7×, Lit 1.6× | Vue, Solid | — |
+| Replace 1,000 rows | 25.1 ms | Alpine 10×, htmx 7.7×, petite-vue 3.9×, Lit 2.7×, React 1.8×, Preact 1.7× | Vue, Solid | — |
+| Append 1,000 rows | 19.8 ms | Alpine 15×, htmx 5.2×, petite-vue 4.8× | Vue, React, Preact, Lit, Solid | — |
+| Swap two rows | 3.3 ms | React 24×, petite-vue 8×, Alpine 6.4×, Vue 3.1×, Preact 3× | Solid, Lit | htmx |
+| Page with 10,000 elements ready | 69 ms | Vue 4.1×, htmx 2.8×, Alpine 2.8× | React, petite-vue, Preact, Lit, Solid | — |
+| Navigation, pointer resting on link | 5.7 ms | htmx 2.3× | — | — |
+| Update every 10th row | 10.2 ms | htmx 3.6× | Vue, Preact, React | petite-vue, Solid, Alpine, Lit |
+| Download, list page (gzip) | 27 KB | Vue, React | Solid, Alpine | htmx, Lit, Preact, petite-vue |
 
-The guide goes through them in order: [docs/guide.md](docs/guide.md).
+Where XON is behind today: updating scattered rows, empty-page start-up against Preact and Solid, download size, and memory after many cycles. These are the targets for the next release.
 
-## Server-first
+## 🔒 Security
+
+- HTML can only call the functions your script offered with `xon.use()`. It cannot reach anything else.
+- Text is shown as text. A value from your data or from a visitor never becomes HTML by accident.
+- **Markup can read on its own; it can only write when a person clicks or submits, and only to addresses the page allowed** (`xon.http.allowWrites()`).
+- An answer from the server is treated as HTML only when the server marked it with `X-Xon-Fragment: 1`.
+- XON runs under a strict Content Security Policy (`script-src 'self'`) and with Trusted Types. It never uses `eval`.
+
+More in [docs/security.md](docs/security.md).
+
+## 🖥️ Server-first
 
 Your server sends HTML, as it always did. XON asks for a piece of a page and puts it in place.
 
@@ -125,44 +301,50 @@ Your server sends HTML, as it always did. XON asks for a piece of a page and put
 
 Any server language works.
 
-## Security
+## 🛠️ Tools
 
-- HTML can only call the functions your script offered with `xon.use()`. It cannot reach anything else.
-- Text is shown as text. A value from your data or from a visitor never becomes HTML by accident.
-- **Markup can read on its own; it can only write when a person clicks or submits, and only to addresses the page allowed** (`xon.http.allowWrites()`).
-- An answer from the server is treated as HTML only when the server marked it.
-- XON runs under a strict Content Security Policy (`script-src 'self'`) and with Trusted Types. It never uses `eval`.
+Plain node scripts in `tools/`, no dependencies:
 
-More in [docs/security.md](docs/security.md).
+| Command | What it does |
+| --- | --- |
+| `node tools/lint.js page.html` | checks XON words and symbols, HTML and accessibility; every problem comes with the fix |
+| `node tools/add-component.js https://…/user-card.html --sha256 …` | installs a component and checks its SHA-256 |
+| `node tools/vocab-build.js > xon.vocabulary.json` | every attribute and symbol as one JSON file, for editors and tools |
 
-## Tools
-
-All of them are plain node scripts in `tools/`, with no dependencies:
-
-- `node tools/lint.js page.html` checks your markup: XON words and symbols, HTML, accessibility. Each problem comes with the fix.
-- `node tools/add-component.js https://…/user-card.html` installs a component and checks its SHA-256.
-- `node tools/vocab-build.js > xon.vocabulary.json` writes every attribute and symbol as one JSON file, for editors and other tools.
-
-## Documentation
+## 📚 Documentation
 
 Start with [docs/index.md](docs/index.md). The most used pages:
 
-- [docs/guide.md](docs/guide.md): the guide, level 1 to level 3
-- [docs/words.md](docs/words.md): every plain word
-- [docs/symbols.md](docs/symbols.md): every symbol, and which plain word it equals
-- [docs/parts.md](docs/parts.md): the parts, and how to write one
-- [docs/security.md](docs/security.md): the security model
-- [docs/errors.md](docs/errors.md): every error message, by number
-- [docs/debugging.md](docs/debugging.md): debug mode and the panel
+| Page | About |
+| --- | --- |
+| [docs/guide.md](docs/guide.md) | the guide, level 1 to level 3 |
+| [docs/words.md](docs/words.md) | every plain word |
+| [docs/symbols.md](docs/symbols.md) | every symbol, and which plain word it equals |
+| [docs/parts.md](docs/parts.md) | the parts, and how to write one |
+| [docs/ui.md](docs/ui.md) | the ten official components |
+| [docs/security.md](docs/security.md) | the security model |
+| [docs/errors.md](docs/errors.md) | every error message, by number |
+| [docs/debugging.md](docs/debugging.md) | debug mode and the panel |
 
-## Browser support
+## 🌍 Browser support
 
 Current versions of Chrome, Edge, Firefox and Safari. XON uses newer browser features (the native `<dialog>`, popovers, view transitions and others) when the browser has them, and falls back when it does not. See [docs/parts.md](docs/parts.md#what-xon-hands-over-to-the-browser).
 
-## Sizes
+## 🧪 Development
 
-`./build.sh` writes `dist/` and prints the size of every file, minified and gzipped.
+```bash
+./build.sh            # writes dist/ and prints every file's size
+./build.sh --check    # fails if dist/ is not the build of the source
+tests/run.sh all      # unit + browser tests on every build (needs Playwright)
+```
 
-## Licence
+## 🤝 Contributing
 
-MIT. See [LICENSE](LICENSE).
+Issues and pull requests are welcome. Please run `tests/run.sh all` and `node tools/lint.js` on changed HTML before opening a pull request, and keep examples in the docs runnable — they are tests.
+
+## 📄 Licence
+
+MIT — see [LICENSE](LICENSE). Release notes are in [CHANGELOG.md](CHANGELOG.md).
+
+<p align="center">Made with ❤️ for people who know HTML.</p>
+<p align="center"><sub>If XON helps you, a ⭐ on GitHub helps others find it.</sub></p>
