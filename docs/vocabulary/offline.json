@@ -1,0 +1,213 @@
+{
+  "part": "offline",
+  "description": "The site keeps working without a network: a service worker (dist/xon.sw.js, next to the core) saves the listed pages and the files a visitor has seen; forms a person sends while offline are queued and sent in order when the network is back, in the same session only.",
+  "attributes": [
+    {
+      "name": "data-offline",
+      "does": "Starts the offline part and its service worker (xon.sw.js next to the core, or xon.config({ offline: { worker } })). Read only on <html> or <body>.",
+      "value": "empty (a value is ignored: the worker file is named from the script, xon.config({ offline: { worker, scope } }))",
+      "elements": [
+        "html",
+        "body"
+      ],
+      "symbol": null,
+      "a11y": "None by itself; see data-offline-status.",
+      "example": "<html lang=\"en\" data-offline>",
+      "security": "Read only on <html> / <body> of the page (never from inserted content, XON665). The worker address and scope come from the script, never from markup (XON666). Same-origin worker only; its scope is its own folder unless the server sends Service-Worker-Allowed. Under Trusted Types the address is a TrustedScriptURL (policies xon / xon-offline)."
+    },
+    {
+      "name": "data-offline-pages",
+      "does": "Saves these addresses when the worker starts; by default they are the only pages, fragments and data answers saved.",
+      "value": "comma-separated addresses on this site, saved when the worker starts",
+      "elements": [
+        "html",
+        "body"
+      ],
+      "symbol": null,
+      "a11y": "None.",
+      "example": "<html data-offline data-offline-pages=\"/, /pricing\">",
+      "security": "Listed addresses are saved even when the answer looks personal: list only what may stay on a shared device. Removed on sign-out (xon:signout / clear('all'))."
+    },
+    {
+      "name": "data-offline-save",
+      "does": "Also saves pages, fragments and data the page did not list, when the server marks them Cache-Control: public.",
+      "value": "all (default: only listed addresses and files are saved)",
+      "elements": [
+        "html",
+        "body"
+      ],
+      "symbol": null,
+      "a11y": "None.",
+      "example": "<html data-offline data-offline-save=\"all\">",
+      "security": "Only answers with Cache-Control: public (or fetched with credentials: omit) are saved; personal markers (private, Vary: Cookie, Authorization) still refuse."
+    },
+    {
+      "name": "data-offline-fallback",
+      "does": "Shows this page (saved when the worker starts) when a page was never saved and there is no network.",
+      "value": "address of the page shown (at the asked address) when a page was never saved and there is no network",
+      "elements": [
+        "html",
+        "body"
+      ],
+      "symbol": null,
+      "a11y": "Make the fallback a complete page with a <title> and a heading that says the visitor is offline.",
+      "example": "<html data-offline data-offline-fallback=\"/offline.html\">"
+    },
+    {
+      "name": "data-offline-version",
+      "does": "Names the version of the saved copies; a new value throws the old copies away.",
+      "value": "letters, digits, dots or dashes; change it to throw the saved copies of the old version away",
+      "elements": [
+        "html",
+        "body"
+      ],
+      "symbol": null,
+      "a11y": "None.",
+      "example": "<html data-offline data-offline-version=\"3\">"
+    },
+    {
+      "name": "data-offline-max",
+      "does": "Limits how many entries of each kind (pages, fragments, data, files) are kept.",
+      "value": "whole number 5-500 (default 80): entries kept per kind, the oldest go first",
+      "elements": [
+        "html",
+        "body"
+      ],
+      "symbol": null,
+      "a11y": "None.",
+      "example": "<html data-offline data-offline-max=\"40\">"
+    },
+    {
+      "name": "data-offline-assets",
+      "does": "Makes scripts, styles, images and fonts come from the network first.",
+      "value": "network-first (default: saved copy first, refreshed in the background)",
+      "elements": [
+        "html",
+        "body"
+      ],
+      "symbol": null,
+      "a11y": "None.",
+      "example": "<html data-offline data-offline-assets=\"network-first\">"
+    },
+    {
+      "name": "data-offline-status",
+      "does": "Shows the network and queue state as text and data-state, announced as a status.",
+      "value": "empty: the element says whether the page is offline and how many changes are waiting",
+      "elements": [
+        "any"
+      ],
+      "symbol": null,
+      "a11y": "Gets role=\"status\" (unless it has a role or aria-live), data-state=\"online|offline|pending\" and data-offline-count; the text is written only when it changes.",
+      "example": "<p data-offline-status></p>"
+    },
+    {
+      "name": "data-offline-text-<state>",
+      "does": "Replaces the status text of one state (offline, pending, online, queued, failed) with your own words.",
+      "value": "your own words for the status in that state (offline, pending, online); {count} is the number of waiting forms",
+      "elements": [
+        "any element with data-offline-status",
+        "html"
+      ],
+      "symbol": null,
+      "a11y": "Plain text.",
+      "example": "<p data-offline-status data-offline-text-offline=\"No network ({count} waiting)\"></p>"
+    },
+    {
+      "name": "data-offline-queued",
+      "does": "Set by the part on a form while submissions of it wait in the offline queue.",
+      "value": "written by the part on a form whose submission is stored for later",
+      "elements": [
+        "form"
+      ],
+      "symbol": null,
+      "a11y": "Style it so the waiting state is visible not only by colour.",
+      "example": "form[data-offline-queued] button::after { content: ' (waiting)'; }"
+    },
+    {
+      "name": "data-offline-state",
+      "does": "Set by the part on the data-offline element: online, offline or pending, for CSS.",
+      "value": "written by the part on the element with data-offline: online | offline | pending",
+      "elements": [
+        "html",
+        "body"
+      ],
+      "symbol": null,
+      "a11y": "For CSS only; the status text is what is announced.",
+      "example": "[data-offline-state=\"offline\"] .needs-network { display: none; }"
+    }
+  ],
+  "events": [
+    {
+      "name": "xon:offline-queued",
+      "on": "the form (bubbles)",
+      "detail": "{ key, url, method, count }",
+      "does": "A submission was stored on the device to be sent later."
+    },
+    {
+      "name": "xon:offline-sent",
+      "on": "the form, or the document when the form is gone",
+      "detail": "{ key, url, method, status, count }",
+      "does": "A stored submission was taken by the server."
+    },
+    {
+      "name": "xon:offline-failed",
+      "on": "the form, or the document when the form is gone",
+      "detail": "{ key, url, method, status, count, kept } (reason: 'session' when a form of another session was thrown away, XON659)",
+      "does": "A stored submission was not taken: kept for later (no answer, 5xx, 408, 425, 429) or removed (other refusals, XON657)."
+    },
+    {
+      "name": "xon:offline-installable",
+      "on": "document",
+      "detail": "{}",
+      "does": "The browser offers to install the site as an app: show your own Install button (installPrompt() from its click)."
+    },
+    {
+      "name": "xon:signout",
+      "on": "document (dispatched by your script)",
+      "detail": "none",
+      "does": "Tells the part that the person signs out: the offline queue and every saved copy are removed."
+    }
+  ],
+  "api": [
+    {
+      "name": "xon.parts.offline.ready",
+      "args": "a promise, not a function",
+      "does": "Resolves with the ServiceWorkerRegistration once the worker controls the page, or null when there is no worker."
+    },
+    {
+      "name": "xon.parts.offline.queue",
+      "args": "none",
+      "does": "Promise of the waiting submissions, oldest first: [{ key, url, method, at, fields }]."
+    },
+    {
+      "name": "xon.parts.offline.flush",
+      "args": "none",
+      "does": "Sends what is waiting now, in order. Promise of true when the queue is empty afterwards."
+    },
+    {
+      "name": "xon.parts.offline.clear",
+      "args": "[what] - nothing (the queue), 'cache' (saved pages and files) or 'all'",
+      "does": "Forgets the waiting submissions and/or empties the saved copies. Call clear('all') (or dispatch xon:signout on the document) on sign-out."
+    },
+    {
+      "name": "xon.parts.offline.update",
+      "args": "none",
+      "does": "Looks for a new worker file now and lets it take over. Promise of true when a worker runs."
+    },
+    {
+      "name": "xon.parts.offline.canInstall",
+      "args": "none",
+      "does": "true when the browser offered to install the site as an app."
+    },
+    {
+      "name": "xon.parts.offline.installPrompt",
+      "args": "none (call it from a click)",
+      "does": "Shows the browser's install question. Promise of 'accepted', 'dismissed' or 'unavailable'."
+    },
+    {
+      "name": "xon.parts.offline.maxFileBytes",
+      "args": "a number, not a function (default 1000000)",
+      "does": "A form with a larger file is not stored for later."
+    }
+  ]
+}

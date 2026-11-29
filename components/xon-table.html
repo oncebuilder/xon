@@ -1,0 +1,10 @@
+<!-- xon-table: a <table data-table> with its filter box, status line and pager (the table part). https://github.com/oncebuilder/xon (docs/ui.md) -->
+<p class="xon-table-tools"><label class="xon-table-filter-label" for="{uid}-filter">{filter}</label> <input id="{uid}-filter" class="xon-table-filter" type="search"></p>
+<div class="xon-table-scroll" role="region" tabindex="0" aria-label="{label}"><slot></slot></div>
+<p class="xon-table-status"></p>
+<nav class="xon-table-pager" aria-label="{pages}"></nav>
+<style>
+  :host { display: block }
+  .xon-table-scroll { overflow-x: auto }
+</style>
+<script src="xon-table.js"></script>

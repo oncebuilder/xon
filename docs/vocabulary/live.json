@@ -1,0 +1,197 @@
+{
+  "part": "live",
+  "attributes": [
+    {
+      "name": "data-live",
+      "value": "address on this site that answers with a stream (Server-Sent Events), like /events/news",
+      "elements": [
+        "any"
+      ],
+      "symbol": null,
+      "a11y": "The element gets aria-live=\"polite\" (unless the author set aria-live, or it has data-live-into), aria-busy=\"true\" while first connecting, and data-live-state=\"connecting|open|closed\".",
+      "example": "<section data-live=\"/events/news\"></section>",
+      "does": "Keeps this element current from a stream on this site (Server-Sent Events): event: fragment messages put sanitized HTML into it (bound only where a person acts, unless data-live-bind)."
+    },
+    {
+      "name": "data-live-into",
+      "value": "name of a xon.data store that the stream keeps current",
+      "elements": [
+        "any element with data-live"
+      ],
+      "symbol": null,
+      "a11y": "The element itself is not changed and is not made a live region; what shows the store is announced by its own markup.",
+      "example": "<div data-live=\"/events/cart\" data-live-into=\"cart\"></div>",
+      "does": "Sends the data messages of the stream into this xon.data store (set / merge / push / remove), instead of HTML into the element."
+    },
+    {
+      "name": "data-live-ws",
+      "value": "empty (use a WebSocket for the address in data-live); or the address itself when the part is already on the page",
+      "elements": [
+        "any element with data-live"
+      ],
+      "symbol": null,
+      "a11y": "Same as data-live.",
+      "example": "<div data-live=\"/socket\" data-live-ws data-live-into=\"cart\"></div>",
+      "does": "Uses a WebSocket instead of Server-Sent Events for the address in data-live."
+    },
+    {
+      "name": "data-live-swap",
+      "value": "inner (default) | append | prepend | morph",
+      "elements": [
+        "any element with data-live"
+      ],
+      "symbol": null,
+      "a11y": "inner replaces the content, so focus inside is lost: use append or morph for regions people type in.",
+      "example": "<ul data-live=\"/events/feed\" data-live-swap=\"append\"></ul>",
+      "does": "How a fragment goes into the element: inner (default), append, prepend or morph."
+    },
+    {
+      "name": "data-live-max",
+      "value": "whole number above 0: how many of the newest children (or pushed list items) to keep",
+      "elements": [
+        "any element with data-live"
+      ],
+      "symbol": null,
+      "a11y": "Old items are removed from the far end of the feed; do not put the only copy of important information in a feed that drops items.",
+      "example": "<ul data-live=\"/events/feed\" data-live-swap=\"append\" data-live-max=\"50\"></ul>",
+      "does": "With append / prepend: keeps only the newest N children (a feed)."
+    },
+    {
+      "name": "data-live-status",
+      "value": "id of the element that says \"Reconnecting…\" while the connection is being restored",
+      "elements": [
+        "any element with data-live"
+      ],
+      "symbol": null,
+      "a11y": "The status element gets role=\"status\" (polite) unless it already has a role or aria-live; the text is plain text and is emptied when the stream is open again.",
+      "example": "<div data-live=\"/events/news\" data-live-status=\"news-status\"></div><p id=\"news-status\"></p>",
+      "does": "The id of an element that shows the state of the stream (Reconnecting..., Stopped)."
+    },
+    {
+      "name": "data-live-reconnecting",
+      "value": "the words shown in the status element instead of \"Reconnecting…\"",
+      "elements": [
+        "any element with data-live-status"
+      ],
+      "symbol": null,
+      "a11y": "Write it in the language of the page.",
+      "example": "<div data-live=\"/events/news\" data-live-status=\"news-status\" data-live-reconnecting=\"Trying again…\"></div>",
+      "does": "The text shown in the data-live-status element while the stream reconnects."
+    },
+    {
+      "name": "data-live-stopped",
+      "value": "your own words for the status element when the part stopped trying",
+      "elements": [
+        "any element with data-live"
+      ],
+      "symbol": null,
+      "a11y": "Shown as plain text in the status element (role=\"status\"), so it is announced politely.",
+      "example": "<div data-live=\"/events/news\" data-live-status=\"s\" data-live-stopped=\"No live news right now.\"></div><p id=\"s\"></p>",
+      "does": "The text shown in the data-live-status element when the stream gave up."
+    },
+    {
+      "name": "data-live-credentials",
+      "value": "empty: send cookies to another site the page listed (EventSource withCredentials)",
+      "elements": [
+        "any element with data-live"
+      ],
+      "symbol": null,
+      "a11y": "None.",
+      "example": "<div data-live=\"https://live.example/events/me\" data-live-credentials data-live-into=\"me\"></div>",
+      "does": "Sends cookies to a stream on another listed site (withCredentials)."
+    },
+    {
+      "name": "data-live-state",
+      "value": "written by XON: connecting | open | closed",
+      "elements": [
+        "any element with data-live"
+      ],
+      "symbol": null,
+      "a11y": "A hook for CSS only; do not show the state by colour alone - use data-live-status for words.",
+      "example": "[data-live-state=\"closed\"] { opacity: .6 }",
+      "does": "Set by XON: connecting, open or closed - for your CSS."
+    },
+    {
+      "name": "data-live-bind",
+      "does": "Opt-in: fragments of the stream are bound like a marked fragment (they may also load, poll and submit). Without it, XON that would run or ask the server by itself is taken out.",
+      "value": "empty",
+      "kind": "none",
+      "elements": [
+        "any"
+      ],
+      "symbol": null,
+      "security": "Use it only for a stream whose HTML your own server writes completely.",
+      "example": "<section data-live=\"/events/board\" data-live-bind></section>"
+    }
+  ],
+  "events": [
+    {
+      "name": "xon:live",
+      "on": "the element with data-live (bubbles)",
+      "detail": "{ url, state }",
+      "does": "Fired each time the state of the element's stream changes."
+    }
+  ],
+  "api": [
+    {
+      "name": "xon.parts.live.connect",
+      "args": "address, { data: 'storeName', max: number, ws: boolean, credentials: boolean, message: function (parsedMessage), state: function (state) }",
+      "does": "Opens (or joins) the stream of that address and keeps the store current. Returns { url, state, close() }, or null when the address was refused."
+    },
+    {
+      "name": "xon.parts.live.close",
+      "args": "element | address",
+      "does": "close(element): that element stops using its stream. close(address): closes the stream for every user on the page."
+    },
+    {
+      "name": "xon.parts.live.state",
+      "args": "address",
+      "does": "Returns 'connecting', 'open' or 'closed'."
+    },
+    {
+      "name": "xon.parts.live.reconnect",
+      "args": "address (optional)",
+      "does": "A fresh round of attempts now for that stream (or every stream), also after the part stopped trying. Returns true when there was such a stream."
+    },
+    {
+      "name": "xon.parts.live.bind",
+      "args": "element",
+      "does": "Binds one element that carries data-live (or data-live-ws). Idempotent; the page calls it for you."
+    },
+    {
+      "name": "xon.parts.live.sync",
+      "args": "storeName",
+      "does": "Keeps the store the same in every tab of this site that also asked for it. Called by xon.data(name, value, { sync: true })."
+    },
+    {
+      "name": "xon.parts.live.unsync",
+      "args": "storeName",
+      "does": "Stops the cross-tab sync of that store in this tab."
+    },
+    {
+      "name": "xon.parts.live.options",
+      "args": "{ backoff: 1000, cap: 30000, stable: 5000, giveUp: 12, pause: 30000, maxMessage: 1048576 }",
+      "does": "Settings: first wait and longest wait of the part's own reconnect (ms), how long a stream must stay open to count as working again (ms), how many attempts in a row without a working stream before the part stops (0 = never), how long a tab may be hidden before its streams close (ms), the longest message accepted (characters)."
+    }
+  ],
+  "messages": {
+    "sse": [
+      {
+        "event": "message",
+        "data": "{ \"set\": { path: value }, \"merge\": { … }, \"push\": { path: item }, \"remove\": { path: indexOrKeyOrMatch } }",
+        "does": "Changes the store the page named for this stream."
+      },
+      {
+        "event": "fragment",
+        "data": "HTML",
+        "does": "Sanitized and put into the elements without data-live-into (data-live-swap)."
+      },
+      {
+        "event": "close",
+        "data": "any text",
+        "does": "The page stops listening and does not reconnect."
+      }
+    ],
+    "websocket": "One JSON object per text message: set / merge / push / remove as above, \"fragment\": \"HTML\", \"id\": \"42\", \"close\": true. The page never sends."
+  }
+}

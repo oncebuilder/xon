@@ -1,0 +1,6517 @@
+{
+ "lib": "react",
+ "label": "React 18",
+ "date": "2026-11-29T18:17:44.682Z",
+ "chrome": "143.0.7499.169",
+ "configs": [
+  {
+   "key": "eval",
+   "sc": "eval",
+   "params": {},
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "react",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 16.675,
+      "startup": 32.985,
+      "startupLayout": 33.015,
+      "waitExcluded": 1.025
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.52,
+      "startup": 31.045,
+      "startupLayout": 31.145,
+      "waitExcluded": 1.56
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.03,
+      "startup": 28.815,
+      "startupLayout": 28.87,
+      "waitExcluded": 1.085
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.215,
+      "startup": 30.175,
+      "startupLayout": 30.225,
+      "waitExcluded": 1.78
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 13.64,
+      "startup": 28.725,
+      "startupLayout": 28.775,
+      "waitExcluded": 1.53
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.54,
+      "startup": 29.925,
+      "startupLayout": 29.96,
+      "waitExcluded": 1.17
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.96,
+      "startup": 30.03,
+      "startupLayout": 30.075,
+      "waitExcluded": 1.11
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 15.03,
+     "min": 13.64,
+     "max": 16.675,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 30.03,
+     "min": 28.725,
+     "max": 32.985,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 30.075,
+     "min": 28.775,
+     "max": 33.015,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 1.17,
+     "min": 1.025,
+     "max": 1.78,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "startup-1000",
+   "sc": "startup",
+   "params": {
+    "n": 1000
+   },
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 18.4,
+      "startup": 48.21,
+      "startupLayout": 48.245,
+      "waitExcluded": 18.245,
+      "firstClick": 1.1,
+      "secondClick": 0.09,
+      "readyPlusFirstClick": 49.31,
+      "deferred": 0.005,
+      "allWork": 49.315
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.945,
+      "startup": 44.62,
+      "startupLayout": 44.64,
+      "waitExcluded": 18.74,
+      "firstClick": 1.12,
+      "secondClick": 0.09,
+      "readyPlusFirstClick": 45.74,
+      "deferred": 0,
+      "allWork": 45.74
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.77,
+      "startup": 37.63,
+      "startupLayout": 37.675,
+      "waitExcluded": 16.115,
+      "firstClick": 1.425,
+      "secondClick": 0.12,
+      "readyPlusFirstClick": 39.055,
+      "deferred": 0,
+      "allWork": 39.055
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.145,
+      "startup": 42.96,
+      "startupLayout": 42.98,
+      "waitExcluded": 17.25,
+      "firstClick": 0.96,
+      "secondClick": 0.07,
+      "readyPlusFirstClick": 43.92,
+      "deferred": 0,
+      "allWork": 43.92
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 25.955,
+      "startup": 50.815,
+      "startupLayout": 50.88,
+      "waitExcluded": 19.61,
+      "firstClick": 1.68,
+      "secondClick": 0.1,
+      "readyPlusFirstClick": 52.495,
+      "deferred": 0.005,
+      "allWork": 52.5
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.06,
+      "startup": 54.72,
+      "startupLayout": 54.74,
+      "waitExcluded": 24.745,
+      "firstClick": 1.74,
+      "secondClick": 0.135,
+      "readyPlusFirstClick": 56.46,
+      "deferred": 0,
+      "allWork": 56.46
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.975,
+      "startup": 44.295,
+      "startupLayout": 44.315,
+      "waitExcluded": 18.325,
+      "firstClick": 1.28,
+      "secondClick": 0.1,
+      "readyPlusFirstClick": 45.575,
+      "deferred": 0,
+      "allWork": 45.575
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 14.975,
+     "min": 14.145,
+     "max": 25.955,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 44.62,
+     "min": 37.63,
+     "max": 54.72,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 44.64,
+     "min": 37.675,
+     "max": 54.74,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 18.325,
+     "min": 16.115,
+     "max": 24.745,
+     "n": 7
+    },
+    "t.firstClick": {
+     "median": 1.28,
+     "min": 0.96,
+     "max": 1.74,
+     "n": 7
+    },
+    "t.secondClick": {
+     "median": 0.1,
+     "min": 0.07,
+     "max": 0.135,
+     "n": 7
+    },
+    "t.readyPlusFirstClick": {
+     "median": 45.74,
+     "min": 39.055,
+     "max": 56.46,
+     "n": 7
+    },
+    "t.deferred": {
+     "median": 0,
+     "min": 0,
+     "max": 0.005,
+     "n": 7
+    },
+    "t.allWork": {
+     "median": 45.74,
+     "min": 39.055,
+     "max": 56.46,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "startup-10000",
+   "sc": "startup",
+   "params": {
+    "n": 10000
+   },
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.93,
+      "startup": 72.99,
+      "startupLayout": 73.03,
+      "waitExcluded": 122.05,
+      "firstClick": 1.05,
+      "secondClick": 0.08,
+      "readyPlusFirstClick": 74.04,
+      "deferred": 0,
+      "allWork": 74.04
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.965,
+      "startup": 70.645,
+      "startupLayout": 70.7,
+      "waitExcluded": 118.41,
+      "firstClick": 1.55,
+      "secondClick": 0.12,
+      "readyPlusFirstClick": 72.195,
+      "deferred": 0,
+      "allWork": 72.195
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.795,
+      "startup": 75.97,
+      "startupLayout": 76.01,
+      "waitExcluded": 118.995,
+      "firstClick": 6.86,
+      "secondClick": 0.095,
+      "readyPlusFirstClick": 82.83,
+      "deferred": 0,
+      "allWork": 82.83
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.4,
+      "startup": 68.03,
+      "startupLayout": 68.06,
+      "waitExcluded": 121.285,
+      "firstClick": 1.485,
+      "secondClick": 0.095,
+      "readyPlusFirstClick": 69.515,
+      "deferred": 0,
+      "allWork": 69.515
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.575,
+      "startup": 79.24,
+      "startupLayout": 79.28,
+      "waitExcluded": 124.595,
+      "firstClick": 1.455,
+      "secondClick": 0.12,
+      "readyPlusFirstClick": 80.695,
+      "deferred": 0.005,
+      "allWork": 80.7
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.805,
+      "startup": 70.58,
+      "startupLayout": 70.61,
+      "waitExcluded": 124.01,
+      "firstClick": 1.3,
+      "secondClick": 0.12,
+      "readyPlusFirstClick": 71.88,
+      "deferred": 0,
+      "allWork": 71.88
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.725,
+      "startup": 68.655,
+      "startupLayout": 68.72,
+      "waitExcluded": 122.57,
+      "firstClick": 1.43,
+      "secondClick": 0.09,
+      "readyPlusFirstClick": 70.085,
+      "deferred": 0,
+      "allWork": 70.085
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 14.805,
+     "min": 14.575,
+     "max": 15.4,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 70.645,
+     "min": 68.03,
+     "max": 79.24,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 70.7,
+     "min": 68.06,
+     "max": 79.28,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 122.05,
+     "min": 118.41,
+     "max": 124.595,
+     "n": 7
+    },
+    "t.firstClick": {
+     "median": 1.455,
+     "min": 1.05,
+     "max": 6.86,
+     "n": 7
+    },
+    "t.secondClick": {
+     "median": 0.095,
+     "min": 0.08,
+     "max": 0.12,
+     "n": 7
+    },
+    "t.readyPlusFirstClick": {
+     "median": 72.195,
+     "min": 69.515,
+     "max": 82.83,
+     "n": 7
+    },
+    "t.deferred": {
+     "median": 0,
+     "min": 0,
+     "max": 0.005,
+     "n": 7
+    },
+    "t.allWork": {
+     "median": 72.195,
+     "min": 69.515,
+     "max": 82.83,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "bind-100",
+   "sc": "bind",
+   "params": {
+    "n": 100
+   },
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "react",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 18.275,
+      "startup": 37.42,
+      "startupLayout": 37.45,
+      "waitExcluded": 4.725,
+      "writes": 6.99,
+      "writesLayout": 7.62
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "react",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.135,
+      "startup": 35.555,
+      "startupLayout": 35.585,
+      "waitExcluded": 4.48,
+      "writes": 8.895,
+      "writesLayout": 9.42
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "react",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 13.245,
+      "startup": 34.31,
+      "startupLayout": 34.35,
+      "waitExcluded": 5.015,
+      "writes": 7.16,
+      "writesLayout": 7.84
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "react",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.68,
+      "startup": 33.275,
+      "startupLayout": 33.305,
+      "waitExcluded": 4.37,
+      "writes": 7.21,
+      "writesLayout": 7.73
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "react",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.705,
+      "startup": 34.39,
+      "startupLayout": 34.42,
+      "waitExcluded": 4.73,
+      "writes": 7.085,
+      "writesLayout": 7.87
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "react",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.91,
+      "startup": 36.35,
+      "startupLayout": 36.405,
+      "waitExcluded": 4.95,
+      "writes": 11.865,
+      "writesLayout": 12.335
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "react",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.32,
+      "startup": 36.62,
+      "startupLayout": 36.68,
+      "waitExcluded": 5.35,
+      "writes": 7.88,
+      "writesLayout": 8.495
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "writes": 10000
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 14.91,
+     "min": 13.245,
+     "max": 18.275,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 35.555,
+     "min": 33.275,
+     "max": 37.42,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 35.585,
+     "min": 33.305,
+     "max": 37.45,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 4.73,
+     "min": 4.37,
+     "max": 5.35,
+     "n": 7
+    },
+    "t.writes": {
+     "median": 7.21,
+     "min": 6.99,
+     "max": 11.865,
+     "n": 7
+    },
+    "t.writesLayout": {
+     "median": 7.87,
+     "min": 7.62,
+     "max": 12.335,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "list",
+   "sc": "list",
+   "params": {},
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "react",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.905,
+      "startup": 19.67,
+      "startupLayout": 19.725,
+      "waitExcluded": 1.885
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 49.56,
+       "msLayout": 114.48,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 46.03,
+       "msLayout": 108.76,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 7.22,
+       "msLayout": 24.23,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 79.06,
+       "msLayout": 79.07,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 1.395,
+       "msLayout": 5.545,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 25.215,
+       "msLayout": 90.235,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 31.015,
+       "msLayout": 31.1,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "react",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.805,
+      "startup": 33.08,
+      "startupLayout": 33.12,
+      "waitExcluded": 1.385
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 46.785,
+       "msLayout": 112.415,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 44.6,
+       "msLayout": 107.025,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 7.545,
+       "msLayout": 25.57,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 80.71,
+       "msLayout": 80.73,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 1.14,
+       "msLayout": 5.45,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 25.575,
+       "msLayout": 93.295,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 29.18,
+       "msLayout": 29.265,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "react",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.725,
+      "startup": 32.59,
+      "startupLayout": 32.64,
+      "waitExcluded": 1.395
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 45.945,
+       "msLayout": 112.62,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 46.94,
+       "msLayout": 108.735,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 8.435,
+       "msLayout": 28.64,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 82.77,
+       "msLayout": 82.775,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 1.17,
+       "msLayout": 5.395,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 27.475,
+       "msLayout": 98.21,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 28.97,
+       "msLayout": 29.08,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "react",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.09,
+      "startup": 32.69,
+      "startupLayout": 32.72,
+      "waitExcluded": 1.56
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 47.385,
+       "msLayout": 113.05,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 51.645,
+       "msLayout": 113.785,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 8.45,
+       "msLayout": 25.55,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 81.795,
+       "msLayout": 81.815,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 1.365,
+       "msLayout": 5.455,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 25.36,
+       "msLayout": 93.405,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 29.26,
+       "msLayout": 29.35,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "react",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.795,
+      "startup": 31.545,
+      "startupLayout": 31.58,
+      "waitExcluded": 1.27
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 41.41,
+       "msLayout": 106.75,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 44.545,
+       "msLayout": 106.31,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 6.695,
+       "msLayout": 25.25,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 81.01,
+       "msLayout": 81.015,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 1.075,
+       "msLayout": 5.185,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 25.045,
+       "msLayout": 90.98,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 29.235,
+       "msLayout": 29.32,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "react",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.715,
+      "startup": 31.805,
+      "startupLayout": 31.84,
+      "waitExcluded": 1.32
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 56.035,
+       "msLayout": 120.62,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 50.42,
+       "msLayout": 114.655,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 9.355,
+       "msLayout": 26.955,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 83.53,
+       "msLayout": 83.54,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 1.275,
+       "msLayout": 5.555,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 26.93,
+       "msLayout": 94.005,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 37.265,
+       "msLayout": 37.34,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "react",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 18.045,
+      "startup": 35.85,
+      "startupLayout": 35.885,
+      "waitExcluded": 1.345
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 44.05,
+       "msLayout": 110.615,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 44.9,
+       "msLayout": 109.705,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 10.135,
+       "msLayout": 27.36,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 79.5,
+       "msLayout": 79.515,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 1.3,
+       "msLayout": 5.415,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 25.25,
+       "msLayout": 91.42,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 29.445,
+       "msLayout": 29.54,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 14.795,
+     "min": 7.905,
+     "max": 18.045,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 32.59,
+     "min": 19.67,
+     "max": 35.85,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 32.64,
+     "min": 19.725,
+     "max": 35.885,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 1.385,
+     "min": 1.27,
+     "max": 1.885,
+     "n": 7
+    },
+    "ops.create.ms": {
+     "median": 46.785,
+     "min": 41.41,
+     "max": 56.035,
+     "n": 7
+    },
+    "ops.create.msLayout": {
+     "median": 112.62,
+     "min": 106.75,
+     "max": 120.62,
+     "n": 7
+    },
+    "ops.create.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.create.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.records": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.ms": {
+     "median": 46.03,
+     "min": 44.545,
+     "max": 51.645,
+     "n": 7
+    },
+    "ops.replace.msLayout": {
+     "median": 108.76,
+     "min": 106.31,
+     "max": 114.655,
+     "n": 7
+    },
+    "ops.replace.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.rowsRemoved": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.records": {
+     "median": 2000,
+     "min": 2000,
+     "max": 2000,
+     "n": 7
+    },
+    "ops.update10th.ms": {
+     "median": 8.435,
+     "min": 6.695,
+     "max": 10.135,
+     "n": 7
+    },
+    "ops.update10th.msLayout": {
+     "median": 25.57,
+     "min": 24.23,
+     "max": 28.64,
+     "n": 7
+    },
+    "ops.update10th.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.textWrites": {
+     "median": 100,
+     "min": 100,
+     "max": 100,
+     "n": 7
+    },
+    "ops.update10th.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.records": {
+     "median": 100,
+     "min": 100,
+     "max": 100,
+     "n": 7
+    },
+    "ops.update10th.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.update10th.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.update10th.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.swap.ms": {
+     "median": 81.01,
+     "min": 79.06,
+     "max": 83.53,
+     "n": 7
+    },
+    "ops.swap.msLayout": {
+     "median": 81.015,
+     "min": 79.07,
+     "max": 83.54,
+     "n": 7
+    },
+    "ops.swap.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.rowsMoved": {
+     "median": 997,
+     "min": 997,
+     "max": 997,
+     "n": 7
+    },
+    "ops.swap.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.records": {
+     "median": 1994,
+     "min": 1994,
+     "max": 1994,
+     "n": 7
+    },
+    "ops.swap.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.swap.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.swap.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.ms": {
+     "median": 1.275,
+     "min": 1.075,
+     "max": 1.395,
+     "n": 7
+    },
+    "ops.remove.msLayout": {
+     "median": 5.45,
+     "min": 5.185,
+     "max": 5.555,
+     "n": 7
+    },
+    "ops.remove.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.rowsRemoved": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.records": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.ms": {
+     "median": 25.36,
+     "min": 25.045,
+     "max": 27.475,
+     "n": 7
+    },
+    "ops.append.msLayout": {
+     "median": 93.295,
+     "min": 90.235,
+     "max": 98.21,
+     "n": 7
+    },
+    "ops.append.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.append.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.records": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.append.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.clear.ms": {
+     "median": 29.26,
+     "min": 28.97,
+     "max": 37.265,
+     "n": 7
+    },
+    "ops.clear.msLayout": {
+     "median": 29.35,
+     "min": 29.08,
+     "max": 37.34,
+     "n": 7
+    },
+    "ops.clear.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.rowsRemoved": {
+     "median": 1999,
+     "min": 1999,
+     "max": 1999,
+     "n": 7
+    },
+    "ops.clear.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.records": {
+     "median": 1999,
+     "min": 1999,
+     "max": 1999,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "nav",
+   "sc": "nav",
+   "throttle": 1,
+   "na": "no navigation feature in this library",
+   "runs": []
+  },
+  {
+   "key": "warm",
+   "sc": "warm",
+   "throttle": 1,
+   "na": "no navigation feature in this library",
+   "runs": []
+  },
+  {
+   "key": "eval",
+   "sc": "eval",
+   "params": {},
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "react",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.945,
+      "startup": 32.125,
+      "startupLayout": 32.14,
+      "waitExcluded": 1.55
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.96,
+      "startup": 31.87,
+      "startupLayout": 31.885,
+      "waitExcluded": 1.25
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.4,
+      "startup": 30.57,
+      "startupLayout": 30.585,
+      "waitExcluded": 2.175
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 17.45,
+      "startup": 33.02,
+      "startupLayout": 33.065,
+      "waitExcluded": 2.135
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.215,
+      "startup": 32.54,
+      "startupLayout": 32.945,
+      "waitExcluded": 2.01
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.595,
+      "startup": 31.51,
+      "startupLayout": 31.52,
+      "waitExcluded": 2.295
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 16,
+      "startup": 31.675,
+      "startupLayout": 31.69,
+      "waitExcluded": 1.81
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 15.945,
+     "min": 15.215,
+     "max": 17.45,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 31.87,
+     "min": 30.57,
+     "max": 33.02,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 31.885,
+     "min": 30.585,
+     "max": 33.065,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 2.01,
+     "min": 1.25,
+     "max": 2.295,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "startup-1000",
+   "sc": "startup",
+   "params": {
+    "n": 1000
+   },
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.385,
+      "startup": 60.435,
+      "startupLayout": 60.46,
+      "waitExcluded": 56.52,
+      "firstClick": 5.76,
+      "secondClick": 0.08,
+      "readyPlusFirstClick": 66.195,
+      "deferred": 0,
+      "allWork": 66.195
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.165,
+      "startup": 58.37,
+      "startupLayout": 58.4,
+      "waitExcluded": 58.93,
+      "firstClick": 4.305,
+      "secondClick": 1.01,
+      "readyPlusFirstClick": 62.675,
+      "deferred": 0,
+      "allWork": 62.675
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.81,
+      "startup": 58.395,
+      "startupLayout": 58.44,
+      "waitExcluded": 63.855,
+      "firstClick": 5.68,
+      "secondClick": 0.855,
+      "readyPlusFirstClick": 64.075,
+      "deferred": 0,
+      "allWork": 64.075
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 19.79,
+      "startup": 72.885,
+      "startupLayout": 72.91,
+      "waitExcluded": 70.85,
+      "firstClick": 5.21,
+      "secondClick": 0.085,
+      "readyPlusFirstClick": 78.095,
+      "deferred": 0,
+      "allWork": 78.095
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 16.365,
+      "startup": 68.35,
+      "startupLayout": 68.4,
+      "waitExcluded": 61.105,
+      "firstClick": 5.825,
+      "secondClick": 0.07,
+      "readyPlusFirstClick": 74.175,
+      "deferred": 0,
+      "allWork": 74.175
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.905,
+      "startup": 55.99,
+      "startupLayout": 56.04,
+      "waitExcluded": 60.93,
+      "firstClick": 5.59,
+      "secondClick": 0.44,
+      "readyPlusFirstClick": 61.58,
+      "deferred": 0,
+      "allWork": 61.58
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 15,
+      "startup": 58.625,
+      "startupLayout": 58.645,
+      "waitExcluded": 58.825,
+      "firstClick": 4.68,
+      "secondClick": 0.12,
+      "readyPlusFirstClick": 63.305,
+      "deferred": 0,
+      "allWork": 63.305
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 15.165,
+     "min": 14.81,
+     "max": 19.79,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 58.625,
+     "min": 55.99,
+     "max": 72.885,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 58.645,
+     "min": 56.04,
+     "max": 72.91,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 60.93,
+     "min": 56.52,
+     "max": 70.85,
+     "n": 7
+    },
+    "t.firstClick": {
+     "median": 5.59,
+     "min": 4.305,
+     "max": 5.825,
+     "n": 7
+    },
+    "t.secondClick": {
+     "median": 0.12,
+     "min": 0.07,
+     "max": 1.01,
+     "n": 7
+    },
+    "t.readyPlusFirstClick": {
+     "median": 64.075,
+     "min": 61.58,
+     "max": 78.095,
+     "n": 7
+    },
+    "t.deferred": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.allWork": {
+     "median": 64.075,
+     "min": 61.58,
+     "max": 78.095,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "startup-10000",
+   "sc": "startup",
+   "params": {
+    "n": 10000
+   },
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.33,
+      "startup": 148.695,
+      "startupLayout": 148.715,
+      "waitExcluded": 585.705,
+      "firstClick": 4.365,
+      "secondClick": 0.435,
+      "readyPlusFirstClick": 153.06,
+      "deferred": 0,
+      "allWork": 153.06
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 16.39,
+      "startup": 145.435,
+      "startupLayout": 145.46,
+      "waitExcluded": 511.215,
+      "firstClick": 5.325,
+      "secondClick": 0.895,
+      "readyPlusFirstClick": 150.76,
+      "deferred": 0,
+      "allWork": 150.76
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 20.065,
+      "startup": 195.065,
+      "startupLayout": 196.035,
+      "waitExcluded": 530.645,
+      "firstClick": 4.46,
+      "secondClick": 0.515,
+      "readyPlusFirstClick": 199.525,
+      "deferred": 0,
+      "allWork": 199.525
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.98,
+      "startup": 141.355,
+      "startupLayout": 141.385,
+      "waitExcluded": 515.2,
+      "firstClick": 4.695,
+      "secondClick": 0.37,
+      "readyPlusFirstClick": 146.05,
+      "deferred": 0,
+      "allWork": 146.05
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 16.965,
+      "startup": 197.77,
+      "startupLayout": 197.83,
+      "waitExcluded": 600.985,
+      "firstClick": 5.62,
+      "secondClick": 0.245,
+      "readyPlusFirstClick": 203.39,
+      "deferred": 0,
+      "allWork": 203.39
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 19.22,
+      "startup": 174.355,
+      "startupLayout": 174.405,
+      "waitExcluded": 605.375,
+      "firstClick": 4.71,
+      "secondClick": 0.075,
+      "readyPlusFirstClick": 179.065,
+      "deferred": 0,
+      "allWork": 179.065
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.15,
+      "startup": 171.465,
+      "startupLayout": 171.53,
+      "waitExcluded": 523.44,
+      "firstClick": 4.465,
+      "secondClick": 0.905,
+      "readyPlusFirstClick": 175.93,
+      "deferred": 0,
+      "allWork": 175.93
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 16.39,
+     "min": 14.98,
+     "max": 20.065,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 171.465,
+     "min": 141.355,
+     "max": 197.77,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 171.53,
+     "min": 141.385,
+     "max": 197.83,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 530.645,
+     "min": 511.215,
+     "max": 605.375,
+     "n": 7
+    },
+    "t.firstClick": {
+     "median": 4.695,
+     "min": 4.365,
+     "max": 5.62,
+     "n": 7
+    },
+    "t.secondClick": {
+     "median": 0.435,
+     "min": 0.075,
+     "max": 0.905,
+     "n": 7
+    },
+    "t.readyPlusFirstClick": {
+     "median": 175.93,
+     "min": 146.05,
+     "max": 203.39,
+     "n": 7
+    },
+    "t.deferred": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.allWork": {
+     "median": 175.93,
+     "min": 146.05,
+     "max": 203.39,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "bind-100",
+   "sc": "bind",
+   "params": {
+    "n": 100
+   },
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "react",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.83,
+      "startup": 40.81,
+      "startupLayout": 40.83,
+      "waitExcluded": 11.125,
+      "writes": 16.85,
+      "writesLayout": 18.69
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "react",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 16.6,
+      "startup": 40.985,
+      "startupLayout": 41.005,
+      "waitExcluded": 9.445,
+      "writes": 18.49,
+      "writesLayout": 20.07
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "react",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.73,
+      "startup": 37.3,
+      "startupLayout": 37.325,
+      "waitExcluded": 10.565,
+      "writes": 16.565,
+      "writesLayout": 17.51
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "react",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.08,
+      "startup": 37.31,
+      "startupLayout": 37.335,
+      "waitExcluded": 10.685,
+      "writes": 16.25,
+      "writesLayout": 17.44
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "react",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.065,
+      "startup": 37.36,
+      "startupLayout": 37.39,
+      "waitExcluded": 10.155,
+      "writes": 15.87,
+      "writesLayout": 17.635
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "react",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.585,
+      "startup": 37.355,
+      "startupLayout": 37.395,
+      "waitExcluded": 9.445,
+      "writes": 15.845,
+      "writesLayout": 17.325
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "react",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.505,
+      "startup": 37.58,
+      "startupLayout": 37.595,
+      "waitExcluded": 9.77,
+      "writes": 14.74,
+      "writesLayout": 16.595
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "writes": 10000
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 15.505,
+     "min": 14.585,
+     "max": 16.6,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 37.36,
+     "min": 37.3,
+     "max": 40.985,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 37.395,
+     "min": 37.325,
+     "max": 41.005,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 10.155,
+     "min": 9.445,
+     "max": 11.125,
+     "n": 7
+    },
+    "t.writes": {
+     "median": 16.25,
+     "min": 14.74,
+     "max": 18.49,
+     "n": 7
+    },
+    "t.writesLayout": {
+     "median": 17.51,
+     "min": 16.595,
+     "max": 20.07,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "list",
+   "sc": "list",
+   "params": {},
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "react",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.845,
+      "startup": 35.655,
+      "startupLayout": 35.665,
+      "waitExcluded": 2.58
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 149.41,
+       "msLayout": 424,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 189.705,
+       "msLayout": 456.315,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 23.355,
+       "msLayout": 94.37,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 335.345,
+       "msLayout": 335.36,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 4.79,
+       "msLayout": 21.065,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 102.88,
+       "msLayout": 378.25,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 121.19,
+       "msLayout": 121.65,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "react",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 18.375,
+      "startup": 40.81,
+      "startupLayout": 40.825,
+      "waitExcluded": 2.425
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 159.71,
+       "msLayout": 474.77,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 203.99,
+       "msLayout": 481.125,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 22.675,
+       "msLayout": 92.41,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 321.775,
+       "msLayout": 321.79,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 3.925,
+       "msLayout": 21.065,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 106.225,
+       "msLayout": 388.21,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 109.375,
+       "msLayout": 109.785,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "react",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.3,
+      "startup": 34.74,
+      "startupLayout": 34.755,
+      "waitExcluded": 3.005
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 148.925,
+       "msLayout": 424.375,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 207.985,
+       "msLayout": 471.45,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 21.405,
+       "msLayout": 92.515,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 330.825,
+       "msLayout": 330.835,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 4.195,
+       "msLayout": 23.605,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 100.715,
+       "msLayout": 374.735,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 117.055,
+       "msLayout": 117.775,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "react",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.225,
+      "startup": 35.27,
+      "startupLayout": 35.28,
+      "waitExcluded": 3.115
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 158.915,
+       "msLayout": 424.925,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 195.79,
+       "msLayout": 451.915,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 21.735,
+       "msLayout": 92.555,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 336.605,
+       "msLayout": 336.61,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 5.835,
+       "msLayout": 22.42,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 103.165,
+       "msLayout": 374.825,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 126.795,
+       "msLayout": 127.62,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "react",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 31.785,
+      "startup": 51.845,
+      "startupLayout": 51.86,
+      "waitExcluded": 3.095
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 145.14,
+       "msLayout": 413.965,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 233.36,
+       "msLayout": 501.52,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 24.955,
+       "msLayout": 102.775,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 321.725,
+       "msLayout": 321.735,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 3.64,
+       "msLayout": 21.33,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 113.395,
+       "msLayout": 389.43,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 119.56,
+       "msLayout": 119.645,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "react",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 15.66,
+      "startup": 35.225,
+      "startupLayout": 35.24,
+      "waitExcluded": 2.725
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 144.54,
+       "msLayout": 415.475,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 192.7,
+       "msLayout": 453.8,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 30.025,
+       "msLayout": 109.99,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 340.01,
+       "msLayout": 340.02,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 4.615,
+       "msLayout": 20.96,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 104.855,
+       "msLayout": 395.11,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 122.87,
+       "msLayout": 123.545,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "react",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.825,
+      "startup": 35.95,
+      "startupLayout": 35.965,
+      "waitExcluded": 2.77
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 179.17,
+       "msLayout": 458.48,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 180.335,
+       "msLayout": 437.09,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 21.845,
+       "msLayout": 91.585,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 363.96,
+       "msLayout": 363.97,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 5.935,
+       "msLayout": 23.595,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 120.94,
+       "msLayout": 449.28,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 134.34,
+       "msLayout": 134.705,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 15.66,
+     "min": 14.825,
+     "max": 31.785,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 35.655,
+     "min": 34.74,
+     "max": 51.845,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 35.665,
+     "min": 34.755,
+     "max": 51.86,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 2.77,
+     "min": 2.425,
+     "max": 3.115,
+     "n": 7
+    },
+    "ops.create.ms": {
+     "median": 149.41,
+     "min": 144.54,
+     "max": 179.17,
+     "n": 7
+    },
+    "ops.create.msLayout": {
+     "median": 424.375,
+     "min": 413.965,
+     "max": 474.77,
+     "n": 7
+    },
+    "ops.create.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.create.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.records": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.ms": {
+     "median": 195.79,
+     "min": 180.335,
+     "max": 233.36,
+     "n": 7
+    },
+    "ops.replace.msLayout": {
+     "median": 456.315,
+     "min": 437.09,
+     "max": 501.52,
+     "n": 7
+    },
+    "ops.replace.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.rowsRemoved": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.records": {
+     "median": 2000,
+     "min": 2000,
+     "max": 2000,
+     "n": 7
+    },
+    "ops.update10th.ms": {
+     "median": 22.675,
+     "min": 21.405,
+     "max": 30.025,
+     "n": 7
+    },
+    "ops.update10th.msLayout": {
+     "median": 92.555,
+     "min": 91.585,
+     "max": 109.99,
+     "n": 7
+    },
+    "ops.update10th.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.textWrites": {
+     "median": 100,
+     "min": 100,
+     "max": 100,
+     "n": 7
+    },
+    "ops.update10th.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.records": {
+     "median": 100,
+     "min": 100,
+     "max": 100,
+     "n": 7
+    },
+    "ops.update10th.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.update10th.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.update10th.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.swap.ms": {
+     "median": 335.345,
+     "min": 321.725,
+     "max": 363.96,
+     "n": 7
+    },
+    "ops.swap.msLayout": {
+     "median": 335.36,
+     "min": 321.735,
+     "max": 363.97,
+     "n": 7
+    },
+    "ops.swap.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.rowsMoved": {
+     "median": 997,
+     "min": 997,
+     "max": 997,
+     "n": 7
+    },
+    "ops.swap.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.records": {
+     "median": 1994,
+     "min": 1994,
+     "max": 1994,
+     "n": 7
+    },
+    "ops.swap.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.swap.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.swap.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.ms": {
+     "median": 4.615,
+     "min": 3.64,
+     "max": 5.935,
+     "n": 7
+    },
+    "ops.remove.msLayout": {
+     "median": 21.33,
+     "min": 20.96,
+     "max": 23.605,
+     "n": 7
+    },
+    "ops.remove.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.rowsRemoved": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.records": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.ms": {
+     "median": 104.855,
+     "min": 100.715,
+     "max": 120.94,
+     "n": 7
+    },
+    "ops.append.msLayout": {
+     "median": 388.21,
+     "min": 374.735,
+     "max": 449.28,
+     "n": 7
+    },
+    "ops.append.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.append.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.records": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.append.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.clear.ms": {
+     "median": 121.19,
+     "min": 109.375,
+     "max": 134.34,
+     "n": 7
+    },
+    "ops.clear.msLayout": {
+     "median": 121.65,
+     "min": 109.785,
+     "max": 134.705,
+     "n": 7
+    },
+    "ops.clear.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.rowsRemoved": {
+     "median": 1999,
+     "min": 1999,
+     "max": 1999,
+     "n": 7
+    },
+    "ops.clear.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.records": {
+     "median": 1999,
+     "min": 1999,
+     "max": 1999,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "nav",
+   "sc": "nav",
+   "throttle": 4,
+   "na": "no navigation feature in this library",
+   "runs": []
+  },
+  {
+   "key": "warm",
+   "sc": "warm",
+   "throttle": 4,
+   "na": "no navigation feature in this library",
+   "runs": []
+  },
+  {
+   "key": "mem-list",
+   "sc": "mem",
+   "params": {},
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "react",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.81,
+      "startup": 31.475,
+      "startupLayout": 31.51,
+      "waitExcluded": 1.335
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 1435116,
+      "heapAfter2Cycles": 2089968,
+      "heapAfterHalf": 2238996,
+      "heapAfterAll": 2254024,
+      "growth2toAll": 164056,
+      "bytesPerCycleSecondHalf": 150
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.3,
+      "startup": 12.925,
+      "startupLayout": 12.95,
+      "waitExcluded": 1.155
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 1435116,
+      "heapAfter2Cycles": 2087956,
+      "heapAfterHalf": 2238920,
+      "heapAfterAll": 2253852,
+      "growth2toAll": 165896,
+      "bytesPerCycleSecondHalf": 149
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.77,
+      "startup": 29.955,
+      "startupLayout": 30.015,
+      "waitExcluded": 1.605
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 1435116,
+      "heapAfter2Cycles": 2090228,
+      "heapAfterHalf": 2239000,
+      "heapAfterAll": 2253500,
+      "growth2toAll": 163272,
+      "bytesPerCycleSecondHalf": 145
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 12.96,
+      "startup": 28.4,
+      "startupLayout": 28.435,
+      "waitExcluded": 1.255
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 1435100,
+      "heapAfter2Cycles": 2090400,
+      "heapAfterHalf": 2239912,
+      "heapAfterAll": 2253888,
+      "growth2toAll": 163488,
+      "bytesPerCycleSecondHalf": 140
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 13.285,
+      "startup": 28.205,
+      "startupLayout": 28.245,
+      "waitExcluded": 1.455
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     },
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 1435116,
+      "heapAfter2Cycles": 2089900,
+      "heapAfterHalf": 2226920,
+      "heapAfterAll": 2253204,
+      "growth2toAll": 163304,
+      "bytesPerCycleSecondHalf": 263
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 13.285,
+     "min": 5.3,
+     "max": 14.81,
+     "n": 5
+    },
+    "t.startup": {
+     "median": 28.4,
+     "min": 12.925,
+     "max": 31.475,
+     "n": 5
+    },
+    "t.startupLayout": {
+     "median": 28.435,
+     "min": 12.95,
+     "max": 31.51,
+     "n": 5
+    },
+    "t.waitExcluded": {
+     "median": 1.335,
+     "min": 1.155,
+     "max": 1.605,
+     "n": 5
+    },
+    "mem.cycles": {
+     "median": 200,
+     "min": 200,
+     "max": 200,
+     "n": 5
+    },
+    "mem.heapAtStart": {
+     "median": 1435116,
+     "min": 1435100,
+     "max": 1435116,
+     "n": 5
+    },
+    "mem.heapAfter2Cycles": {
+     "median": 2089968,
+     "min": 2087956,
+     "max": 2090400,
+     "n": 5
+    },
+    "mem.heapAfterHalf": {
+     "median": 2238996,
+     "min": 2226920,
+     "max": 2239912,
+     "n": 5
+    },
+    "mem.heapAfterAll": {
+     "median": 2253852,
+     "min": 2253204,
+     "max": 2254024,
+     "n": 5
+    },
+    "mem.growth2toAll": {
+     "median": 163488,
+     "min": 163272,
+     "max": 165896,
+     "n": 5
+    },
+    "mem.bytesPerCycleSecondHalf": {
+     "median": 149,
+     "min": 140,
+     "max": 263,
+     "n": 5
+    }
+   }
+  },
+  {
+   "key": "idle-1000",
+   "sc": "startup",
+   "params": {
+    "n": 1000,
+    "count": 1
+   },
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.04,
+      "startup": 40.88,
+      "startupLayout": 40.905,
+      "waitExcluded": 17.52,
+      "firstClick": 1.46,
+      "secondClick": 0.11,
+      "readyPlusFirstClick": 42.34,
+      "deferred": 0.005,
+      "allWork": 42.345
+     },
+     "c": {
+      "afterStart": {
+       "listeners": {
+        "element": 130,
+        "document": 1,
+        "window": 2,
+        "other": 0,
+        "removed": 1,
+        "byType": {
+         "window:error": 1,
+         "window:test": 1,
+         "element:abort": 1,
+         "element:auxclick": 2,
+         "element:cancel": 1,
+         "element:canplay": 1,
+         "element:canplaythrough": 1,
+         "element:click": 2,
+         "element:close": 1,
+         "element:contextmenu": 2,
+         "element:copy": 2,
+         "element:cut": 2,
+         "element:drag": 2,
+         "element:dragend": 2,
+         "element:dragenter": 2,
+         "element:dragexit": 2,
+         "element:dragleave": 2,
+         "element:dragover": 2,
+         "element:dragstart": 2,
+         "element:drop": 2,
+         "element:durationchange": 1,
+         "element:emptied": 1,
+         "element:encrypted": 1,
+         "element:ended": 1,
+         "element:error": 1,
+         "element:gotpointercapture": 2,
+         "element:input": 2,
+         "element:invalid": 1,
+         "element:keydown": 2,
+         "element:keypress": 2,
+         "element:keyup": 2,
+         "element:load": 1,
+         "element:loadeddata": 1,
+         "element:loadedmetadata": 1,
+         "element:loadstart": 1,
+         "element:lostpointercapture": 2,
+         "element:mousedown": 2,
+         "element:mousemove": 2,
+         "element:mouseout": 2,
+         "element:mouseover": 2,
+         "element:mouseup": 2,
+         "element:paste": 2,
+         "element:pause": 1,
+         "element:play": 1,
+         "element:playing": 1,
+         "element:pointercancel": 2,
+         "element:pointerdown": 2,
+         "element:pointermove": 2,
+         "element:pointerout": 2,
+         "element:pointerover": 2,
+         "element:pointerup": 2,
+         "element:progress": 1,
+         "element:ratechange": 1,
+         "element:reset": 2,
+         "element:resize": 1,
+         "element:seeked": 1,
+         "element:seeking": 1,
+         "element:stalled": 1,
+         "element:submit": 2,
+         "element:suspend": 1,
+         "element:timeupdate": 1,
+         "element:touchcancel": 2,
+         "element:touchend": 2,
+         "element:touchstart": 2,
+         "element:volumechange": 1,
+         "element:scroll": 1,
+         "element:toggle": 1,
+         "element:touchmove": 2,
+         "element:waiting": 1,
+         "element:wheel": 2,
+         "element:animationend": 2,
+         "element:animationiteration": 2,
+         "element:animationstart": 2,
+         "element:dblclick": 2,
+         "element:focusin": 2,
+         "element:focusout": 2,
+         "element:transitionend": 2,
+         "element:change": 2,
+         "element:compositionend": 2,
+         "element:textInput": 2,
+         "element:compositionstart": 2,
+         "element:compositionupdate": 2,
+         "document:selectionchange": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 0,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "afterClick": {
+       "listeners": {
+        "element": 130,
+        "document": 1,
+        "window": 2,
+        "other": 0,
+        "removed": 1,
+        "byType": {
+         "window:error": 1,
+         "window:test": 1,
+         "element:abort": 1,
+         "element:auxclick": 2,
+         "element:cancel": 1,
+         "element:canplay": 1,
+         "element:canplaythrough": 1,
+         "element:click": 2,
+         "element:close": 1,
+         "element:contextmenu": 2,
+         "element:copy": 2,
+         "element:cut": 2,
+         "element:drag": 2,
+         "element:dragend": 2,
+         "element:dragenter": 2,
+         "element:dragexit": 2,
+         "element:dragleave": 2,
+         "element:dragover": 2,
+         "element:dragstart": 2,
+         "element:drop": 2,
+         "element:durationchange": 1,
+         "element:emptied": 1,
+         "element:encrypted": 1,
+         "element:ended": 1,
+         "element:error": 1,
+         "element:gotpointercapture": 2,
+         "element:input": 2,
+         "element:invalid": 1,
+         "element:keydown": 2,
+         "element:keypress": 2,
+         "element:keyup": 2,
+         "element:load": 1,
+         "element:loadeddata": 1,
+         "element:loadedmetadata": 1,
+         "element:loadstart": 1,
+         "element:lostpointercapture": 2,
+         "element:mousedown": 2,
+         "element:mousemove": 2,
+         "element:mouseout": 2,
+         "element:mouseover": 2,
+         "element:mouseup": 2,
+         "element:paste": 2,
+         "element:pause": 1,
+         "element:play": 1,
+         "element:playing": 1,
+         "element:pointercancel": 2,
+         "element:pointerdown": 2,
+         "element:pointermove": 2,
+         "element:pointerout": 2,
+         "element:pointerover": 2,
+         "element:pointerup": 2,
+         "element:progress": 1,
+         "element:ratechange": 1,
+         "element:reset": 2,
+         "element:resize": 1,
+         "element:seeked": 1,
+         "element:seeking": 1,
+         "element:stalled": 1,
+         "element:submit": 2,
+         "element:suspend": 1,
+         "element:timeupdate": 1,
+         "element:touchcancel": 2,
+         "element:touchend": 2,
+         "element:touchstart": 2,
+         "element:volumechange": 1,
+         "element:scroll": 1,
+         "element:toggle": 1,
+         "element:touchmove": 2,
+         "element:waiting": 1,
+         "element:wheel": 2,
+         "element:animationend": 2,
+         "element:animationiteration": 2,
+         "element:animationstart": 2,
+         "element:dblclick": 2,
+         "element:focusin": 2,
+         "element:focusout": 2,
+         "element:transitionend": 2,
+         "element:change": 2,
+         "element:compositionend": 2,
+         "element:textInput": 2,
+         "element:compositionstart": 2,
+         "element:compositionupdate": 2,
+         "document:selectionchange": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 0,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "idle": {
+       "ms": 1000,
+       "intervalsActive": 0,
+       "intervalTicks": 0,
+       "timeoutsFired": 19,
+       "rafFired": 0
+      }
+     },
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.005,
+      "startup": 28.935,
+      "startupLayout": 28.96,
+      "waitExcluded": 22.71,
+      "firstClick": 1.475,
+      "secondClick": 0.085,
+      "readyPlusFirstClick": 30.41,
+      "deferred": 0,
+      "allWork": 30.41
+     },
+     "c": {
+      "afterStart": {
+       "listeners": {
+        "element": 130,
+        "document": 1,
+        "window": 2,
+        "other": 0,
+        "removed": 1,
+        "byType": {
+         "window:error": 1,
+         "window:test": 1,
+         "element:abort": 1,
+         "element:auxclick": 2,
+         "element:cancel": 1,
+         "element:canplay": 1,
+         "element:canplaythrough": 1,
+         "element:click": 2,
+         "element:close": 1,
+         "element:contextmenu": 2,
+         "element:copy": 2,
+         "element:cut": 2,
+         "element:drag": 2,
+         "element:dragend": 2,
+         "element:dragenter": 2,
+         "element:dragexit": 2,
+         "element:dragleave": 2,
+         "element:dragover": 2,
+         "element:dragstart": 2,
+         "element:drop": 2,
+         "element:durationchange": 1,
+         "element:emptied": 1,
+         "element:encrypted": 1,
+         "element:ended": 1,
+         "element:error": 1,
+         "element:gotpointercapture": 2,
+         "element:input": 2,
+         "element:invalid": 1,
+         "element:keydown": 2,
+         "element:keypress": 2,
+         "element:keyup": 2,
+         "element:load": 1,
+         "element:loadeddata": 1,
+         "element:loadedmetadata": 1,
+         "element:loadstart": 1,
+         "element:lostpointercapture": 2,
+         "element:mousedown": 2,
+         "element:mousemove": 2,
+         "element:mouseout": 2,
+         "element:mouseover": 2,
+         "element:mouseup": 2,
+         "element:paste": 2,
+         "element:pause": 1,
+         "element:play": 1,
+         "element:playing": 1,
+         "element:pointercancel": 2,
+         "element:pointerdown": 2,
+         "element:pointermove": 2,
+         "element:pointerout": 2,
+         "element:pointerover": 2,
+         "element:pointerup": 2,
+         "element:progress": 1,
+         "element:ratechange": 1,
+         "element:reset": 2,
+         "element:resize": 1,
+         "element:seeked": 1,
+         "element:seeking": 1,
+         "element:stalled": 1,
+         "element:submit": 2,
+         "element:suspend": 1,
+         "element:timeupdate": 1,
+         "element:touchcancel": 2,
+         "element:touchend": 2,
+         "element:touchstart": 2,
+         "element:volumechange": 1,
+         "element:scroll": 1,
+         "element:toggle": 1,
+         "element:touchmove": 2,
+         "element:waiting": 1,
+         "element:wheel": 2,
+         "element:animationend": 2,
+         "element:animationiteration": 2,
+         "element:animationstart": 2,
+         "element:dblclick": 2,
+         "element:focusin": 2,
+         "element:focusout": 2,
+         "element:transitionend": 2,
+         "element:change": 2,
+         "element:compositionend": 2,
+         "element:textInput": 2,
+         "element:compositionstart": 2,
+         "element:compositionupdate": 2,
+         "document:selectionchange": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 0,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "afterClick": {
+       "listeners": {
+        "element": 130,
+        "document": 1,
+        "window": 2,
+        "other": 0,
+        "removed": 1,
+        "byType": {
+         "window:error": 1,
+         "window:test": 1,
+         "element:abort": 1,
+         "element:auxclick": 2,
+         "element:cancel": 1,
+         "element:canplay": 1,
+         "element:canplaythrough": 1,
+         "element:click": 2,
+         "element:close": 1,
+         "element:contextmenu": 2,
+         "element:copy": 2,
+         "element:cut": 2,
+         "element:drag": 2,
+         "element:dragend": 2,
+         "element:dragenter": 2,
+         "element:dragexit": 2,
+         "element:dragleave": 2,
+         "element:dragover": 2,
+         "element:dragstart": 2,
+         "element:drop": 2,
+         "element:durationchange": 1,
+         "element:emptied": 1,
+         "element:encrypted": 1,
+         "element:ended": 1,
+         "element:error": 1,
+         "element:gotpointercapture": 2,
+         "element:input": 2,
+         "element:invalid": 1,
+         "element:keydown": 2,
+         "element:keypress": 2,
+         "element:keyup": 2,
+         "element:load": 1,
+         "element:loadeddata": 1,
+         "element:loadedmetadata": 1,
+         "element:loadstart": 1,
+         "element:lostpointercapture": 2,
+         "element:mousedown": 2,
+         "element:mousemove": 2,
+         "element:mouseout": 2,
+         "element:mouseover": 2,
+         "element:mouseup": 2,
+         "element:paste": 2,
+         "element:pause": 1,
+         "element:play": 1,
+         "element:playing": 1,
+         "element:pointercancel": 2,
+         "element:pointerdown": 2,
+         "element:pointermove": 2,
+         "element:pointerout": 2,
+         "element:pointerover": 2,
+         "element:pointerup": 2,
+         "element:progress": 1,
+         "element:ratechange": 1,
+         "element:reset": 2,
+         "element:resize": 1,
+         "element:seeked": 1,
+         "element:seeking": 1,
+         "element:stalled": 1,
+         "element:submit": 2,
+         "element:suspend": 1,
+         "element:timeupdate": 1,
+         "element:touchcancel": 2,
+         "element:touchend": 2,
+         "element:touchstart": 2,
+         "element:volumechange": 1,
+         "element:scroll": 1,
+         "element:toggle": 1,
+         "element:touchmove": 2,
+         "element:waiting": 1,
+         "element:wheel": 2,
+         "element:animationend": 2,
+         "element:animationiteration": 2,
+         "element:animationstart": 2,
+         "element:dblclick": 2,
+         "element:focusin": 2,
+         "element:focusout": 2,
+         "element:transitionend": 2,
+         "element:change": 2,
+         "element:compositionend": 2,
+         "element:textInput": 2,
+         "element:compositionstart": 2,
+         "element:compositionupdate": 2,
+         "document:selectionchange": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 0,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "idle": {
+       "ms": 1000,
+       "intervalsActive": 0,
+       "intervalTicks": 0,
+       "timeoutsFired": 19,
+       "rafFired": 0
+      }
+     },
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    },
+    {
+     "lib": "react",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 18,
+      "startup": 53.645,
+      "startupLayout": 53.67,
+      "waitExcluded": 16.155,
+      "firstClick": 1.575,
+      "secondClick": 0.13,
+      "readyPlusFirstClick": 55.22,
+      "deferred": 0.005,
+      "allWork": 55.225
+     },
+     "c": {
+      "afterStart": {
+       "listeners": {
+        "element": 130,
+        "document": 1,
+        "window": 2,
+        "other": 0,
+        "removed": 1,
+        "byType": {
+         "window:error": 1,
+         "window:test": 1,
+         "element:abort": 1,
+         "element:auxclick": 2,
+         "element:cancel": 1,
+         "element:canplay": 1,
+         "element:canplaythrough": 1,
+         "element:click": 2,
+         "element:close": 1,
+         "element:contextmenu": 2,
+         "element:copy": 2,
+         "element:cut": 2,
+         "element:drag": 2,
+         "element:dragend": 2,
+         "element:dragenter": 2,
+         "element:dragexit": 2,
+         "element:dragleave": 2,
+         "element:dragover": 2,
+         "element:dragstart": 2,
+         "element:drop": 2,
+         "element:durationchange": 1,
+         "element:emptied": 1,
+         "element:encrypted": 1,
+         "element:ended": 1,
+         "element:error": 1,
+         "element:gotpointercapture": 2,
+         "element:input": 2,
+         "element:invalid": 1,
+         "element:keydown": 2,
+         "element:keypress": 2,
+         "element:keyup": 2,
+         "element:load": 1,
+         "element:loadeddata": 1,
+         "element:loadedmetadata": 1,
+         "element:loadstart": 1,
+         "element:lostpointercapture": 2,
+         "element:mousedown": 2,
+         "element:mousemove": 2,
+         "element:mouseout": 2,
+         "element:mouseover": 2,
+         "element:mouseup": 2,
+         "element:paste": 2,
+         "element:pause": 1,
+         "element:play": 1,
+         "element:playing": 1,
+         "element:pointercancel": 2,
+         "element:pointerdown": 2,
+         "element:pointermove": 2,
+         "element:pointerout": 2,
+         "element:pointerover": 2,
+         "element:pointerup": 2,
+         "element:progress": 1,
+         "element:ratechange": 1,
+         "element:reset": 2,
+         "element:resize": 1,
+         "element:seeked": 1,
+         "element:seeking": 1,
+         "element:stalled": 1,
+         "element:submit": 2,
+         "element:suspend": 1,
+         "element:timeupdate": 1,
+         "element:touchcancel": 2,
+         "element:touchend": 2,
+         "element:touchstart": 2,
+         "element:volumechange": 1,
+         "element:scroll": 1,
+         "element:toggle": 1,
+         "element:touchmove": 2,
+         "element:waiting": 1,
+         "element:wheel": 2,
+         "element:animationend": 2,
+         "element:animationiteration": 2,
+         "element:animationstart": 2,
+         "element:dblclick": 2,
+         "element:focusin": 2,
+         "element:focusout": 2,
+         "element:transitionend": 2,
+         "element:change": 2,
+         "element:compositionend": 2,
+         "element:textInput": 2,
+         "element:compositionstart": 2,
+         "element:compositionupdate": 2,
+         "document:selectionchange": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 0,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "afterClick": {
+       "listeners": {
+        "element": 130,
+        "document": 1,
+        "window": 2,
+        "other": 0,
+        "removed": 1,
+        "byType": {
+         "window:error": 1,
+         "window:test": 1,
+         "element:abort": 1,
+         "element:auxclick": 2,
+         "element:cancel": 1,
+         "element:canplay": 1,
+         "element:canplaythrough": 1,
+         "element:click": 2,
+         "element:close": 1,
+         "element:contextmenu": 2,
+         "element:copy": 2,
+         "element:cut": 2,
+         "element:drag": 2,
+         "element:dragend": 2,
+         "element:dragenter": 2,
+         "element:dragexit": 2,
+         "element:dragleave": 2,
+         "element:dragover": 2,
+         "element:dragstart": 2,
+         "element:drop": 2,
+         "element:durationchange": 1,
+         "element:emptied": 1,
+         "element:encrypted": 1,
+         "element:ended": 1,
+         "element:error": 1,
+         "element:gotpointercapture": 2,
+         "element:input": 2,
+         "element:invalid": 1,
+         "element:keydown": 2,
+         "element:keypress": 2,
+         "element:keyup": 2,
+         "element:load": 1,
+         "element:loadeddata": 1,
+         "element:loadedmetadata": 1,
+         "element:loadstart": 1,
+         "element:lostpointercapture": 2,
+         "element:mousedown": 2,
+         "element:mousemove": 2,
+         "element:mouseout": 2,
+         "element:mouseover": 2,
+         "element:mouseup": 2,
+         "element:paste": 2,
+         "element:pause": 1,
+         "element:play": 1,
+         "element:playing": 1,
+         "element:pointercancel": 2,
+         "element:pointerdown": 2,
+         "element:pointermove": 2,
+         "element:pointerout": 2,
+         "element:pointerover": 2,
+         "element:pointerup": 2,
+         "element:progress": 1,
+         "element:ratechange": 1,
+         "element:reset": 2,
+         "element:resize": 1,
+         "element:seeked": 1,
+         "element:seeking": 1,
+         "element:stalled": 1,
+         "element:submit": 2,
+         "element:suspend": 1,
+         "element:timeupdate": 1,
+         "element:touchcancel": 2,
+         "element:touchend": 2,
+         "element:touchstart": 2,
+         "element:volumechange": 1,
+         "element:scroll": 1,
+         "element:toggle": 1,
+         "element:touchmove": 2,
+         "element:waiting": 1,
+         "element:wheel": 2,
+         "element:animationend": 2,
+         "element:animationiteration": 2,
+         "element:animationstart": 2,
+         "element:dblclick": 2,
+         "element:focusin": 2,
+         "element:focusout": 2,
+         "element:transitionend": 2,
+         "element:change": 2,
+         "element:compositionend": 2,
+         "element:textInput": 2,
+         "element:compositionstart": 2,
+         "element:compositionupdate": 2,
+         "document:selectionchange": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 0,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "idle": {
+       "ms": 1000,
+       "intervalsActive": 0,
+       "intervalTicks": 0,
+       "timeoutsFired": 19,
+       "rafFired": 0
+      }
+     },
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "18.3.1"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 14.04,
+     "min": 6.005,
+     "max": 18,
+     "n": 3
+    },
+    "t.startup": {
+     "median": 40.88,
+     "min": 28.935,
+     "max": 53.645,
+     "n": 3
+    },
+    "t.startupLayout": {
+     "median": 40.905,
+     "min": 28.96,
+     "max": 53.67,
+     "n": 3
+    },
+    "t.waitExcluded": {
+     "median": 17.52,
+     "min": 16.155,
+     "max": 22.71,
+     "n": 3
+    },
+    "t.firstClick": {
+     "median": 1.475,
+     "min": 1.46,
+     "max": 1.575,
+     "n": 3
+    },
+    "t.secondClick": {
+     "median": 0.11,
+     "min": 0.085,
+     "max": 0.13,
+     "n": 3
+    },
+    "t.readyPlusFirstClick": {
+     "median": 42.34,
+     "min": 30.41,
+     "max": 55.22,
+     "n": 3
+    },
+    "t.deferred": {
+     "median": 0.005,
+     "min": 0,
+     "max": 0.005,
+     "n": 3
+    },
+    "t.allWork": {
+     "median": 42.345,
+     "min": 30.41,
+     "max": 55.225,
+     "n": 3
+    },
+    "c.afterStart.listeners.element": {
+     "median": 130,
+     "min": 130,
+     "max": 130,
+     "n": 3
+    },
+    "c.afterStart.listeners.document": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.window": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.other": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.listeners.removed": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:error": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:test": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:abort": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:auxclick": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:cancel": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:canplay": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:canplaythrough": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:click": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:close": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:contextmenu": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:copy": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:cut": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:drag": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:dragend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:dragenter": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:dragexit": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:dragleave": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:dragover": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:dragstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:drop": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:durationchange": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:emptied": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:encrypted": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:ended": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:error": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:gotpointercapture": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:input": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:invalid": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:keydown": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:keypress": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:keyup": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:load": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:loadeddata": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:loadedmetadata": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:loadstart": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:lostpointercapture": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:mousedown": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:mousemove": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:mouseout": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:mouseover": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:mouseup": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:paste": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:pause": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:play": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:playing": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:pointercancel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:pointerdown": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:pointermove": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:pointerout": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:pointerover": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:pointerup": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:progress": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:ratechange": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:reset": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:resize": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:seeked": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:seeking": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:stalled": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:submit": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:suspend": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:timeupdate": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:touchcancel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:touchend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:touchstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:volumechange": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:scroll": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:toggle": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:touchmove": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:waiting": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:wheel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:animationend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:animationiteration": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:animationstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:dblclick": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:focusin": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:focusout": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:transitionend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:change": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:compositionend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:textInput": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:compositionstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:compositionupdate": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:selectionchange": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.timers.intervalsActive": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.timers.intervalsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.timers.intervalTicks": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.timers.timeoutsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.timers.timeoutsFired": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.timers.rafFired": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.listeners.element": {
+     "median": 130,
+     "min": 130,
+     "max": 130,
+     "n": 3
+    },
+    "c.afterClick.listeners.document": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.window": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.other": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.listeners.removed": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:error": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:test": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:abort": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:auxclick": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:cancel": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:canplay": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:canplaythrough": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:click": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:close": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:contextmenu": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:copy": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:cut": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:drag": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:dragend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:dragenter": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:dragexit": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:dragleave": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:dragover": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:dragstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:drop": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:durationchange": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:emptied": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:encrypted": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:ended": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:error": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:gotpointercapture": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:input": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:invalid": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:keydown": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:keypress": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:keyup": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:load": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:loadeddata": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:loadedmetadata": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:loadstart": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:lostpointercapture": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:mousedown": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:mousemove": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:mouseout": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:mouseover": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:mouseup": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:paste": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:pause": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:play": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:playing": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:pointercancel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:pointerdown": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:pointermove": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:pointerout": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:pointerover": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:pointerup": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:progress": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:ratechange": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:reset": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:resize": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:seeked": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:seeking": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:stalled": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:submit": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:suspend": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:timeupdate": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:touchcancel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:touchend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:touchstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:volumechange": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:scroll": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:toggle": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:touchmove": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:waiting": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:wheel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:animationend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:animationiteration": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:animationstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:dblclick": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:focusin": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:focusout": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:transitionend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:change": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:compositionend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:textInput": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:compositionstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:compositionupdate": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:selectionchange": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.timers.intervalsActive": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.timers.intervalsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.timers.intervalTicks": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.timers.timeoutsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.timers.timeoutsFired": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.timers.rafFired": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.idle.ms": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 3
+    },
+    "c.idle.intervalsActive": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.idle.intervalTicks": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.idle.timeoutsFired": {
+     "median": 19,
+     "min": 19,
+     "max": 19,
+     "n": 3
+    },
+    "c.idle.rafFired": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    }
+   }
+  }
+ ],
+ "download": {
+  "page": "list",
+  "files": [
+   {
+    "file": "lib/react.production.min.js",
+    "raw": 10751,
+    "gzip": 4269
+   },
+   {
+    "file": "lib/react-dom.production.min.js",
+    "raw": 131835,
+    "gzip": 43022
+   }
+  ],
+  "requests": 2,
+  "raw": 142586,
+  "gzip": 47291
+ }
+}

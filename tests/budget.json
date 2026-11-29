@@ -1,0 +1,60 @@
+{
+  "coreGzipBytes": {
+    "target": 15360,
+    "limit": 27648,
+    "note": "design target 15 KB; the real floor of the 2.0 core (parser, binder, plain words, sanitizer, reactivity, template compiler, registry) is ~25 KB - router, request, templates (%), morph, virtual, resume and the dashboard layer are parts. limit = today's size + ~1.5 KB so growth fails the build"
+  },
+  "evalEmptyMs": {
+    "target": 2
+  },
+  "startup10kMs": {
+    "target": 5
+  },
+  "writes10kx100Ms": {
+    "target": 30
+  },
+  "create1kRowsMs": {
+    "target": 16,
+    "limit": 16,
+    "note": "data-each, 1,000 keyed rows into an empty list (2.3 built one string: 16.5 ms); warm, median of 7"
+  },
+  "updateEvery10thTextWrites": {
+    "target": 100,
+    "limit": 100
+  },
+  "updateEvery10thMoves": {
+    "target": 0,
+    "limit": 0
+  },
+  "swapMoves": {
+    "target": 2,
+    "limit": 2
+  },
+  "warmNavigationMs": {
+    "target": 50
+  },
+  "idleTimers": {
+    "target": 0,
+    "limit": 0
+  },
+  "resumeStartupWork": {
+    "target": 0,
+    "limit": 0,
+    "note": "bindings / effects made at start-up on a page with a data-xon-resume note (10,000 bound elements)"
+  },
+  "append1kRowsMs": {
+    "target": 16,
+    "limit": 16,
+    "note": "1,000 rows appended to 1,000 (one parse, one fragment insert)"
+  },
+  "replace1kRowsMs": {
+    "target": 18,
+    "limit": 18,
+    "note": "all 1,000 rows replaced by 1,000 new keys (the host is emptied at once)"
+  },
+  "updateEvery10thMs": {
+    "target": 4,
+    "limit": 4,
+    "note": "100 of 1,000 rows change one field: only those rows are rendered and patched"
+  }
+}

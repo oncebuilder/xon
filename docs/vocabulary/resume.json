@@ -1,0 +1,22 @@
+{
+  "part": "resume",
+  "description": "Server-recorded wiring (parts/xon.resume.js): a <script type=\"application/json\" data-xon-resume> note says what to wire, so start-up does no work. See docs/resume.md.",
+  "attributes": [
+    {
+      "name": "data-xon-resume",
+      "does": "On <script type=\"application/json\">: the server's record of what needs wiring ({\"v\":1,\"wire\":[selectors],\"events\":[...],\"data\":{...},\"when\":\"interaction\"}). The page does no work at start-up; the listed elements are wired on the first interaction.",
+      "value": "empty (the JSON is the content of the script element)",
+      "kind": "none",
+      "elements": [
+        "script"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "example": "<script type=\"application/json\" data-xon-resume>{\"v\":1,\"wire\":[\"#cart\"]}</script>",
+      "security": "Data only: parsed as JSON, never run. A malformed note is reported and the page is wired the usual way.",
+      "best": [
+        "script"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+ "alpine:list": {
+  "lib": "alpine",
+  "page": "list",
+  "requests": 1,
+  "bytes": 55935,
+  "gzip9": 19901,
+  "brotli11": 18029,
+  "readableBuildBytes": 136963,
+  "files": [
+   {
+    "file": "lib/alpine.min.js",
+    "bytes": 55935,
+    "gzip9": 19901,
+    "brotli11": 18029,
+    "gzipSentByServer": 19901,
+    "readableBuildBytes": 136963
+   }
+  ]
+ },
+ "htmx:list": {
+  "lib": "htmx",
+  "page": "list",
+  "requests": 1,
+  "bytes": 52182,
+  "gzip9": 16882,
+  "brotli11": 15259,
+  "readableBuildBytes": 171362,
+  "files": [
+   {
+    "file": "lib/htmx.min.js",
+    "bytes": 52182,
+    "gzip9": 16882,
+    "brotli11": 15259,
+    "gzipSentByServer": 16882,
+    "readableBuildBytes": 171362
+   }
+  ]
+ },
+ "htmx:nav": {
+  "lib": "htmx",
+  "page": "nav",
+  "requests": 1,
+  "bytes": 52182,
+  "gzip9": 16882,
+  "brotli11": 15259,
+  "readableBuildBytes": 171362,
+  "files": [
+   {
+    "file": "lib/htmx.min.js",
+    "bytes": 52182,
+    "gzip9": 16882,
+    "brotli11": 15259,
+    "gzipSentByServer": 16882,
+    "readableBuildBytes": 171362
+   }
+  ]
+ },
+ "lit:list": {
+  "lib": "lit",
+  "page": "list",
+  "requests": 10,
+  "bytes": 20081,
+  "gzip9": 9379,
+  "brotli11": 8285,
+  "readableBuildBytes": null,
+  "files": [
+   {
+    "file": "lib/lit/lit/index.js",
+    "bytes": 157,
+    "gzip9": 132,
+    "brotli11": 106,
+    "gzipSentByServer": 132,
+    "readableBuildBytes": null
+   },
+   {
+    "file": "lib/lit/lit/directives/repeat.js",
+    "bytes": 79,
+    "gzip9": 92,
+    "brotli11": 70,
+    "gzipSentByServer": 92,
+    "readableBuildBytes": null
+   },
+   {
+    "file": "lib/lit/reactive-element/reactive-element.js",
+    "bytes": 6306,
+    "gzip9": 2387,
+    "brotli11": 2135,
+    "gzipSentByServer": 2387,
+    "readableBuildBytes": null
+   },
+   {
+    "file": "lib/lit/reactive-element/css-tag.js",
+    "bytes": 1585,
+    "gzip9": 885,
+    "brotli11": 751,
+    "gzipSentByServer": 885,
+    "readableBuildBytes": null
+   },
+   {
+    "file": "lib/lit/lit-html/lit-html.js",
+    "bytes": 7309,
+    "gzip9": 3232,
+    "brotli11": 2937,
+    "gzipSentByServer": 3232,
+    "readableBuildBytes": null
+   },
+   {
+    "file": "lib/lit/lit-element/lit-element.js",
+    "bytes": 1124,
+    "gzip9": 577,
+    "brotli11": 488,
+    "gzipSentByServer": 577,
+    "readableBuildBytes": null
+   },
+   {
+    "file": "lib/lit/lit-html/is-server.js",
+    "bytes": 162,
+    "gzip9": 161,
+    "brotli11": 129,
+    "gzipSentByServer": 161,
+    "readableBuildBytes": null
+   },
+   {
+    "file": "lib/lit/lit-html/directives/repeat.js",
+    "bytes": 1606,
+    "gzip9": 852,
+    "brotli11": 756,
+    "gzipSentByServer": 852,
+    "readableBuildBytes": null
+   },
+   {
+    "file": "lib/lit/lit-html/directive.js",
+    "bytes": 481,
+    "gzip9": 344,
+    "brotli11": 283,
+    "gzipSentByServer": 344,
+    "readableBuildBytes": null
+   },
+   {
+    "file": "lib/lit/lit-html/directive-helpers.js",
+    "bytes": 1272,
+    "gzip9": 717,
+    "brotli11": 630,
+    "gzipSentByServer": 717,
+    "readableBuildBytes": null
+   }
+  ]
+ },
+ "petite-vue:list": {
+  "lib": "petite-vue",
+  "page": "list",
+  "requests": 1,
+  "bytes": 16901,
+  "gzip9": 7053,
+  "brotli11": 6513,
+  "readableBuildBytes": null,
+  "files": [
+   {
+    "file": "lib/petite-vue.iife.js",
+    "bytes": 16901,
+    "gzip9": 7053,
+    "brotli11": 6513,
+    "gzipSentByServer": 7053,
+    "readableBuildBytes": null
+   }
+  ]
+ },
+ "preact:list": {
+  "lib": "preact",
+  "page": "list",
+  "requests": 3,
+  "bytes": 16805,
+  "gzip9": 7207,
+  "brotli11": 6555,
+  "readableBuildBytes": null,
+  "files": [
+   {
+    "file": "lib/preact/preact.mjs",
+    "bytes": 11970,
+    "gzip9": 4972,
+    "brotli11": 4541,
+    "gzipSentByServer": 4972,
+    "readableBuildBytes": null
+   },
+   {
+    "file": "lib/preact/hooks.mjs",
+    "bytes": 3628,
+    "gzip9": 1583,
+    "brotli11": 1437,
+    "gzipSentByServer": 1583,
+    "readableBuildBytes": null
+   },
+   {
+    "file": "lib/preact/htm.mjs",
+    "bytes": 1207,
+    "gzip9": 652,
+    "brotli11": 577,
+    "gzipSentByServer": 652,
+    "readableBuildBytes": null
+   }
+  ]
+ },
+ "react:list": {
+  "lib": "react",
+  "page": "list",
+  "requests": 2,
+  "bytes": 142586,
+  "gzip9": 47291,
+  "brotli11": 40943,
+  "readableBuildBytes": null,
+  "files": [
+   {
+    "file": "lib/react.production.min.js",
+    "bytes": 10751,
+    "gzip9": 4269,
+    "brotli11": 3763,
+    "gzipSentByServer": 4269,
+    "readableBuildBytes": null
+   },
+   {
+    "file": "lib/react-dom.production.min.js",
+    "bytes": 131835,
+    "gzip9": 43022,
+    "brotli11": 37180,
+    "gzipSentByServer": 43022,
+    "readableBuildBytes": null
+   }
+  ]
+ },
+ "solid:list": {
+  "lib": "solid",
+  "page": "list",
+  "requests": 4,
+  "bytes": 122944,
+  "gzip9": 30656,
+  "brotli11": 27536,
+  "readableBuildBytes": null,
+  "files": [
+   {
+    "file": "lib/solid/solid.js",
+    "bytes": 53706,
+    "gzip9": 12557,
+    "brotli11": 11297,
+    "gzipSentByServer": 12557,
+    "readableBuildBytes": null
+   },
+   {
+    "file": "lib/solid/web.js",
+    "bytes": 31099,
+    "gzip9": 8719,
+    "brotli11": 7772,
+    "gzipSentByServer": 8719,
+    "readableBuildBytes": null
+   },
+   {
+    "file": "lib/solid/html.js",
+    "bytes": 21675,
+    "gzip9": 5773,
+    "brotli11": 5212,
+    "gzipSentByServer": 5773,
+    "readableBuildBytes": null
+   },
+   {
+    "file": "lib/solid/store.js",
+    "bytes": 16464,
+    "gzip9": 3607,
+    "brotli11": 3255,
+    "gzipSentByServer": 3607,
+    "readableBuildBytes": null
+   }
+  ]
+ },
+ "vanilla:list": {
+  "lib": "vanilla",
+  "page": "list",
+  "requests": 0,
+  "bytes": 0,
+  "gzip9": 0,
+  "brotli11": 0,
+  "readableBuildBytes": 0,
+  "files": []
+ },
+ "vue:list": {
+  "lib": "vue",
+  "page": "list",
+  "requests": 1,
+  "bytes": 174069,
+  "gzip9": 63465,
+  "brotli11": 56416,
+  "readableBuildBytes": 612551,
+  "files": [
+   {
+    "file": "lib/vue.global.prod.js",
+    "bytes": 174069,
+    "gzip9": 63465,
+    "brotli11": 56416,
+    "gzipSentByServer": 63465,
+    "readableBuildBytes": 612551
+   }
+  ]
+ },
+ "xon:list": {
+  "lib": "xon",
+  "page": "list",
+  "requests": 1,
+  "bytes": 78119,
+  "gzip9": 27641,
+  "brotli11": 24661,
+  "readableBuildBytes": 248412,
+  "files": [
+   {
+    "file": "xon/xon.min.js",
+    "bytes": 78119,
+    "gzip9": 27641,
+    "brotli11": 24661,
+    "gzipSentByServer": 27641,
+    "readableBuildBytes": 248412
+   }
+  ]
+ },
+ "xon:nav": {
+  "lib": "xon",
+  "page": "nav",
+  "requests": 3,
+  "bytes": 96348,
+  "gzip9": 34885,
+  "brotli11": 31141,
+  "readableBuildBytes": null,
+  "files": [
+   {
+    "file": "xon/xon.min.js",
+    "bytes": 78119,
+    "gzip9": 27641,
+    "brotli11": 24661,
+    "gzipSentByServer": 27641,
+    "readableBuildBytes": 248412
+   },
+   {
+    "file": "xon/parts/xon.router.min.js",
+    "bytes": 10514,
+    "gzip9": 4164,
+    "brotli11": 3700,
+    "gzipSentByServer": 4164,
+    "readableBuildBytes": 23236
+   },
+   {
+    "file": "xon/parts/xon.request.min.js",
+    "bytes": 7715,
+    "gzip9": 3080,
+    "brotli11": 2780,
+    "gzipSentByServer": 3080,
+    "readableBuildBytes": null
+   }
+  ]
+ }
+}

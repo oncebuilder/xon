@@ -1,0 +1,225 @@
+{
+  "part": "ui",
+  "description": "The official accessible components in components/: ten file components built on native elements (dialog, details, popover, input type=date), with WAI-ARIA Authoring Practices keyboard behaviour. Optional look: components/xon-ui.css. List with SHA-256: components/manifest.json.",
+  "elements": [
+    {
+      "name": "xon-tabs",
+      "does": "Tabs made from the element children of the tag (each a panel; data-label or its first heading names its tab).",
+      "a11y": "role=tablist/tab/tabpanel, aria-selected, aria-controls, aria-labelledby, roving tabindex; automatic activation.",
+      "keyboard": "Left/Right (Up/Down when vertical) move and select, wrapping; Home/End; Tab goes into the panel.",
+      "attributes": {
+        "label": "name of the tab list",
+        "selected": "1-based index of the selected tab (reflects the choice)",
+        "vertical": "tabs in a column",
+        "data-label (on a panel)": "words on its tab"
+      },
+      "events": {
+        "choose": "{ index, label }"
+      },
+      "files": [
+        "xon-tabs.html",
+        "xon-tabs.js"
+      ],
+      "example": "<xon-tabs label=\"Plans\"><section data-label=\"Monthly\">...</section><section data-label=\"Yearly\">...</section></xon-tabs>"
+    },
+    {
+      "name": "xon-accordion",
+      "does": "A group of native <details>; single = one open at a time.",
+      "a11y": "Native disclosure semantics of <details>/<summary>.",
+      "keyboard": "Enter/Space (native) open and close; Up/Down between headers (wrapping); Home/End.",
+      "attributes": {
+        "single": "only one section open (native <details name> where supported)"
+      },
+      "events": {
+        "toggled": "{ index, open }"
+      },
+      "files": [
+        "xon-accordion.html",
+        "xon-accordion.js"
+      ],
+      "example": "<xon-accordion single><details><summary>Delivery</summary><p>Three days.</p></details></xon-accordion>"
+    },
+    {
+      "name": "xon-dialog",
+      "does": "A modal native <dialog> with its open button, title and close button.",
+      "a11y": "Native modal: inert page, Esc, focus return; aria-labelledby the title; aria-haspopup=dialog on the opener.",
+      "keyboard": "Esc closes (native); Tab stays inside (native).",
+      "attributes": {
+        "label": "title",
+        "button": "words of the open button (none: no button)",
+        "close": "words of the close button",
+        "open": "open state (set/remove to open/close)"
+      },
+      "events": {
+        "closed": "{ value }"
+      },
+      "files": [
+        "xon-dialog.html",
+        "xon-dialog.js"
+      ],
+      "example": "<xon-dialog label=\"Newsletter\" button=\"Sign up\"><p>One email a month.</p></xon-dialog>"
+    },
+    {
+      "name": "xon-menu",
+      "does": "A menu button; the buttons and links inside are the items; the menu is a native popover.",
+      "a11y": "aria-haspopup=menu, aria-expanded, aria-controls; role=menu/menuitem/separator; focus returns to the button.",
+      "keyboard": "Enter/Space/Down open on the first item, Up on the last; Up/Down wrap; Home/End; a letter = type-ahead; Esc closes; Tab closes.",
+      "attributes": {
+        "label": "words of the menu button",
+        "value / data-value (on an item)": "event.detail.value"
+      },
+      "events": {
+        "choose": "{ index, text, value }"
+      },
+      "files": [
+        "xon-menu.html",
+        "xon-menu.js"
+      ],
+      "example": "<xon-menu label=\"Actions\"><button type=\"button\">Edit</button><button type=\"button\">Delete</button></xon-menu>"
+    },
+    {
+      "name": "xon-toast",
+      "does": "Short messages: el.show(text[, { urgent, timeout }]) or the message attribute.",
+      "a11y": "Two live regions present before any message (role=status polite, role=alert urgent); timer pauses on hover/focus (WCAG 2.2.1); dismiss button; focus never lost.",
+      "keyboard": "Esc dismisses the focused message; the dismiss button is a real button.",
+      "attributes": {
+        "timeout": "ms, 0 = until dismissed (default 6000)",
+        "message": "shows this message (on arrival and on change)",
+        "urgent": "the message attribute is urgent",
+        "dismiss": "name of the dismiss button"
+      },
+      "events": {},
+      "files": [
+        "xon-toast.html",
+        "xon-toast.js"
+      ],
+      "example": "<xon-toast id=\"note\"></xon-toast>"
+    },
+    {
+      "name": "xon-tooltip",
+      "does": "Describes the first control inside the tag.",
+      "a11y": "role=tooltip, aria-describedby on the control; hoverable, dismissible with Esc, persistent while hovered or focused (WCAG 1.4.13).",
+      "keyboard": "Shows on focus; Esc hides it.",
+      "attributes": {
+        "text": "what the tooltip says"
+      },
+      "events": {},
+      "files": [
+        "xon-tooltip.html",
+        "xon-tooltip.js"
+      ],
+      "example": "<xon-tooltip text=\"Copies the link\"><button type=\"button\">Copy</button></xon-tooltip>"
+    },
+    {
+      "name": "xon-combobox",
+      "does": "A text field with suggestions from a <datalist> of <option>s inside it (or list=\"id\" of one in the page), options=\"a|b\" or src (same-site JSON). Bare <option>s inside the tag still work but are not valid HTML.",
+      "a11y": "role=combobox, aria-autocomplete=list, aria-expanded, aria-controls, aria-activedescendant; role=listbox/option with aria-selected; a status region counts the suggestions.",
+      "keyboard": "Typing filters; Down/Up open and move (wrapping); Alt+Down opens; Enter takes; Esc closes, a second Esc empties.",
+      "attributes": {
+        "label": "label of the field",
+        "name": "name the form sends (the option's value)",
+        "value": "start value",
+        "options": "a|b|c",
+        "list": "id of a <datalist> elsewhere in the page",
+        "src": "address on this site: GET src?q=text -> JSON list",
+        "placeholder / required / disabled": "as on <input>",
+        "count / count-one / none": "what a screen reader hears"
+      },
+      "events": {
+        "choose": "{ value, label }"
+      },
+      "files": [
+        "xon-combobox.html",
+        "xon-combobox.js"
+      ],
+      "example": "<xon-combobox label=\"Colour\" name=\"colour\"><datalist><option value=\"r\">Red</option></datalist></xon-combobox>"
+    },
+    {
+      "name": "xon-date",
+      "does": "The native <input type=date> with a label, the allowed dates in words and a message in words.",
+      "a11y": "Real <label>; hint and message linked with aria-describedby; aria-invalid; the message region is aria-live=polite.",
+      "keyboard": "Native date field keys; Alt+Down opens the calendar.",
+      "attributes": {
+        "label / name / value": "as on a field (YYYY-MM-DD)",
+        "min / max": "allowed dates",
+        "hint": "words under the field",
+        "message": "words when the date is not allowed",
+        "required / disabled / readonly": "as on <input>"
+      },
+      "events": {
+        "choose": "{ value }"
+      },
+      "files": [
+        "xon-date.html",
+        "xon-date.js"
+      ],
+      "example": "<xon-date label=\"Arrival\" name=\"arrival\" min=\"2026-06-01\" max=\"2026-06-30\"></xon-date>"
+    },
+    {
+      "name": "xon-pagination",
+      "does": "Previous, page numbers and Next in a <nav>: links with href (no JavaScript needed), buttons without.",
+      "a11y": "<nav aria-label>; aria-current=page; each number named \"Page n\"; the focus stays on Next / Previous.",
+      "keyboard": "Native links / buttons.",
+      "attributes": {
+        "pages": "number of pages",
+        "page": "current page (1-based)",
+        "href": "address with {page}",
+        "label": "name of the nav",
+        "previous / next / page-label": "the words"
+      },
+      "events": {
+        "choose": "{ page } (buttons only)"
+      },
+      "files": [
+        "xon-pagination.html",
+        "xon-pagination.js"
+      ],
+      "example": "<xon-pagination pages=\"20\" page=\"3\" href=\"/news?page={page}\"></xon-pagination>"
+    },
+    {
+      "name": "xon-table",
+      "does": "A <table data-table> (the table part) with a labelled filter box, status line, pager and a keyboard-scrollable box.",
+      "a11y": "role=region tabindex=0 named after the caption; real <label> for the filter; role=status line; named <nav> pager.",
+      "keyboard": "The table part's: sort buttons, pager buttons; the scroll box scrolls with the arrow keys.",
+      "attributes": {
+        "filter": "label of the filter box",
+        "no-filter": "no filter box",
+        "pages": "name of the pager",
+        "label": "name of the scroll box"
+      },
+      "events": {},
+      "files": [
+        "xon-table.html",
+        "xon-table.js"
+      ],
+      "example": "<xon-table filter=\"Filter orders\"><table data-table=\"orders\">...</table></xon-table>"
+    }
+  ],
+  "events": [
+    {
+      "name": "choose",
+      "does": "A component says what was chosen: xon-tabs { index, label }, xon-menu { index, text, value }, xon-combobox { value, label }, xon-date { value }, xon-pagination { page }. Heard with data-on-choose on the tag; it bubbles.",
+      "elements": [
+        "xon-tabs",
+        "xon-menu",
+        "xon-combobox",
+        "xon-date",
+        "xon-pagination"
+      ]
+    },
+    {
+      "name": "toggled",
+      "does": "xon-accordion: a section opened or closed, { index, open }.",
+      "elements": [
+        "xon-accordion"
+      ]
+    },
+    {
+      "name": "closed",
+      "does": "xon-dialog: the dialog closed, { value } (its return value).",
+      "elements": [
+        "xon-dialog"
+      ]
+    }
+  ]
+}

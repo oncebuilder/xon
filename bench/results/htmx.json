@@ -1,0 +1,6241 @@
+{
+ "lib": "htmx",
+ "label": "htmx",
+ "date": "2026-11-29T18:46:12.856Z",
+ "chrome": "143.0.7499.169",
+ "configs": [
+  {
+   "key": "eval",
+   "sc": "eval",
+   "params": {},
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 4.935,
+      "startup": 10.115,
+      "startupLayout": 10.26,
+      "waitExcluded": 2.02
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.275,
+      "startup": 10.91,
+      "startupLayout": 11.08,
+      "waitExcluded": 2.075
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.03,
+      "startup": 11.975,
+      "startupLayout": 12.125,
+      "waitExcluded": 2.17
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.355,
+      "startup": 11.005,
+      "startupLayout": 11.165,
+      "waitExcluded": 2.22
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 2.67,
+      "startup": 5.435,
+      "startupLayout": 5.51,
+      "waitExcluded": 1.065
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 4.12,
+      "startup": 9.415,
+      "startupLayout": 9.575,
+      "waitExcluded": 1.915
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 2.92,
+      "startup": 6.34,
+      "startupLayout": 6.44,
+      "waitExcluded": 1.345
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 4.935,
+     "min": 2.67,
+     "max": 6.03,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 10.115,
+     "min": 5.435,
+     "max": 11.975,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 10.26,
+     "min": 5.51,
+     "max": 12.125,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 2.02,
+     "min": 1.065,
+     "max": 2.22,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "startup-1000",
+   "sc": "startup",
+   "params": {
+    "n": 1000
+   },
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 2.515,
+      "startup": 48.595,
+      "startupLayout": 48.89,
+      "waitExcluded": 1.38,
+      "firstClick": 1.82,
+      "secondClick": 0.205,
+      "readyPlusFirstClick": 50.415,
+      "deferred": 0,
+      "allWork": 50.415
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.5,
+      "startup": 56.97,
+      "startupLayout": 57.235,
+      "waitExcluded": 1.13,
+      "firstClick": 1.735,
+      "secondClick": 0.18,
+      "readyPlusFirstClick": 58.705,
+      "deferred": 0,
+      "allWork": 58.705
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.27,
+      "startup": 57.135,
+      "startupLayout": 57.405,
+      "waitExcluded": 2.585,
+      "firstClick": 1.78,
+      "secondClick": 0.205,
+      "readyPlusFirstClick": 58.915,
+      "deferred": 0,
+      "allWork": 58.915
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.43,
+      "startup": 59.105,
+      "startupLayout": 59.405,
+      "waitExcluded": 1.125,
+      "firstClick": 1.86,
+      "secondClick": 0.185,
+      "readyPlusFirstClick": 60.965,
+      "deferred": 0,
+      "allWork": 60.965
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.38,
+      "startup": 56.795,
+      "startupLayout": 57.055,
+      "waitExcluded": 2.875,
+      "firstClick": 1.73,
+      "secondClick": 0.185,
+      "readyPlusFirstClick": 58.525,
+      "deferred": 0,
+      "allWork": 58.525
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.44,
+      "startup": 59.91,
+      "startupLayout": 60.16,
+      "waitExcluded": 2.97,
+      "firstClick": 1.66,
+      "secondClick": 0.19,
+      "readyPlusFirstClick": 61.57,
+      "deferred": 0,
+      "allWork": 61.57
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.21,
+      "startup": 55.57,
+      "startupLayout": 55.825,
+      "waitExcluded": 2.89,
+      "firstClick": 1.75,
+      "secondClick": 0.205,
+      "readyPlusFirstClick": 57.32,
+      "deferred": 0.005,
+      "allWork": 57.325
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 5.38,
+     "min": 2.515,
+     "max": 5.5,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 56.97,
+     "min": 48.595,
+     "max": 59.91,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 57.235,
+     "min": 48.89,
+     "max": 60.16,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 2.585,
+     "min": 1.125,
+     "max": 2.97,
+     "n": 7
+    },
+    "t.firstClick": {
+     "median": 1.75,
+     "min": 1.66,
+     "max": 1.86,
+     "n": 7
+    },
+    "t.secondClick": {
+     "median": 0.19,
+     "min": 0.18,
+     "max": 0.205,
+     "n": 7
+    },
+    "t.readyPlusFirstClick": {
+     "median": 58.705,
+     "min": 50.415,
+     "max": 61.57,
+     "n": 7
+    },
+    "t.deferred": {
+     "median": 0,
+     "min": 0,
+     "max": 0.005,
+     "n": 7
+    },
+    "t.allWork": {
+     "median": 58.705,
+     "min": 50.415,
+     "max": 61.57,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "startup-10000",
+   "sc": "startup",
+   "params": {
+    "n": 10000
+   },
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.705,
+      "startup": 196.645,
+      "startupLayout": 198.45,
+      "waitExcluded": 1.175,
+      "firstClick": 1.77,
+      "secondClick": 0.18,
+      "readyPlusFirstClick": 198.415,
+      "deferred": 0,
+      "allWork": 198.415
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.02,
+      "startup": 195.405,
+      "startupLayout": 197.19,
+      "waitExcluded": 1.365,
+      "firstClick": 1.55,
+      "secondClick": 0.18,
+      "readyPlusFirstClick": 196.955,
+      "deferred": 0,
+      "allWork": 196.955
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.725,
+      "startup": 168.83,
+      "startupLayout": 170.7,
+      "waitExcluded": 0.275,
+      "firstClick": 1.7,
+      "secondClick": 0.185,
+      "readyPlusFirstClick": 170.53,
+      "deferred": 0,
+      "allWork": 170.53
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.99,
+      "startup": 200.355,
+      "startupLayout": 202.37,
+      "waitExcluded": 1.135,
+      "firstClick": 1.645,
+      "secondClick": 0.17,
+      "readyPlusFirstClick": 202,
+      "deferred": 0.005,
+      "allWork": 202.005
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.215,
+      "startup": 194.19,
+      "startupLayout": 195.98,
+      "waitExcluded": 1.235,
+      "firstClick": 1.855,
+      "secondClick": 0.19,
+      "readyPlusFirstClick": 196.045,
+      "deferred": 0,
+      "allWork": 196.045
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.645,
+      "startup": 210.85,
+      "startupLayout": 212.745,
+      "waitExcluded": 6.55,
+      "firstClick": 1.675,
+      "secondClick": 0.29,
+      "readyPlusFirstClick": 212.525,
+      "deferred": 0,
+      "allWork": 212.525
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.715,
+      "startup": 192.72,
+      "startupLayout": 194.58,
+      "waitExcluded": 1.2,
+      "firstClick": 1.63,
+      "secondClick": 0.18,
+      "readyPlusFirstClick": 194.35,
+      "deferred": 0.005,
+      "allWork": 194.355
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 5.715,
+     "min": 1.725,
+     "max": 6.215,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 195.405,
+     "min": 168.83,
+     "max": 210.85,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 197.19,
+     "min": 170.7,
+     "max": 212.745,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 1.2,
+     "min": 0.275,
+     "max": 6.55,
+     "n": 7
+    },
+    "t.firstClick": {
+     "median": 1.675,
+     "min": 1.55,
+     "max": 1.855,
+     "n": 7
+    },
+    "t.secondClick": {
+     "median": 0.18,
+     "min": 0.17,
+     "max": 0.29,
+     "n": 7
+    },
+    "t.readyPlusFirstClick": {
+     "median": 196.955,
+     "min": 170.53,
+     "max": 212.525,
+     "n": 7
+    },
+    "t.deferred": {
+     "median": 0,
+     "min": 0,
+     "max": 0.005,
+     "n": 7
+    },
+    "t.allWork": {
+     "median": 196.955,
+     "min": 170.53,
+     "max": 212.525,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "bind-100",
+   "sc": "bind",
+   "throttle": 1,
+   "na": "no client-side state in this library",
+   "runs": []
+  },
+  {
+   "key": "list",
+   "sc": "list",
+   "params": {},
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.44,
+      "startup": 11.265,
+      "startupLayout": 11.405,
+      "waitExcluded": 2.495
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "ops": {
+      "create": {
+       "ms": 164.155,
+       "msLayout": 235.18,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       }
+      },
+      "replace": {
+       "ms": 193.76,
+       "msLayout": 258.46,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 4003
+       }
+      },
+      "update10th": {
+       "ms": 36.11,
+       "msLayout": 58.61,
+       "m": {
+        "rowsCreated": 100,
+        "rowsMoved": 0,
+        "rowsRemoved": 100,
+        "textWrites": 0,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 400
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "swap": {
+       "ms": 1.365,
+       "msLayout": 5.795,
+       "m": {
+        "rowsCreated": 2,
+        "rowsMoved": 0,
+        "rowsRemoved": 2,
+        "textWrites": 0,
+        "attrWrites": 9,
+        "otherNodeOps": 0,
+        "records": 13
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "remove": {
+       "ms": 0.74,
+       "msLayout": 5.81,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 102.77,
+       "msLayout": 159.735,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 144.57,
+       "msLayout": 144.65,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 2002
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "htmx",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.525,
+      "startup": 11.33,
+      "startupLayout": 11.475,
+      "waitExcluded": 2.44
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "ops": {
+      "create": {
+       "ms": 161.275,
+       "msLayout": 232.45,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       }
+      },
+      "replace": {
+       "ms": 186.945,
+       "msLayout": 250.59,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 4003
+       }
+      },
+      "update10th": {
+       "ms": 37.765,
+       "msLayout": 59.765,
+       "m": {
+        "rowsCreated": 100,
+        "rowsMoved": 0,
+        "rowsRemoved": 100,
+        "textWrites": 0,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 400
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "swap": {
+       "ms": 1.305,
+       "msLayout": 5.645,
+       "m": {
+        "rowsCreated": 2,
+        "rowsMoved": 0,
+        "rowsRemoved": 2,
+        "textWrites": 0,
+        "attrWrites": 9,
+        "otherNodeOps": 0,
+        "records": 13
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "remove": {
+       "ms": 0.755,
+       "msLayout": 11.655,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 105.18,
+       "msLayout": 161.67,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 147.265,
+       "msLayout": 147.345,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 2002
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "htmx",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.31,
+      "startup": 11.07,
+      "startupLayout": 11.215,
+      "waitExcluded": 2.01
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "ops": {
+      "create": {
+       "ms": 162.845,
+       "msLayout": 233.46,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       }
+      },
+      "replace": {
+       "ms": 189.96,
+       "msLayout": 253.665,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 4003
+       }
+      },
+      "update10th": {
+       "ms": 35.8,
+       "msLayout": 57.1,
+       "m": {
+        "rowsCreated": 100,
+        "rowsMoved": 0,
+        "rowsRemoved": 100,
+        "textWrites": 0,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 400
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "swap": {
+       "ms": 1.425,
+       "msLayout": 5.875,
+       "m": {
+        "rowsCreated": 2,
+        "rowsMoved": 0,
+        "rowsRemoved": 2,
+        "textWrites": 0,
+        "attrWrites": 9,
+        "otherNodeOps": 0,
+        "records": 13
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "remove": {
+       "ms": 0.7,
+       "msLayout": 11.33,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 104.375,
+       "msLayout": 159.19,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 142.975,
+       "msLayout": 143.05,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 2002
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "htmx",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.515,
+      "startup": 11.1,
+      "startupLayout": 11.235,
+      "waitExcluded": 2.075
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "ops": {
+      "create": {
+       "ms": 158.98,
+       "msLayout": 234.36,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       }
+      },
+      "replace": {
+       "ms": 195.245,
+       "msLayout": 262.065,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 4003
+       }
+      },
+      "update10th": {
+       "ms": 37.025,
+       "msLayout": 60,
+       "m": {
+        "rowsCreated": 100,
+        "rowsMoved": 0,
+        "rowsRemoved": 100,
+        "textWrites": 0,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 400
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "swap": {
+       "ms": 1.45,
+       "msLayout": 5.81,
+       "m": {
+        "rowsCreated": 2,
+        "rowsMoved": 0,
+        "rowsRemoved": 2,
+        "textWrites": 0,
+        "attrWrites": 9,
+        "otherNodeOps": 0,
+        "records": 13
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "remove": {
+       "ms": 0.89,
+       "msLayout": 5.85,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 101.79,
+       "msLayout": 157.365,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 141.37,
+       "msLayout": 141.445,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 2002
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "htmx",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.99,
+      "startup": 3.735,
+      "startupLayout": 3.785,
+      "waitExcluded": 0.75
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "ops": {
+      "create": {
+       "ms": 170.31,
+       "msLayout": 260.75,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       }
+      },
+      "replace": {
+       "ms": 184.25,
+       "msLayout": 251.205,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 4003
+       }
+      },
+      "update10th": {
+       "ms": 35.985,
+       "msLayout": 58.4,
+       "m": {
+        "rowsCreated": 100,
+        "rowsMoved": 0,
+        "rowsRemoved": 100,
+        "textWrites": 0,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 400
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "swap": {
+       "ms": 1.645,
+       "msLayout": 6.3,
+       "m": {
+        "rowsCreated": 2,
+        "rowsMoved": 0,
+        "rowsRemoved": 2,
+        "textWrites": 0,
+        "attrWrites": 9,
+        "otherNodeOps": 0,
+        "records": 13
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "remove": {
+       "ms": 0.615,
+       "msLayout": 5.505,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 120.33,
+       "msLayout": 173.56,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 145.705,
+       "msLayout": 145.855,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 2002
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "htmx",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.75,
+      "startup": 11.545,
+      "startupLayout": 11.69,
+      "waitExcluded": 2.13
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "ops": {
+      "create": {
+       "ms": 159.225,
+       "msLayout": 228.99,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       }
+      },
+      "replace": {
+       "ms": 198.315,
+       "msLayout": 265.63,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 4003
+       }
+      },
+      "update10th": {
+       "ms": 36.04,
+       "msLayout": 59.525,
+       "m": {
+        "rowsCreated": 100,
+        "rowsMoved": 0,
+        "rowsRemoved": 100,
+        "textWrites": 0,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 400
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "swap": {
+       "ms": 1.365,
+       "msLayout": 5.825,
+       "m": {
+        "rowsCreated": 2,
+        "rowsMoved": 0,
+        "rowsRemoved": 2,
+        "textWrites": 0,
+        "attrWrites": 9,
+        "otherNodeOps": 0,
+        "records": 13
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "remove": {
+       "ms": 0.805,
+       "msLayout": 5.38,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 103.42,
+       "msLayout": 160.24,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 142.81,
+       "msLayout": 142.885,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 2002
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "htmx",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.92,
+      "startup": 14.255,
+      "startupLayout": 14.44,
+      "waitExcluded": 2.46
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "ops": {
+      "create": {
+       "ms": 161.605,
+       "msLayout": 235.06,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       }
+      },
+      "replace": {
+       "ms": 199.41,
+       "msLayout": 265.67,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 4003
+       }
+      },
+      "update10th": {
+       "ms": 38.77,
+       "msLayout": 62.2,
+       "m": {
+        "rowsCreated": 100,
+        "rowsMoved": 0,
+        "rowsRemoved": 100,
+        "textWrites": 0,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 400
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "swap": {
+       "ms": 1.37,
+       "msLayout": 5.73,
+       "m": {
+        "rowsCreated": 2,
+        "rowsMoved": 0,
+        "rowsRemoved": 2,
+        "textWrites": 0,
+        "attrWrites": 9,
+        "otherNodeOps": 0,
+        "records": 13
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "remove": {
+       "ms": 0.85,
+       "msLayout": 5.575,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 102.65,
+       "msLayout": 157.935,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 141.24,
+       "msLayout": 141.315,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 2002
+       }
+      }
+     },
+     "rowClickWorks": true
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 5.515,
+     "min": 1.99,
+     "max": 6.92,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 11.265,
+     "min": 3.735,
+     "max": 14.255,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 11.405,
+     "min": 3.785,
+     "max": 14.44,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 2.13,
+     "min": 0.75,
+     "max": 2.495,
+     "n": 7
+    },
+    "ops.create.ms": {
+     "median": 161.605,
+     "min": 158.98,
+     "max": 170.31,
+     "n": 7
+    },
+    "ops.create.msLayout": {
+     "median": 234.36,
+     "min": 228.99,
+     "max": 260.75,
+     "n": 7
+    },
+    "ops.create.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.create.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.attrWrites": {
+     "median": 2003,
+     "min": 2003,
+     "max": 2003,
+     "n": 7
+    },
+    "ops.create.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.records": {
+     "median": 3003,
+     "min": 3003,
+     "max": 3003,
+     "n": 7
+    },
+    "ops.replace.ms": {
+     "median": 193.76,
+     "min": 184.25,
+     "max": 199.41,
+     "n": 7
+    },
+    "ops.replace.msLayout": {
+     "median": 258.46,
+     "min": 250.59,
+     "max": 265.67,
+     "n": 7
+    },
+    "ops.replace.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.rowsRemoved": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.attrWrites": {
+     "median": 2003,
+     "min": 2003,
+     "max": 2003,
+     "n": 7
+    },
+    "ops.replace.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.records": {
+     "median": 4003,
+     "min": 4003,
+     "max": 4003,
+     "n": 7
+    },
+    "ops.update10th.ms": {
+     "median": 36.11,
+     "min": 35.8,
+     "max": 38.77,
+     "n": 7
+    },
+    "ops.update10th.msLayout": {
+     "median": 59.525,
+     "min": 57.1,
+     "max": 62.2,
+     "n": 7
+    },
+    "ops.update10th.m.rowsCreated": {
+     "median": 100,
+     "min": 100,
+     "max": 100,
+     "n": 7
+    },
+    "ops.update10th.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.rowsRemoved": {
+     "median": 100,
+     "min": 100,
+     "max": 100,
+     "n": 7
+    },
+    "ops.update10th.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.attrWrites": {
+     "median": 200,
+     "min": 200,
+     "max": 200,
+     "n": 7
+    },
+    "ops.update10th.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.records": {
+     "median": 400,
+     "min": 400,
+     "max": 400,
+     "n": 7
+    },
+    "ops.update10th.focusKept": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.valueKept": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.rowNodeKept": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.ms": {
+     "median": 1.37,
+     "min": 1.305,
+     "max": 1.645,
+     "n": 7
+    },
+    "ops.swap.msLayout": {
+     "median": 5.81,
+     "min": 5.645,
+     "max": 6.3,
+     "n": 7
+    },
+    "ops.swap.m.rowsCreated": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 7
+    },
+    "ops.swap.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.rowsRemoved": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 7
+    },
+    "ops.swap.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.attrWrites": {
+     "median": 9,
+     "min": 9,
+     "max": 9,
+     "n": 7
+    },
+    "ops.swap.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.records": {
+     "median": 13,
+     "min": 13,
+     "max": 13,
+     "n": 7
+    },
+    "ops.swap.focusKept": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.valueKept": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.rowNodeKept": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.ms": {
+     "median": 0.755,
+     "min": 0.615,
+     "max": 0.89,
+     "n": 7
+    },
+    "ops.remove.msLayout": {
+     "median": 5.81,
+     "min": 5.38,
+     "max": 11.655,
+     "n": 7
+    },
+    "ops.remove.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.rowsRemoved": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.attrWrites": {
+     "median": 3,
+     "min": 3,
+     "max": 3,
+     "n": 7
+    },
+    "ops.remove.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.records": {
+     "median": 4,
+     "min": 4,
+     "max": 4,
+     "n": 7
+    },
+    "ops.remove.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.ms": {
+     "median": 103.42,
+     "min": 101.79,
+     "max": 120.33,
+     "n": 7
+    },
+    "ops.append.msLayout": {
+     "median": 159.735,
+     "min": 157.365,
+     "max": 173.56,
+     "n": 7
+    },
+    "ops.append.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.append.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.attrWrites": {
+     "median": 2003,
+     "min": 2003,
+     "max": 2003,
+     "n": 7
+    },
+    "ops.append.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.records": {
+     "median": 3003,
+     "min": 3003,
+     "max": 3003,
+     "n": 7
+    },
+    "ops.append.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.clear.ms": {
+     "median": 142.975,
+     "min": 141.24,
+     "max": 147.265,
+     "n": 7
+    },
+    "ops.clear.msLayout": {
+     "median": 143.05,
+     "min": 141.315,
+     "max": 147.345,
+     "n": 7
+    },
+    "ops.clear.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.rowsRemoved": {
+     "median": 1999,
+     "min": 1999,
+     "max": 1999,
+     "n": 7
+    },
+    "ops.clear.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.attrWrites": {
+     "median": 3,
+     "min": 3,
+     "max": 3,
+     "n": 7
+    },
+    "ops.clear.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.records": {
+     "median": 2002,
+     "min": 2002,
+     "max": 2002,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "warm",
+   "sc": "warm",
+   "params": {
+    "cache": 1
+   },
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 3.615,
+      "startup": 9.725,
+      "startupLayout": 9.87,
+      "waitExcluded": 1.805,
+      "coldClick": 20.635,
+      "unprefetchedClick": 7.18
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.37,
+      "startup": 13.015,
+      "startupLayout": 13.185,
+      "waitExcluded": 2.285,
+      "coldClick": 10.11,
+      "unprefetchedClick": 12.735
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.635,
+      "startup": 14.08,
+      "startupLayout": 14.28,
+      "waitExcluded": 2.295,
+      "coldClick": 12.72,
+      "unprefetchedClick": 12.97
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.395,
+      "startup": 13.28,
+      "startupLayout": 13.45,
+      "waitExcluded": 2.195,
+      "coldClick": 10.08,
+      "unprefetchedClick": 13.35
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.36,
+      "startup": 13.375,
+      "startupLayout": 13.54,
+      "waitExcluded": 2.325,
+      "coldClick": 9.8,
+      "unprefetchedClick": 12.655
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.485,
+      "startup": 14.335,
+      "startupLayout": 14.5,
+      "waitExcluded": 2.245,
+      "coldClick": 10.245,
+      "unprefetchedClick": 13.615
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.32,
+      "startup": 13.14,
+      "startupLayout": 13.3,
+      "waitExcluded": 2.23,
+      "coldClick": 9.495,
+      "unprefetchedClick": 14.005
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 5.37,
+     "min": 3.615,
+     "max": 6.485,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 13.28,
+     "min": 9.725,
+     "max": 14.335,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 13.45,
+     "min": 9.87,
+     "max": 14.5,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 2.245,
+     "min": 1.805,
+     "max": 2.325,
+     "n": 7
+    },
+    "t.coldClick": {
+     "median": 10.11,
+     "min": 9.495,
+     "max": 20.635,
+     "n": 7
+    },
+    "t.unprefetchedClick": {
+     "median": 12.97,
+     "min": 7.18,
+     "max": 14.005,
+     "n": 7
+    },
+    "warm.prefetchRequestsOnHover": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "warm.requestsOnClick": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "warm-preload-ext",
+   "sc": "warm",
+   "params": {
+    "cache": 1,
+    "preload": 1
+   },
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.875,
+      "startup": 15.575,
+      "startupLayout": 15.775,
+      "waitExcluded": 2.15,
+      "coldClick": 9.265,
+      "warmClick": 11.15
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.48,
+      "startup": 16.62,
+      "startupLayout": 16.86,
+      "waitExcluded": 2.4,
+      "coldClick": 8.79,
+      "warmClick": 11.98
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.12,
+      "startup": 16.455,
+      "startupLayout": 16.695,
+      "waitExcluded": 2.38,
+      "coldClick": 9.38,
+      "warmClick": 13.135
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.895,
+      "startup": 15.52,
+      "startupLayout": 15.705,
+      "waitExcluded": 2.115,
+      "coldClick": 9.365,
+      "warmClick": 11.31
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.08,
+      "startup": 16.665,
+      "startupLayout": 16.845,
+      "waitExcluded": 2.295,
+      "coldClick": 9.135,
+      "warmClick": 7.415
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.2,
+      "startup": 15.905,
+      "startupLayout": 16.085,
+      "waitExcluded": 2.29,
+      "coldClick": 9.645,
+      "warmClick": 11.535
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.915,
+      "startup": 15.735,
+      "startupLayout": 15.91,
+      "waitExcluded": 2.25,
+      "coldClick": 10.135,
+      "warmClick": 10.84
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 6.08,
+     "min": 5.875,
+     "max": 6.48,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 15.905,
+     "min": 15.52,
+     "max": 16.665,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 16.085,
+     "min": 15.705,
+     "max": 16.86,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 2.29,
+     "min": 2.115,
+     "max": 2.4,
+     "n": 7
+    },
+    "t.coldClick": {
+     "median": 9.365,
+     "min": 8.79,
+     "max": 10.135,
+     "n": 7
+    },
+    "t.warmClick": {
+     "median": 11.31,
+     "min": 7.415,
+     "max": 13.135,
+     "n": 7
+    },
+    "warm.prefetchRequestsOnHover": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "warm.requestsOnClick": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "eval",
+   "sc": "eval",
+   "params": {},
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.73,
+      "startup": 14.325,
+      "startupLayout": 14.385,
+      "waitExcluded": 1.92
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.465,
+      "startup": 12.36,
+      "startupLayout": 12.42,
+      "waitExcluded": 1.38
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.31,
+      "startup": 13.585,
+      "startupLayout": 13.65,
+      "waitExcluded": 1.515
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.025,
+      "startup": 13.495,
+      "startupLayout": 13.555,
+      "waitExcluded": 1.745
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.905,
+      "startup": 13.13,
+      "startupLayout": 13.84,
+      "waitExcluded": 1.205
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.66,
+      "startup": 12.955,
+      "startupLayout": 13.795,
+      "waitExcluded": 2.345
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.46,
+      "startup": 13.54,
+      "startupLayout": 13.595,
+      "waitExcluded": 1.315
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 7.025,
+     "min": 5.905,
+     "max": 7.73,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 13.495,
+     "min": 12.36,
+     "max": 14.325,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 13.65,
+     "min": 12.42,
+     "max": 14.385,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 1.515,
+     "min": 1.205,
+     "max": 2.345,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "startup-1000",
+   "sc": "startup",
+   "params": {
+    "n": 1000
+   },
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.515,
+      "startup": 132.775,
+      "startupLayout": 134.07,
+      "waitExcluded": 1.88,
+      "firstClick": 7.525,
+      "secondClick": 0.53,
+      "readyPlusFirstClick": 140.3,
+      "deferred": 0,
+      "allWork": 140.3
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.42,
+      "startup": 100.29,
+      "startupLayout": 101.09,
+      "waitExcluded": 1.25,
+      "firstClick": 6.935,
+      "secondClick": 0.78,
+      "readyPlusFirstClick": 107.225,
+      "deferred": 0,
+      "allWork": 107.225
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.39,
+      "startup": 98.535,
+      "startupLayout": 99.95,
+      "waitExcluded": 1.205,
+      "firstClick": 6.705,
+      "secondClick": 0.81,
+      "readyPlusFirstClick": 105.24,
+      "deferred": 0,
+      "allWork": 105.24
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.96,
+      "startup": 100.885,
+      "startupLayout": 102.025,
+      "waitExcluded": 1.95,
+      "firstClick": 6.07,
+      "secondClick": 1.29,
+      "readyPlusFirstClick": 106.955,
+      "deferred": 0,
+      "allWork": 106.955
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.745,
+      "startup": 112.84,
+      "startupLayout": 113.91,
+      "waitExcluded": 2.065,
+      "firstClick": 6.74,
+      "secondClick": 0.78,
+      "readyPlusFirstClick": 119.58,
+      "deferred": 0,
+      "allWork": 119.58
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.37,
+      "startup": 106.09,
+      "startupLayout": 107.485,
+      "waitExcluded": 1.79,
+      "firstClick": 6.51,
+      "secondClick": 0.815,
+      "readyPlusFirstClick": 112.6,
+      "deferred": 0,
+      "allWork": 112.6
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.13,
+      "startup": 99.42,
+      "startupLayout": 100.7,
+      "waitExcluded": 0.96,
+      "firstClick": 6.585,
+      "secondClick": 0.73,
+      "readyPlusFirstClick": 106.005,
+      "deferred": 0,
+      "allWork": 106.005
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 6.515,
+     "min": 5.37,
+     "max": 7.42,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 100.885,
+     "min": 98.535,
+     "max": 132.775,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 102.025,
+     "min": 99.95,
+     "max": 134.07,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 1.79,
+     "min": 0.96,
+     "max": 2.065,
+     "n": 7
+    },
+    "t.firstClick": {
+     "median": 6.705,
+     "min": 6.07,
+     "max": 7.525,
+     "n": 7
+    },
+    "t.secondClick": {
+     "median": 0.78,
+     "min": 0.53,
+     "max": 1.29,
+     "n": 7
+    },
+    "t.readyPlusFirstClick": {
+     "median": 107.225,
+     "min": 105.24,
+     "max": 140.3,
+     "n": 7
+    },
+    "t.deferred": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.allWork": {
+     "median": 107.225,
+     "min": 105.24,
+     "max": 140.3,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "startup-10000",
+   "sc": "startup",
+   "params": {
+    "n": 10000
+   },
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.98,
+      "startup": 708.895,
+      "startupLayout": 716.395,
+      "waitExcluded": 1.35,
+      "firstClick": 6.33,
+      "secondClick": 1.015,
+      "readyPlusFirstClick": 715.225,
+      "deferred": 0,
+      "allWork": 715.225
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.865,
+      "startup": 625.995,
+      "startupLayout": 633.44,
+      "waitExcluded": 1.7,
+      "firstClick": 8.18,
+      "secondClick": 0.775,
+      "readyPlusFirstClick": 634.175,
+      "deferred": 0,
+      "allWork": 634.175
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.645,
+      "startup": 693.26,
+      "startupLayout": 701.09,
+      "waitExcluded": 0.885,
+      "firstClick": 7.255,
+      "secondClick": 0.865,
+      "readyPlusFirstClick": 700.515,
+      "deferred": 0,
+      "allWork": 700.515
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.14,
+      "startup": 695.1,
+      "startupLayout": 702.89,
+      "waitExcluded": 0.98,
+      "firstClick": 6.575,
+      "secondClick": 0.875,
+      "readyPlusFirstClick": 701.675,
+      "deferred": 0,
+      "allWork": 701.675
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.195,
+      "startup": 654.435,
+      "startupLayout": 662.385,
+      "waitExcluded": 1.37,
+      "firstClick": 6.63,
+      "secondClick": 1.195,
+      "readyPlusFirstClick": 661.065,
+      "deferred": 0,
+      "allWork": 661.065
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.005,
+      "startup": 690.57,
+      "startupLayout": 698.57,
+      "waitExcluded": 1.79,
+      "firstClick": 6.88,
+      "secondClick": 0.785,
+      "readyPlusFirstClick": 697.45,
+      "deferred": 0,
+      "allWork": 697.45
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.6,
+      "startup": 683.045,
+      "startupLayout": 691.89,
+      "waitExcluded": 1.77,
+      "firstClick": 7.68,
+      "secondClick": 0.795,
+      "readyPlusFirstClick": 690.725,
+      "deferred": 0,
+      "allWork": 690.725
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 7.005,
+     "min": 6.14,
+     "max": 7.98,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 690.57,
+     "min": 625.995,
+     "max": 708.895,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 698.57,
+     "min": 633.44,
+     "max": 716.395,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 1.37,
+     "min": 0.885,
+     "max": 1.79,
+     "n": 7
+    },
+    "t.firstClick": {
+     "median": 6.88,
+     "min": 6.33,
+     "max": 8.18,
+     "n": 7
+    },
+    "t.secondClick": {
+     "median": 0.865,
+     "min": 0.775,
+     "max": 1.195,
+     "n": 7
+    },
+    "t.readyPlusFirstClick": {
+     "median": 697.45,
+     "min": 634.175,
+     "max": 715.225,
+     "n": 7
+    },
+    "t.deferred": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.allWork": {
+     "median": 697.45,
+     "min": 634.175,
+     "max": 715.225,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "bind-100",
+   "sc": "bind",
+   "throttle": 4,
+   "na": "no client-side state in this library",
+   "runs": []
+  },
+  {
+   "key": "list",
+   "sc": "list",
+   "params": {},
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.735,
+      "startup": 12.235,
+      "startupLayout": 12.3,
+      "waitExcluded": 2.005
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "ops": {
+      "create": {
+       "ms": 617.795,
+       "msLayout": 969.6,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       }
+      },
+      "replace": {
+       "ms": 799.965,
+       "msLayout": 1079.09,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 4003
+       }
+      },
+      "update10th": {
+       "ms": 159.84,
+       "msLayout": 248.825,
+       "m": {
+        "rowsCreated": 100,
+        "rowsMoved": 0,
+        "rowsRemoved": 100,
+        "textWrites": 0,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 400
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "swap": {
+       "ms": 5.415,
+       "msLayout": 23.255,
+       "m": {
+        "rowsCreated": 2,
+        "rowsMoved": 0,
+        "rowsRemoved": 2,
+        "textWrites": 0,
+        "attrWrites": 9,
+        "otherNodeOps": 0,
+        "records": 13
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "remove": {
+       "ms": 2.09,
+       "msLayout": 19.68,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 562.205,
+       "msLayout": 799.19,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 634.385,
+       "msLayout": 634.65,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 2002
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "htmx",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.59,
+      "startup": 12,
+      "startupLayout": 12.04,
+      "waitExcluded": 3.57
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "ops": {
+      "create": {
+       "ms": 592.48,
+       "msLayout": 951.54,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       }
+      },
+      "replace": {
+       "ms": 895.495,
+       "msLayout": 1179.865,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 4003
+       }
+      },
+      "update10th": {
+       "ms": 163.595,
+       "msLayout": 254.215,
+       "m": {
+        "rowsCreated": 100,
+        "rowsMoved": 0,
+        "rowsRemoved": 100,
+        "textWrites": 0,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 400
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "swap": {
+       "ms": 5.285,
+       "msLayout": 23.275,
+       "m": {
+        "rowsCreated": 2,
+        "rowsMoved": 0,
+        "rowsRemoved": 2,
+        "textWrites": 0,
+        "attrWrites": 9,
+        "otherNodeOps": 0,
+        "records": 13
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "remove": {
+       "ms": 2.365,
+       "msLayout": 20.79,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 464.47,
+       "msLayout": 696.875,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 583.36,
+       "msLayout": 583.435,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 2002
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "htmx",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.715,
+      "startup": 12.205,
+      "startupLayout": 12.265,
+      "waitExcluded": 1.325
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "ops": {
+      "create": {
+       "ms": 571.09,
+       "msLayout": 918.86,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       }
+      },
+      "replace": {
+       "ms": 781.89,
+       "msLayout": 1057.025,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 4003
+       }
+      },
+      "update10th": {
+       "ms": 158.705,
+       "msLayout": 256.6,
+       "m": {
+        "rowsCreated": 100,
+        "rowsMoved": 0,
+        "rowsRemoved": 100,
+        "textWrites": 0,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 400
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "swap": {
+       "ms": 5.24,
+       "msLayout": 26.265,
+       "m": {
+        "rowsCreated": 2,
+        "rowsMoved": 0,
+        "rowsRemoved": 2,
+        "textWrites": 0,
+        "attrWrites": 9,
+        "otherNodeOps": 0,
+        "records": 13
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "remove": {
+       "ms": 2.465,
+       "msLayout": 22.785,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 528.17,
+       "msLayout": 756.77,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 701.545,
+       "msLayout": 701.625,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 2002
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "htmx",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 8.11,
+      "startup": 14.875,
+      "startupLayout": 14.935,
+      "waitExcluded": 1.805
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "ops": {
+      "create": {
+       "ms": 595.095,
+       "msLayout": 949.425,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       }
+      },
+      "replace": {
+       "ms": 792.065,
+       "msLayout": 1062.635,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 4003
+       }
+      },
+      "update10th": {
+       "ms": 155.81,
+       "msLayout": 250.255,
+       "m": {
+        "rowsCreated": 100,
+        "rowsMoved": 0,
+        "rowsRemoved": 100,
+        "textWrites": 0,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 400
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "swap": {
+       "ms": 6.34,
+       "msLayout": 26.43,
+       "m": {
+        "rowsCreated": 2,
+        "rowsMoved": 0,
+        "rowsRemoved": 2,
+        "textWrites": 0,
+        "attrWrites": 9,
+        "otherNodeOps": 0,
+        "records": 13
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "remove": {
+       "ms": 3.045,
+       "msLayout": 23.82,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 537.61,
+       "msLayout": 762.505,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 660.815,
+       "msLayout": 661.385,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 2002
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "htmx",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.795,
+      "startup": 13.105,
+      "startupLayout": 13.32,
+      "waitExcluded": 1.65
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "ops": {
+      "create": {
+       "ms": 615.12,
+       "msLayout": 971.445,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       }
+      },
+      "replace": {
+       "ms": 885.31,
+       "msLayout": 1186.555,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 4003
+       }
+      },
+      "update10th": {
+       "ms": 179.44,
+       "msLayout": 284.89,
+       "m": {
+        "rowsCreated": 100,
+        "rowsMoved": 0,
+        "rowsRemoved": 100,
+        "textWrites": 0,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 400
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "swap": {
+       "ms": 4.685,
+       "msLayout": 25.09,
+       "m": {
+        "rowsCreated": 2,
+        "rowsMoved": 0,
+        "rowsRemoved": 2,
+        "textWrites": 0,
+        "attrWrites": 9,
+        "otherNodeOps": 0,
+        "records": 13
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "remove": {
+       "ms": 2.895,
+       "msLayout": 22.54,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 534.25,
+       "msLayout": 757.395,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 569.955,
+       "msLayout": 570.81,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 2002
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "htmx",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.455,
+      "startup": 12.575,
+      "startupLayout": 12.635,
+      "waitExcluded": 1.035
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "ops": {
+      "create": {
+       "ms": 595.405,
+       "msLayout": 888.875,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       }
+      },
+      "replace": {
+       "ms": 795.665,
+       "msLayout": 1062.89,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 4003
+       }
+      },
+      "update10th": {
+       "ms": 161.95,
+       "msLayout": 253.29,
+       "m": {
+        "rowsCreated": 100,
+        "rowsMoved": 0,
+        "rowsRemoved": 100,
+        "textWrites": 0,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 400
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "swap": {
+       "ms": 5.565,
+       "msLayout": 25.72,
+       "m": {
+        "rowsCreated": 2,
+        "rowsMoved": 0,
+        "rowsRemoved": 2,
+        "textWrites": 0,
+        "attrWrites": 9,
+        "otherNodeOps": 0,
+        "records": 13
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "remove": {
+       "ms": 1.945,
+       "msLayout": 47.63,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 433.435,
+       "msLayout": 701.315,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 619.28,
+       "msLayout": 619.78,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 2002
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "htmx",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 12.04,
+      "startup": 18.295,
+      "startupLayout": 18.335,
+      "waitExcluded": 1.09
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "ops": {
+      "create": {
+       "ms": 613.765,
+       "msLayout": 911.045,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       }
+      },
+      "replace": {
+       "ms": 776.585,
+       "msLayout": 1043.33,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 4003
+       }
+      },
+      "update10th": {
+       "ms": 164.08,
+       "msLayout": 261.12,
+       "m": {
+        "rowsCreated": 100,
+        "rowsMoved": 0,
+        "rowsRemoved": 100,
+        "textWrites": 0,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 400
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "swap": {
+       "ms": 5.82,
+       "msLayout": 26.73,
+       "m": {
+        "rowsCreated": 2,
+        "rowsMoved": 0,
+        "rowsRemoved": 2,
+        "textWrites": 0,
+        "attrWrites": 9,
+        "otherNodeOps": 0,
+        "records": 13
+       },
+       "focusKept": false,
+       "valueKept": false,
+       "rowNodeKept": false
+      },
+      "remove": {
+       "ms": 2.775,
+       "msLayout": 54.52,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 473.15,
+       "msLayout": 708.305,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 2003,
+        "otherNodeOps": 0,
+        "records": 3003
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 580.24,
+       "msLayout": 580.315,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 3,
+        "otherNodeOps": 0,
+        "records": 2002
+       }
+      }
+     },
+     "rowClickWorks": true
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 6.59,
+     "min": 5.715,
+     "max": 12.04,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 12.575,
+     "min": 12,
+     "max": 18.295,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 12.635,
+     "min": 12.04,
+     "max": 18.335,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 1.65,
+     "min": 1.035,
+     "max": 3.57,
+     "n": 7
+    },
+    "ops.create.ms": {
+     "median": 595.405,
+     "min": 571.09,
+     "max": 617.795,
+     "n": 7
+    },
+    "ops.create.msLayout": {
+     "median": 949.425,
+     "min": 888.875,
+     "max": 971.445,
+     "n": 7
+    },
+    "ops.create.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.create.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.attrWrites": {
+     "median": 2003,
+     "min": 2003,
+     "max": 2003,
+     "n": 7
+    },
+    "ops.create.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.records": {
+     "median": 3003,
+     "min": 3003,
+     "max": 3003,
+     "n": 7
+    },
+    "ops.replace.ms": {
+     "median": 795.665,
+     "min": 776.585,
+     "max": 895.495,
+     "n": 7
+    },
+    "ops.replace.msLayout": {
+     "median": 1062.89,
+     "min": 1043.33,
+     "max": 1186.555,
+     "n": 7
+    },
+    "ops.replace.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.rowsRemoved": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.attrWrites": {
+     "median": 2003,
+     "min": 2003,
+     "max": 2003,
+     "n": 7
+    },
+    "ops.replace.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.records": {
+     "median": 4003,
+     "min": 4003,
+     "max": 4003,
+     "n": 7
+    },
+    "ops.update10th.ms": {
+     "median": 161.95,
+     "min": 155.81,
+     "max": 179.44,
+     "n": 7
+    },
+    "ops.update10th.msLayout": {
+     "median": 254.215,
+     "min": 248.825,
+     "max": 284.89,
+     "n": 7
+    },
+    "ops.update10th.m.rowsCreated": {
+     "median": 100,
+     "min": 100,
+     "max": 100,
+     "n": 7
+    },
+    "ops.update10th.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.rowsRemoved": {
+     "median": 100,
+     "min": 100,
+     "max": 100,
+     "n": 7
+    },
+    "ops.update10th.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.attrWrites": {
+     "median": 200,
+     "min": 200,
+     "max": 200,
+     "n": 7
+    },
+    "ops.update10th.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.records": {
+     "median": 400,
+     "min": 400,
+     "max": 400,
+     "n": 7
+    },
+    "ops.update10th.focusKept": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.valueKept": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.rowNodeKept": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.ms": {
+     "median": 5.415,
+     "min": 4.685,
+     "max": 6.34,
+     "n": 7
+    },
+    "ops.swap.msLayout": {
+     "median": 25.72,
+     "min": 23.255,
+     "max": 26.73,
+     "n": 7
+    },
+    "ops.swap.m.rowsCreated": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 7
+    },
+    "ops.swap.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.rowsRemoved": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 7
+    },
+    "ops.swap.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.attrWrites": {
+     "median": 9,
+     "min": 9,
+     "max": 9,
+     "n": 7
+    },
+    "ops.swap.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.records": {
+     "median": 13,
+     "min": 13,
+     "max": 13,
+     "n": 7
+    },
+    "ops.swap.focusKept": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.valueKept": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.rowNodeKept": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.ms": {
+     "median": 2.465,
+     "min": 1.945,
+     "max": 3.045,
+     "n": 7
+    },
+    "ops.remove.msLayout": {
+     "median": 22.785,
+     "min": 19.68,
+     "max": 54.52,
+     "n": 7
+    },
+    "ops.remove.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.rowsRemoved": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.attrWrites": {
+     "median": 3,
+     "min": 3,
+     "max": 3,
+     "n": 7
+    },
+    "ops.remove.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.records": {
+     "median": 4,
+     "min": 4,
+     "max": 4,
+     "n": 7
+    },
+    "ops.remove.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.ms": {
+     "median": 528.17,
+     "min": 433.435,
+     "max": 562.205,
+     "n": 7
+    },
+    "ops.append.msLayout": {
+     "median": 756.77,
+     "min": 696.875,
+     "max": 799.19,
+     "n": 7
+    },
+    "ops.append.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.append.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.attrWrites": {
+     "median": 2003,
+     "min": 2003,
+     "max": 2003,
+     "n": 7
+    },
+    "ops.append.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.records": {
+     "median": 3003,
+     "min": 3003,
+     "max": 3003,
+     "n": 7
+    },
+    "ops.append.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.clear.ms": {
+     "median": 619.28,
+     "min": 569.955,
+     "max": 701.545,
+     "n": 7
+    },
+    "ops.clear.msLayout": {
+     "median": 619.78,
+     "min": 570.81,
+     "max": 701.625,
+     "n": 7
+    },
+    "ops.clear.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.rowsRemoved": {
+     "median": 1999,
+     "min": 1999,
+     "max": 1999,
+     "n": 7
+    },
+    "ops.clear.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.attrWrites": {
+     "median": 3,
+     "min": 3,
+     "max": 3,
+     "n": 7
+    },
+    "ops.clear.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.records": {
+     "median": 2002,
+     "min": 2002,
+     "max": 2002,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "nav",
+   "sc": "nav",
+   "params": {},
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.525,
+      "startup": 14.495,
+      "startupLayout": 14.87,
+      "waitExcluded": 1.17,
+      "navMedian": 18.165,
+      "navP95": 22.875,
+      "navMax": 32.185
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 1,
+      "heapSlopeBytesPerNav": 169,
+      "heapSamples": [
+       [
+        20,
+        1595784
+       ],
+       [
+        80,
+        1611672
+       ],
+       [
+        140,
+        1628648
+       ],
+       [
+        200,
+        1623864
+       ]
+      ],
+      "nodesAt20": 40,
+      "nodesAtEnd": 40,
+      "urlChanged": true
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.455,
+      "startup": 14.155,
+      "startupLayout": 14.22,
+      "waitExcluded": 1.275,
+      "navMedian": 18.72,
+      "navP95": 23.75,
+      "navMax": 32.415
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 1,
+      "heapSlopeBytesPerNav": 169,
+      "heapSamples": [
+       [
+        20,
+        1595784
+       ],
+       [
+        80,
+        1611732
+       ],
+       [
+        140,
+        1628708
+       ],
+       [
+        200,
+        1623924
+       ]
+      ],
+      "nodesAt20": 40,
+      "nodesAtEnd": 40,
+      "urlChanged": true
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.885,
+      "startup": 16.925,
+      "startupLayout": 17.13,
+      "waitExcluded": 2.345,
+      "navMedian": 18.155,
+      "navP95": 23.17,
+      "navMax": 35.695
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 1,
+      "heapSlopeBytesPerNav": 169,
+      "heapSamples": [
+       [
+        20,
+        1595784
+       ],
+       [
+        80,
+        1611732
+       ],
+       [
+        140,
+        1628708
+       ],
+       [
+        200,
+        1623924
+       ]
+      ],
+      "nodesAt20": 40,
+      "nodesAtEnd": 40,
+      "urlChanged": true
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.265,
+      "startup": 13.925,
+      "startupLayout": 13.99,
+      "waitExcluded": 1.605,
+      "navMedian": 18.27,
+      "navP95": 24.195,
+      "navMax": 32.21
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 1,
+      "heapSlopeBytesPerNav": 171,
+      "heapSamples": [
+       [
+        20,
+        1595784
+       ],
+       [
+        80,
+        1610540
+       ],
+       [
+        140,
+        1628696
+       ],
+       [
+        200,
+        1623888
+       ]
+      ],
+      "nodesAt20": 40,
+      "nodesAtEnd": 40,
+      "urlChanged": true
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.94,
+      "startup": 15.445,
+      "startupLayout": 15.51,
+      "waitExcluded": 1.04,
+      "navMedian": 18.11,
+      "navP95": 23.335,
+      "navMax": 33.57
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 1,
+      "heapSlopeBytesPerNav": 169,
+      "heapSamples": [
+       [
+        20,
+        1595784
+       ],
+       [
+        80,
+        1611672
+       ],
+       [
+        140,
+        1628648
+       ],
+       [
+        200,
+        1623864
+       ]
+      ],
+      "nodesAt20": 40,
+      "nodesAtEnd": 40,
+      "urlChanged": true
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 6.525,
+     "min": 6.265,
+     "max": 7.885,
+     "n": 5
+    },
+    "t.startup": {
+     "median": 14.495,
+     "min": 13.925,
+     "max": 16.925,
+     "n": 5
+    },
+    "t.startupLayout": {
+     "median": 14.87,
+     "min": 13.99,
+     "max": 17.13,
+     "n": 5
+    },
+    "t.waitExcluded": {
+     "median": 1.275,
+     "min": 1.04,
+     "max": 2.345,
+     "n": 5
+    },
+    "t.navMedian": {
+     "median": 18.165,
+     "min": 18.11,
+     "max": 18.72,
+     "n": 5
+    },
+    "t.navP95": {
+     "median": 23.335,
+     "min": 22.875,
+     "max": 24.195,
+     "n": 5
+    },
+    "t.navMax": {
+     "median": 32.415,
+     "min": 32.185,
+     "max": 35.695,
+     "n": 5
+    },
+    "nav.requestsPerNav": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 5
+    },
+    "nav.heapSlopeBytesPerNav": {
+     "median": 169,
+     "min": 169,
+     "max": 171,
+     "n": 5
+    },
+    "nav.nodeGrowth": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5
+    }
+   }
+  },
+  {
+   "key": "warm",
+   "sc": "warm",
+   "params": {
+    "cache": 1
+   },
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.795,
+      "startup": 20.225,
+      "startupLayout": 20.28,
+      "waitExcluded": 0.885,
+      "coldClick": 30.83,
+      "unprefetchedClick": 15.13
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.225,
+      "startup": 13.44,
+      "startupLayout": 14.365,
+      "waitExcluded": 1.765,
+      "coldClick": 34.41,
+      "unprefetchedClick": 16.785
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.195,
+      "startup": 14.545,
+      "startupLayout": 14.6,
+      "waitExcluded": 1.89,
+      "coldClick": 30.735,
+      "unprefetchedClick": 14.365
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.135,
+      "startup": 15.53,
+      "startupLayout": 16.455,
+      "waitExcluded": 1.64,
+      "coldClick": 30.99,
+      "unprefetchedClick": 16.955
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.7,
+      "startup": 18.955,
+      "startupLayout": 19.8,
+      "waitExcluded": 2.33,
+      "coldClick": 32.91,
+      "unprefetchedClick": 16.235
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.82,
+      "startup": 14.77,
+      "startupLayout": 14.82,
+      "waitExcluded": 3.045,
+      "coldClick": 34.34,
+      "unprefetchedClick": 14.575
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.17,
+      "startup": 14.425,
+      "startupLayout": 15.235,
+      "waitExcluded": 1.445,
+      "coldClick": 34.385,
+      "unprefetchedClick": 17.1
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 7.135,
+     "min": 6.225,
+     "max": 11.795,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 14.77,
+     "min": 13.44,
+     "max": 20.225,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 15.235,
+     "min": 14.365,
+     "max": 20.28,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 1.765,
+     "min": 0.885,
+     "max": 3.045,
+     "n": 7
+    },
+    "t.coldClick": {
+     "median": 32.91,
+     "min": 30.735,
+     "max": 34.41,
+     "n": 7
+    },
+    "t.unprefetchedClick": {
+     "median": 16.235,
+     "min": 14.365,
+     "max": 17.1,
+     "n": 7
+    },
+    "warm.prefetchRequestsOnHover": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "warm.requestsOnClick": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "warm-preload-ext",
+   "sc": "warm",
+   "params": {
+    "cache": 1,
+    "preload": 1
+   },
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.985,
+      "startup": 18.28,
+      "startupLayout": 18.355,
+      "waitExcluded": 1.29,
+      "coldClick": 35.91,
+      "warmClick": 17.97
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.685,
+      "startup": 17.855,
+      "startupLayout": 17.93,
+      "waitExcluded": 1.6,
+      "coldClick": 35.955,
+      "warmClick": 14.365
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.055,
+      "startup": 20.04,
+      "startupLayout": 20.77,
+      "waitExcluded": 2.25,
+      "coldClick": 36.11,
+      "warmClick": 14.665
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 7.185,
+      "startup": 18.245,
+      "startupLayout": 18.32,
+      "waitExcluded": 0.89,
+      "coldClick": 36.495,
+      "warmClick": 35.025
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.67,
+      "startup": 17.335,
+      "startupLayout": 17.405,
+      "waitExcluded": 1.33,
+      "coldClick": 33.835,
+      "warmClick": 15.01
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.93,
+      "startup": 17.44,
+      "startupLayout": 17.515,
+      "waitExcluded": 1.055,
+      "coldClick": 33.265,
+      "warmClick": 14.21
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.815,
+      "startup": 17.145,
+      "startupLayout": 17.635,
+      "waitExcluded": 0.975,
+      "coldClick": 33.295,
+      "warmClick": 35.925
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 6.985,
+     "min": 5.93,
+     "max": 11.055,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 17.855,
+     "min": 17.145,
+     "max": 20.04,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 17.93,
+     "min": 17.405,
+     "max": 20.77,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 1.29,
+     "min": 0.89,
+     "max": 2.25,
+     "n": 7
+    },
+    "t.coldClick": {
+     "median": 35.91,
+     "min": 33.265,
+     "max": 36.495,
+     "n": 7
+    },
+    "t.warmClick": {
+     "median": 15.01,
+     "min": 14.21,
+     "max": 35.925,
+     "n": 7
+    },
+    "warm.prefetchRequestsOnHover": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "warm.requestsOnClick": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "mem-list",
+   "sc": "mem",
+   "params": {},
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.415,
+      "startup": 10.99,
+      "startupLayout": 11.135,
+      "waitExcluded": 2.205
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 1236008,
+      "heapAfter2Cycles": 1489648,
+      "heapAfterHalf": 1523504,
+      "heapAfterAll": 1535280,
+      "growth2toAll": 45632,
+      "bytesPerCycleSecondHalf": 118
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.37,
+      "startup": 10.35,
+      "startupLayout": 10.52,
+      "waitExcluded": 1.13
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 1236008,
+      "heapAfter2Cycles": 1489256,
+      "heapAfterHalf": 1523200,
+      "heapAfterAll": 1535136,
+      "growth2toAll": 45880,
+      "bytesPerCycleSecondHalf": 119
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 4.91,
+      "startup": 10.15,
+      "startupLayout": 10.265,
+      "waitExcluded": 2.085
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 1236008,
+      "heapAfter2Cycles": 1489476,
+      "heapAfterHalf": 1523632,
+      "heapAfterAll": 1534284,
+      "growth2toAll": 44808,
+      "bytesPerCycleSecondHalf": 107
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 4.62,
+      "startup": 9.51,
+      "startupLayout": 9.625,
+      "waitExcluded": 2.045
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 1236008,
+      "heapAfter2Cycles": 1488772,
+      "heapAfterHalf": 1522892,
+      "heapAfterAll": 1535316,
+      "growth2toAll": 46544,
+      "bytesPerCycleSecondHalf": 124
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 2,
+      "startup": 3.745,
+      "startupLayout": 3.79,
+      "waitExcluded": 0.94
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 1236008,
+      "heapAfter2Cycles": 1488508,
+      "heapAfterHalf": 1521472,
+      "heapAfterAll": 1532960,
+      "growth2toAll": 44452,
+      "bytesPerCycleSecondHalf": 115
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 4.91,
+     "min": 2,
+     "max": 5.415,
+     "n": 5
+    },
+    "t.startup": {
+     "median": 10.15,
+     "min": 3.745,
+     "max": 10.99,
+     "n": 5
+    },
+    "t.startupLayout": {
+     "median": 10.265,
+     "min": 3.79,
+     "max": 11.135,
+     "n": 5
+    },
+    "t.waitExcluded": {
+     "median": 2.045,
+     "min": 0.94,
+     "max": 2.205,
+     "n": 5
+    },
+    "mem.cycles": {
+     "median": 200,
+     "min": 200,
+     "max": 200,
+     "n": 5
+    },
+    "mem.heapAtStart": {
+     "median": 1236008,
+     "min": 1236008,
+     "max": 1236008,
+     "n": 5
+    },
+    "mem.heapAfter2Cycles": {
+     "median": 1489256,
+     "min": 1488508,
+     "max": 1489648,
+     "n": 5
+    },
+    "mem.heapAfterHalf": {
+     "median": 1523200,
+     "min": 1521472,
+     "max": 1523632,
+     "n": 5
+    },
+    "mem.heapAfterAll": {
+     "median": 1535136,
+     "min": 1532960,
+     "max": 1535316,
+     "n": 5
+    },
+    "mem.growth2toAll": {
+     "median": 45632,
+     "min": 44452,
+     "max": 46544,
+     "n": 5
+    },
+    "mem.bytesPerCycleSecondHalf": {
+     "median": 118,
+     "min": 107,
+     "max": 124,
+     "n": 5
+    }
+   }
+  },
+  {
+   "key": "idle-1000",
+   "sc": "startup",
+   "params": {
+    "n": 1000,
+    "count": 1
+   },
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.55,
+      "startup": 29.695,
+      "startupLayout": 29.99,
+      "waitExcluded": 0.325,
+      "firstClick": 2.055,
+      "secondClick": 0.245,
+      "readyPlusFirstClick": 31.75,
+      "deferred": 0,
+      "allWork": 31.75
+     },
+     "c": {
+      "afterStart": {
+       "listeners": {
+        "element": 1001,
+        "document": 3,
+        "window": 1,
+        "other": 0,
+        "removed": 0,
+        "byType": {
+         "window:error": 1,
+         "document:htmx:beforeRequest": 1,
+         "document:DOMContentLoaded": 2,
+         "element:click": 1000,
+         "element:htmx:abort": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 1,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "afterClick": {
+       "listeners": {
+        "element": 1001,
+        "document": 3,
+        "window": 1,
+        "other": 0,
+        "removed": 0,
+        "byType": {
+         "window:error": 1,
+         "document:htmx:beforeRequest": 1,
+         "document:DOMContentLoaded": 2,
+         "element:click": 1000,
+         "element:htmx:abort": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 1,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "idle": {
+       "ms": 1000,
+       "intervalsActive": 0,
+       "intervalTicks": 0,
+       "timeoutsFired": 20,
+       "rafFired": 0
+      }
+     },
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 2.075,
+      "startup": 36.27,
+      "startupLayout": 36.635,
+      "waitExcluded": 0.995,
+      "firstClick": 2.22,
+      "secondClick": 0.24,
+      "readyPlusFirstClick": 38.49,
+      "deferred": 0,
+      "allWork": 38.49
+     },
+     "c": {
+      "afterStart": {
+       "listeners": {
+        "element": 1001,
+        "document": 3,
+        "window": 1,
+        "other": 0,
+        "removed": 0,
+        "byType": {
+         "window:error": 1,
+         "document:htmx:beforeRequest": 1,
+         "document:DOMContentLoaded": 2,
+         "element:click": 1000,
+         "element:htmx:abort": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 1,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "afterClick": {
+       "listeners": {
+        "element": 1001,
+        "document": 3,
+        "window": 1,
+        "other": 0,
+        "removed": 0,
+        "byType": {
+         "window:error": 1,
+         "document:htmx:beforeRequest": 1,
+         "document:DOMContentLoaded": 2,
+         "element:click": 1000,
+         "element:htmx:abort": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 1,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "idle": {
+       "ms": 1000,
+       "intervalsActive": 0,
+       "intervalTicks": 0,
+       "timeoutsFired": 20,
+       "rafFired": 0
+      }
+     },
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 2.35,
+      "startup": 36.28,
+      "startupLayout": 36.56,
+      "waitExcluded": 0.485,
+      "firstClick": 1.79,
+      "secondClick": 0.18,
+      "readyPlusFirstClick": 38.07,
+      "deferred": 0,
+      "allWork": 38.07
+     },
+     "c": {
+      "afterStart": {
+       "listeners": {
+        "element": 1001,
+        "document": 3,
+        "window": 1,
+        "other": 0,
+        "removed": 0,
+        "byType": {
+         "window:error": 1,
+         "document:htmx:beforeRequest": 1,
+         "document:DOMContentLoaded": 2,
+         "element:click": 1000,
+         "element:htmx:abort": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 1,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "afterClick": {
+       "listeners": {
+        "element": 1001,
+        "document": 3,
+        "window": 1,
+        "other": 0,
+        "removed": 0,
+        "byType": {
+         "window:error": 1,
+         "document:htmx:beforeRequest": 1,
+         "document:DOMContentLoaded": 2,
+         "element:click": 1000,
+         "element:htmx:abort": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 1,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "idle": {
+       "ms": 1000,
+       "intervalsActive": 0,
+       "intervalTicks": 0,
+       "timeoutsFired": 20,
+       "rafFired": 0
+      }
+     },
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 2.075,
+     "min": 1.55,
+     "max": 2.35,
+     "n": 3
+    },
+    "t.startup": {
+     "median": 36.27,
+     "min": 29.695,
+     "max": 36.28,
+     "n": 3
+    },
+    "t.startupLayout": {
+     "median": 36.56,
+     "min": 29.99,
+     "max": 36.635,
+     "n": 3
+    },
+    "t.waitExcluded": {
+     "median": 0.485,
+     "min": 0.325,
+     "max": 0.995,
+     "n": 3
+    },
+    "t.firstClick": {
+     "median": 2.055,
+     "min": 1.79,
+     "max": 2.22,
+     "n": 3
+    },
+    "t.secondClick": {
+     "median": 0.24,
+     "min": 0.18,
+     "max": 0.245,
+     "n": 3
+    },
+    "t.readyPlusFirstClick": {
+     "median": 38.07,
+     "min": 31.75,
+     "max": 38.49,
+     "n": 3
+    },
+    "t.deferred": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "t.allWork": {
+     "median": 38.07,
+     "min": 31.75,
+     "max": 38.49,
+     "n": 3
+    },
+    "c.afterStart.listeners.element": {
+     "median": 1001,
+     "min": 1001,
+     "max": 1001,
+     "n": 3
+    },
+    "c.afterStart.listeners.document": {
+     "median": 3,
+     "min": 3,
+     "max": 3,
+     "n": 3
+    },
+    "c.afterStart.listeners.window": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.other": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.listeners.removed": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:error": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:htmx:beforeRequest": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:DOMContentLoaded": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:click": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:htmx:abort": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.timers.intervalsActive": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.timers.intervalsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.timers.intervalTicks": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.timers.timeoutsCreated": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.timers.timeoutsFired": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.timers.rafFired": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.listeners.element": {
+     "median": 1001,
+     "min": 1001,
+     "max": 1001,
+     "n": 3
+    },
+    "c.afterClick.listeners.document": {
+     "median": 3,
+     "min": 3,
+     "max": 3,
+     "n": 3
+    },
+    "c.afterClick.listeners.window": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.other": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.listeners.removed": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:error": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:htmx:beforeRequest": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:DOMContentLoaded": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:click": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:htmx:abort": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.timers.intervalsActive": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.timers.intervalsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.timers.intervalTicks": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.timers.timeoutsCreated": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.timers.timeoutsFired": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.timers.rafFired": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.idle.ms": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 3
+    },
+    "c.idle.intervalsActive": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.idle.intervalTicks": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.idle.timeoutsFired": {
+     "median": 20,
+     "min": 20,
+     "max": 20,
+     "n": 3
+    },
+    "c.idle.rafFired": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    }
+   }
+  },
+  {
+   "key": "nav",
+   "sc": "nav",
+   "params": {},
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "htmx",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 3.47,
+      "startup": 9.155,
+      "startupLayout": 9.285,
+      "waitExcluded": 1.37,
+      "navMedian": 5.275,
+      "navP95": 9.575,
+      "navMax": 24.23
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 1,
+      "heapSlopeBytesPerNav": 544,
+      "heapSamples": [
+       [
+        20,
+        1585336
+       ],
+       [
+        80,
+        1675256
+       ],
+       [
+        140,
+        1693140
+       ],
+       [
+        200,
+        1688140
+       ]
+      ],
+      "nodesAt20": 40,
+      "nodesAtEnd": 40,
+      "urlChanged": true
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.49,
+      "startup": 13.305,
+      "startupLayout": 13.49,
+      "waitExcluded": 2.315,
+      "navMedian": 5.31,
+      "navP95": 6.92,
+      "navMax": 11.16
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 1,
+      "heapSlopeBytesPerNav": 117,
+      "heapSamples": [
+       [
+        20,
+        1649836
+       ],
+       [
+        80,
+        1676580
+       ],
+       [
+        140,
+        1695260
+       ],
+       [
+        200,
+        1666948
+       ]
+      ],
+      "nodesAt20": 40,
+      "nodesAtEnd": 40,
+      "urlChanged": true
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.28,
+      "startup": 12.49,
+      "startupLayout": 12.65,
+      "waitExcluded": 2.09,
+      "navMedian": 5.205,
+      "navP95": 6.445,
+      "navMax": 9.97
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 1,
+      "heapSlopeBytesPerNav": 243,
+      "heapSamples": [
+       [
+        20,
+        1652864
+       ],
+       [
+        80,
+        1676544
+       ],
+       [
+        140,
+        1695284
+       ],
+       [
+        200,
+        1695260
+       ]
+      ],
+      "nodesAt20": 40,
+      "nodesAtEnd": 40,
+      "urlChanged": true
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 3.715,
+      "startup": 9.575,
+      "startupLayout": 9.715,
+      "waitExcluded": 1.67,
+      "navMedian": 5.165,
+      "navP95": 6.735,
+      "navMax": 10.305
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 1,
+      "heapSlopeBytesPerNav": 249,
+      "heapSamples": [
+       [
+        20,
+        1649848
+       ],
+       [
+        80,
+        1676656
+       ],
+       [
+        140,
+        1695336
+       ],
+       [
+        200,
+        1693440
+       ]
+      ],
+      "nodesAt20": 40,
+      "nodesAtEnd": 40,
+      "urlChanged": true
+     }
+    },
+    {
+     "lib": "htmx",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.635,
+      "startup": 13.115,
+      "startupLayout": 13.285,
+      "waitExcluded": 2.315,
+      "navMedian": 5.235,
+      "navP95": 7.135,
+      "navMax": 17.275
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.0.11"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 1,
+      "heapSlopeBytesPerNav": 201,
+      "heapSamples": [
+       [
+        20,
+        1653360
+       ],
+       [
+        80,
+        1676580
+       ],
+       [
+        140,
+        1695260
+       ],
+       [
+        200,
+        1687240
+       ]
+      ],
+      "nodesAt20": 40,
+      "nodesAtEnd": 40,
+      "urlChanged": true
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 5.28,
+     "min": 3.47,
+     "max": 5.635,
+     "n": 5
+    },
+    "t.startup": {
+     "median": 12.49,
+     "min": 9.155,
+     "max": 13.305,
+     "n": 5
+    },
+    "t.startupLayout": {
+     "median": 12.65,
+     "min": 9.285,
+     "max": 13.49,
+     "n": 5
+    },
+    "t.waitExcluded": {
+     "median": 2.09,
+     "min": 1.37,
+     "max": 2.315,
+     "n": 5
+    },
+    "t.navMedian": {
+     "median": 5.235,
+     "min": 5.165,
+     "max": 5.31,
+     "n": 5
+    },
+    "t.navP95": {
+     "median": 6.92,
+     "min": 6.445,
+     "max": 9.575,
+     "n": 5
+    },
+    "t.navMax": {
+     "median": 11.16,
+     "min": 9.97,
+     "max": 24.23,
+     "n": 5
+    },
+    "nav.requestsPerNav": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 5
+    },
+    "nav.heapSlopeBytesPerNav": {
+     "median": 243,
+     "min": 117,
+     "max": 544,
+     "n": 5
+    },
+    "nav.nodeGrowth": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5
+    }
+   }
+  }
+ ],
+ "download": {
+  "page": "list",
+  "files": [
+   {
+    "file": "lib/htmx.min.js",
+    "raw": 52182,
+    "gzip": 16882
+   }
+  ],
+  "requests": 1,
+  "raw": 52182,
+  "gzip": 16882
+ },
+ "downloadNav": {
+  "page": "nav",
+  "files": [
+   {
+    "file": "lib/htmx.min.js",
+    "raw": 52182,
+    "gzip": 16882
+   }
+  ],
+  "requests": 1,
+  "raw": 52182,
+  "gzip": 16882
+ }
+}

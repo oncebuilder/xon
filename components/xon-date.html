@@ -1,0 +1,6 @@
+<!-- xon-date: a native date field with its label, a hint and a message in words. https://github.com/oncebuilder/xon (docs/ui.md) -->
+<label class="xon-date-label" for="{uid}-input">{label}</label>
+<input id="{uid}-input" class="xon-date-input" type="date" name="{name}" value="{value}" min="{min}" max="{max}" aria-describedby="{uid}-hint {uid}-error">
+<span id="{uid}-hint" class="xon-date-hint">{hint}</span>
+<span id="{uid}-error" class="xon-date-error" aria-live="polite"></span>
+<script src="xon-date.js"></script>

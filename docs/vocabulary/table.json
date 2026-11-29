@@ -1,0 +1,190 @@
+{
+  "part": "table",
+  "attributes": [
+    {
+      "name": "data-table",
+      "does": "Makes the table sortable, filterable and paged, with the state announced to screen readers. Loads the part table.",
+      "value": "name of the table; with a row that has blanks also the name of an xon.data list (orders, shop.orders)",
+      "elements": [
+        "table"
+      ],
+      "symbol": null,
+      "a11y": "Needs a <caption> (XON810 when missing). Headers get scope=\"col\". Stays a table: no grid role.",
+      "example": "<table data-table=\"orders\"><caption>Orders</caption><thead><tr><th data-sort=\"total\">Total</th></tr></thead><tbody><tr><td>{total}</td></tr></tbody></table>"
+    },
+    {
+      "name": "data-table-src",
+      "does": "Asks the server for each page, sort and filter instead of working on the rows in the page.",
+      "value": "address on this site that answers { \"rows\": [...], \"total\": n }",
+      "elements": [
+        "table"
+      ],
+      "symbol": null,
+      "a11y": "aria-busy=\"true\" on the table while a page is loading; errors are written as text into the status element.",
+      "example": "<table data-table=\"orders\" data-table-src=\"/orders.json\">...</table>"
+    },
+    {
+      "name": "data-page-size",
+      "does": "How many rows one page shows.",
+      "value": "whole number from 1 to 1000: rows per page",
+      "elements": [
+        "table"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "example": "<table data-table=\"orders\" data-page-size=\"20\">...</table>"
+    },
+    {
+      "name": "data-row-key",
+      "does": "The field that tells rows apart, so a row keeps its element (and its focus) when the data changes.",
+      "value": "name of the field that is different in every row",
+      "elements": [
+        "table",
+        "tbody"
+      ],
+      "symbol": null,
+      "a11y": "Keyed rows keep their element, so focus inside a row survives a re-sort.",
+      "example": "<table data-table=\"orders\" data-row-key=\"id\">...</table>"
+    },
+    {
+      "name": "data-filter-fields",
+      "does": "The fields the filter searches (default: every field).",
+      "value": "field names with commas between them",
+      "elements": [
+        "table",
+        "input"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "example": "<table data-table=\"orders\" data-filter-fields=\"customer,note\">...</table>"
+    },
+    {
+      "name": "data-table-virtual",
+      "does": "Keeps only the rows on screen in the page (the part virtual), for very long tables.",
+      "value": "no value",
+      "elements": [
+        "table"
+      ],
+      "symbol": null,
+      "a11y": "Uses the virtual part; falls back to pages when that part is missing.",
+      "example": "<table data-table=\"orders\" data-table-virtual>...</table>"
+    },
+    {
+      "name": "data-total",
+      "does": "The number of all rows the server has, for the pager and the status line.",
+      "value": "number of all rows (only with data-table-src and server-rendered rows)",
+      "elements": [
+        "table"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "example": "<table data-table=\"orders\" data-table-src=\"/orders.json\" data-total=\"137\">...</table>"
+    },
+    {
+      "name": "data-sort",
+      "does": "Makes the column header a sort button for this field (aria-sort kept current).",
+      "value": "name of one field of a row",
+      "elements": [
+        "th"
+      ],
+      "symbol": "@click$xon.table.sort('orders', 'total')",
+      "a11y": "A real <button> is placed inside the <th>; aria-sort=\"ascending|descending|none\" on the <th>; the button is named \"Total, sort ascending\".",
+      "example": "<th data-sort=\"total\" data-type=\"number\">Total</th>"
+    },
+    {
+      "name": "data-type",
+      "does": "How the column is compared when sorted: as numbers, dates or text.",
+      "value": "number | date | text (default)",
+      "elements": [
+        "th"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "example": "<th data-sort=\"day\" data-type=\"date\">Day</th>"
+    },
+    {
+      "name": "data-value",
+      "does": "The value the cell is sorted and filtered by, when what it shows is different.",
+      "value": "the value to sort and filter by, when the cell shows something else (plain rows only)",
+      "elements": [
+        "td"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "example": "<td data-value=\"2024-03-01\">1 March 2024</td>"
+    },
+    {
+      "name": "data-table-filter",
+      "does": "Makes this search field filter the named table.",
+      "value": "name of the table",
+      "elements": [
+        "input"
+      ],
+      "symbol": "@input.debounce(250)$xon.table.filter('orders', $this.value)",
+      "a11y": "Give the field a <label> or aria-label. aria-controls is set when the table has an id.",
+      "example": "<input type=\"search\" data-table-filter=\"orders\" aria-label=\"Filter orders\">"
+    },
+    {
+      "name": "data-table-pager",
+      "does": "Fills this element with the page links of the named table.",
+      "value": "name of the table",
+      "elements": [
+        "nav"
+      ],
+      "symbol": "@click$xon.table.page('orders', 2)",
+      "a11y": "Real buttons; the current page has aria-current=\"page\"; Previous / Next keep the focus (aria-disabled at the ends). Give the <nav> an aria-label.",
+      "example": "<nav data-table-pager=\"orders\" aria-label=\"Orders pages\"></nav>"
+    },
+    {
+      "name": "data-table-status",
+      "does": "Says, in this element, which rows of the named table are shown (a polite status).",
+      "value": "name of the table",
+      "elements": [
+        "p",
+        "div",
+        "span",
+        "any"
+      ],
+      "symbol": null,
+      "a11y": "Becomes role=\"status\": \"Page 2 of 7, 137 rows\" is announced politely.",
+      "example": "<p data-table-status=\"orders\"></p>"
+    }
+  ],
+  "api": [
+    {
+      "name": "xon.parts.table.get",
+      "args": "name",
+      "does": "What the table shows now: { rows, page, pages, sort, dir, total, filter }, or null when there is no such table."
+    },
+    {
+      "name": "xon.parts.table.refresh",
+      "args": "name",
+      "does": "Shows the table again (with data-table-src: asks the server again). Returns a Promise."
+    },
+    {
+      "name": "xon.parts.table.sort",
+      "args": "name, field[, 'asc' | 'desc']",
+      "does": "Sorts by a field; without a direction it switches ascending / descending. Callable from markup as $xon.table.sort('orders', 'total')."
+    },
+    {
+      "name": "xon.parts.table.page",
+      "args": "name, number | 'next' | 'prev'",
+      "does": "Shows a page. Callable from markup as $xon.table.page('orders', 2)."
+    },
+    {
+      "name": "xon.parts.table.filter",
+      "args": "name, text",
+      "does": "Shows only the rows that hold every word of the text. Callable from markup as $xon.table.filter('orders', $this.value)."
+    },
+    {
+      "name": "xon.parts.table.words",
+      "args": "{ previous, next, page, status, ... }",
+      "does": "Replaces the texts the part shows and speaks (for other languages). Returns the current texts."
+    },
+    {
+      "name": "xon.parts.table.bind",
+      "args": "tableElement",
+      "does": "Called by the core for every element with data-table; safe to call again. Given a data-table-filter / -pager / -status element made after its table, it links it to the table."
+    }
+  ]
+}

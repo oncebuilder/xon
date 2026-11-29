@@ -1,0 +1,18 @@
+<!-- xon-combobox: a text field with a list of suggestions. https://github.com/oncebuilder/xon (docs/ui.md) -->
+<label class="xon-combobox-label" for="{uid}-input">{label}</label>
+<div class="xon-combobox-box">
+  <input id="{uid}-input" class="xon-combobox-input" type="text" value="{value}" placeholder="{placeholder}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="{uid}-list" autocomplete="off">
+  <input class="xon-combobox-value" type="hidden" name="{name}" value="{value}">
+  <ul id="{uid}-list" class="xon-combobox-list" role="listbox" aria-label="{label}" hidden></ul>
+</div>
+<span class="xon-combobox-status" role="status"></span>
+<span class="xon-combobox-source" hidden><slot></slot></span>
+<style>
+  :host { position: relative; display: block }
+  .xon-combobox-box { position: relative }
+  .xon-combobox-list { position: absolute; z-index: 10; left: 0; top: 100%; margin: 0; padding: 0; list-style: none; min-width: 100%; max-height: 16em; overflow-y: auto; background: Canvas; color: CanvasText; border: 1px solid GrayText }
+  .xon-combobox-list [role="option"] { padding: .25em .5em; cursor: default }
+  .xon-combobox-list [aria-selected="true"] { background: Highlight; color: HighlightText }
+  .xon-combobox-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+</style>
+<script src="xon-combobox.js"></script>

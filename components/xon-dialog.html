@@ -1,0 +1,8 @@
+<!-- xon-dialog: a native modal <dialog> with its open button, title and close button. https://github.com/oncebuilder/xon (docs/ui.md) -->
+<button type="button" class="xon-dialog-open" aria-haspopup="dialog" aria-controls="{uid}-dialog">{button}</button>
+<dialog id="{uid}-dialog" class="xon-dialog" aria-labelledby="{uid}-title">
+  <h2 id="{uid}-title" class="xon-dialog-title">{label}</h2>
+  <slot></slot>
+  <button type="button" class="xon-dialog-close">{close}</button>
+</dialog>
+<script src="xon-dialog.js"></script>

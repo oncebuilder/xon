@@ -1,0 +1,48 @@
+{
+  "part": "devpanel",
+  "attributes": [
+    {
+      "name": "data-debug",
+      "does": "Turns on debug mode: full messages in the console and the developer panel (the part devpanel).",
+      "value": "nothing (or \"false\" to turn it off)",
+      "elements": [
+        "script (the xon.js tag)"
+      ],
+      "symbol": null,
+      "a11y": "The panel is an overlay with a real <button>, the WAI-ARIA tabs pattern, Esc to close and focus return; its lists are aria-live=\"off\". It is not part of the page's own accessibility checks.",
+      "example": "<script src=\"xon.js\" data-debug></script>"
+    }
+  ],
+  "api": [
+    {
+      "name": "xon.parts.devpanel.open",
+      "args": "[tab] - one of 'errors', 'bindings', 'data', 'requests', 'a11y', 'speed'",
+      "does": "Opens the debug panel (on the given tab) and moves the focus to the selected tab."
+    },
+    {
+      "name": "xon.parts.devpanel.close",
+      "args": "none",
+      "does": "Closes the panel, stops the live Data tree and puts the focus back where it was."
+    },
+    {
+      "name": "xon.parts.devpanel.toggle",
+      "args": "none",
+      "does": "Opens the panel when it is closed, closes it when it is open."
+    },
+    {
+      "name": "xon.parts.devpanel.log",
+      "args": "an array, not a function",
+      "does": "Everything the panel recorded, oldest first (the last 300): { kind: 'error' | 'request' | 'a11y', time, ... }. Try console.table(xon.parts.devpanel.log)."
+    },
+    {
+      "name": "xon.parts.devpanel.watch",
+      "args": "name - the name of a store made with xon.data(name, ...)",
+      "does": "Lists that store in the Data tab even when no attribute of the page uses it."
+    },
+    {
+      "name": "xon.parts.devpanel.highlight",
+      "args": "element",
+      "does": "Scrolls to an element of the page and outlines it for four seconds. Returns false when the element is no longer in the page."
+    }
+  ]
+}

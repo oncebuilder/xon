@@ -1,0 +1,23 @@
+{
+  "part": "templates",
+  "description": "The % symbol (parts/xon.templates.js): render a JSON island, a store or a JSON address through row markup; %% fills a form. data-each and {name} blanks are core.",
+  "symbols": [
+    {
+      "form": "%template",
+      "group": "template",
+      "syntax": "%name | %name(source) | %name(#url) | %!name",
+      "does": "Renders the row markup once per item of the named data, a store path or a URL that answers JSON. \"!\" renders before the other tokens.",
+      "word": "data-each",
+      "example": "%row(todos)~>#list",
+      "security": "Blanks are filled with text, never HTML."
+    },
+    {
+      "form": "%%form",
+      "group": "template",
+      "syntax": "%%name",
+      "does": "Fills the fields of a form from the named data.",
+      "word": null,
+      "example": "%%profile"
+    }
+  ]
+}

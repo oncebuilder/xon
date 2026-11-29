@@ -1,649 +1,168 @@
+# XON
 
-<h1 align="center">⚡ XON Framework vBeta Reference</h1>
+HTML that does things. You add plain-word attributes to ordinary HTML, and the page reacts. No build step, no dependencies, one script tag.
 
-<h1 align="center">⚡ XON Framework v1.0.0 Release in January </h1>
+Code, downloads and issues: [github.com/oncebuilder/xon](https://github.com/oncebuilder/xon). Version 2.0.0, MIT licence.
 
-<p align="center">
-  <strong>Build reactive web applications with HTML attributes only.</strong><br>
-  No build process. No complex configuration. Pure declarative JavaScript.
-</p>
+## A 60-second example
 
-<p align="center">
-  <a href="https://github.com/oncebuilder/xonjs/releases">
-    <img src="https://img.shields.io/badge/version-Beta-brightgreen.svg" alt="Version Beta">
-  </a>
-  <a href="https://github.com/oncebuilder/xonjs/issues">
-    <img src="https://img.shields.io/github/issues/oncebuilder/xonjs" alt="GitHub Issues">
-  </a>
-  <a href="https://github.com/oncebuilder/xonjs/stargazers">
-    <img src="https://img.shields.io/github/stars/oncebuilder/xonjs" alt="GitHub Stars">
-  </a>
-  <a href="#browser-compatibility">
-    <img src="https://img.shields.io/badge/browser-Chrome%2060%2B,%20Firefox%2055%2B,%20Safari%2010%2B-brightgreen.svg" alt="Browser Support">
-  </a>
-</p>
+Put one script tag in the `<head>` of your page (and your own script after it):
 
-<p align="center">
-  <a href="#-features">Features</a> •
-  <a href="#-installation">Installation</a> •
-  <a href="#-quick-start">Quick Start</a> •
-  <a href="#-documentation">Documentation</a> •
-  <a href="#-examples">Examples</a> •
-  <a href="#-api-reference">API</a> •
-  <a href="#-contributing">Contributing</a>
-</p>
-
-<p align="center">
-  <a href="https://oncebuilder.github.io/xonjs" target="_blank">📚 Live Documentation</a> •
-  <a href="https://oncebuilder.github.io/xonjs/examples" target="_blank">🚀 Live Examples</a> •
-  <a href="https://github.com/oncebuilder/xonjs/issues/new" target="_blank">🐛 Report Bug</a>
-</p>
-
----
-
-# ✨ Why XON Framework?
-
-
-XON Framework enables you to build modern, reactive web applications using only HTML attributes. It brings the power of reactive programming to vanilla HTML without the complexity of build tools or configuration files.
-
-
-## 🚀 XON Framework JSON Approach
-
-
-```
-<!-- Just HTML with data-xon attributes -->
-<div data-xon='{"$state":{"count":0},"$bind":{"count":".display"}}'>
-
-  <div class="display"></div>
-
-  <button data-xon="@click$state.count++">Increment</button>
-
-</div>
-<script src="xon.js"></script>
+```html
+<script src="/xon/xon.min.js" defer></script>
+<script src="/app.js" defer></script>
 ```
 
-## ✨ Features
+Then write HTML. This is the whole `<body>`:
 
+```html xon-example=readme-start
+<button type="button" data-toggle="menu">Menu</button>
+<nav id="menu" hidden>
+  <a href="/news" data-load-into="main">Today's news</a>
+</nav>
 
-<table> <tr> <td><strong>🚀 Declarative Syntax</strong></td> <td>Build apps with HTML attributes, no JavaScript configuration needed</td> </tr> <tr> <td><strong>⚡ Reactive State</strong></td> <td>Automatic DOM updates with computed properties and memoization</td> </tr> <tr> <td><strong>🔗 Auto-Binding</strong></td> <td>DOM elements automatically sync with state changes</td> </tr> <tr> <td><strong>🎯 Enhanced Events</strong></td> <td>Delegated events with context variables ($this, $event, $data)</td> </tr> <tr> <td><strong>📦 Component System</strong></td> <td>Auto-rendering components with file loading</td> </tr> <tr> <td><strong>🛡️ Security First</strong></td> <td>Built-in sanitization and dangerous pattern blocking</td> </tr> <tr> <td><strong>📄 Template Engine</strong></td> <td>Powerful templating with form integration</td> </tr> <tr> <td><strong>🔄 Built-in Router</strong></td> <td>Client-side routing with history management</td> </tr> <tr> <td><strong>⚙️ Performance</strong></td> <td>Memoization, batching, and template caching</td> </tr> <tr> <td><strong>🌐 Modern Browsers</strong></td> <td>Works in Chrome 60+, Firefox 55+, Safari 10+, Edge 79+</td> </tr> </table>
+<main id="main">
+  <h2>Things to do</h2>
+  <ul id="todos" data-each="todos">
+    <li>{title}</li>
+  </ul>
+</main>
 
-
-# 🚀 Quick Start
-
-
-## CDN (Recommended)
-
-
-<!-- Latest version from CDN -->
-```
-<!--- comming soon -->
-
-```
-
-
-## Local Installation
-
-
-### Download the file:
-```
-https://raw.githubusercontent.com/oncebuilder/xonjs/vBeta/xon.js
+<form action="/subscribe" method="post" data-show-result-in="answer">
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" required>
+  <button id="join">Join</button>
+</form>
+<p id="answer"></p>
 ```
 
-### Using curl
-```
-curl -O https://raw.githubusercontent.com/oncebuilder/xonjs/vBeta/xon.js
-```
+And this is `app.js`. It gives the page its data, and says which address the page may send forms to:
 
-### Using wget
-```
-wget https://raw.githubusercontent.com/oncebuilder/xonjs/vBeta/xon.js
+```js xon-example=readme-start
+xon.data('todos', [{ title: 'Buy tea' }, { title: 'Call Ada' }]);
+xon.http.allowWrites('/subscribe');
 ```
 
-### Include in your HTML:
+What happens:
 
-```
-<script src="xon.js"></script>
-```
+- **`data-toggle`**: the button shows and hides the menu. XON also tells screen readers whether the menu is open.
+- **`data-load-into`**: the link loads `/news` into `<main>` without a page reload. Without JavaScript it is still a normal link.
+- **`data-each`**: the list shows one `<li>` for every item of `todos`. Change the data, and the list changes.
+- **`data-show-result-in`**: the form is sent without a page reload, and the answer of the server appears in `<p id="answer">`. Without JavaScript the form still works the normal way.
 
-###  NPM (Coming Soon) Planned for future release
-```npm install xonjs```
+Your server answers with small pieces of HTML and one header, `X-Xon-Fragment: 1`, which says "this is HTML made for your page":
 
-
-# 🚀 Quick Start
-
-
-## 📦 Examples
-
-
-### Basic Counter
-```
-<!DOCTYPE html>
-<html>
-<head>
-    <title>XON Counter App</title>
-</head>
-<body>
-    <!-- Reactive counter -->
-    <div data-xon='{"$state":{"count":0},"$bind":{"count":".display"}}'>
-        <h2>Count: <span class="display"></span></h2>
-        <button data-xon="@click$state.count++">Increment</button>
-        <button data-xon="@click$state.count--">Decrement</button>
-        <button data-xon="@click$state.count(0)">Reset</button>
-    </div>
-
-    <script src="xon.js"></script>
-</body>
-</html>
+```html xon-server=readme-start /news
+<h2>News</h2><p id="headline">The tea harvest is in.</p>
 ```
 
-### Todo List App
-```
-<!DOCTYPE html>
-<html>
-<head>
-    <title>XON Todo App</title>
-</head>
-<body>
-    <!-- Todo List Container -->
-    <div data-xon='{
-        "$state": {
-            "todos": [],
-            "newTodo": ""
-        },
-        "$bind": {
-            "newTodo": "#new-todo"
-        }
-    }'>
-        <h1>Todo List</h1>
-        
-        <!-- Add Todo Form -->
-        <input id="new-todo" placeholder="Add a new todo...">
-        <button data-xon="@click$state.todos.push({text: $state.newTodo, done: false}); $state.newTodo('')">
-            Add Todo
-        </button>
-        
-        <!-- Todo List -->
-        <div data-xon="%todoTemplate">
-            <div class="todo-item">
-                <input type="checkbox" data-xon="@change$state.todos[$index].done($this.checked)">
-                <span style="text-decoration: {$done ? 'line-through' : 'none'}">
-                    {$text}
-                </span>
-                <button data-xon="@click$state.todos.splice($index, 1)">❌</button>
-            </div>
-        </div>
-        
-        <!-- Todo Template Data -->
-        <script type="application/json" id="todoTemplate">
-        {
-            "items": [],
-            "template": ["text", "done"]
-        }
-        </script>
-    </div>
-
-    <script src="xon.js"></script>
-</body>
-</html>
+```html xon-server=readme-start /subscribe
+<strong>Thank you. Check your inbox.</strong>
 ```
 
-### User Profile with Components
-```
-<!DOCTYPE html>
-<html>
-<head>
-    <title>XON User Profile</title>
-</head>
-<body>
-    <!-- Load header component -->
-    <div data-xon="#header"></div>
-    
-    <!-- User Profile Container -->
-    <div data-xon='{
-        "$state": {
-            "user": {
-                "name": "John Doe",
-                "email": "john@example.com",
-                "avatar": "https://i.pravatar.cc/150?img=1"
-            }
-        },
-        "$bind": {
-            "user.name": ".user-name",
-            "user.email": ".user-email"
-        }
-    }'>
-        <div class="profile-card">
-            <img src="{$user.avatar}" alt="Avatar" class="avatar">
-            <h2 class="user-name"></h2>
-            <p class="user-email"></p>
-            <button data-xon="@click$state.user.name('Jane Smith')">
-                Change Name
-            </button>
-        </div>
-    </div>
-    
-    <!-- Load footer component -->
-    <div data-xon="#footer"></div>
-
-    <script src="xon.js"></script>
-</body>
-</html>
+```text xon-expect=readme-start
+count #todos li = 2
+text #todos li:first-child = Buy tea
+attr [data-toggle] aria-expanded = false
+hidden #menu
+click [data-toggle]
+visible #menu
+attr [data-toggle] aria-expanded = true
+click [data-load-into]
+text #headline = The tea harvest is in.
+fill #email ada@example.com
+click #join
+text #answer = Thank you. Check your inbox.
+attr #answer role = status
 ```
 
-# 📖 Documentation
+(The blocks above are a test: every example in these docs runs in a real browser before a release.)
 
+## XON only downloads what your page uses
 
-## Core Syntax
-### Event Handling
+The core file is small and stays small. Everything optional is a **part**: a separate file in the folder `parts/` next to the core. The first time your page uses an attribute or a tag that belongs to a part, XON downloads that one file. A page that never uses it never downloads it.
 
-```
-<!-- Basic click event -->
-<button data-xon="@click$showAlert('Hello!')">Click Me</button>
+You do nothing to make this work. Keep the folder `parts/` next to the core: `dist/parts/xon.<name>.min.js` goes with `dist/xon.min.js` (the readable `parts/xon.<name>.js` goes with the readable `xon.js`). Copy the whole folder, so every part a page may ask for is there.
 
-<!-- Multiple events -->
-<button data-xon="@click$submit @mouseover$highlight @mouseout$unhighlight">
-    Submit
-</button>
+| Part (file) | What it adds | Loaded by |
+| --- | --- | --- |
+| request (`xon.request.min.js`) | sending forms and loading fragments from the server | `data-show-result-in`, `data-load`, a `#get:` / `#post:` token, `xon.http.request()`, `xon.include.load()` |
+| templates (`xon.templates.min.js`) | filling a template or a form from data | a `%` token |
+| components (`xon.components.min.js`) | your own tags, such as `<user-card>`, from one HTML file each | a tag with a hyphen that the browser does not know |
+| router (`xon.router.min.js`) | links and forms that swap a part of the page instead of loading a new one | `data-load-into`, `data-instant`, `data-xon-boost` |
+| morph (`xon.morph.min.js`) | a swap that keeps focus, scroll and typed text | `data-swap="morph"`, the `\|morph` swap |
+| resume (`xon.resume.min.js`) | a server-rendered page wired from a note instead of a full scan | `<script type="application/json" data-xon-resume>` |
+| table (`xon.table.min.js`) | sortable, filterable tables with pages | `data-table` (with a name: `data-table="orders"`) |
+| live (`xon.live.min.js`) | updates pushed by the server, and data kept the same in every tab | `data-live`, `data-live-ws`, `xon.data(…, { sync: true })` |
+| offline (`xon.offline.min.js`, plus the worker `dist/xon.sw.js`) | pages that work without a connection; forms sent later | `data-offline` on `<html>` |
+| animate (`xon.animate.min.js`) | enter, leave and move animations that respect "reduce motion" | `data-enter`, `data-leave`, `data-move` |
+| validate (`xon.validate.min.js`) | form rules, steps and error messages | `data-rule`, `data-step`, `data-error-in`, `data-errors-in` |
+| optimistic (`xon.optimistic.min.js`) | shows the result at once and takes it back if the server says no | `data-optimistic`, `data-optimistic-class` |
+| virtual (`xon.virtual.min.js`) | very long lists that only draw the rows on screen | `data-virtual`, `data-table-virtual` |
+| lint (`xon.lint.min.js`) | checks your markup and tells you how to fix it | `xon.validate()` |
+| devpanel (`xon.devpanel.min.js`) | a panel that shows what XON is doing on the page | debug mode (`data-debug`) |
 
-<!-- With context variables -->
-<button data-xon="@click$processData($this, $event, $data)">
-    Process
-</button>
+More in [docs/parts.md](docs/parts.md).
 
-<!-- Delegated events -->
-<div data-xon="@click~>.item$selectItem($this)">
-    <div class="item" data-id="1">Item 1</div>
-    <div class="item" data-id="2">Item 2</div>
-</div>
-```
+## Three levels
 
-### State Management
+You can stop at any level. Each one is a different spelling of the same engine, so you can mix them on one page.
 
-```
-<!-- State assignment -->
-<button data-xon="@click$state.count(5)">Set to 5</button>
-<button data-xon="@click$state.count++">Increment</button>
-<button data-xon="@click$state.count--">Decrement</button>
-
-<!-- Nested state -->
-<button data-xon="@click$state.user.name('John')">Set Name</button>
-<button data-xon="@click$state.user.email('john@example.com')">Set Email</button>
-
-<!-- Array operations -->
-<button data-xon="@click$state.items.push({id: 1, name: 'Item'})">
-    Add Item
-</button>
-<button data-xon="@click$state.items.splice(0, 1)">
-    Remove First
-</button>
-```
-
-
-### Templates
-
-```
-<!-- Simple template -->
-<template id="userTemplate">
-{
-    "items": [
-        {"name": "John", "email": "john@example.com", "age": 30},
-        {"name": "Jane", "email": "jane@example.com", "age": 25}
-    ]
-}
-</template>
-
-<div data-xon="%userTemplate">
-    <div class="user-card">
-        <h3>{$name}</h3>
-        <p>{$email}</p>
-        <p>Age: {$age}</p>
-    </div>
-</div>
-
-<!-- Form templates -->
-<button data-xon="@click%%userData~>#userForm">
-    Load Form Data
-</button>
-```
-
-
-### File Loading
-
-
-```
-<!-- Load component (auto-rendered) -->
-<div data-xon="#header"></div>
-
-<!-- Load HTML file -->
-<div data-xon="#modal.html~>.modal-content"></div>
-
-<!-- Load CSS -->
-<div data-xon="#styles.css"></div>
-
-<!-- Load JavaScript -->
-<div data-xon="#utils.js"></div>
-```
-
-
-### Routing
-
-
-```
-<!-- Simple routing -->
-<button data-xon="@click~/home">Go Home</button>
-<button data-xon="@click~/dashboard">Dashboard</button>
-
-<!-- Combine with file loading -->
-<button data-xon="@click#dashboard.html~>#content~/dashboard">
-    Load Dashboard
-</button>
-
-<!-- Direct route links -->
-<a href="#" data-xon="~/home">Home</a>
-<a href="#" data-xon="~/about">About</a>
-```
-
-
-# JSON Reactivity Containers
-
-
-XON's most powerful feature is JSON Reactivity Containers:
-
-```
-<div data-xon='{
-    "$state": {
-        "count": 0,
-        "name": "XON Application",
-        "user": {
-            "id": 1,
-            "email": "user@example.com",
-            "profile": {
-                "avatar": "default.jpg",
-                "bio": "Software developer"
-            }
-        },
-        "items": [
-            { "id": 1, "name": "Item 1", "price": 10 },
-            { "id": 2, "name": "Item 2", "price": 20 }
-        ],
-        "settings": {
-            "theme": "dark",
-            "notifications": true
-        }
-    },
-    "$bind": {
-        "count": ".count-display",
-        "name": ".app-title",
-        "user.email": ".email-display",
-        "user.profile.bio": ".bio-display",
-        "settings.theme": ".theme-indicator"
-    },
-    "$computed": {
-        "itemCount": ".item-count",
-        "totalPrice": ".total-price"
-    }
-}'>
-    <!-- Auto-bound elements -->
-    <h1 class="app-title"></h1>
-    <div class="count-display"></div>
-    <div class="email-display"></div>
-    <div class="bio-display"></div>
-    <div class="theme-indicator"></div>
-    <div class="item-count"></div>
-    <div class="total-price"></div>
-    
-    <!-- State manipulation -->
-    <button data-xon="@click$state.count++">Increment</button>
-    <button data-xon="@click$state.user.email('new@example.com')">
-        Update Email
-    </button>
-    <button data-xon="@click$state.settings.theme('light')">
-        Toggle Theme
-    </button>
-</div>
-```
-
-### Context Variables
-XON provides enhanced context variables available in all event handlers:
-
-| Variable   | Description                         | Example                                   |
-|-----------|-------------------------------------|--------------------------------------------|
-| `$this`    | Current element                     | `$this.classList.add('active')`            |
-| `$source`  | Source element with `data-xon`       | `$source.dataset.id`                       |
-| `$target`  | Target element                      | `$target.innerHTML`                        |
-| `$event`   | Native event object                 | `$event.preventDefault()`                 |
-| `$document`| Document object                     | `$document.title`                         |
-| `$window`  | Window object                       | `$window.scrollTo(0, 0)`                  |
-| `$data`    | Element dataset                     | `$data.id`                                |
-| `$value`   | Element value / text                | `$value.trim()`                           |
-| `$index`   | Element index (templates)           | `Item {$index + 1}`                       |
-| `$parent`  | Parent element                      | `$parent.removeChild($this)`              |
-| `$children`| Child elements                      | `$children.length`                        |
-| `$xon`     | XON framework instance              | `$xon.debug.log('test')`                  |
-| `$state`   | Global reactive state               | `$state.count++`                          |
-| `$bind`    | Binding system                      | `$bind.username = '.new-display'`         |
-
-
-# 🔧 API Reference
-
-## Core API
-
-```
-// Initialize framework
-xon.init();
-
-// Render specific elements
-xon.render('#app');
-xon.render(document.getElementById('container'));
-
-// Load resources
-xon.loadScript('app.js', callback, true);
-xon.loadStyle('styles.css', callback);
-xon.loadJSON('data.json', callback, null, 'users');
-
-// Query shortcuts
-xon.by('#id');                    // querySelector
-xon.byAll('.class');              // querySelectorAll
-xon.byId('element');              // getElementById
-xon.byClass('items');             // getElementsByClassName
-xon.byTag('div');                 // getElementsByTagName
-```
-
-### Reactivity API
-
-
-```
-// Create reactive state
-xon.reactivity.createState('app', {
-    counter: 0,
-    user: { name: '', email: '' }
-});
-
-// Create state with computed properties
-xon.reactivity.createStateWithComputed('cart', {
-    items: [],
-    taxRate: 0.1
-}, {
-    itemCount() { return this.items.length; },
-    subtotal() { 
-        return this.items.reduce((sum, item) => sum + item.price, 0);
-    },
-    tax() { return this.subtotal * this.taxRate; },
-    total() { return this.subtotal + this.tax; }
-});
-
-// Memoization for expensive calculations
-const result = xon.reactivity.memo(
-    ['calculation', param1, param2],
-    () => expensiveOperation(param1, param2),
-    10000  // Cache for 10 seconds
-);
-
-// Batch multiple updates
-xon.reactivity.batch(() => {
-    state.a = 1;
-    state.b = 2;
-    state.c = 3;
-    // Only one DOM update
-});
-
-// Clear cache
-xon.reactivity.clearCache();                    // All cache
-xon.reactivity.clearCache('specificKey');       // Specific key
-```
-
-# Template API
-
-```
-// Render template to element
-xon.template.renderTo('templateName', targetElement, form, priority, customHTML);
-
-// Render large datasets in chunks
-xon.template.renderLarge('bigTemplate', '#container', 50); // 50 items per chunk
-
-// Populate form with template data
-xon.template.populateForm(formElement, 'templateName');
-
-// Clear template cache
-xon.template.clearCache();          // Clear all cache
-xon.template.clearCache('template'); // Clear specific template
-```
-
-# Router API
-
-```
-// Navigate to route
-xon.router.routeTo('/dashboard');
-
-// Get current route
-const current = xon.router.getCurrent();
-
-// Enable/disable router
-xon.router.enable(true);
-xon.router.enable(false);
-
-// Listen to route changes
-window.addEventListener('xonroutechange', (e) => {
-    console.log('Route changed:', e.detail.path);
-});
-
-window.addEventListener('xonroutepopstate', (e) => {
-    console.log('Browser navigation:', e.detail.path);
-});
-```
-
-# DOM API
-
-```
-// CSS class operations
-xon.dom.addClass('active', '.btn');
-xon.dom.removeClass('hidden', '#element');
-xon.dom.toggleClass('selected', element);
-
-// Query with caching
-xon.dom.all('.items'); // Returns NodeList, caches results
-```
-
-# Security API
-
-```
-// Add allowed namespaces
-xon.security.allowed.add('myApp');
-xon.security.allowed.add('utils');
-
-// Check security
-xon.security.isSafe('myApp.function');    // true
-xon.security.isSafe('eval.something');    // false
-xon.security.isDangerous('innerHTML');    // true
-
-// Sanitization
-const safeHTML = xon.security.sanitizeHTML(userInput);
-const safeText = xon.security.sanitizeTextContent(userInput);
-const safeCode = xon.security.sanitizeJSCode(jsCode);
-```
-
-
-# Registration API
-
-
-
-```
-// Register functions for data-xon
-window.xonRegister('app.sayHello', function(message) {
-    console.log('Hello:', message);
-});
-
-// Register variables
-window.xonRegisterVar('app.config', {
-    version: 'Beta',
-    debug: true,
-    apiUrl: 'https://api.example.com'
-});
-
-// Register classes
-window.xonRegisterClass('App.User', class User {
-    constructor(name, email) {
-        this.name = name;
-        this.email = email;
-    }
-    
-    display() {
-        return `${this.name} <${this.email}>`;
-    }
-});
-```
-
-
-## Allow namespace
-
-
-```
-window.xonAllowNamespace('myNamespace');
-
-```
-
-
-## Auto-register namespace
-
-
-```
-window.xonRegisterNamespace('myNamespace');
-```
-
-
-# Debugging API
-
-
-## Enable debug mode
-
-```
-xon.debug.toggle(true);
-```
-
-
-## Debug logs
-
-
-```
-xon.debug.log('Message');
-xon.debug.warn('Warning');
-xon.debug.error('Error');
-```
-
-## Debug utilities
-
-```
-xon.demoComputedProperties();     // Demo reactivity system
-xon.testMemoization();            // Test memoization
-xon.debugComputedProperties();    // Show computed properties
-```
-
-## Console utilities
-```
-console.getHistory();      // Get console history (last 50 entries)
-console.showHistory();     // Show console history```
-```
-
-### Press F1 to clear console
-
-<p align="center"> Made with ❤️ for the web development community </p><p align="center"> <sub>If you find XON useful, please consider giving it a ⭐ on GitHub!</sub> </p>
+| Level | You write | Example |
+| --- | --- | --- |
+| 1. Plain words | attributes that say what they do | `data-toggle="menu"`, `data-text="cart.count"`, `data-load="/news"` |
+| 2. Your own functions | a function in your script, named in the HTML | `data-on-click="addToCart"` and `xon.use(addToCart)` |
+| 3. Symbols | one compact attribute, `data-xon` | `data-xon="@click#get:/news~>#list\|append"` |
+
+The guide goes through them in order: [docs/guide.md](docs/guide.md).
+
+## Server-first
+
+Your server sends HTML, as it always did. XON asks for a piece of a page and puts it in place.
+
+- XON sends `X-Xon-Request: 1` with every request it makes.
+- The server marks a piece of HTML that is meant for the page with `X-Xon-Fragment: 1`. An answer without that mark is shown as plain text, never as HTML.
+
+Any server language works.
+
+## Security
+
+- HTML can only call the functions your script offered with `xon.use()`. It cannot reach anything else.
+- Text is shown as text. A value from your data or from a visitor never becomes HTML by accident.
+- **Markup can read on its own; it can only write when a person clicks or submits, and only to addresses the page allowed** (`xon.http.allowWrites()`).
+- An answer from the server is treated as HTML only when the server marked it.
+- XON runs under a strict Content Security Policy (`script-src 'self'`) and with Trusted Types. It never uses `eval`.
+
+More in [docs/security.md](docs/security.md).
+
+## Tools
+
+All of them are plain node scripts in `tools/`, with no dependencies:
+
+- `node tools/lint.js page.html` checks your markup: XON words and symbols, HTML, accessibility. Each problem comes with the fix.
+- `node tools/add-component.js https://…/user-card.html` installs a component and checks its SHA-256.
+- `node tools/vocab-build.js > xon.vocabulary.json` writes every attribute and symbol as one JSON file, for editors and other tools.
+
+## Documentation
+
+Start with [docs/index.md](docs/index.md). The most used pages:
+
+- [docs/guide.md](docs/guide.md): the guide, level 1 to level 3
+- [docs/words.md](docs/words.md): every plain word
+- [docs/symbols.md](docs/symbols.md): every symbol, and which plain word it equals
+- [docs/parts.md](docs/parts.md): the parts, and how to write one
+- [docs/security.md](docs/security.md): the security model
+- [docs/errors.md](docs/errors.md): every error message, by number
+- [docs/debugging.md](docs/debugging.md): debug mode and the panel
+
+## Browser support
+
+Current versions of Chrome, Edge, Firefox and Safari. XON uses newer browser features (the native `<dialog>`, popovers, view transitions and others) when the browser has them, and falls back when it does not. See [docs/parts.md](docs/parts.md#what-xon-hands-over-to-the-browser).
+
+## Sizes
+
+`./build.sh` writes `dist/` and prints the size of every file, minified and gzipped.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

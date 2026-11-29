@@ -1,0 +1,34 @@
+{
+  "part": "virtual",
+  "description": "Long lists (parts/xon.virtual.js): data-each + data-virtual renders only the rows in view.",
+  "attributes": [
+    {
+      "name": "data-virtual",
+      "does": "With data-each: only the rows on screen are in the page; scrolling swaps them. A number is the fixed height of one row in pixels; without it rows are measured.",
+      "value": "empty, or the row height in px",
+      "kind": "text",
+      "elements": [
+        "ul",
+        "ol",
+        "tbody",
+        "div"
+      ],
+      "symbol": null,
+      "a11y": "aria-setsize / aria-posinset on list items, aria-rowcount / aria-rowindex on table rows; focusable rows can be walked with the arrow keys, Page Up / Down, Home and End.",
+      "example": "<ul data-each=\"rows\" data-virtual=\"32\" style=\"max-height:400px;overflow:auto\"><li>{label}</li></ul>",
+      "security": "Rows are filled like data-each: values are text.",
+      "best": [
+        "ul",
+        "tbody"
+      ]
+    }
+  ],
+  "api": [
+    {
+      "name": "xon.parts.virtual.mount",
+      "args": "host, markup, rows | getter, { key, height }",
+      "does": "Renders a long list windowed into host. Returns { update(rows), scrollTo(index), range(), destroy() }.",
+      "example": "xon.parts.virtual.mount(tbody, '<tr><td>{name}</td></tr>', rows, { key: 'id' })"
+    }
+  ]
+}

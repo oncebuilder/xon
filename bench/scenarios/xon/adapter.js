@@ -1,0 +1,50 @@
+// XON 2.0 - plain words (docs/words.md): data-on-click="hit" + xon.use(hit); data-text="s.n" + xon.data('s', {...});
+// data-each="bench.rows" + data-each-key="id" with a row template in the element; data-instant / data-xon-boost
+// navigation with marked fragments. xon.flush() forces pending work.
+// The runner probes the build under test once and passes what it found: tpl=plain|dollar ({label} or {$label}),
+// navattr=instant|boost.
+(function () {
+  var s, st;
+  var v = function (P, name) { return P && P.tpl === 'dollar' ? '{$' + name + '}' : '{' + name + '}'; };
+  var LIST = function (n, P) {
+    return '<table><tbody id="tbody" data-each="bench.rows" data-each-key="id"><tr data-id="' + v(P, 'id') + '"><td class="id">' + v(P, 'id') + '</td><td><a class="lbl" data-on-click="hit">' + v(P, 'label') +
+      '</a></td><td><input class="note"></td><td><a class="rm" data-on-click="hit">x</a></td></tr></tbody></table>';
+  };
+  var BTN = '<button class="b" data-on-click="hit">b</button>';
+  var NAV = function (n, P) {
+    var dir = P.cache === '1' ? 'fragc' : 'frag';
+    var links = '<a id="l1" href="/' + dir + '/xon/p1">p1</a> <a id="l2" href="/' + dir + '/xon/p2">p2</a>';
+    return (P.navattr === 'boost' ? '<nav data-xon-boost="#main">' : '<nav data-instant="main">') + links + '</nav><main id="main"></main>';
+  };
+  BENCH.define({
+    id: 'xon', label: 'XON 2.0', scripts: ['/xon/CORE'],
+    html: {
+      startup: function (n) { return BTN.repeat(n); },
+      bind: function (k) { return '<span class="t" data-text="s.n"></span>'.repeat(k); },
+      list: LIST, mem: LIST,
+      insert: function () { return '<div id="slot"></div>'; },
+      nav: NAV, warm: NAV,
+      fragment: function (name) { return '<section class="page" data-page="' + name + '"><h1>Page ' + name + '</h1>' + BTN.repeat(20) + '</section>'; }
+    },
+    start: function (sc) {
+      xon.use(hit);
+      if (sc === 'bind') s = xon.data('s', { n: 0 });
+      if (sc === 'list' || sc === 'mem') st = xon.data('bench', { rows: [] });
+    },
+    flush: function () { xon.flush(); },
+    // XON wires plain-word elements in small time slices after start; xon.flush() forces what is left
+    settle: function () { xon.flush(); },
+    info: function () { return { version: xon.version }; },
+    bind: { write: function (i) { s.n = i; } },
+    list: {
+      set: function (d) { st.rows = d; xon.flush(); },
+      update: function () { var r = st.rows; for (var i = 0; i < r.length; i += 10) r[i].label += ' !!!'; xon.flush(); },
+      swap: function () { var r = st.rows, a = r[1]; r[1] = r[998]; r[998] = a; xon.flush(); },
+      remove: function (i) { st.rows.splice(i, 1); xon.flush(); },
+      append: function (d) { st.rows.push.apply(st.rows, d); xon.flush(); },
+      clear: function () { st.rows = []; xon.flush(); }
+    },
+    insert: { markup: function (n) { return BTN.repeat(n); }, activate: function () { xon.flush(); } },
+    nav: {}
+  });
+})();

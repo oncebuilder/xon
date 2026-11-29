@@ -1,0 +1,24 @@
+     budget coreGzipBytes: 27641 bytes  (target 15360, fails above 27648)  ABOVE TARGET
+PASS BUDGET size of the production core (min + gzip)
+     budget evalEmptyMs: 3.4 ms  (target 2, fails above 4)  ABOVE TARGET
+PASS BUDGET script evaluation + start on an empty page
+     budget startup10kMs: 3.5 ms  (target 5, fails above 10)
+     (empty page on the same run: 3.50 ms)
+     first click on element 10,000: 1.00 ms
+PASS BUDGET start-up with 10,000 interactive elements does no per-element work
+     budget writes10kx100Ms: 3.5 ms  (target 30, fails above 60)
+PASS BUDGET 10,000 data writes read by 100 bindings
+     budget create1kRowsMs: 9.1 ms  (target 16, fails above 16)
+     budget append1kRowsMs: 9.1 ms  (target 16, fails above 16)
+     budget replace1kRowsMs: 9.5 ms  (target 18, fails above 18)
+     budget updateEvery10thMs: 2.7 ms  (target 4, fails above 4)
+     budget updateEvery10thTextWrites: 100 writes  (target 100, fails above 100)
+     budget updateEvery10thMoves: 0 moves  (target 0, fails above 0)
+     budget swapMoves: 2 moves  (target 2, fails above 2)
+PASS BUDGET lists: create 1,000 rows; update every 10th = 100 text writes and no moves; swap two rows = 2 moves
+     budget idleTimers: 0 timers  (target 0, fails above 0)
+PASS BUDGET nothing runs while the page is idle: no timers, no pending work
+PASS RESUME a server note lists what to wire: nothing is searched for, the listed elements are wired, events still work on first use
+     budget resumeStartupWork: 0 effects  (target 0, fails above 0)
+PASS BUDGET resume: a page with 10,000 bound elements and a server note does no wiring at start-up
+browser/budget (min): 8 passed, 0 failed

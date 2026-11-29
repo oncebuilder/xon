@@ -1,0 +1,95 @@
+{
+  "part": "router",
+  "description": "Navigation without a page load (parts/xon.router.js): data-instant, data-load-into, data-xon-boost and ~/ routes. An answer is swapped only when the server marked it with a header (X-Xon-Fragment: 1 / X-Xon-Layout) or it comes from a location the script trusted.",
+  "attributes": [
+    {
+      "name": "data-load-into",
+      "does": "A click on this link loads its address into the element with this id, without a full page load, and puts the address in the address bar (part \"router\"). Without JavaScript it is a normal link.",
+      "value": "id of the element the page loads into (\"false\" switches it off)",
+      "kind": "id",
+      "elements": [
+        "a"
+      ],
+      "symbol": "@click#get:/pricing~>#main",
+      "a11y": "After the swap XON moves focus to the new content, announces the new page title and sets aria-current=\"page\" on the link of the current page.",
+      "example": "<a href=\"/pricing\" data-load-into=\"main\">Pricing</a> <main id=\"main\">…</main>",
+      "security": "Only reads: a GET to an address on this site. The answer becomes HTML only when the server marks it (text/html + X-Xon-Fragment: 1); any other answer is shown as text. Scripts in it never run. Only links to this site; a link to another site opens normally.",
+      "best": [
+        "a"
+      ]
+    },
+    {
+      "name": "data-instant",
+      "does": "Every link to this site inside the element loads into the element with this id (empty: the <main> element), without a full page load (part \"router\"). The answer is asked for early when the pointer rests on a link, unless the visitor asked to save data.",
+      "value": "id of the element the pages load into, or empty for <main> (\"false\" switches a part of the page off)",
+      "kind": "none",
+      "elements": [
+        "any"
+      ],
+      "symbol": null,
+      "a11y": "After the swap XON moves focus to the new content, announces the new page title and sets aria-current=\"page\" on the link of the current page.",
+      "example": "<body data-instant=\"main\"> <nav><a href=\"/about\">About</a></nav> <main id=\"main\">…</main> </body>",
+      "security": "Only reads: a GET to an address on this site. The answer becomes HTML only when the server marks it (text/html + X-Xon-Fragment: 1); any other answer is shown as text. Scripts in it never run.",
+      "best": [
+        "body"
+      ]
+    },
+    {
+      "name": "data-xon-layout",
+      "group": "setting",
+      "does": "On <html>: the name of the page layout. An answer with the header X-Xon-Layout is put into the page only when the names match (also <meta name=\"xon-layout\" content=\"...\">).",
+      "value": "a name: shop",
+      "kind": "name",
+      "elements": [
+        "html"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "security": "A fragment made for another layout is never inserted.",
+      "example": "<html lang=\"en\" data-xon-layout=\"shop\">"
+    },
+    {
+      "name": "data-transition",
+      "does": "Navigation inside this container is animated with the View Transitions API, when the browser has it and the visitor did not ask for reduced motion.",
+      "value": "empty",
+      "kind": "none",
+      "elements": [
+        "any"
+      ],
+      "symbol": null,
+      "a11y": "Skipped when prefers-reduced-motion is set.",
+      "example": "<body data-instant=\"main\" data-transition>",
+      "security": "Changes nothing about what is loaded.",
+      "best": [
+        "body"
+      ]
+    },
+    {
+      "name": "data-no-prefetch",
+      "does": "data-instant does not ask for the links of this element (or this link) early, on hover or focus. Links with rel=\"nofollow\", downloads and addresses like logout / sign-out / delete are never asked for early anyway.",
+      "value": "empty",
+      "kind": "none",
+      "elements": [
+        "a",
+        "any"
+      ],
+      "symbol": null,
+      "security": "A GET must never change anything on the server; this is an extra guard for sites where one does.",
+      "example": "<a href=\"/account/logout\" data-no-prefetch>Sign out</a>"
+    }
+  ],
+  "api": [
+    {
+      "name": "xon.router.push",
+      "args": "path[, detail]",
+      "does": "Adds a history entry for a path on this site (the content is already in place).",
+      "example": "xon.router.push('/orders/7')"
+    },
+    {
+      "name": "xon.router.on",
+      "args": "'navigate' | 'change', fn",
+      "does": "A hook before a navigation (return false to take it over) or after the URL changed. Returns the function that removes it.",
+      "example": "xon.router.on('change', nav => console.log(nav.path))"
+    }
+  ]
+}

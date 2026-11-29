@@ -1,0 +1,67 @@
+{
+  "part": "animate",
+  "description": "Motion in plain words: entrances, exits and gliding list rows with the Web Animations API (opacity and transform only). prefers-reduced-motion means no motion at all.",
+  "attributes": [
+    {
+      "name": "data-enter",
+      "does": "Animates the element when it is shown (hidden removed, data-if true, a row added); loads the part animate.",
+      "value": "fade (default for an empty value) | slide | scale",
+      "elements": [
+        "any"
+      ],
+      "symbol": null,
+      "a11y": "The element is shown at once; only its look is animated. No motion with prefers-reduced-motion.",
+      "example": "<nav id=\"menu\" hidden data-enter=\"slide\">…</nav>"
+    },
+    {
+      "name": "data-leave",
+      "does": "Animates the element before it is hidden or removed; loads the part animate.",
+      "value": "fade | slide | scale",
+      "elements": [
+        "any"
+      ],
+      "symbol": null,
+      "a11y": "The real element is hidden at once (focus and screen readers see the new state); an inert, aria-hidden copy fades in its place.",
+      "example": "<p id=\"note\" data-leave=\"fade\">…</p>"
+    },
+    {
+      "name": "data-move",
+      "does": "Rows of a keyed data-each list glide to their new place when the list is reordered; loads the part animate.",
+      "value": "empty (rows glide with FLIP) | transition (flip() uses View Transitions when the browser has them)",
+      "elements": [
+        "any list, usually with data-each"
+      ],
+      "symbol": null,
+      "a11y": "Rows keep their DOM order and focus; no motion with prefers-reduced-motion.",
+      "example": "<ul data-each=\"todos\" data-each-key=\"id\" data-move><li>{$title}</li></ul>"
+    },
+    {
+      "name": "data-duration",
+      "does": "How long the animations of this element take, in milliseconds.",
+      "value": "milliseconds, 0-2000 (default 200)",
+      "elements": [
+        "any element with data-enter, data-leave or data-move"
+      ],
+      "symbol": null,
+      "a11y": "Keep motion short: 200-300 ms.",
+      "example": "<nav data-enter=\"fade\" data-duration=\"300\">…</nav>"
+    }
+  ],
+  "api": [
+    {
+      "name": "xon.parts.animate.enter",
+      "args": "element or selector, [kind]",
+      "does": "Shows the element and plays its entrance. Promise that resolves when it is over (at once with reduced motion). From markup: $xon.animate.enter('#id', 'slide')."
+    },
+    {
+      "name": "xon.parts.animate.leave",
+      "args": "element or selector, [kind]",
+      "does": "Plays the exit, then hides the element. Resolves when it is hidden. From markup: $xon.animate.leave('#id', 'fade')."
+    },
+    {
+      "name": "xon.parts.animate.flip",
+      "args": "list, function that changes it",
+      "does": "Makes the change (then xon.flush()) and lets the rows glide. Promise of true when it animated, false when it did not (reduced motion)."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "part": "optimistic",
+  "description": "Update first, roll back when the server refuses: a waiting row from a <template>, or a button that flips at once - only for a person's own write to an allowed address.",
+  "attributes": [
+    {
+      "name": "data-optimistic",
+      "does": "Shows the change at once, before the server answers (a waiting row from the <template>); takes it back if the server refuses. Loads the part optimistic.",
+      "value": "the id of the <template> the waiting row is made from (empty: no row, for data-optimistic-class)",
+      "elements": [
+        "form"
+      ],
+      "symbol": null,
+      "a11y": "The row has data-pending and aria-busy=\"true\"; a refusal is announced with role=\"alert\" and the fields come back.",
+      "example": "<form action=\"/todos\" method=\"post\" data-show-result-in=\"todos\" data-optimistic=\"todo-row\">",
+      "security": "Values are put in as text, never as HTML. Only for a trusted gesture with user activation, to an address in xon.http.allowWrites."
+    },
+    {
+      "name": "data-optimistic-add",
+      "does": "Where the waiting row is put.",
+      "value": "selector of the element the waiting row joins (default: the element of data-show-result-in)",
+      "elements": [
+        "form"
+      ],
+      "symbol": null,
+      "a11y": "None.",
+      "example": "<form data-optimistic=\"row\" data-optimistic-add=\"#list\">"
+    },
+    {
+      "name": "data-optimistic-first",
+      "does": "Puts the waiting row first instead of last.",
+      "value": "empty: the waiting row goes on top",
+      "elements": [
+        "form"
+      ],
+      "symbol": null,
+      "a11y": "None.",
+      "example": "<form data-optimistic=\"row\" data-optimistic-first>"
+    },
+    {
+      "name": "data-optimistic-keep",
+      "does": "Keeps what was typed in the form after the row appears.",
+      "value": "empty: the form is not emptied when the row appears",
+      "elements": [
+        "form"
+      ],
+      "symbol": null,
+      "a11y": "None.",
+      "example": "<form data-optimistic=\"row\" data-optimistic-keep>"
+    },
+    {
+      "name": "data-optimistic-error",
+      "does": "The words of the alert when the server refuses the change.",
+      "value": "your own words for the alert when the server refuses",
+      "elements": [
+        "form",
+        "button"
+      ],
+      "symbol": null,
+      "a11y": "Shown with role=\"alert\".",
+      "example": "<form data-optimistic=\"row\" data-optimistic-error=\"Not saved - try again.\">"
+    },
+    {
+      "name": "data-optimistic-class",
+      "does": "Flips a class (and aria-pressed) at once on click, and back if the server refuses. Loads the part optimistic.",
+      "value": "one class name that flips at once (with aria-pressed) and flips back on a refusal",
+      "elements": [
+        "button (a submit button of a form with data-optimistic)"
+      ],
+      "symbol": null,
+      "a11y": "aria-pressed follows the class, so the state is not shown by colour alone.",
+      "example": "<button data-optimistic-class=\"liked\" aria-pressed=\"false\">Like</button>"
+    }
+  ],
+  "api": [
+    {
+      "name": "xon.parts.optimistic.pending",
+      "args": "none",
+      "does": "How many optimistic updates are waiting for their answer."
+    }
+  ]
+}

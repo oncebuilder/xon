@@ -1,0 +1,49 @@
+{
+  "part": "morph",
+  "description": "The swap \"morph\" (parts/xon.morph.js): an answer is merged into the element - nodes that did not change stay, so focus, typed text and scroll survive. Loaded by data-swap=\"morph\" or |morph.",
+  "attributes": [
+    {
+      "name": "data-swap",
+      "does": "How an answer goes into this element: morph keeps every node that did not change (focus, typed text and scroll survive); inner, append, prepend, before, after and replace as in the | symbol.",
+      "value": "morph | inner | append | prepend | before | after | replace",
+      "kind": "text",
+      "elements": [
+        "any"
+      ],
+      "symbol": "|morph",
+      "a11y": "With morph the element that has focus keeps it, and what the reader typed is not overwritten.",
+      "example": "<div data-load=\"/cart\" data-every=\"10s\" data-swap=\"morph\"></div>",
+      "security": "The answer passes the same sanitizer as any other swap; morphing only changes how the nodes are placed.",
+      "best": [
+        "main",
+        "section",
+        "div"
+      ]
+    },
+    {
+      "name": "data-morph",
+      "does": "keep: a morph leaves this element and everything inside it as it is.",
+      "value": "keep",
+      "kind": "text",
+      "elements": [
+        "any"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "example": "<video data-morph=\"keep\" src=\"/intro.mp4\"></video>",
+      "security": null,
+      "best": [
+        "video",
+        "iframe"
+      ]
+    }
+  ],
+  "api": [
+    {
+      "name": "xon.parts.morph.morph",
+      "args": "element, fragment | markup",
+      "does": "Makes the content of element equal to the new content, keeping every node that can stay. A string is sanitized first.",
+      "example": "xon.parts.morph.morph(list, xon.security.sanitize(html, 'template'))"
+    }
+  ]
+}

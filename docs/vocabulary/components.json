@@ -1,0 +1,149 @@
+{
+  "part": "components",
+  "description": "File components: a tag with a hyphen is filled from components/<tag>.html (blanks, slots, scoped style) with an optional behaviour file components/<tag>.js. Light DOM; same-site files only.",
+  "attributes": [
+    {
+      "name": "data-components",
+      "does": "Names the folder file components (<price-box> -> price-box.html) are loaded from.",
+      "value": "a folder on this site, like /components/",
+      "elements": [
+        "script (the xon.js tag)"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "security": "Only a folder on this site is accepted (XON401); a file that redirects elsewhere or is not text/html is refused (XON403).",
+      "example": "<script src=\"/xon/xon.min.js\" data-components=\"/components/\" defer></script>"
+    },
+    {
+      "name": "data-style-nonce",
+      "value": "the nonce of your style-src policy",
+      "elements": [
+        "script (the xon.js tag)"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "example": "<script src=\"/xon/xon.min.js\" data-style-nonce=\"r4nd0m\" defer></script>",
+      "does": "Given to the scoped <style> of every component, for a Content Security Policy that limits styles."
+    },
+    {
+      "name": "data-xon-rendered",
+      "value": "nothing",
+      "elements": [
+        "a component tag"
+      ],
+      "symbol": null,
+      "a11y": "The server-rendered nodes stay as they are (no layout shift, the same focus targets).",
+      "does": "The server already rendered this component: its nodes are kept and only the behaviour is wired (through data-c-* attributes).",
+      "example": "<like-button data-xon-rendered><button data-c-on-click=\"like\">Like</button></like-button>"
+    },
+    {
+      "name": "data-c-on-<event>",
+      "does": "Inside a file component: runs the named function of the component on the event.",
+      "value": "name of a function of the component",
+      "elements": [
+        "any element inside a data-xon-rendered component"
+      ],
+      "symbol": "@<event>$<private name>.<function>($event, $this)",
+      "a11y": null,
+      "example": "<button data-c-on-click=\"like\">Like</button>"
+    },
+    {
+      "name": "data-c-text",
+      "does": "Inside a file component: shows a value of the component (or a page path) as text.",
+      "value": "a key of the component's data, or a page path",
+      "elements": [
+        "any element inside a data-xon-rendered component"
+      ],
+      "symbol": ":text(...)",
+      "a11y": null,
+      "example": "<span data-c-text=\"count\">0</span>"
+    },
+    {
+      "name": "data-c-if",
+      "does": "Inside a file component: shows the element only while the condition is true.",
+      "value": "a condition",
+      "elements": [
+        "any element inside a data-xon-rendered component"
+      ],
+      "symbol": ":show(...)",
+      "a11y": null,
+      "example": "<p data-c-if=\"open\" hidden>More</p>"
+    },
+    {
+      "name": "data-c-model",
+      "does": "Inside a file component: keeps a field and a value of the component in step, both ways.",
+      "value": "a key of the component's data",
+      "elements": [
+        "input",
+        "select",
+        "textarea"
+      ],
+      "symbol": ":model(...)",
+      "a11y": null,
+      "example": "<input data-c-model=\"note\">"
+    },
+    {
+      "name": "data-c-attr-<name>",
+      "does": "Inside a file component: sets the attribute <name> from a value of the component (or a page path).",
+      "value": "a key of the component's data, or a page path",
+      "elements": [
+        "any element inside a data-xon-rendered component"
+      ],
+      "symbol": ":attr(<name>, ...)",
+      "a11y": null,
+      "example": "<button data-c-attr-aria-expanded=\"open\">Menu</button>"
+    },
+    {
+      "name": "data-c-class-<name>",
+      "does": "Inside a file component: adds the class <name> while the value is true.",
+      "value": "a key of the component's data, or a page path",
+      "elements": [
+        "any element inside a data-xon-rendered component"
+      ],
+      "symbol": ":class(<name>, ...)",
+      "a11y": null,
+      "example": "<b data-c-class-on=\"open\">s</b>"
+    }
+  ],
+  "elements": [
+    {
+      "name": "<tag-with-hyphen>",
+      "does": "Any tag with a hyphen that no custom element defines is a file component: components/<tag>.html is fetched once, its {blanks} are filled from the tag's attributes (as text), the tag's content goes to the <slot>s, its <style> is scoped to the tag.",
+      "a11y": "Light DOM: the content is part of the page's own accessibility tree.",
+      "security": "Blanks are text or attribute values only (never markup, never in data-on-* / data-xon); URL attributes take safe addresses only; a <script> with code inside the file is never run (XON405).",
+      "example": "<price-box title=\"Starter\" price=\"9\">Good for one site.</price-box>"
+    }
+  ],
+  "api": [
+    {
+      "name": "xon.component",
+      "args": "tag, { data(), ready(), removed(), changed(name, value, old), ...functions }",
+      "does": "Describes the behaviour of a file component (written in components/<tag>.js). Inside: this.<data key>, this.el, this.uid, this.attr(name), this.send(event, value) -> data-on-<event> on the tag."
+    },
+    {
+      "name": "xon.parts.components.load",
+      "args": "tag",
+      "does": "Fetches and parses the file of a tag now. A Promise of the parsed file, or null when it can not be used."
+    },
+    {
+      "name": "xon.parts.components.bind",
+      "args": "element",
+      "does": "Makes a component of a tag you put in the page yourself, or wires again one that was taken out and put back (its content and data were kept)."
+    },
+    {
+      "name": "xon.parts.components.has",
+      "args": "element",
+      "does": "true when the element is a working component instance."
+    },
+    {
+      "name": "xon.parts.components.base",
+      "args": "a folder on this site (a property)",
+      "does": "The folder of the component files; default xon.path + '/components/'. Set it before the first component is met."
+    },
+    {
+      "name": "xon.parts.components.scopeCSS",
+      "args": "css, tag",
+      "does": "The CSS with every selector scoped to the tag (what a component's <style> becomes)."
+    }
+  ]
+}

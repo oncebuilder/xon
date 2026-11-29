@@ -1,0 +1,1 @@
+Svelte 5 (5.59.2) is not measured: a .svelte component has to be compiled (svelte/compiler) before a browser can run it, and this benchmark only measures libraries that run as shipped, without a build step.

@@ -1,0 +1,5 @@
+node_modules/
+bench/lib/
+bench/results/*.tmp
+*.log
+.DS_Store

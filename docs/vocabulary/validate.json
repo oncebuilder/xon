@@ -1,0 +1,157 @@
+{
+  "part": "validate",
+  "description": "Form rules on top of native validation (setCustomValidity), messages as text next to the field, an error summary, and forms in steps.",
+  "attributes": [
+    {
+      "name": "data-rule",
+      "does": "Adds checks the browser does not have (same as another field, required if, word counts, one of a list). Loads the part validate.",
+      "value": "match:#id | required-if:#id[=value] | min-words:n | max-words:n | one-of:a|b (several: separate with spaces)",
+      "elements": [
+        "input",
+        "select",
+        "textarea"
+      ],
+      "symbol": null,
+      "a11y": "Sets the native validity, so :invalid, aria-invalid and the browser's checks agree.",
+      "security": "Values are data; #id is looked up inside the same form only.",
+      "example": "<input name=\"again\" type=\"password\" data-rule=\"match:#password\">"
+    },
+    {
+      "name": "data-message",
+      "does": "Your own message for a failed rule of this field.",
+      "value": "your words for any rule of data-rule",
+      "elements": [
+        "input",
+        "select",
+        "textarea"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "example": "<input data-rule=\"min-words:3\" data-message=\"Write a little more\">"
+    },
+    {
+      "name": "data-message-<rule>",
+      "does": "Your own message for one failed rule (native or data-rule) of this field.",
+      "value": "your words for one rule: match, required-if, min-words, max-words, one-of, required, type, min, max, pattern, minlength, maxlength, step",
+      "elements": [
+        "input",
+        "select",
+        "textarea"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "example": "<input required data-message-required=\"Enter your name\">"
+    },
+    {
+      "name": "data-error-in",
+      "does": "Shows the message of this field in the named element and connects it with aria-describedby. Loads the part validate.",
+      "value": "id of the element that shows the field's message",
+      "elements": [
+        "input",
+        "select",
+        "textarea"
+      ],
+      "symbol": null,
+      "a11y": "aria-invalid=\"true\" on the field and aria-describedby to the message; shown on blur and after a failed submit, then live.",
+      "example": "<input name=\"n\" required data-error-in=\"n-error\"><span id=\"n-error\"></span>"
+    },
+    {
+      "name": "data-errors-in",
+      "does": "On submit, shows a list of every problem of the form in the named element and moves the focus there. Loads the part validate.",
+      "value": "id of the element that gets the summary of all problems",
+      "elements": [
+        "form"
+      ],
+      "symbol": null,
+      "a11y": "role=\"alert\", tabindex=\"-1\"; the focus moves to it; one link per problem, named after the field's label.",
+      "example": "<form data-errors-in=\"problems\"><div id=\"problems\" hidden></div>...</form>"
+    },
+    {
+      "name": "data-errors-title",
+      "does": "The heading of the list of problems.",
+      "value": "your heading for the summary",
+      "elements": [
+        "form"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "example": "<form data-errors-in=\"problems\" data-errors-title=\"Please check the form\">"
+    },
+    {
+      "name": "data-step",
+      "does": "Makes the form a set of steps: one fieldset at a time, checked before the next. Loads the part validate.",
+      "value": "nothing, or the name of the step",
+      "elements": [
+        "fieldset",
+        "any"
+      ],
+      "symbol": null,
+      "a11y": "Only the current step is shown; the focus moves to its first field; Enter never skips a step.",
+      "example": "<fieldset data-step><legend>About you</legend>...</fieldset>"
+    },
+    {
+      "name": "data-step-next",
+      "does": "Goes to the next step after checking this one.",
+      "value": "nothing",
+      "elements": [
+        "button"
+      ],
+      "symbol": "@click$xon.form.next($this)",
+      "a11y": null,
+      "example": "<button type=\"button\" data-step-next>Next</button>"
+    },
+    {
+      "name": "data-step-back",
+      "does": "Goes back one step.",
+      "value": "nothing",
+      "elements": [
+        "button"
+      ],
+      "symbol": "@click$xon.form.back($this)",
+      "a11y": null,
+      "example": "<button type=\"button\" data-step-back>Back</button>"
+    },
+    {
+      "name": "data-step-list",
+      "does": "Shows the steps and marks the current one (aria-current=\"step\").",
+      "value": "nothing (an empty list is filled with the step names)",
+      "elements": [
+        "ol"
+      ],
+      "symbol": null,
+      "a11y": "aria-current=\"step\" on the current step.",
+      "example": "<ol data-step-list></ol>"
+    }
+  ],
+  "api": [
+    {
+      "name": "xon.parts.validate.check",
+      "args": "form, step, field or selector",
+      "does": "Checks now and shows what is wrong. true when everything is valid. Markup: $xon.form.check($this)."
+    },
+    {
+      "name": "xon.parts.validate.next",
+      "args": "the form or anything inside it",
+      "does": "The next step, when the current one is valid. Markup: $xon.form.next($this)."
+    },
+    {
+      "name": "xon.parts.validate.back",
+      "args": "the form or anything inside it",
+      "does": "The step before (nothing is checked). Markup: $xon.form.back($this)."
+    },
+    {
+      "name": "xon.parts.validate.go",
+      "args": "form, n",
+      "does": "Step number n (1 = first); going forward checks every step on the way. Markup: $xon.form.go($this, n)."
+    }
+  ],
+  "events": [
+    {
+      "name": "xon:step",
+      "does": "A form in steps changed step: { index, count, step }. Bubbles from the form.",
+      "elements": [
+        "form"
+      ]
+    }
+  ]
+}

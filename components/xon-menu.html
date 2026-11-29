@@ -1,0 +1,4 @@
+<!-- xon-menu: a menu button; the menu is a native popover. https://github.com/oncebuilder/xon (docs/ui.md) -->
+<button type="button" id="{uid}-button" class="xon-menu-button" aria-haspopup="menu" aria-expanded="false" aria-controls="{uid}-menu" popovertarget="{uid}-menu">{label}</button>
+<div id="{uid}-menu" class="xon-menu-list" role="menu" aria-labelledby="{uid}-button" popover><slot></slot></div>
+<script src="xon-menu.js"></script>

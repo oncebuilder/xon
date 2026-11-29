@@ -1,0 +1,59 @@
+/*! XON 2.0.0 - optional look of the official components (components/xon-*.html) | MIT
+   Link it if you like it: <link rel="stylesheet" href="/components/xon-ui.css">. Every component works
+   without it. Change the colours with the custom properties below; your own CSS always wins. */
+:root { --xon-ui-accent: #1a56db; --xon-ui-border: #8a8f98; --xon-ui-bg: Canvas; --xon-ui-text: CanvasText; --xon-ui-radius: .4em; --xon-ui-shadow: 0 .4em 1.2em rgb(0 0 0 / .18) }
+
+/* tabs */
+xon-tabs .xon-tabs-list { display: flex; gap: .25em; border-bottom: 1px solid var(--xon-ui-border) }
+xon-tabs[vertical] { display: flex; gap: 1em }
+xon-tabs[vertical] .xon-tabs-list { flex-direction: column; border-bottom: 0; border-right: 1px solid var(--xon-ui-border) }
+xon-tabs [role="tab"] { font: inherit; padding: .5em 1em; border: 0; border-bottom: 3px solid transparent; background: none; color: inherit; cursor: pointer }
+xon-tabs [role="tab"][aria-selected="true"] { border-bottom-color: var(--xon-ui-accent); font-weight: 600 }
+xon-tabs [role="tabpanel"] { padding: 1em 0 }
+
+/* accordion */
+xon-accordion details { border: 1px solid var(--xon-ui-border); border-radius: var(--xon-ui-radius); margin: 0 0 .5em }
+xon-accordion summary { padding: .6em 1em; cursor: pointer; font-weight: 600 }
+xon-accordion details > :not(summary) { margin: 0; padding: 0 1em 1em }
+
+/* dialog */
+xon-dialog .xon-dialog { max-width: min(36em, calc(100vw - 2em)); border: 1px solid var(--xon-ui-border); border-radius: var(--xon-ui-radius); padding: 1.25em; box-shadow: var(--xon-ui-shadow); background: var(--xon-ui-bg); color: var(--xon-ui-text) }
+xon-dialog .xon-dialog::backdrop { background: rgb(0 0 0 / .45) }
+xon-dialog .xon-dialog-title { margin-top: 0 }
+
+/* menu, tooltip: popovers */
+xon-menu .xon-menu-list { min-width: 10em; padding: .25em; border: 1px solid var(--xon-ui-border); border-radius: var(--xon-ui-radius); background: var(--xon-ui-bg); color: var(--xon-ui-text); box-shadow: var(--xon-ui-shadow) }
+xon-menu [role="menuitem"] { display: block; width: 100%; text-align: start; font: inherit; padding: .45em .8em; border: 0; border-radius: calc(var(--xon-ui-radius) / 2); background: none; color: inherit; text-decoration: none; cursor: pointer }
+xon-menu [role="menuitem"]:hover, xon-menu [role="menuitem"]:focus { background: var(--xon-ui-accent); color: #fff }
+xon-tooltip .xon-tooltip-tip { max-width: 20em; padding: .3em .6em; border: 0; border-radius: var(--xon-ui-radius); background: #222; color: #fff; font-size: .875em }
+
+/* toast */
+xon-toast .xon-toast-list { position: fixed; z-index: 1000; right: 1em; bottom: 1em; display: flex; flex-direction: column; gap: .5em; max-width: calc(100vw - 2em) }
+xon-toast .xon-toast-urgent { bottom: auto; top: 1em }
+xon-toast .xon-toast-item { display: flex; align-items: start; gap: .75em; padding: .75em 1em; border-radius: var(--xon-ui-radius); background: #222; color: #fff; box-shadow: var(--xon-ui-shadow); animation: xon-ui-in .2s ease-out }
+xon-toast .xon-toast-urgent .xon-toast-item { background: #9b1c1c }
+xon-toast .xon-toast-item p { margin: 0 }
+xon-toast .xon-toast-dismiss { font: inherit; line-height: 1; min-width: 24px; min-height: 24px; border: 0; background: none; color: inherit; cursor: pointer }
+@keyframes xon-ui-in { from { opacity: 0; transform: translateY(.5em) } }
+
+/* combobox, date */
+xon-combobox .xon-combobox-label, xon-date .xon-date-label { display: block; margin-bottom: .25em }
+xon-combobox .xon-combobox-list { border-radius: var(--xon-ui-radius); box-shadow: var(--xon-ui-shadow) }
+xon-date .xon-date-hint { display: block; font-size: .875em }
+xon-date .xon-date-error { display: block; color: #b42318; font-weight: 600 }
+
+/* pagination and table pager */
+xon-pagination a, xon-pagination button, xon-pagination span[aria-disabled], xon-table .xon-table-pager button { display: inline-block; min-width: 2.25em; padding: .35em .6em; border: 1px solid var(--xon-ui-border); border-radius: var(--xon-ui-radius); background: none; color: inherit; font: inherit; text-align: center; text-decoration: none; cursor: pointer }
+xon-pagination [aria-current="page"], xon-table .xon-table-pager [aria-current="page"] { background: var(--xon-ui-accent); border-color: var(--xon-ui-accent); color: #fff }
+xon-pagination span[aria-disabled], xon-table .xon-table-pager [aria-disabled="true"] { opacity: .55; cursor: default }
+
+/* table */
+xon-table table { border-collapse: collapse; width: 100% }
+xon-table th, xon-table td { padding: .4em .6em; border-bottom: 1px solid var(--xon-ui-border); text-align: start }
+xon-table th button { font: inherit; font-weight: 600; border: 0; background: none; color: inherit; cursor: pointer; padding: 0 }
+xon-table .xon-table-pager { display: flex; flex-wrap: wrap; gap: .25em }
+
+/* focus stays visible everywhere; motion only when wanted */
+xon-tabs :focus-visible, xon-accordion :focus-visible, xon-dialog :focus-visible, xon-menu :focus-visible, xon-toast :focus-visible,
+xon-combobox :focus-visible, xon-date :focus-visible, xon-pagination :focus-visible, xon-table :focus-visible { outline: 2px solid var(--xon-ui-accent); outline-offset: 2px }
+@media (prefers-reduced-motion: reduce) { xon-toast .xon-toast-item { animation: none } }

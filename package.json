@@ -1,0 +1,53 @@
+{
+  "name": "xon",
+  "version": "2.0.0",
+  "description": "HTML that does things: plain-word attributes, server-first, secure by default, no build step.",
+  "license": "MIT",
+  "author": "Adam Wysocki",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oncebuilder/xon.git"
+  },
+  "main": "dist/xon.core.js",
+  "browser": "dist/xon.min.js",
+  "types": "xon.d.ts",
+  "exports": {
+    ".": {
+      "types": "./xon.d.ts",
+      "default": "./dist/xon.min.js"
+    },
+    "./source": "./xon.js",
+    "./dist/*": "./dist/*",
+    "./parts/*": "./parts/*",
+    "./components/*": "./components/*",
+    "./tools/*": "./tools/*",
+    "./package.json": "./package.json",
+    "./core": "./dist/xon.core.js"
+  },
+  "bin": {
+    "xon-lint": "tools/lint.js",
+    "xon-add-component": "tools/add-component.js"
+  },
+  "files": [
+    "xon.js",
+    "xon.d.ts",
+    "dist/",
+    "parts/",
+    "components/",
+    "tools/lint.js",
+    "tools/add-component.js",
+    "tools/vocab-build.js",
+    "docs/*.md",
+    "docs/vocabulary/",
+    "LICENSE",
+    "CHANGELOG.md",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "./build.sh",
+    "check": "./build.sh --check",
+    "test": "./tests/run.sh"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
