@@ -1,4 +1,4 @@
-/*! XON 2.0.0 component: xon-tabs | MIT */
+/*! XON 2.0.1 component: xon-tabs | MIT */
 // Tabs (WAI-ARIA tabs pattern, automatic activation). Every element child of the tag is a panel;
 // its data-label (or its first heading) names its tab. Arrow keys move between the tabs, Home / End
 // go to the first / last. selected="2" picks the second tab; the tag says "choose" { index, label }.

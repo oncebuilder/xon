@@ -93,6 +93,44 @@ test('BUDGET lists: create 1,000 rows; update every 10th = 100 text writes and n
   check('updateEvery10thTextWrites', counts.update.text, 'writes'); check('updateEvery10thMoves', counts.update.moved, 'moves'); check('swapMoves', counts.swap, 'moves');
 });
 
+// memory: the method of bench scenario 7 - JS heap (two forced collections, then Runtime.getHeapUsage) of a list
+// page at start (XON started, list empty) and after 200 create(1,000 keyed rows) + clear cycles; then a heap
+// snapshot must hold no detached DOM node (a cleared row kept alive by a map, a closure or a mark)
+test('BUDGET memory: 200 create(1,000 rows) + clear cycles leave the heap where it started, no detached nodes', async t => {
+  const ROW = '<tr data-id="{id}"><td class="id">{id}</td><td><a class="lbl" data-on-click="hit">{label}</a></td><td><input class="note"></td><td><a class="rm" data-on-click="hit">x</a></td></tr>';
+  const page = await t.page('<table><tbody id="tbody" data-each="bench.rows" data-each-key="id">' + ROW + '</tbody></table>', { csp: INLINE, script: "xon.use(function hit() { }); window.st = xon.data('bench', { rows: [] });" });
+  const cdp = await page.context().newCDPSession(page);
+  const heap = async () => { await cdp.send('HeapProfiler.collectGarbage'); await cdp.send('HeapProfiler.collectGarbage'); return (await cdp.send('Runtime.getHeapUsage')).usedSize; };
+  // as the bench: every step is awaited, so the page's own microtasks (the document observer) run in between
+  const cycles = k => page.evaluate(async k => {
+    let id = window.nextId || 1; const A = ['pretty', 'large', 'big', 'small', 'tall'], N = ['table', 'chair', 'house', 'bbq', 'desk'];
+    for (let c = 0; c < k; c++) {
+      const data = []; for (let i = 0; i < 1000; i++, id++) data.push({ id, label: A[id % 5] + ' ' + N[id % 4] + ' ' + id });
+      await (st.rows = data, xon.flush()); await (st.rows = [], xon.flush());
+    }
+    window.nextId = id;
+    return document.querySelectorAll('#tbody tr').length;
+  }, k);
+  const start = await heap();
+  eq(await cycles(100), 0); eq(await cycles(100), 0);
+  const growth = await heap() - start;
+  // the snapshot: nodes of the DOM that left the document but are still reachable from JavaScript
+  const chunks = [], on = e => chunks.push(e.chunk);
+  cdp.on('HeapProfiler.addHeapSnapshotChunk', on);
+  await cdp.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false });
+  cdp.off('HeapProfiler.addHeapSnapshotChunk', on);
+  // (Chrome marks each DOM node of the snapshot attached = 1 / detached = 2 in the field "detachedness")
+  const snap = JSON.parse(chunks.join('')), F = snap.snapshot.meta.node_fields, f = F.length, d = F.indexOf('detachedness'), names = [];
+  assert(d > -1, 'this Chrome writes no "detachedness" in a heap snapshot');
+  let detached = 0; for (let i = 0; i < snap.nodes.length; i += f) if (snap.nodes[i + d] === 2 && names.push(snap.strings[snap.nodes[i + 1]].slice(0, 60))) detached++;
+  if (detached) console.log('     detached: ' + names.slice(0, 5).join(' | '));
+  const empty = await t.page('<p>empty</p>', { csp: INLINE }), ecdp = await empty.context().newCDPSession(empty);
+  await ecdp.send('HeapProfiler.collectGarbage'); await ecdp.send('HeapProfiler.collectGarbage');
+  console.log('     heap at start ' + start + ' B (a page with XON and no list: ' + (await ecdp.send('Runtime.getHeapUsage')).usedSize + ' B), detached DOM nodes after clear: ' + detached);
+  check('memory200CyclesBytes', growth, 'bytes');
+  eq(detached, 0, 'no detached DOM node is retained after the list was cleared');
+});
+
 test('BUDGET nothing runs while the page is idle: no timers, no pending work', async t => {
   const page = await t.page('<button data-on-click="hit">b</button><b data-text="s.n"></b><button data-toggle="p">t</button><p id="p" hidden>p</p>', { script: "xon.use(function hit() { }); xon.data('s', { n: 1 });" });
   await page.waitForTimeout(300);

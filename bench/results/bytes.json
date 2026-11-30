@@ -304,18 +304,18 @@
   "lib": "xon",
   "page": "list",
   "requests": 1,
-  "bytes": 78119,
-  "gzip9": 27641,
-  "brotli11": 24661,
-  "readableBuildBytes": 248412,
+  "bytes": 78159,
+  "gzip9": 27646,
+  "brotli11": 24670,
+  "readableBuildBytes": 248751,
   "files": [
    {
     "file": "xon/xon.min.js",
-    "bytes": 78119,
-    "gzip9": 27641,
-    "brotli11": 24661,
-    "gzipSentByServer": 27641,
-    "readableBuildBytes": 248412
+    "bytes": 78159,
+    "gzip9": 27646,
+    "brotli11": 24670,
+    "gzipSentByServer": 27646,
+    "readableBuildBytes": 248751
    }
   ]
  },
@@ -323,18 +323,18 @@
   "lib": "xon",
   "page": "nav",
   "requests": 3,
-  "bytes": 96348,
-  "gzip9": 34885,
-  "brotli11": 31141,
+  "bytes": 96388,
+  "gzip9": 34890,
+  "brotli11": 31150,
   "readableBuildBytes": null,
   "files": [
    {
     "file": "xon/xon.min.js",
-    "bytes": 78119,
-    "gzip9": 27641,
-    "brotli11": 24661,
-    "gzipSentByServer": 27641,
-    "readableBuildBytes": 248412
+    "bytes": 78159,
+    "gzip9": 27646,
+    "brotli11": 24670,
+    "gzipSentByServer": 27646,
+    "readableBuildBytes": 248751
    },
    {
     "file": "xon/parts/xon.router.min.js",

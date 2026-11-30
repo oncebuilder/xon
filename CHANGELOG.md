@@ -3,6 +3,18 @@
 All notable changes to XON. The version follows [Semantic Versioning](https://semver.org): one number for the
 core, the dashboard build and every part (`xon.version`, `package.json`, the banner of each file in `dist/`).
 
+## 2.0.1 - 2026-11-30
+
+### Fixed
+- **Memory.** After many large list renders, the JS heap no longer stays at its peak: 200 create + clear cycles
+  of a 1,000-row list now end at about 2.05 MB of heap (was 4.04 MB). The cause was the browser's weak tables,
+  which never shrink after their keys are collected: four reactivity tables are now one, and the "already bound"
+  marks of the binder are removed as soon as they are used. No behaviour changes.
+
+### Added
+- A memory budget test (`memory200CyclesBytes` in `tests/budget.json`): the build fails if 200 create + clear
+  cycles grow the heap past the limit, or if a cleared list leaves detached DOM nodes behind.
+
 ## 2.0.0 - 2026-11-29
 
 The first stable release.

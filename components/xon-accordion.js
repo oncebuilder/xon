@@ -1,4 +1,4 @@
-/*! XON 2.0.0 component: xon-accordion | MIT */
+/*! XON 2.0.1 component: xon-accordion | MIT */
 // An accordion built on native <details> / <summary>: the browser does Enter, Space and the
 // open state. This adds the arrow keys between the headers (Up / Down / Home / End), "single"
 // (only one open at a time - native <details name> where the browser has it) and the event

@@ -1,4 +1,4 @@
-/*! XON 2.0.0 component: xon-toast | MIT */
+/*! XON 2.0.1 component: xon-toast | MIT */
 // Short messages ("Saved", "Copied"). The two live regions are in the page before any message, so
 // every message is read out: politely, or at once with urgent. A message stays while the pointer or
 // the focus is on it (WCAG 2.2.1) and has a button to dismiss it.

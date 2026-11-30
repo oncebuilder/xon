@@ -93,7 +93,7 @@ function merge(files, version) {
 /** read docs/vocabulary/*.json (or the given folder) and merge them */
 function build(dir) {
 	dir = dir || DIR;
-	let version = '2.0.0';
+	let version = '2.0.1';
 	try { version = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version || version; } catch (e) { /* the version stays */ }
 	const names = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /\.json$/.test(f)).sort() : [];
 	const files = [], problems = [];

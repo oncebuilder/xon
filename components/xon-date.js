@@ -1,4 +1,4 @@
-/*! XON 2.0.0 component: xon-date | MIT */
+/*! XON 2.0.1 component: xon-date | MIT */
 // A date field: the browser's own <input type="date"> (its calendar, its keyboard, the format of the
 // visitor's language) with a label, a hint that says the allowed dates in words, and a message in words
 // when the date is outside them (aria-invalid + aria-describedby). Alt+Down opens the calendar.

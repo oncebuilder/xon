@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/oncebuilder/xon/releases/tag/v2.0.0"><img src="https://img.shields.io/github/v/release/oncebuilder/xon?label=release&color=brightgreen" alt="Latest release"></a>
+  <a href="https://github.com/oncebuilder/xon/releases/latest"><img src="https://img.shields.io/github/v/release/oncebuilder/xon?label=release&color=brightgreen" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT licence"></a>
   <img src="https://img.shields.io/badge/core-27%20KB%20gzip-informational" alt="Core size: 27 KB gzip">
   <img src="https://img.shields.io/badge/build%20step-none-success" alt="No build step">
@@ -54,7 +54,7 @@ XON lets you build interactive pages with the HTML you already know. A button th
 ### CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/oncebuilder/xon@2.0.0/dist/xon.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/oncebuilder/xon@2.0.1/dist/xon.min.js" defer></script>
 ```
 
 Parts load from the `parts/` folder next to the core automatically, so the CDN needs nothing else.
@@ -64,8 +64,8 @@ Parts load from the `parts/` folder next to the core automatically, so the CDN n
 Download the [latest release](https://github.com/oncebuilder/xon/releases/latest) and copy the `dist/` folder to your site:
 
 ```bash
-curl -L -o xon.zip https://github.com/oncebuilder/xon/archive/refs/tags/v2.0.0.zip
-unzip xon.zip && cp -r xon-2.0.0/dist ./xon
+curl -L -o xon.zip https://github.com/oncebuilder/xon/archive/refs/tags/v2.0.1.zip
+unzip xon.zip && cp -r xon-2.0.1/dist ./xon
 ```
 
 ```html
@@ -267,20 +267,21 @@ More in [docs/parts.md](docs/parts.md).
 
 ## 📊 Speed
 
-Measured in Chrome 143, cold pages, median of 7 runs (other library ÷ XON; under 1.5× counts as a tie). Full method, all scenarios and caveats: [bench/RESULTS.md](bench/RESULTS.md).
+XON 2.0.1, measured in Chrome 143, cold pages, median of 7 runs (other library ÷ XON; under 1.5× counts as a tie). Full method, all scenarios and caveats: [bench/RESULTS.md](bench/RESULTS.md).
 
 | Scenario | XON | Faster than | Tie | Slower than |
 | --- | ---: | --- | --- | --- |
-| Create 1,000 rows | 28.3 ms | Alpine 12×, htmx 5.7×, petite-vue 3.5×, Preact 1.9×, React 1.7×, Lit 1.6× | Vue, Solid | — |
-| Replace 1,000 rows | 25.1 ms | Alpine 10×, htmx 7.7×, petite-vue 3.9×, Lit 2.7×, React 1.8×, Preact 1.7× | Vue, Solid | — |
-| Append 1,000 rows | 19.8 ms | Alpine 15×, htmx 5.2×, petite-vue 4.8× | Vue, React, Preact, Lit, Solid | — |
-| Swap two rows | 3.3 ms | React 24×, petite-vue 8×, Alpine 6.4×, Vue 3.1×, Preact 3× | Solid, Lit | htmx |
-| Page with 10,000 elements ready | 69 ms | Vue 4.1×, htmx 2.8×, Alpine 2.8× | React, petite-vue, Preact, Lit, Solid | — |
-| Navigation, pointer resting on link | 5.7 ms | htmx 2.3× | — | — |
-| Update every 10th row | 10.2 ms | htmx 3.6× | Vue, Preact, React | petite-vue, Solid, Alpine, Lit |
+| Create 1,000 rows | 28.2 ms | Alpine 12×, htmx 5.7×, petite-vue 3.6×, Preact 1.9×, React 1.7×, Lit 1.6× | Vue, Solid | — |
+| Replace 1,000 rows | 25.3 ms | Alpine 10×, htmx 7.7×, petite-vue 3.8×, Lit 2.6×, React 1.8×, Preact 1.7× | Vue, Solid | — |
+| Append 1,000 rows | 18.2 ms | Alpine 17×, htmx 5.7×, petite-vue 5.2×, Vue 1.55× | React, Preact, Lit, Solid | — |
+| Swap two rows | 5.0 ms | React 16×, petite-vue 5.4×, Alpine 4.3×, Vue 2.1×, Preact 2.0× | Solid | htmx, Lit |
+| Page with 10,000 elements ready | 67 ms | Vue 4.3×, htmx 2.9×, Alpine 2.9× | React, petite-vue, Preact, Lit, Solid | — |
+| Navigation, pointer resting on link | 5.4 ms | htmx 2.4× | — | — |
+| Update every 10th row | 8.5 ms | htmx 4.3× | Vue, Preact, React | petite-vue, Solid, Alpine, Lit |
 | Download, list page (gzip) | 27 KB | Vue, React | Solid, Alpine | htmx, Lit, Preact, petite-vue |
+| Memory after 200 list cycles | 2.05 MB | Vue | petite-vue, Alpine, React, Lit, Solid, htmx | Preact |
 
-Where XON is behind today: updating scattered rows, empty-page start-up against Preact and Solid, download size, and memory after many cycles. These are the targets for the next release.
+Where XON is behind today: updating scattered rows, empty-page start-up against Preact and Solid, and download size. These are the targets for the next release.
 
 ## 🔒 Security
 

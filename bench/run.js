@@ -165,7 +165,7 @@ function aggregate(runs) {
     os: os.type() + ' ' + os.arch(), cores: os.cpus().length, memoryGB: Math.round(os.totalmem() / 2 ** 30),
     runs: RUNS, throttles: THROTTLES,
     // a build passed with --xon is a copy outside this folder: record it without its path (the results are published)
-    xonBuild: arg('xon') ? 'dist/xon.min.js (2.0.0 snapshot)' : path.relative(path.join(__dirname, '..'), server.xonFile), xonCaps: caps,
+    xonBuild: arg('xon') ? 'dist/xon.min.js (snapshot)' : path.relative(path.join(__dirname, '..'), server.xonFile), xonCaps: caps,
     command: 'node bench/run.js ' + process.argv.slice(2).map((a, i, all) => all[i - 1] === '--xon' ? 'dist/xon.min.js' : a).join(' ')
   };
   fs.mkdirSync(RES, { recursive: true });

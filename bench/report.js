@@ -11,6 +11,8 @@ const rd = f => { try { return JSON.parse(fs.readFileSync(path.join(RES, f), 'ut
 function load() {
   const libs = {};
   for (const f of fs.readdirSync(RES).filter(f => /\.json$/.test(f) && !/^(env|bytes)\.json$/.test(f))) { const r = rd(f); if (r && r.lib) libs[r.lib] = r; }
+  // XON's row label carries the version the build reports (xon.version)
+  if (libs.xon) { const c = libs.xon.configs.find(c => c.runs && c.runs[0] && c.runs[0].info && c.runs[0].info.version); if (c) libs.xon.label = 'XON ' + c.runs[0].info.version; }
   return { env: rd('env.json'), bytes: rd('bytes.json') || {}, libs, order: ORDER.filter(l => libs[l]).concat(Object.keys(libs).filter(l => !ORDER.includes(l))) };
 }
 const fmt = v => v === undefined || v === null ? '-' : Math.abs(v) >= 100 ? String(Math.round(v)) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2);
@@ -39,9 +41,10 @@ function write() {
   const fails = [];
   for (const lib of order) for (const c of libs[lib].configs) if (c.failed) fails.push(lib + ' ' + c.key + ' @' + c.throttle + 'x: ' + c.failed);
 
-  p('# XON 2.0.0 benchmark: results');
+  const xonVer = (() => { const c = libs.xon && libs.xon.configs.find(c => c.runs && c.runs[0] && c.runs[0].info && c.runs[0].info.version); return c ? c.runs[0].info.version : '2.0'; })();
+  p('# XON ' + xonVer + ' benchmark: results');
   p();
-  p('Measured on ' + env.date.slice(0, 10) + ' by `bench/run.js` (Playwright driving Chrome ' + env.chrome + ', headless). Every number on this page was measured by the harness in this folder; nothing is copied from elsewhere. Raw runs: `bench/results/<library>.json`.');
+  p('Measured on ' + env.date.slice(0, 10) + (libs.xon && libs.xon.date && libs.xon.date.slice(0, 10) !== env.date.slice(0, 10) ? ' (XON: ' + libs.xon.date.slice(0, 10) + ')' : '') + ' by `bench/run.js` (Playwright driving Chrome ' + env.chrome + ', headless). Every number on this page was measured by the harness in this folder; nothing is copied from elsewhere. Raw runs: `bench/results/<library>.json`.');
   p();
   const summary = path.join(ROOT, 'notes', 'summary.txt');
   if (fs.existsSync(summary)) { p(fs.readFileSync(summary, 'utf8').trim()); p(); }
@@ -64,7 +67,7 @@ function write() {
     const b = bytes[lib + ':list'];
     return [libs[lib].label, (label(lib).slice(libs[lib].label.length).trim()) || ({ 'petite-vue': '0.4.1 (npm)' })[lib] || '-', b ? b.files.map(f => '`' + f.file.replace(/^lib\//, '') + '`').join(', ') : '-'];
   }));
-  if (libs.xon && libs.xon.xonSha256) { p('XON build measured: `dist/xon.min.js` of XON 2.0.0, ' + libs.xon.xonBytes + ' bytes, SHA-256 `' + libs.xon.xonSha256 + '`' + (libs.xon.xonSha256End === libs.xon.xonSha256 ? ' (unchanged from the start to the end of its run)' : ' (**the file changed during the run**)') + '. This is the final 2.0.0 build; it was copied aside with its parts folder before the run and measured from the copy (`run.js --xon`), so it could not change during the run. The other libraries were measured earlier on the same day with the same harness and machine; their numbers do not depend on XON. A later XON build can differ: re-run XON before publishing numbers for another build.'); p(); }
+  if (libs.xon && libs.xon.xonSha256) { p('XON build measured: `dist/xon.min.js` of XON ' + xonVer + ', ' + libs.xon.xonBytes + ' bytes, SHA-256 `' + libs.xon.xonSha256 + '`' + (libs.xon.xonSha256End === libs.xon.xonSha256 ? ' (unchanged from the start to the end of its run)' : ' (**the file changed during the run**)') + '. This is the ' + xonVer + ' build; it was copied aside with its parts folder before the run and measured from the copy (`run.js --xon`), so it could not change during the run. The other libraries were measured earlier with the same harness, browser and machine; their numbers do not depend on XON. A later XON build can differ: re-run XON before publishing numbers for another build.'); p(); }
   p('React is 18.3.1 because React 19 ships no file that runs in a browser without a bundler (the last UMD build is 18.3.1). Solid is the 1.9 line (`v1-latest` on npm) because Solid 2.0 no longer ships the `solid-js/html` tagged templates that make it usable without a compiler. **Svelte 5.59.2: needs a build step (a `.svelte` file must be compiled by `svelte/compiler`) — not measured.** "no library" is plain DOM code: the floor of what the browser costs, not a competitor. Version numbers come from the libraries themselves where they report one (`xon.version`, `Vue.version`, ...), otherwise from the npm package.');
   p();
 
@@ -194,6 +197,7 @@ function write() {
     append1kRowsMs: x1('list', 'ops.append.ms') + ' ms (4-cell rows)',
     replace1kRowsMs: x1('list', 'ops.replace.ms') + ' ms (4-cell rows)',
     updateEvery10thMs: x1('list', 'ops.update10th.ms') + ' ms (4-cell rows)',
+    memory200CyclesBytes: (() => { const c = libs.xon && cfg('xon', 'mem-list', 1); return c && c.agg && c.agg['mem.growth2toAll'] ? 'growth start→200 cycles ' + Math.round(c.agg['mem.heapAfterAll'].median - c.agg['mem.heapAtStart'].median) + ' bytes (medians); heap after 200 cycles ' + Math.round(c.agg['mem.heapAfterAll'].median) + ' bytes' : '-'; })(),
     warmNavigationMs: 'warm ' + x1('warm', 't.warmClick') + ' / repeated ' + x1('nav', 't.navMedian') + ' ms',
     idleTimers: (() => { const c = libs.xon && cfg('xon', 'idle-1000', 1); return c && c.agg ? (c.agg['c.idle.intervalsActive'] ? c.agg['c.idle.intervalsActive'].median : 0) + ' intervals' : '-'; })(),
     resumeStartupWork: '- (not in this harness)'

@@ -56,5 +56,10 @@
     "target": 4,
     "limit": 4,
     "note": "100 of 1,000 rows change one field: only those rows are rendered and patched"
+  },
+  "memory200CyclesBytes": {
+    "target": 1048576,
+    "limit": 1310720,
+    "note": "JS heap growth (2 forced GCs, Runtime.getHeapUsage) after 200 create(1,000 keyed rows) + clear cycles vs the same page at start, XON started and the list empty (the method of bench scenario 7); measured ~0.73 MB; 2.0.0 grew ~2.8 MB (five weak tables kept the size of their peak); the test also asserts 0 detached DOM nodes after clear"
   }
 }

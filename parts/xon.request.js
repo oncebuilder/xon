@@ -1,4 +1,4 @@
-/*! XON 2.0.0 part: request | MIT */
+/*! XON 2.0.1 part: request | MIT */
 // THE request layer: xon.http.request (includes, navigation, forms, data-load) and xon.include.load. The core
 // keeps the rules that must hold from the first moment - xon.http.allowWrites / writeAllowed, the gesture check of
 // a write, xon.include.trust / isTrusted - and loads this part the first time something asks the server.

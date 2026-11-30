@@ -1,4 +1,4 @@
-/*! XON 2.0.0 component: xon-combobox | MIT */
+/*! XON 2.0.1 component: xon-combobox | MIT */
 // A combobox with a list of suggestions (WAI-ARIA combobox pattern, list autocomplete with manual
 // selection). Suggestions: a <datalist> of <option>s inside the tag (valid HTML), list="id" of a
 // <datalist> elsewhere in the page, options="Red|Green|Blue", or

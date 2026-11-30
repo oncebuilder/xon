@@ -1,6 +1,6 @@
-/*! XON v2.0.0 | (c) 2026 Adam Wysocki | MIT License | docs: README.md */
+/*! XON v2.0.1 | (c) 2026 Adam Wysocki | MIT License | docs: README.md */
 /*
- * XON v2.0.0 - declarative JS framework driven by the data-xon attribute
+ * XON v2.0.1 - declarative JS framework driven by the data-xon attribute
  *
  * Copyright (C) 2026 Adam Wysocki
  *
@@ -90,7 +90,7 @@
 	// 1. MAIN XON OBJECT
 	// -------------------------------------------------------------------------
 	var xon = {
-		version: '2.0.0',
+		version: '2.0.1',
 		initialized: false,
 		/** URL prefix of the application ('' = site root, '/xonry' = the dashboard). Includes may not leave it. */
 		path: '',
@@ -1030,11 +1030,12 @@
 	//     - nothing polls. A write runs exactly the effects that read that key.
 	// -------------------------------------------------------------------------
 	xon.reactivity = (function () {
-		var proxies = new WeakMap();   // raw object -> its proxy
-		var raws = new WeakMap();      // proxy -> raw object
-		var meta = new WeakMap();      // raw object -> { path, root }
-		var depsOf = new WeakMap();    // raw object -> Map(key -> Set(effect))
-		var stores = new Map(), computeds = new Map(), cache = new Map();
+		// ONE weak table for every wrapped object (raw object -> { p: its proxy, path, root, deps: Map(key ->
+		// Set(effect)) }), and the proxy answers RAW (a symbol no one else has) with its raw object. A weak table
+		// keeps the size it once had when its keys die, so four of them grew by 512 KB each after a few
+		// 1,000-row lists (bench scenario 7): one table, a quarter of that.
+		var info = new WeakMap(), RAW = Symbol();
+		var stores = new Map(), computeds = new Map();
 		var registry = {};             // tracked like a reactive object: key = store / computed name
 		var listeners = [];
 		var ITERATE = '\u0000iterate';
@@ -1046,18 +1047,19 @@
 			var proto = Object.getPrototypeOf(v);
 			return proto === null || proto === Object.prototype;
 		}
-		function toRaw(v) { return (v && typeof v === 'object' && raws.get(v)) || v; }
+		function rawOf(v) { try { return v[RAW]; } catch (e) { } }
+		function rec(o) { var r = info.get(o); if (!r) info.set(o, r = {}); return r; }
+		function toRaw(v) { return (v && typeof v === 'object' && rawOf(v)) || v; }
 
 		function track(target, key) {
 			if (!active) return;
-			var map = depsOf.get(target);
-			if (!map) depsOf.set(target, map = new Map());
+			var r = rec(target), map = r.deps || (r.deps = new Map());
 			var set = map.get(key);
 			if (!set) map.set(key, set = new Set());
 			if (!set.has(active)) { set.add(active); active.deps.push(set); set.queued = 0; }
 		}
 		function trigger(target, key, structural) {
-			var map = depsOf.get(target);
+			var map = (info.get(target) || 0).deps;
 			if (!map) return;
 			// computed values are invalidated now (a read right after the write is correct);
 			// effects go into the queue (a Set) and run once, however many keys changed
@@ -1119,20 +1121,21 @@
 		}
 		function notify(target, key, value, old) {
 			if (!listeners.length) return;
-			var m = meta.get(target) || {};
+			var m = info.get(target) || {};
 			for (var i = 0; i < listeners.length; i++) {
-				try { listeners[i]({ root: m.root, path: m.path, key: key, value: value, old: old, target: proxies.get(target) }); } catch (error) { report('run', error); }
+				try { listeners[i]({ root: m.root, path: m.path, key: key, value: value, old: old, target: m.p }); } catch (error) { report('run', error); }
 			}
 		}
 
 		var handler = {
 			get: function (t, k, r) {
+				if (k === RAW) return t;
 				var v = Reflect.get(t, k, r);
 				if (typeof k === 'symbol') return v;
 				if (typeof v === 'function') return v; // methods run on the proxy, so what they read is tracked
 				track(t, k);
 				if (observable(v)) {
-					var m = meta.get(t) || {};
+					var m = info.get(t) || {};
 					return reactive(v, (m.path ? m.path + '.' : '') + k, m.root);
 				}
 				return v;
@@ -1160,14 +1163,11 @@
 
 		function reactive(obj, path, root) {
 			if (!observable(obj)) return obj;
-			if (raws.has(obj)) return obj; // already a proxy
-			var proxy = proxies.get(obj);
-			if (proxy) return proxy;
-			proxy = new Proxy(obj, handler);
-			proxies.set(obj, proxy);
-			raws.set(proxy, obj);
-			meta.set(obj, { path: path || '', root: root || path || '' });
-			return proxy;
+			if (rawOf(obj)) return obj; // already a proxy
+			var r = rec(obj);
+			if (r.p) return r.p;
+			r.path = path || ''; r.root = root || path || '';
+			return (r.p = new Proxy(obj, handler));
 		}
 
 		var api = {
@@ -1268,11 +1268,12 @@
 			flush: flush,
 			/** The computed registered under name (tracked: a binding re-runs when it is registered later). */
 			getComputed: function (name) { track(registry, name); return computeds.get(name); },
-			isReactive: function (obj) { return !!obj && typeof obj === 'object' && raws.has(obj); },
+			isReactive: function (obj) { return !!rawOf(obj); },
 			toRaw: toRaw
 		};
 		/* >>> XON-DASHBOARD-START */
 		// older names, kept for the dashboard and extras: createState, computed properties on a store, memo, change listeners
+		var cache = new Map(); // of memo()
 		extend(api, {
 			/** older name of store(name, init). */
 			createState: function (name, init) { return api.store(name, init || {}); },
@@ -1904,6 +1905,7 @@
 				if (!keep[i]) {
 					if (!batch) batch = document.createDocumentFragment();
 					for (n = row.nodes.length - 1; n >= 0; n--) batch.insertBefore(row.nodes[n], batch.firstChild);
+					xon.binder.done(row.nodes); // put in (new or moved): the document observer does not scan it again
 				} else {
 					if (batch) { host.insertBefore(batch, before); batch = null; }
 					if (row.nodes.length) before = row.nodes[0];
@@ -1912,12 +1914,10 @@
 			}
 			if (batch) host.insertBefore(batch, before);
 			state.rows = next;
-			// new rows may carry XON: wired here (one pass over the host for many rows), and the document
-			// observer is told that these nodes need no second scan
+			// new rows may carry XON: wired here (one pass over the host for many rows)
 			if (created.length) {
 				var nodes = [];
 				for (i = 0; i < created.length; i++) for (n = 0; n < created[i].nodes.length; n++) if (created[i].nodes[n].nodeType === 1) nodes.push(created[i].nodes[n]);
-				xon.binder.done(nodes);
 				if (state.live) {
 					if (nodes.length > 16) xon.binder.rows(host, markup, false);
 					else for (n = 0; n < nodes.length; n++) xon.binder.rows(nodes[n], markup, true);
@@ -3649,7 +3649,8 @@
 				// one scan per added subtree: a root inside another added root is covered by it
 				var set = new Set(roots);
 				set.forEach(function (root) {
-					if (!root.isConnected || handled.has(root)) return;
+					// a mark is used once: dropped here, so the weak set does not keep the size of every list ever drawn
+					if (handled.delete(root) || !root.isConnected) return;
 					for (n = root.parentNode; n; n = n.parentNode) if (set.has(n)) return;
 					autoMount(root);
 				});
@@ -3670,7 +3671,7 @@
 		var api = {
 			mount: mount,
 			/** nodes XON inserted and wired itself (list rows): the document observer does not scan them again */
-			done: function (nodes) { for (var i = 0; i < nodes.length; i++) handled.add(nodes[i]); },
+			done: function (nodes) { for (var i = 0; i < nodes.length; i++) if (nodes[i].nodeType === 1) handled.add(nodes[i]); },
 			/**
 			 * New list rows under root (the host, or one row), with their row markup: wired now is only what must
 			 * work WITHOUT an event (bindings, @load, data-load, a custom tag ...), with one query - the event-only

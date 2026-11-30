@@ -1,37 +1,59 @@
 ## Summary
 
-Ratios below are "other library ÷ XON" on the medians in the tables further down, at CPU 1x unless a throttle is named (above 1 = XON faster). Anything between about 0.67 and 1.5 is a tie. XON numbers are for the final 2.0.0 build (hash below); the other libraries' numbers are from the same harness and machine.
+Ratios below are "other library ÷ XON" on the medians in the tables further down, at CPU 1x unless a throttle is named (above 1 = XON faster). Anything between about 0.67 and 1.5 is a tie. XON numbers are for the 2.0.1 build (hash below); the other libraries' numbers are from the same harness and machine.
 
-| Scenario | XON 2.0 @1x | XON clearly faster than (≥1.5x) | Tie (within 1.5x) | XON clearly slower than (≥1.5x) |
+| Scenario | XON 2.0.1 @1x | XON clearly faster than (≥1.5x) | Tie (within 1.5x) | XON clearly slower than (≥1.5x) |
 |---|---:|---|---|---|
 | Shipped bytes, list page (gzip) | 27.0 KB | Vue 62.0, React 46.2 | Solid 29.9 (unminified), Alpine 19.4 | htmx 16.5, Lit 9.2, Preact 7.0, petite-vue 6.9 |
-| Eval + start, empty page | 13.0 ms | React (2.3x) | Alpine, Vue, Lit, petite-vue, htmx | Preact (3.0x), Solid (2.9x) |
-| Start-up, 10,000 elements, ready | 69.3 ms | Vue (4.1x), htmx (2.8x), Alpine (2.8x) | React, petite-vue, Preact, Lit, Solid | - |
-| Start-up, 10,000 elements, all work | 107 ms | Vue (2.7x), htmx (1.8x), Alpine (1.8x) | petite-vue, Preact, Lit | Solid (1.9x), React (1.5x) |
-| First click, last of 1,000 elements | 6.0 ms | - | - | every other library (0.2–1.8 ms) |
-| List: create 1,000 rows | 28.3 ms | Alpine (12x), htmx (5.7x), petite-vue (3.5x), Preact (1.9x), React (1.7x), Lit (1.6x) | Vue, Solid | - |
-| List: replace all 1,000 | 25.1 ms | Alpine (10x), htmx (7.7x), petite-vue (3.9x), Lit (2.7x), React (1.8x), Preact (1.7x) | Vue, Solid | - |
-| List: update every 10th | 10.2 ms | htmx (3.6x) | Vue, Preact, React | petite-vue (8.3x), Solid (7.7x), Alpine (3.7x), Lit (2.6x) |
-| List: swap 2 rows | 3.3 ms | React (24x), petite-vue (8.0x), Alpine (6.4x), Vue (3.1x), Preact (3.0x) | Solid, Lit | htmx (2.4x) |
-| List: remove 1 row | 4.2 ms | petite-vue (9.2x), Alpine (7.6x), Vue (2.1x), Preact (1.9x), Solid (1.7x) | - | htmx (5.6x), Lit (3.8x), React (3.3x) |
-| List: append 1,000 | 19.8 ms | Alpine (15x), htmx (5.2x), petite-vue (4.8x) | Vue, React, Preact, Lit, Solid | - |
-| List: clear | 16.0 ms | Lit (37x, see caveats), htmx (9.0x), Alpine (3.5x), React (1.8x), petite-vue (1.8x) | Vue, Preact, Solid | - |
-| 10,000 writes → 100 bindings | 12.8 ms | Alpine (6.5x), petite-vue (3.7x) | Vue, Solid, Preact | Lit (2.0x), React (1.8x) |
-| In-site navigation, repeated | 5.1 ms | - | htmx (5.2 ms; at 4x 18.2 vs 14.4 ms) | - |
-| Warm navigation (pointer rested on the link) | 5.7 ms | htmx without the preload extension (13.0 ms, 2.3x); with it (11.3 ms, 2.0x; 1.5x at 4x) | - | - |
-| JS heap after 200 create+clear cycles | 4.04 MB | - | - | the highest measured: Vue 3.03, petite-vue 2.47, Alpine 2.45, React 2.15, Preact 1.35 MB |
+| Eval + start, empty page | 14.5 ms | React (2.1x) | Alpine, Vue, Lit, petite-vue, htmx | Preact (3.3x), Solid (3.2x) |
+| Start-up, 10,000 elements, ready | 66.8 ms | Vue (4.3x), htmx (2.9x), Alpine (2.9x) | React, petite-vue, Preact, Lit, Solid | - |
+| Start-up, 10,000 elements, all work | 105 ms | Vue (2.7x), htmx (1.9x), Alpine (1.9x) | petite-vue, Preact, Lit, React | Solid (1.9x) |
+| First click, last of 1,000 elements | 5.7 ms | - | - | every other library (0.2–1.8 ms) |
+| List: create 1,000 rows | 28.2 ms | Alpine (12x), htmx (5.7x), petite-vue (3.6x), Preact (1.9x), React (1.7x), Lit (1.6x) | Vue, Solid | - |
+| List: replace all 1,000 | 25.3 ms | Alpine (10x), htmx (7.7x), petite-vue (3.8x), Lit (2.6x), React (1.8x), Preact (1.7x) | Vue, Solid | - |
+| List: update every 10th | 8.5 ms | htmx (4.3x) | Vue, Preact, React | petite-vue (7.1x), Solid (6.7x), Alpine (3.1x), Lit (2.1x) |
+| List: swap 2 rows | 5.0 ms | React (16x), petite-vue (5.4x), Alpine (4.3x), Vue (2.1x), Preact (2.0x) | Solid | htmx (3.6x), Lit (1.9x) |
+| List: remove 1 row | 3.4 ms | petite-vue (11x), Alpine (9.4x), Vue (2.7x), Preact (2.4x), Solid (2.1x) | - | htmx (4.5x), Lit (3.0x), React (2.6x) |
+| List: append 1,000 | 18.2 ms | Alpine (17x), htmx (5.7x), petite-vue (5.2x), Vue (1.55x) | React, Preact, Lit, Solid | - |
+| List: clear | 16.0 ms | Lit (37x, see caveats), htmx (8.9x), Alpine (3.5x), React (1.8x), petite-vue (1.8x) | Vue, Preact, Solid | - |
+| 10,000 writes → 100 bindings | 13.8 ms | Alpine (6.0x), petite-vue (3.4x) | Vue, Solid | Lit (2.2x), React (1.9x), Preact (1.6x) |
+| In-site navigation, repeated | 5.1 ms | - | htmx (5.2 ms; at 4x 18.2 vs 14.7 ms) | - |
+| Warm navigation (pointer rested on the link) | 5.4 ms | htmx without the preload extension (13.0 ms, 2.4x); with it (11.3 ms, 2.1x) | htmx + preload extension at 4x (15.0 vs 10.5 ms, 1.4x) | - |
+| JS heap after 200 create+clear cycles | 2.05 MB | Vue (3.03 MB) | petite-vue 2.47, Alpine 2.45, React 2.15, Lit 1.84 (30 cycles), Solid 1.59, htmx 1.46 | Preact 1.35 MB (1.5x) |
 
-At CPU 4x the list picture holds. Create takes 77.5 ms: a tie with Solid (92 ms) and Lit (107 ms), and 1.5–1.9x faster than Vue, Preact and React. Update every 10th takes 30.1 ms, 7.4x faster than Alpine but 5.6x slower than petite-vue and Solid. For start-up "all work" on 10,000 elements, XON takes 299 ms, against Solid's 100 ms and React's 176 ms.
+At CPU 4x the list picture holds:
+- **Create:** 83.2 ms. That ties Solid, Lit and Vue, and is 1.6–1.8x faster than Preact and React.
+- **Update every 10th row:** 29.5 ms. That is 7.5x faster than Alpine and about 5.6–5.9x slower than petite-vue and Solid.
+- **Start-up "all work" on 10,000 elements:** 307 ms, against Solid's 100 ms and React's 176 ms.
 
-**Where XON wins.** XON is now the fastest or tied for fastest at building lists. It creates, replaces and appends 1,000 rows faster than every library measured except Vue and Solid, which tie it. Against the other libraries that work on the server's HTML it wins by a wide margin: 3.5–12x on create and 4.8–15x on append against Alpine, htmx and petite-vue. On every list operation it makes the smallest possible set of DOM changes, the same as plain DOM code: 100 text writes for "update every 10th", 2 moves for a swap, and no extra attribute or text writes. Others do more: Alpine adds extra text and attribute writes, htmx replaces whole rows, React makes 997 moves for a swap and petite-vue makes 499 moves to remove one row. A 10,000-element page starts 2.8–4.1x faster than with Alpine, htmx or Vue. In-site navigation ties htmx's `hx-boost`, and because XON prefetches while the pointer rests on a link, a warm click is 2x faster than htmx's even with htmx's preload extension. It uses no per-element listeners and runs no timers while idle.
+**Where XON wins.**
+- **Lists:** XON is the fastest or tied for fastest at building lists. It creates, replaces and appends 1,000 rows faster than every library measured except Vue and Solid, which tie it. Against the other libraries that work on the server's HTML it wins by a wide margin: 3.6–12x on create and 5.2–17x on append against Alpine, htmx and petite-vue.
+- **DOM changes:** on every list operation it makes the smallest possible set of changes, the same as plain DOM code: 100 text writes for "update every 10th", 2 moves for a swap, and no extra attribute or text writes. React makes 997 moves for a swap, and petite-vue makes 499 moves to remove one row.
+- **Start-up:** a 10,000-element page is ready 2.9–4.3x faster than with Alpine, htmx or Vue.
+- **Navigation:** in-site navigation ties htmx's `hx-boost`. Because XON prefetches while the pointer rests on a link, a warm click is about 2x faster than htmx's at 1x, even with htmx's preload extension.
+- **Idle:** it uses no per-element listeners and runs no timers while idle.
+- **Memory:** this is no longer a weak point. After 200 create+clear cycles of 1,000 rows the JS heap is 2.05 MB, about 0.71 MB above the page at start. That is mid-field: below Vue, petite-vue, Alpine and React, and above Solid, htmx and Preact. It no longer grows after the first 100 cycles (−237 bytes per cycle over the second 100).
 
-**Where XON loses.** Its core is the fourth-largest download measured: 27.0 KB gzip, or 34.1 KB with the router and request parts on a navigation page. That is about 4x Preact or petite-vue and 1.6x htmx. Preact and Solid evaluate and start about 3x faster on an empty page. XON wires elements lazily, so the first click on the last of 1,000 elements costs 6.0 ms, against 0.2–1.8 ms elsewhere. Also, the full start-up work for 10,000 elements (107 ms) is 1.9x Solid's and 1.5x React's. Updating every 10th row (10.2 ms) is 2.6–8.3x slower than petite-vue, Solid, Alpine and Lit, even though XON writes only the 100 texts. Removing one row is 3.3–5.6x slower than htmx, Lit and React. For 10,000 writes, Lit and React are about 2x faster. Memory is XON's weakest result: after 200 create+clear cycles of 1,000 rows the JS heap is 4.04 MB, the highest measured. It grows by about 2.4 MB over the first 100 cycles and then stays flat (−240 bytes per cycle over the second 100), so it looks like a cache that fills up rather than a leak. It is still the largest heap measured.
+**Where XON loses.**
+- **Download size:** its core is the fourth-largest download measured. It is 27.0 KB gzip, or 34.1 KB with the router and request parts on a navigation page. That is about 4x Preact or petite-vue and 1.6x htmx.
+- **Empty-page start:** Preact and Solid evaluate and start about 3x faster.
+- **First click:** XON wires elements lazily, so the first click on the last of 1,000 elements costs 5.7 ms, against 0.2–1.8 ms elsewhere.
+- **Full start-up work:** for 10,000 elements it takes 105 ms, which is 1.9x Solid's.
+- **Update every 10th row:** 8.5 ms, which is 2.1–7.1x slower than petite-vue, Solid, Alpine and Lit, even though XON writes only the 100 texts.
+- **Remove one row:** 2.6–4.5x slower than htmx, Lit and React.
+- **10,000 writes:** Lit, React and Preact are 1.6–2.2x faster.
+- **Memory:** Preact, htmx and Solid grow far less than XON over the cycles (43–57 KB against 549 KB from cycle 2 to 200).
 
 **Caveats.**
-- One machine, one browser (desktop Chrome 143, headless, Linux). Mobile CPUs are slower: see the 4x columns.
-- The "server HTML" and "client rendering" libraries do different work at start-up. XON, Alpine, petite-vue and htmx attach to HTML that is already there; React, Preact, Solid and Lit create it. Vue compiles and re-renders. Neither side gets server-side rendering or hydration here.
-- Times are script time until the library has updated the DOM; layout and paint are not included.
-- React is 18.3.1 and Solid is 1.9.20, the newest versions that run without a build step. Svelte was not measured because it needs a compiler.
-- Shipped sizes are of the files as published. Solid ships its ES modules unminified, so Solid's size is overstated.
-- Lit's "clear" (596 ms) and its 30-cycle memory run come from a Chrome 143 + lit-html 3.3.3 behaviour seen here: each clear of a `repeat()` list gets about 130 ms slower for every list rendered before on the page. The time is spent inside the browser's own `Node.remove`, it reproduces on a bare lit-html page without this harness, and it was not investigated further. Treat Lit's clear and memory numbers as this setup's, not as Lit's in general.
-- XON's own budget test (`tests/budget.json`, 14 budgets) passes on this build: 8 tests passed, 0 failed. Every measured budget is within target except two that are above target but under their limits. `coreGzipBytes` is 27,641 bytes against a 15,360-byte target and a 27,648-byte limit, so it is 7 bytes under the limit. `evalEmptyMs` is 3.4 ms against a 2 ms target and a 4 ms limit. `warmNavigationMs` has no test; this harness measured 5.7 ms against its 50 ms target. The budget test's start-up and list numbers are measured differently from this harness's (warm, on a page that already ran XON, smaller rows), so they are lower: see the last table.
+- **One machine, one browser:** desktop Chrome 143, headless, on Linux. Mobile CPUs are slower: see the 4x columns.
+- **Different start-up work:** the "server HTML" libraries (XON, Alpine, petite-vue, htmx) attach to HTML that is already on the page. The "client rendering" libraries (React, Preact, Solid, Lit) create it, and Vue compiles and re-renders it. Neither side gets server-side rendering or hydration here.
+- **What is timed:** script time until the library has updated the DOM. Layout and paint are not included.
+- **Versions:** React is 18.3.1 and Solid is 1.9.20, the newest versions that run without a build step. Svelte was not measured because it needs a compiler.
+- **Sizes:** shipped sizes are of the files as published. Solid ships its ES modules unminified, so Solid's size is overstated.
+- **Lit:** Lit's "clear" (596 ms) and its 30-cycle memory run come from a Chrome 143 + lit-html 3.3.3 behaviour seen here: each clear of a `repeat()` list gets about 130 ms slower for every list rendered before on the page. The time is spent inside the browser's own `Node.remove`, and it reproduces on a bare lit-html page without this harness; I did not investigate it further. Treat Lit's clear and memory numbers as this setup's, not as Lit's in general.
+- **XON's single swap:** it got slower from 2.0.0 to 2.0.1 in this harness, from 3.3 ms to 5.0 ms (all 7 runs 4.7–5.4 ms at 1x; 13.9 ms at 4x). A separate probe recreated the harness's conditions (a focused, typed-in input in the swapped row and a MutationObserver) and profiled the swap. During the swap window, 2.0.1 spent about 1.9 ms in the garbage collector, against about 0.45 ms for 2.0.0. Forcing a garbage collection just before the swap brought that down to about 0.6 ms. Swaps repeated on the same page take 1.6–2.3 ms. That points to a garbage-collection pause landing in the single timed swap, rather than slower swap code, but the probe's own timings (about 4.1–4.3 ms median for both builds, with the profiler on) are too noisy to prove it.
+- **XON's own budget test** (`tests/budget.json`, 15 budgets) passes on this build: 9 tests passed, 0 failed. Every measured budget is within target except two that are above target but under their limits:
+  - `coreGzipBytes`: 27,646 bytes, against a 15,360-byte target and a 27,648-byte limit (2 bytes under the limit).
+  - `evalEmptyMs`: 3.5 ms, against a 2 ms target and a 4 ms limit.
+
+  The new `memory200CyclesBytes` budget measured 730,032 bytes of growth against a 1 MB target. This harness's comparable number is 743,272 bytes from start to 200 cycles. `warmNavigationMs` has no test; this harness measured 5.4 ms against its 50 ms target. The budget test's start-up and list numbers are measured differently from this harness's: warm, on a page that has already run XON, with smaller rows. They are therefore lower; see the last table.

@@ -1,4 +1,4 @@
-/*! XON 2.0.0 component: xon-menu | MIT */
+/*! XON 2.0.1 component: xon-menu | MIT */
 // A menu button (WAI-ARIA menu button pattern). The buttons and links you write inside the tag are
 // the items. The menu is a native popover: a click outside closes it, Esc closes it.
 // Keys: Enter / Space / Down open it on the first item, Up on the last; in the menu Up / Down move

@@ -17,7 +17,7 @@
     return (P.navattr === 'boost' ? '<nav data-xon-boost="#main">' : '<nav data-instant="main">') + links + '</nav><main id="main"></main>';
   };
   BENCH.define({
-    id: 'xon', label: 'XON 2.0', scripts: ['/xon/CORE'],
+    id: 'xon', label: 'XON', scripts: ['/xon/CORE'],
     html: {
       startup: function (n) { return BTN.repeat(n); },
       bind: function (k) { return '<span class="t" data-text="s.n"></span>'.repeat(k); },

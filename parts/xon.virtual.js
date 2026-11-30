@@ -1,4 +1,4 @@
-/*! XON 2.0.0 part: virtual | MIT */
+/*! XON 2.0.1 part: virtual | MIT */
 // Long lists: only the rows on screen (plus a few) are in the page; scrolling swaps them.
 //
 //   <ul data-each="rows" data-virtual style="max-height: 400px; overflow: auto"><li>{label}</li></ul>

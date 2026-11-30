@@ -1,4 +1,4 @@
-/*! XON 2.0.0 part: offline | MIT */
+/*! XON 2.0.1 part: offline | MIT */
 // <html data-offline> : the site keeps working without a network.
 //
 // Read ONLY on <html> or <body> of the page (never from inserted content - XON665):
