@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/oncebuilder/xon/releases/latest"><img src="https://img.shields.io/github/v/release/oncebuilder/xon?label=release&color=brightgreen" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT licence"></a>
-  <img src="https://img.shields.io/badge/core-27%20KB%20gzip-informational" alt="Core size: 27 KB gzip">
+  <img src="https://img.shields.io/badge/core-30%20KB%20gzip-informational" alt="Core size: 30 KB gzip">
   <img src="https://img.shields.io/badge/build%20step-none-success" alt="No build step">
   <img src="https://img.shields.io/badge/tests-1470%20passing-success" alt="1470 tests passing">
   <a href="https://github.com/oncebuilder/xon/issues"><img src="https://img.shields.io/github/issues/oncebuilder/xon" alt="GitHub issues"></a>
@@ -73,6 +73,16 @@ unzip xon.zip && cp -r xon-2.0.1/dist ./xon
 ```
 
 Keep `dist/parts/` next to `xon.min.js` — that is where the core finds its parts.
+
+### Boot build (optional)
+
+For the smallest download before the page starts, use `xon.boot.min.js` instead of `xon.min.js`. It is about 5.4 KB (gzip) and only listens and queues. The rest of XON, the engine, follows from `dist/parts/` once the page is idle, or with `data-engine="use"` only when the page first needs it:
+
+```html
+<script src="/xon/xon.boot.min.js" defer></script>
+```
+
+Your pages stay the same, and so do your scripts: every function of the API is there from the first moment (calls are queued and made on the engine; a function that returns a value gives its answer after `xon.ready()`), and `xon.ready()` works on both builds. See [Boot build](docs/parts.md#boot-build) for how it works and what you give up.
 
 ### npm
 
@@ -267,21 +277,27 @@ More in [docs/parts.md](docs/parts.md).
 
 ## 📊 Speed
 
-XON 2.0.1, measured in Chrome 143, cold pages, median of 7 runs (other library ÷ XON; under 1.5× counts as a tie). Full method, all scenarios and caveats: [bench/RESULTS.md](bench/RESULTS.md).
+XON 2.1.0 measured in Chrome 143 on one desktop machine: cold pages, median of 7 runs, CPU 1x unless noted. Each row compares XON with the fastest other library measured (Alpine, petite-vue, htmx, Vue, React, Preact, Solid and Lit); a difference under 1.5× counts as a tie. Full method, every scenario at 1× and 4×, and the caveats are in [bench/RESULTS.md](bench/RESULTS.md).
 
-| Scenario | XON | Faster than | Tie | Slower than |
-| --- | ---: | --- | --- | --- |
-| Create 1,000 rows | 28.2 ms | Alpine 12×, htmx 5.7×, petite-vue 3.6×, Preact 1.9×, React 1.7×, Lit 1.6× | Vue, Solid | — |
-| Replace 1,000 rows | 25.3 ms | Alpine 10×, htmx 7.7×, petite-vue 3.8×, Lit 2.6×, React 1.8×, Preact 1.7× | Vue, Solid | — |
-| Append 1,000 rows | 18.2 ms | Alpine 17×, htmx 5.7×, petite-vue 5.2×, Vue 1.55× | React, Preact, Lit, Solid | — |
-| Swap two rows | 5.0 ms | React 16×, petite-vue 5.4×, Alpine 4.3×, Vue 2.1×, Preact 2.0× | Solid | htmx, Lit |
-| Page with 10,000 elements ready | 67 ms | Vue 4.3×, htmx 2.9×, Alpine 2.9× | React, petite-vue, Preact, Lit, Solid | — |
-| Navigation, pointer resting on link | 5.4 ms | htmx 2.4× | — | — |
-| Update every 10th row | 8.5 ms | htmx 4.3× | Vue, Preact, React | petite-vue, Solid, Alpine, Lit |
-| Download, list page (gzip) | 27 KB | Vue, React | Solid, Alpine | htmx, Lit, Preact, petite-vue |
-| Memory after 200 list cycles | 2.05 MB | Vue | petite-vue, Alpine, React, Lit, Solid, htmx | Preact |
+| Scenario | XON 2.1 | XON 2.1 boot build | Fastest other | Result |
+| --- | ---: | ---: | --- | --- |
+| Create 1,000 rows | 16.9 ms | 15.1 ms | Vue 32.1 ms | fastest, 1.9× |
+| Replace 1,000 rows | 19.3 ms | 18.6 ms | Solid 30.1 ms | fastest, 1.6× |
+| Append 1,000 rows | 10.0 ms | 10.1 ms | Solid 15.0 ms | fastest, 1.5× |
+| Update every 10th row | 1.35 ms | 1.38 ms | petite-vue 1.29 ms | tie |
+| Swap two rows | 1.08 ms | 1.24 ms | htmx 1.54 ms | tie (fastest) |
+| Remove one row | 0.54 ms | 0.54 ms | htmx 0.69 ms | tie (fastest) |
+| Page with 10,000 elements: all work | 37.6 ms | 15.3 ms + engine in idle time | Solid 58.8 ms | fastest, 1.6× |
+| First click, last of 10,000 elements | 0.22 ms | 0.09 ms (idle engine) · 25 ms (engine on use) | Lit 0.14 ms | tie · boot on use behind |
+| 10,000 writes shown by 100 elements | 4.5 ms | 7.4 ms | React 7.2 ms | fastest, 1.6× |
+| Empty page: eval + start | 15.8 ms | 2.8 ms | Preact 3.8 ms | core behind 4.2× · boot fastest (tie) |
+| Navigation, pointer resting on link | 5.1 ms | 4.9 ms | htmx + preload 12.1 ms | fastest, 2.4× |
+| Memory after 200 list cycles | 1.58 MB | 1.62 MB | Preact 1.35 MB | tie |
+| Download, list page (gzip) | 30.0 KB | 5.4 KB boot (+30.2 KB engine when needed) | petite-vue 6.9 KB | behind 4.3× |
 
-Where XON is behind today: updating scattered rows, empty-page start-up against Preact and Solid, and download size. These are the targets for the next release.
+Against XON 2.0.1 in the same session, 2.1 is 6× faster at updating every 10th row (8.05 to 1.35 ms) and 4.5× faster at swapping rows. It makes 10,000 elements ready 3× sooner. The first click on the last of 1,000 elements dropped from 5.6 ms to 0.29 ms.
+
+Where XON is still behind: the core download (30 KB gzip, against 7–17 KB for petite-vue, Preact, Lit and htmx) and the empty-page start of the default core. The boot build fixes the start, but with `data-engine="use"` the first click must fetch and start the engine (25–36 ms on this machine, more on a slow network or phone). All numbers come from one machine with a local server.
 
 ## 🔒 Security
 

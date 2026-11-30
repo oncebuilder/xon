@@ -246,7 +246,7 @@ count #todo-list li = 0
 visible #none
 ```
 
-When items are added, removed or moved, XON changes only the rows that changed. If your items have a unique field, name it with `data-each-key="id"`: a row then keeps its place in the page (and what the visitor typed into it) when the list is reordered.
+When items are added, removed or moved, XON changes only the rows that changed. If your items have a unique field, name it with `data-each-key="id"`: a row then keeps its place in the page (and what the visitor typed into it) when the list is reordered. Without a key, rows are matched by their position: when an item is added at the top or the list is sorted, each row shows the item now at its place, but what the visitor did in the row itself (a ticked box that no `data-model` follows, an open `<details>`, typed text) stays at that position - beside a different item. Use `data-each-key` for any list a visitor works in. Keep such state in data: a box with `data-model` (or `{checked}` from the item) and a `<details>` whose `open` comes from the item follow their item in every case - also in a keyed row whose markup is written again because a blank in it changed (`{index}` after an insert, a blank inside a `<textarea>`), where an unbound box or `<details>` goes back to what the markup says.
 
 You can also write the blank without the dollar sign, `{title}`. Both mean the same.
 
@@ -263,7 +263,7 @@ Every data word next to its symbol: [words.md](words.md#data). For tables that s
 
 ### Calculated values, watching, saving
 
-- `xon.calc('cart.total', fn)` makes a value that is worked out from other values. Use it like any other value: `data-text="cart.total"`. It is worked out again only when something it used has changed.
+- `xon.calc('cart.total', fn)` makes a value that is worked out from other values. In markup, use it like any other value: `data-text="cart.total"`. In your script, read it from what `xon.calc` returns: `var total = xon.calc(...); total.value` (`cart.total` itself is not a field of the store). It is worked out again only when something it used has changed.
 - `xon.watch('cart.count', fn)` calls your function after a value changed. It gets the new and the old value.
 - `xon.data(name, values, { save: 'local' })` keeps the data in the visitor's browser, so it is still there on the next visit.
 

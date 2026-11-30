@@ -1,4 +1,4 @@
-/*! XON 2.0.1 part: lint | MIT */
+/*! XON 2.1.0 part: lint | MIT */
 // The checks behind xon.validate(), tools/lint.js and the test helpers: HTML validity (a strict,
 // documented SUBSET - this is not the W3C validator), static accessibility checks (no rendering:
 // colour contrast is out of scope) and the XON rules. ONE dependency-free file:
@@ -878,6 +878,6 @@
 	lib.check = check;
 	lib.words = function (vocabulary) { return Object.keys(wordList(vocabulary)).sort(); };
 	lib.tables = { elements: ELEMENTS, global: GLOBAL, aria: ARIA, roles: ROLES };
-	lib.version = '2.0.1';
+	lib.version = '2.1.0';
 	return lib;
 });

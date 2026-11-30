@@ -1,6 +1,6 @@
 {
   "name": "xon-ui",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "The official accessible components of XON. Copy the files of a component into your components/ folder (or all of them). xon-ui.css is an optional look.",
   "license": "MIT",
   "style": {
@@ -11,121 +11,121 @@
   "components": [
     {
       "name": "xon-tabs",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "file": "xon-tabs.html",
       "script": "xon-tabs.js",
       "bytes": 3929,
       "integrity": {
         "xon-tabs.html": "sha256-YVmm9kA9dBhod77Y7GUFBgo7uDKrvyW8pzYysx+3ohU=",
-        "xon-tabs.js": "sha256-iQq6yO+2u12W/mOn3XPy/iGurOvbOiE7ZZ2Lu9x4LSs="
+        "xon-tabs.js": "sha256-Ves1C/4S27EQZlIUOJNiLdennZqEVu0EeDW2KtwEgo0="
       },
       "description": "Tabs made from the panels you write inside the tag (WAI-ARIA tabs: arrow keys, Home, End, roving tabindex)."
     },
     {
       "name": "xon-accordion",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "file": "xon-accordion.html",
       "script": "xon-accordion.js",
       "bytes": 2145,
       "integrity": {
         "xon-accordion.html": "sha256-oyFKYGEXSaW94oLJM6uVFKwPqImBpG2CIi92nLQmfGw=",
-        "xon-accordion.js": "sha256-8eCIQzEBsdd9Dw+3GYNaCn8dO/rzxCQw0iGO2HJ2AVI="
+        "xon-accordion.js": "sha256-pWJG3HhmgJ5j1wmH/VGAtqZfwWmbdgyRiFJ9LJRlJ4g="
       },
       "description": "A group of native <details>: arrow keys between the headers, single = one open at a time."
     },
     {
       "name": "xon-dialog",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "file": "xon-dialog.html",
       "script": "xon-dialog.js",
       "bytes": 3068,
       "integrity": {
         "xon-dialog.html": "sha256-9IiHukHFCgzq2fqm+8CIkMp4AAiipCFUXXX4SZhU/F0=",
-        "xon-dialog.js": "sha256-LQfKF1OkkdHlV/Vnua/jRWJC7N+V9hRj2w/DdItvP+c="
+        "xon-dialog.js": "sha256-pZKvY4bimo86CK6n5g8rnyv1YJ7HZYPu3ysVjdULjP0="
       },
       "description": "A modal dialog on the native <dialog>, with its open button, title and close button."
     },
     {
       "name": "xon-menu",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "file": "xon-menu.html",
       "script": "xon-menu.js",
       "bytes": 5104,
       "integrity": {
         "xon-menu.html": "sha256-9CKGUaLNz2ny1odyNmN79fEn/iWAPM6qyKLy1rLAD9M=",
-        "xon-menu.js": "sha256-BDgQ6w25TYY0kHY/lIaC+WE3GcAiNap7k3ujSX8n5/o="
+        "xon-menu.js": "sha256-7U87TggY4Tk63vfm+rFbboXOwz2zDvUl4C6j1BNY4mE="
       },
       "description": "A menu button whose menu is a native popover (WAI-ARIA menu button: arrows, type-ahead, Esc)."
     },
     {
       "name": "xon-toast",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "file": "xon-toast.html",
       "script": "xon-toast.js",
       "bytes": 3624,
       "integrity": {
         "xon-toast.html": "sha256-AVOLug+dV5cLNOBisdAJmXtK3Rc0596kprq184znaj8=",
-        "xon-toast.js": "sha256-dSVxWIW/SJdLbg/EmcQ/xj3NyZC5GuGbzsMPWSgJP8Q="
+        "xon-toast.js": "sha256-crSGTp+6H5l1tcPi+5N7/Dd0n3SKC3Xg6eLZL9iivrY="
       },
       "description": "Short messages in two live regions (polite and urgent), with a dismiss button; the timer waits while hovered or focused."
     },
     {
       "name": "xon-tooltip",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "file": "xon-tooltip.html",
       "script": "xon-tooltip.js",
       "bytes": 2841,
       "integrity": {
         "xon-tooltip.html": "sha256-VSz4XVCGe5YNaPUpw8phT3BCIrtvWpNjtkAGZEPZY6I=",
-        "xon-tooltip.js": "sha256-3q9cVlGjHZiZKrxTj2q3vv43aNl3BX9HX4v2V4Gj0zo="
+        "xon-tooltip.js": "sha256-hsezOfw0dsrGo7b/Z1CWC4cDGdLvVZ0AeBzS+by73xY="
       },
       "description": "A tooltip that describes the control inside the tag: hover and focus, hoverable, Esc hides it."
     },
     {
       "name": "xon-combobox",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "file": "xon-combobox.html",
       "script": "xon-combobox.js",
       "bytes": 9144,
       "integrity": {
         "xon-combobox.html": "sha256-99bNrWj0bCMgsJZ8l/zGKrSYKWfyt7sjReMdSLQ8T5c=",
-        "xon-combobox.js": "sha256-lMbsGQIXcJGzvQV4nQsqvjWdNnEw2pGDOOvwXAIGrGQ="
+        "xon-combobox.js": "sha256-eOvXrO1y/2qKcMB8uCcNSP6YnHOAnvzLxEe20zS28Wo="
       },
       "description": "A text field with suggestions (WAI-ARIA combobox, aria-activedescendant) from <option>s, a list or this site."
     },
     {
       "name": "xon-date",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "file": "xon-date.html",
       "script": "xon-date.js",
       "bytes": 3748,
       "integrity": {
         "xon-date.html": "sha256-CqOc830DpP2DLG30tu68bm7dEPFPAnhDAgx8L5bUrvM=",
-        "xon-date.js": "sha256-YWCWvu3tH+EDMQ+UvCzRbyL+NfQH6k9YBcSaWowIJSw="
+        "xon-date.js": "sha256-9np2R7RU9NfxKXbdDUZUR5uOZ7wtuYnqpWB00XxBP+s="
       },
       "description": "The native date field with a label, the allowed dates in words and a message in words."
     },
     {
       "name": "xon-pagination",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "file": "xon-pagination.html",
       "script": "xon-pagination.js",
       "bytes": 4187,
       "integrity": {
         "xon-pagination.html": "sha256-1oNF5TORFS0/ZQeGC38HepJpn3WRWSK89PwiGg/oVPg=",
-        "xon-pagination.js": "sha256-gGRbxay2zO+hN6G2paYIUCzjsErq6CiaXFpcZt2KNZQ="
+        "xon-pagination.js": "sha256-YXnpf9HUelml499C/iF+YEkK510BCNHNcNWmyEo1BB8="
       },
       "description": "Page links (work without JavaScript) or page buttons in a <nav>, with aria-current."
     },
     {
       "name": "xon-table",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "file": "xon-table.html",
       "script": "xon-table.js",
       "bytes": 2971,
       "integrity": {
         "xon-table.html": "sha256-FDjEOU4hJFzHsMPnmSyhyi2odnoEBxPuE1CMRprdEUg=",
-        "xon-table.js": "sha256-acE4IRBxZvSGkwKfiFxJMibsQCckdVlQTwQ0gR9zZXo="
+        "xon-table.js": "sha256-ASZmLojwRbwyaEmHhGaeezRDz87NG3fyK28OtfrPaVU="
       },
       "description": "A <table data-table> with a labelled filter, status line, pager and a keyboard-scrollable box (the table part)."
     }

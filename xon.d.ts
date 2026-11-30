@@ -1,4 +1,4 @@
-// Type definitions for XON 2.0.1
+// Type definitions for XON 2.1.0
 // Project: https://github.com/oncebuilder/xon
 // (c) 2026 Adam Wysocki - MIT License
 //
@@ -101,6 +101,8 @@ declare namespace Xon {
   interface Api {
     readonly version: string;
     readonly initialized: boolean;
+    /** fn(xon) once XON runs: in the boot build after the engine has arrived and run what was queued; in the core at once. */
+    ready(fn?: (xon: Api) => void): Promise<unknown>;
     path: string;
 
     /** "the page may call these": xon.use(showMenu, search), xon.use({ name: fn }), xon.use('name', fn) */

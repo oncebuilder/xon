@@ -1,4 +1,4 @@
-/*! XON 2.0.1 component: xon-dialog | MIT */
+/*! XON 2.1.0 component: xon-dialog | MIT */
 // A modal dialog on the native <dialog>: the browser keeps the focus inside, Esc closes it and the
 // focus goes back to the button that opened it. This adds the open button (button="..."), the title
 // (label="..."), a close button, the "open" attribute and the event "closed" { value } on the tag.

@@ -1,0 +1,9260 @@
+{
+ "lib": "nextjs",
+ "label": "Next.js 16 (static export)",
+ "date": "2026-11-30T20:04:05.644Z",
+ "chrome": "143.0.7499.169",
+ "configs": [
+  {
+   "key": "eval",
+   "sc": "eval",
+   "params": {},
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.435,
+      "startup": 97.66,
+      "startupLayout": 97.675,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.175,
+      "startup": 88.045,
+      "startupLayout": 88.065,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.145,
+      "startup": 84.225,
+      "startupLayout": 84.245,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.185,
+      "startup": 85.16,
+      "startupLayout": 85.18,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.115,
+      "startup": 84.365,
+      "startupLayout": 84.385,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.11,
+      "startup": 86,
+      "startupLayout": 86.025,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.66,
+      "startup": 86.74,
+      "startupLayout": 86.76,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.175,
+     "min": 1.11,
+     "max": 1.66,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 86,
+     "min": 84.225,
+     "max": 97.66,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 86.025,
+     "min": 84.245,
+     "max": 97.675,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "startup-1000",
+   "sc": "startup",
+   "params": {
+    "n": 1000
+   },
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.46,
+      "startup": 94.15,
+      "startupLayout": 94.17,
+      "waitExcluded": 0,
+      "firstClick": 0.605,
+      "secondClick": 0.085,
+      "readyPlusFirstClick": 94.755,
+      "deferred": 0,
+      "allWork": 94.755
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.15,
+      "startup": 108.9,
+      "startupLayout": 108.935,
+      "waitExcluded": 0,
+      "firstClick": 0.56,
+      "secondClick": 0.155,
+      "readyPlusFirstClick": 109.46,
+      "deferred": 0,
+      "allWork": 109.46
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.36,
+      "startup": 111.19,
+      "startupLayout": 111.21,
+      "waitExcluded": 0,
+      "firstClick": 0.53,
+      "secondClick": 0.09,
+      "readyPlusFirstClick": 111.72,
+      "deferred": 0,
+      "allWork": 111.72
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.12,
+      "startup": 101.075,
+      "startupLayout": 101.09,
+      "waitExcluded": 0,
+      "firstClick": 0.52,
+      "secondClick": 0.09,
+      "readyPlusFirstClick": 101.595,
+      "deferred": 0,
+      "allWork": 101.595
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.095,
+      "startup": 105.485,
+      "startupLayout": 105.515,
+      "waitExcluded": 0,
+      "firstClick": 0.6,
+      "secondClick": 0.095,
+      "readyPlusFirstClick": 106.085,
+      "deferred": 0,
+      "allWork": 106.085
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.47,
+      "startup": 80.83,
+      "startupLayout": 80.85,
+      "waitExcluded": 0,
+      "firstClick": 0.55,
+      "secondClick": 0.085,
+      "readyPlusFirstClick": 81.38,
+      "deferred": 0,
+      "allWork": 81.38
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.275,
+      "startup": 107.91,
+      "startupLayout": 107.935,
+      "waitExcluded": 0,
+      "firstClick": 0.51,
+      "secondClick": 0.09,
+      "readyPlusFirstClick": 108.42,
+      "deferred": 0,
+      "allWork": 108.42
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.12,
+     "min": 0.46,
+     "max": 1.36,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 105.485,
+     "min": 80.83,
+     "max": 111.19,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 105.515,
+     "min": 80.85,
+     "max": 111.21,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.firstClick": {
+     "median": 0.55,
+     "min": 0.51,
+     "max": 0.605,
+     "n": 7
+    },
+    "t.secondClick": {
+     "median": 0.09,
+     "min": 0.085,
+     "max": 0.155,
+     "n": 7
+    },
+    "t.readyPlusFirstClick": {
+     "median": 106.085,
+     "min": 81.38,
+     "max": 111.72,
+     "n": 7
+    },
+    "t.deferred": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.allWork": {
+     "median": 106.085,
+     "min": 81.38,
+     "max": 111.72,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "startup-10000",
+   "sc": "startup",
+   "params": {
+    "n": 10000
+   },
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.295,
+      "startup": 157.885,
+      "startupLayout": 157.925,
+      "waitExcluded": 0,
+      "firstClick": 0.515,
+      "secondClick": 0.085,
+      "readyPlusFirstClick": 158.4,
+      "deferred": 0,
+      "allWork": 158.4
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.175,
+      "startup": 152.575,
+      "startupLayout": 152.59,
+      "waitExcluded": 0,
+      "firstClick": 0.53,
+      "secondClick": 0.09,
+      "readyPlusFirstClick": 153.105,
+      "deferred": 0,
+      "allWork": 153.105
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.1,
+      "startup": 155.365,
+      "startupLayout": 155.41,
+      "waitExcluded": 0,
+      "firstClick": 0.46,
+      "secondClick": 0.09,
+      "readyPlusFirstClick": 155.825,
+      "deferred": 0,
+      "allWork": 155.825
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.19,
+      "startup": 154.81,
+      "startupLayout": 154.84,
+      "waitExcluded": 0,
+      "firstClick": 0.46,
+      "secondClick": 0.085,
+      "readyPlusFirstClick": 155.27,
+      "deferred": 0,
+      "allWork": 155.27
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.245,
+      "startup": 151.79,
+      "startupLayout": 151.81,
+      "waitExcluded": 0,
+      "firstClick": 0.52,
+      "secondClick": 0.08,
+      "readyPlusFirstClick": 152.31,
+      "deferred": 0,
+      "allWork": 152.31
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.305,
+      "startup": 157.835,
+      "startupLayout": 157.855,
+      "waitExcluded": 0,
+      "firstClick": 0.485,
+      "secondClick": 0.09,
+      "readyPlusFirstClick": 158.32,
+      "deferred": 0,
+      "allWork": 158.32
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.125,
+      "startup": 157.41,
+      "startupLayout": 157.43,
+      "waitExcluded": 0,
+      "firstClick": 0.66,
+      "secondClick": 0.09,
+      "readyPlusFirstClick": 158.07,
+      "deferred": 0,
+      "allWork": 158.07
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.19,
+     "min": 1.1,
+     "max": 1.305,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 155.365,
+     "min": 151.79,
+     "max": 157.885,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 155.41,
+     "min": 151.81,
+     "max": 157.925,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.firstClick": {
+     "median": 0.515,
+     "min": 0.46,
+     "max": 0.66,
+     "n": 7
+    },
+    "t.secondClick": {
+     "median": 0.09,
+     "min": 0.08,
+     "max": 0.09,
+     "n": 7
+    },
+    "t.readyPlusFirstClick": {
+     "median": 155.825,
+     "min": 152.31,
+     "max": 158.4,
+     "n": 7
+    },
+    "t.deferred": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.allWork": {
+     "median": 155.825,
+     "min": 152.31,
+     "max": 158.4,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "bind-100",
+   "sc": "bind",
+   "params": {
+    "n": 100
+   },
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.205,
+      "startup": 89.16,
+      "startupLayout": 89.18,
+      "waitExcluded": 0,
+      "writes": 12.76,
+      "writesLayout": 13.285
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "nextjs",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.43,
+      "startup": 55.395,
+      "startupLayout": 55.41,
+      "waitExcluded": 0,
+      "writes": 14.54,
+      "writesLayout": 15.02
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "nextjs",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.24,
+      "startup": 85.21,
+      "startupLayout": 85.235,
+      "waitExcluded": 0,
+      "writes": 11.655,
+      "writesLayout": 12.105
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "nextjs",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.095,
+      "startup": 87.205,
+      "startupLayout": 87.225,
+      "waitExcluded": 0,
+      "writes": 12.85,
+      "writesLayout": 13.31
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "nextjs",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.1,
+      "startup": 87.08,
+      "startupLayout": 87.095,
+      "waitExcluded": 0,
+      "writes": 11.89,
+      "writesLayout": 12.325
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "nextjs",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.2,
+      "startup": 87.92,
+      "startupLayout": 87.935,
+      "waitExcluded": 0,
+      "writes": 15.17,
+      "writesLayout": 15.59
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "nextjs",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.205,
+      "startup": 92.415,
+      "startupLayout": 92.435,
+      "waitExcluded": 0,
+      "writes": 14.345,
+      "writesLayout": 14.79
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "writes": 10000
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.2,
+     "min": 0.43,
+     "max": 1.24,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 87.205,
+     "min": 55.395,
+     "max": 92.415,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 87.225,
+     "min": 55.41,
+     "max": 92.435,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.writes": {
+     "median": 12.85,
+     "min": 11.655,
+     "max": 15.17,
+     "n": 7
+    },
+    "t.writesLayout": {
+     "median": 13.31,
+     "min": 12.105,
+     "max": 15.59,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "list",
+   "sc": "list",
+   "params": {},
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.47,
+      "startup": 86.345,
+      "startupLayout": 86.36,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "ops": {
+      "create": {
+       "ms": 46.725,
+       "msLayout": 112.015,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 45.53,
+       "msLayout": 108.74,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 8.29,
+       "msLayout": 24.875,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 300
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 79.175,
+       "msLayout": 79.18,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 1.825,
+       "msLayout": 5.815,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 26.79,
+       "msLayout": 92.66,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 29.79,
+       "msLayout": 29.88,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "nextjs",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.15,
+      "startup": 87.125,
+      "startupLayout": 87.14,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "ops": {
+      "create": {
+       "ms": 44.605,
+       "msLayout": 110.075,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 47.645,
+       "msLayout": 110.71,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 8.335,
+       "msLayout": 25.26,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 300
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 79.59,
+       "msLayout": 79.6,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 1.85,
+       "msLayout": 5.875,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 26.08,
+       "msLayout": 90.88,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 28.125,
+       "msLayout": 28.215,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "nextjs",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.53,
+      "startup": 72.51,
+      "startupLayout": 72.525,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "ops": {
+      "create": {
+       "ms": 43.595,
+       "msLayout": 109.22,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 45.87,
+       "msLayout": 110.345,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 8.72,
+       "msLayout": 25.475,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 300
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 80.035,
+       "msLayout": 80.045,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 2.255,
+       "msLayout": 6.125,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 26.38,
+       "msLayout": 91.065,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 29.245,
+       "msLayout": 29.335,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "nextjs",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.235,
+      "startup": 87.075,
+      "startupLayout": 87.14,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "ops": {
+      "create": {
+       "ms": 43.13,
+       "msLayout": 112.99,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 53.225,
+       "msLayout": 116.11,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 8.04,
+       "msLayout": 25.125,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 300
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 81.325,
+       "msLayout": 81.335,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 1.73,
+       "msLayout": 5.825,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 26.65,
+       "msLayout": 93.305,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 28.45,
+       "msLayout": 28.59,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "nextjs",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.35,
+      "startup": 50.735,
+      "startupLayout": 50.75,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "ops": {
+      "create": {
+       "ms": 43.89,
+       "msLayout": 109.23,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 48.99,
+       "msLayout": 111.03,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 7.93,
+       "msLayout": 24.71,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 300
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 80.08,
+       "msLayout": 80.09,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 1.74,
+       "msLayout": 5.85,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 25.41,
+       "msLayout": 90,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 27.815,
+       "msLayout": 27.9,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "nextjs",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.165,
+      "startup": 83.21,
+      "startupLayout": 83.225,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "ops": {
+      "create": {
+       "ms": 39.155,
+       "msLayout": 104.8,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 45.49,
+       "msLayout": 108.43,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 9.695,
+       "msLayout": 26.63,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 300
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 80.88,
+       "msLayout": 80.89,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 2.02,
+       "msLayout": 5.985,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 29.755,
+       "msLayout": 94.555,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 27.995,
+       "msLayout": 28.09,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "nextjs",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.19,
+      "startup": 88.72,
+      "startupLayout": 88.74,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "ops": {
+      "create": {
+       "ms": 49.785,
+       "msLayout": 138.585,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 55.91,
+       "msLayout": 120.745,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 7.815,
+       "msLayout": 24.735,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 300
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 80.995,
+       "msLayout": 81.005,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 1.765,
+       "msLayout": 5.84,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 30.075,
+       "msLayout": 96.32,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 33.47,
+       "msLayout": 33.56,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.165,
+     "min": 0.35,
+     "max": 1.47,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 86.345,
+     "min": 50.735,
+     "max": 88.72,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 86.36,
+     "min": 50.75,
+     "max": 88.74,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.ms": {
+     "median": 43.89,
+     "min": 39.155,
+     "max": 49.785,
+     "n": 7
+    },
+    "ops.create.msLayout": {
+     "median": 110.075,
+     "min": 104.8,
+     "max": 138.585,
+     "n": 7
+    },
+    "ops.create.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.create.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.records": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.ms": {
+     "median": 47.645,
+     "min": 45.49,
+     "max": 55.91,
+     "n": 7
+    },
+    "ops.replace.msLayout": {
+     "median": 110.71,
+     "min": 108.43,
+     "max": 120.745,
+     "n": 7
+    },
+    "ops.replace.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.rowsRemoved": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.records": {
+     "median": 2000,
+     "min": 2000,
+     "max": 2000,
+     "n": 7
+    },
+    "ops.update10th.ms": {
+     "median": 8.29,
+     "min": 7.815,
+     "max": 9.695,
+     "n": 7
+    },
+    "ops.update10th.msLayout": {
+     "median": 25.125,
+     "min": 24.71,
+     "max": 26.63,
+     "n": 7
+    },
+    "ops.update10th.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.textWrites": {
+     "median": 100,
+     "min": 100,
+     "max": 100,
+     "n": 7
+    },
+    "ops.update10th.m.attrWrites": {
+     "median": 200,
+     "min": 200,
+     "max": 200,
+     "n": 7
+    },
+    "ops.update10th.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.records": {
+     "median": 300,
+     "min": 300,
+     "max": 300,
+     "n": 7
+    },
+    "ops.update10th.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.update10th.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.update10th.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.swap.ms": {
+     "median": 80.08,
+     "min": 79.175,
+     "max": 81.325,
+     "n": 7
+    },
+    "ops.swap.msLayout": {
+     "median": 80.09,
+     "min": 79.18,
+     "max": 81.335,
+     "n": 7
+    },
+    "ops.swap.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.rowsMoved": {
+     "median": 997,
+     "min": 997,
+     "max": 997,
+     "n": 7
+    },
+    "ops.swap.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.records": {
+     "median": 1994,
+     "min": 1994,
+     "max": 1994,
+     "n": 7
+    },
+    "ops.swap.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.swap.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.swap.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.ms": {
+     "median": 1.825,
+     "min": 1.73,
+     "max": 2.255,
+     "n": 7
+    },
+    "ops.remove.msLayout": {
+     "median": 5.85,
+     "min": 5.815,
+     "max": 6.125,
+     "n": 7
+    },
+    "ops.remove.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.rowsRemoved": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.records": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.ms": {
+     "median": 26.65,
+     "min": 25.41,
+     "max": 30.075,
+     "n": 7
+    },
+    "ops.append.msLayout": {
+     "median": 92.66,
+     "min": 90,
+     "max": 96.32,
+     "n": 7
+    },
+    "ops.append.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.append.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.records": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.append.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.clear.ms": {
+     "median": 28.45,
+     "min": 27.815,
+     "max": 33.47,
+     "n": 7
+    },
+    "ops.clear.msLayout": {
+     "median": 28.59,
+     "min": 27.9,
+     "max": 33.56,
+     "n": 7
+    },
+    "ops.clear.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.rowsRemoved": {
+     "median": 1999,
+     "min": 1999,
+     "max": 1999,
+     "n": 7
+    },
+    "ops.clear.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.records": {
+     "median": 1999,
+     "min": 1999,
+     "max": 1999,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "nav",
+   "sc": "nav",
+   "params": {},
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.32,
+      "startup": 90.695,
+      "startupLayout": 90.715,
+      "waitExcluded": 0,
+      "navMedian": 2.06,
+      "navP95": 3.44,
+      "navMax": 11.3
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0,
+      "heapSlopeBytesPerNav": 2547,
+      "heapSamples": [
+       [
+        20,
+        3586120
+       ],
+       [
+        80,
+        3849596
+       ],
+       [
+        140,
+        3971816
+       ],
+       [
+        200,
+        4054864
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.305,
+      "startup": 87.33,
+      "startupLayout": 87.35,
+      "waitExcluded": 0,
+      "navMedian": 1.87,
+      "navP95": 3.625,
+      "navMax": 17.795
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.005,
+      "heapSlopeBytesPerNav": 2545,
+      "heapSamples": [
+       [
+        20,
+        3586196
+       ],
+       [
+        80,
+        3849688
+       ],
+       [
+        140,
+        3971908
+       ],
+       [
+        200,
+        4054544
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.2,
+      "startup": 89.55,
+      "startupLayout": 89.585,
+      "waitExcluded": 0,
+      "navMedian": 1.965,
+      "navP95": 3.045,
+      "navMax": 18.705
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.01,
+      "heapSlopeBytesPerNav": 2571,
+      "heapSamples": [
+       [
+        20,
+        3611488
+       ],
+       [
+        80,
+        3878944
+       ],
+       [
+        140,
+        4004088
+       ],
+       [
+        200,
+        4084048
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.355,
+      "startup": 88.91,
+      "startupLayout": 88.93,
+      "waitExcluded": 0,
+      "navMedian": 1.935,
+      "navP95": 3.19,
+      "navMax": 20.8
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.01,
+      "heapSlopeBytesPerNav": 2568,
+      "heapSamples": [
+       [
+        20,
+        3611488
+       ],
+       [
+        80,
+        3879016
+       ],
+       [
+        140,
+        4004096
+       ],
+       [
+        200,
+        4083392
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.935,
+      "startup": 96.605,
+      "startupLayout": 96.62,
+      "waitExcluded": 0,
+      "navMedian": 1.925,
+      "navP95": 3.475,
+      "navMax": 28.48
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.01,
+      "heapSlopeBytesPerNav": 2568,
+      "heapSamples": [
+       [
+        20,
+        3611424
+       ],
+       [
+        80,
+        3878472
+       ],
+       [
+        140,
+        4003552
+       ],
+       [
+        200,
+        4083260
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.305,
+     "min": 0.935,
+     "max": 1.355,
+     "n": 5
+    },
+    "t.startup": {
+     "median": 89.55,
+     "min": 87.33,
+     "max": 96.605,
+     "n": 5
+    },
+    "t.startupLayout": {
+     "median": 89.585,
+     "min": 87.35,
+     "max": 96.62,
+     "n": 5
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5
+    },
+    "t.navMedian": {
+     "median": 1.935,
+     "min": 1.87,
+     "max": 2.06,
+     "n": 5
+    },
+    "t.navP95": {
+     "median": 3.44,
+     "min": 3.045,
+     "max": 3.625,
+     "n": 5
+    },
+    "t.navMax": {
+     "median": 18.705,
+     "min": 11.3,
+     "max": 28.48,
+     "n": 5
+    },
+    "nav.requestsPerNav": {
+     "median": 0.01,
+     "min": 0,
+     "max": 0.01,
+     "n": 5
+    },
+    "nav.heapSlopeBytesPerNav": {
+     "median": 2568,
+     "min": 2545,
+     "max": 2571,
+     "n": 5
+    },
+    "nav.nodeGrowth": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5
+    }
+   }
+  },
+  {
+   "key": "warm",
+   "sc": "warm",
+   "params": {
+    "cache": 1
+   },
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.7,
+      "startup": 86.35,
+      "startupLayout": 86.405,
+      "waitExcluded": 0,
+      "coldClick": 16.465,
+      "unprefetchedClick": 6.555
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.395,
+      "startup": 88.245,
+      "startupLayout": 88.28,
+      "waitExcluded": 0,
+      "coldClick": 14.62,
+      "unprefetchedClick": 7.105
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.39,
+      "startup": 88.225,
+      "startupLayout": 88.245,
+      "waitExcluded": 0,
+      "coldClick": 15,
+      "unprefetchedClick": 5.555
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.94,
+      "startup": 99.03,
+      "startupLayout": 99.065,
+      "waitExcluded": 0,
+      "coldClick": 18.435,
+      "unprefetchedClick": 6.59
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.305,
+      "startup": 85.875,
+      "startupLayout": 85.895,
+      "waitExcluded": 0,
+      "coldClick": 14.4,
+      "unprefetchedClick": 6.66
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.535,
+      "startup": 86.14,
+      "startupLayout": 86.16,
+      "waitExcluded": 0,
+      "coldClick": 19.505,
+      "unprefetchedClick": 11.715
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.265,
+      "startup": 88.08,
+      "startupLayout": 88.095,
+      "waitExcluded": 0,
+      "coldClick": 18.34,
+      "unprefetchedClick": 10.83
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 0
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.39,
+     "min": 0.7,
+     "max": 1.94,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 88.08,
+     "min": 85.875,
+     "max": 99.03,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 88.095,
+     "min": 85.895,
+     "max": 99.065,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.coldClick": {
+     "median": 16.465,
+     "min": 14.4,
+     "max": 19.505,
+     "n": 7
+    },
+    "t.unprefetchedClick": {
+     "median": 6.66,
+     "min": 5.555,
+     "max": 11.715,
+     "n": 7
+    },
+    "warm.prefetchRequestsOnHover": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "warm.requestsOnClick": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "eval",
+   "sc": "eval",
+   "params": {},
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.315,
+      "startup": 292,
+      "startupLayout": 292.02,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.625,
+      "startup": 271.385,
+      "startupLayout": 271.41,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.915,
+      "startup": 285.04,
+      "startupLayout": 285.055,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.98,
+      "startup": 277.95,
+      "startupLayout": 277.965,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.3,
+      "startup": 276.435,
+      "startupLayout": 276.45,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.13,
+      "startup": 272.04,
+      "startupLayout": 272.055,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.48,
+      "startup": 272.54,
+      "startupLayout": 272.555,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.315,
+     "min": 0.915,
+     "max": 1.98,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 276.435,
+     "min": 271.385,
+     "max": 292,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 276.45,
+     "min": 271.41,
+     "max": 292.02,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "startup-1000",
+   "sc": "startup",
+   "params": {
+    "n": 1000
+   },
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.505,
+      "startup": 316.31,
+      "startupLayout": 316.67,
+      "waitExcluded": 0,
+      "firstClick": 2.475,
+      "secondClick": 0.445,
+      "readyPlusFirstClick": 318.785,
+      "deferred": 0,
+      "allWork": 318.785
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.4,
+      "startup": 312.085,
+      "startupLayout": 312.11,
+      "waitExcluded": 0,
+      "firstClick": 2.525,
+      "secondClick": 0.58,
+      "readyPlusFirstClick": 314.61,
+      "deferred": 0,
+      "allWork": 314.61
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.82,
+      "startup": 316.56,
+      "startupLayout": 316.575,
+      "waitExcluded": 0,
+      "firstClick": 2.255,
+      "secondClick": 0.57,
+      "readyPlusFirstClick": 318.815,
+      "deferred": 0,
+      "allWork": 318.815
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.525,
+      "startup": 310.29,
+      "startupLayout": 310.31,
+      "waitExcluded": 0,
+      "firstClick": 2.91,
+      "secondClick": 0.09,
+      "readyPlusFirstClick": 313.2,
+      "deferred": 0,
+      "allWork": 313.2
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.88,
+      "startup": 315.035,
+      "startupLayout": 315.06,
+      "waitExcluded": 0,
+      "firstClick": 2.36,
+      "secondClick": 0.085,
+      "readyPlusFirstClick": 317.395,
+      "deferred": 0.005,
+      "allWork": 317.4
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.47,
+      "startup": 326.885,
+      "startupLayout": 326.905,
+      "waitExcluded": 0,
+      "firstClick": 2.765,
+      "secondClick": 0.085,
+      "readyPlusFirstClick": 329.65,
+      "deferred": 0,
+      "allWork": 329.65
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.27,
+      "startup": 399.12,
+      "startupLayout": 399.135,
+      "waitExcluded": 0,
+      "firstClick": 2.61,
+      "secondClick": 0.11,
+      "readyPlusFirstClick": 401.73,
+      "deferred": 0,
+      "allWork": 401.73
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.505,
+     "min": 1.27,
+     "max": 1.88,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 316.31,
+     "min": 310.29,
+     "max": 399.12,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 316.575,
+     "min": 310.31,
+     "max": 399.135,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.firstClick": {
+     "median": 2.525,
+     "min": 2.255,
+     "max": 2.91,
+     "n": 7
+    },
+    "t.secondClick": {
+     "median": 0.11,
+     "min": 0.085,
+     "max": 0.58,
+     "n": 7
+    },
+    "t.readyPlusFirstClick": {
+     "median": 318.785,
+     "min": 313.2,
+     "max": 401.73,
+     "n": 7
+    },
+    "t.deferred": {
+     "median": 0,
+     "min": 0,
+     "max": 0.005,
+     "n": 7
+    },
+    "t.allWork": {
+     "median": 318.785,
+     "min": 313.2,
+     "max": 401.73,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "startup-10000",
+   "sc": "startup",
+   "params": {
+    "n": 10000
+   },
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.575,
+      "startup": 502.01,
+      "startupLayout": 502.03,
+      "waitExcluded": 0,
+      "firstClick": 2.335,
+      "secondClick": 0.5,
+      "readyPlusFirstClick": 504.345,
+      "deferred": 0,
+      "allWork": 504.345
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.95,
+      "startup": 511.535,
+      "startupLayout": 511.55,
+      "waitExcluded": 0,
+      "firstClick": 2.655,
+      "secondClick": 0.19,
+      "readyPlusFirstClick": 514.19,
+      "deferred": 0,
+      "allWork": 514.19
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.43,
+      "startup": 505.835,
+      "startupLayout": 505.855,
+      "waitExcluded": 0,
+      "firstClick": 1.735,
+      "secondClick": 0.73,
+      "readyPlusFirstClick": 507.57,
+      "deferred": 0,
+      "allWork": 507.57
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.695,
+      "startup": 539.15,
+      "startupLayout": 539.165,
+      "waitExcluded": 0,
+      "firstClick": 2.185,
+      "secondClick": 0.085,
+      "readyPlusFirstClick": 541.335,
+      "deferred": 0,
+      "allWork": 541.335
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.18,
+      "startup": 549.335,
+      "startupLayout": 549.355,
+      "waitExcluded": 0,
+      "firstClick": 2.195,
+      "secondClick": 0.82,
+      "readyPlusFirstClick": 551.53,
+      "deferred": 0,
+      "allWork": 551.53
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.11,
+      "startup": 506.23,
+      "startupLayout": 506.245,
+      "waitExcluded": 0,
+      "firstClick": 1.945,
+      "secondClick": 0.085,
+      "readyPlusFirstClick": 508.175,
+      "deferred": 0,
+      "allWork": 508.175
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.18,
+      "startup": 569.57,
+      "startupLayout": 569.595,
+      "waitExcluded": 0,
+      "firstClick": 2.345,
+      "secondClick": 0.915,
+      "readyPlusFirstClick": 571.915,
+      "deferred": 0,
+      "allWork": 571.915
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.18,
+     "min": 0.95,
+     "max": 1.695,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 511.535,
+     "min": 502.01,
+     "max": 569.57,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 511.55,
+     "min": 502.03,
+     "max": 569.595,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.firstClick": {
+     "median": 2.195,
+     "min": 1.735,
+     "max": 2.655,
+     "n": 7
+    },
+    "t.secondClick": {
+     "median": 0.5,
+     "min": 0.085,
+     "max": 0.915,
+     "n": 7
+    },
+    "t.readyPlusFirstClick": {
+     "median": 514.19,
+     "min": 504.345,
+     "max": 571.915,
+     "n": 7
+    },
+    "t.deferred": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.allWork": {
+     "median": 514.19,
+     "min": 504.345,
+     "max": 571.915,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "bind-100",
+   "sc": "bind",
+   "params": {
+    "n": 100
+   },
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.565,
+      "startup": 279.63,
+      "startupLayout": 279.65,
+      "waitExcluded": 0,
+      "writes": 46.87,
+      "writesLayout": 48.505
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "nextjs",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.315,
+      "startup": 280.505,
+      "startupLayout": 280.515,
+      "waitExcluded": 0,
+      "writes": 46.145,
+      "writesLayout": 48.12
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "nextjs",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.96,
+      "startup": 285.47,
+      "startupLayout": 285.49,
+      "waitExcluded": 0,
+      "writes": 50.23,
+      "writesLayout": 52.445
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "nextjs",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.82,
+      "startup": 298.215,
+      "startupLayout": 298.23,
+      "waitExcluded": 0,
+      "writes": 74.535,
+      "writesLayout": 76.65
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "nextjs",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.335,
+      "startup": 277.26,
+      "startupLayout": 277.28,
+      "waitExcluded": 0,
+      "writes": 64.12,
+      "writesLayout": 66.325
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "nextjs",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.445,
+      "startup": 276.655,
+      "startupLayout": 276.67,
+      "waitExcluded": 0,
+      "writes": 43.8,
+      "writesLayout": 45.305
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "nextjs",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.91,
+      "startup": 291.475,
+      "startupLayout": 291.495,
+      "waitExcluded": 0,
+      "writes": 48.065,
+      "writesLayout": 50.385
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "writes": 10000
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.335,
+     "min": 0.91,
+     "max": 1.82,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 280.505,
+     "min": 276.655,
+     "max": 298.215,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 280.515,
+     "min": 276.67,
+     "max": 298.23,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.writes": {
+     "median": 48.065,
+     "min": 43.8,
+     "max": 74.535,
+     "n": 7
+    },
+    "t.writesLayout": {
+     "median": 50.385,
+     "min": 45.305,
+     "max": 76.65,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "list",
+   "sc": "list",
+   "params": {},
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.32,
+      "startup": 289.64,
+      "startupLayout": 289.665,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "ops": {
+      "create": {
+       "ms": 163.81,
+       "msLayout": 459.02,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 231.31,
+       "msLayout": 518.59,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 25.315,
+       "msLayout": 95.645,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 300
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 361.085,
+       "msLayout": 361.815,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 6.18,
+       "msLayout": 22.05,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 106.68,
+       "msLayout": 406.335,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 122.565,
+       "msLayout": 122.65,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "nextjs",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.25,
+      "startup": 278.37,
+      "startupLayout": 278.98,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "ops": {
+      "create": {
+       "ms": 163.18,
+       "msLayout": 457.705,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 196.485,
+       "msLayout": 485.955,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 32.175,
+       "msLayout": 110.275,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 300
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 368.125,
+       "msLayout": 368.135,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 6.245,
+       "msLayout": 22.37,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 110.57,
+       "msLayout": 440.9,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 114.19,
+       "msLayout": 115.165,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "nextjs",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.6,
+      "startup": 283.34,
+      "startupLayout": 283.355,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "ops": {
+      "create": {
+       "ms": 173.2,
+       "msLayout": 473.105,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 192.485,
+       "msLayout": 472.67,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 26.4,
+       "msLayout": 96.35,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 300
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 358.29,
+       "msLayout": 358.295,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 5.685,
+       "msLayout": 22.395,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 113.98,
+       "msLayout": 418.14,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 124.07,
+       "msLayout": 124.61,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "nextjs",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.795,
+      "startup": 292.64,
+      "startupLayout": 292.655,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "ops": {
+      "create": {
+       "ms": 175.145,
+       "msLayout": 471.205,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 210.945,
+       "msLayout": 499.77,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 29.775,
+       "msLayout": 104.7,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 300
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 367.415,
+       "msLayout": 367.43,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 6.17,
+       "msLayout": 21.79,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 119.925,
+       "msLayout": 418.975,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 111.475,
+       "msLayout": 112.09,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "nextjs",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.425,
+      "startup": 287.98,
+      "startupLayout": 287.99,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "ops": {
+      "create": {
+       "ms": 177.815,
+       "msLayout": 470.17,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 193.89,
+       "msLayout": 477.505,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 25.395,
+       "msLayout": 96.26,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 300
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 363.145,
+       "msLayout": 363.155,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 6.85,
+       "msLayout": 23.17,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 108.185,
+       "msLayout": 414.9,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 119.925,
+       "msLayout": 120.355,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "nextjs",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 2.345,
+      "startup": 282.09,
+      "startupLayout": 282.115,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "ops": {
+      "create": {
+       "ms": 159.735,
+       "msLayout": 449.81,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 216.025,
+       "msLayout": 493.285,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 32.93,
+       "msLayout": 112.5,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 300
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 398.56,
+       "msLayout": 398.57,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 8.38,
+       "msLayout": 26.725,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 140.295,
+       "msLayout": 474.275,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 136.84,
+       "msLayout": 136.925,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "nextjs",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.015,
+      "startup": 282.475,
+      "startupLayout": 282.49,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "ops": {
+      "create": {
+       "ms": 172.91,
+       "msLayout": 459.625,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 193.22,
+       "msLayout": 474.02,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 24.945,
+       "msLayout": 95.23,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 200,
+        "otherNodeOps": 0,
+        "records": 300
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 360.21,
+       "msLayout": 360.225,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 997,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1994
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 6.415,
+       "msLayout": 22.75,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 110.83,
+       "msLayout": 409.86,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 113.01,
+       "msLayout": 113.73,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.425,
+     "min": 1.015,
+     "max": 2.345,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 283.34,
+     "min": 278.37,
+     "max": 292.64,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 283.355,
+     "min": 278.98,
+     "max": 292.655,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.ms": {
+     "median": 172.91,
+     "min": 159.735,
+     "max": 177.815,
+     "n": 7
+    },
+    "ops.create.msLayout": {
+     "median": 459.625,
+     "min": 449.81,
+     "max": 473.105,
+     "n": 7
+    },
+    "ops.create.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.create.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.create.m.records": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.ms": {
+     "median": 196.485,
+     "min": 192.485,
+     "max": 231.31,
+     "n": 7
+    },
+    "ops.replace.msLayout": {
+     "median": 485.955,
+     "min": 472.67,
+     "max": 518.59,
+     "n": 7
+    },
+    "ops.replace.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.rowsRemoved": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.replace.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.replace.m.records": {
+     "median": 2000,
+     "min": 2000,
+     "max": 2000,
+     "n": 7
+    },
+    "ops.update10th.ms": {
+     "median": 26.4,
+     "min": 24.945,
+     "max": 32.93,
+     "n": 7
+    },
+    "ops.update10th.msLayout": {
+     "median": 96.35,
+     "min": 95.23,
+     "max": 112.5,
+     "n": 7
+    },
+    "ops.update10th.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.textWrites": {
+     "median": 100,
+     "min": 100,
+     "max": 100,
+     "n": 7
+    },
+    "ops.update10th.m.attrWrites": {
+     "median": 200,
+     "min": 200,
+     "max": 200,
+     "n": 7
+    },
+    "ops.update10th.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.update10th.m.records": {
+     "median": 300,
+     "min": 300,
+     "max": 300,
+     "n": 7
+    },
+    "ops.update10th.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.update10th.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.update10th.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.swap.ms": {
+     "median": 363.145,
+     "min": 358.29,
+     "max": 398.56,
+     "n": 7
+    },
+    "ops.swap.msLayout": {
+     "median": 363.155,
+     "min": 358.295,
+     "max": 398.57,
+     "n": 7
+    },
+    "ops.swap.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.rowsMoved": {
+     "median": 997,
+     "min": 997,
+     "max": 997,
+     "n": 7
+    },
+    "ops.swap.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.swap.m.records": {
+     "median": 1994,
+     "min": 1994,
+     "max": 1994,
+     "n": 7
+    },
+    "ops.swap.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.swap.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.swap.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.ms": {
+     "median": 6.245,
+     "min": 5.685,
+     "max": 8.38,
+     "n": 7
+    },
+    "ops.remove.msLayout": {
+     "median": 22.395,
+     "min": 21.79,
+     "max": 26.725,
+     "n": 7
+    },
+    "ops.remove.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.rowsRemoved": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.remove.m.records": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.remove.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.ms": {
+     "median": 110.83,
+     "min": 106.68,
+     "max": 140.295,
+     "n": 7
+    },
+    "ops.append.msLayout": {
+     "median": 418.14,
+     "min": 406.335,
+     "max": 474.275,
+     "n": 7
+    },
+    "ops.append.m.rowsCreated": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.append.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.rowsRemoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.append.m.records": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 7
+    },
+    "ops.append.focusKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.valueKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.append.rowNodeKept": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    },
+    "ops.clear.ms": {
+     "median": 119.925,
+     "min": 111.475,
+     "max": 136.84,
+     "n": 7
+    },
+    "ops.clear.msLayout": {
+     "median": 120.355,
+     "min": 112.09,
+     "max": 136.925,
+     "n": 7
+    },
+    "ops.clear.m.rowsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.rowsMoved": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.rowsRemoved": {
+     "median": 1999,
+     "min": 1999,
+     "max": 1999,
+     "n": 7
+    },
+    "ops.clear.m.textWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.attrWrites": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.otherNodeOps": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "ops.clear.m.records": {
+     "median": 1999,
+     "min": 1999,
+     "max": 1999,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "nav",
+   "sc": "nav",
+   "params": {},
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.58,
+      "startup": 286.785,
+      "startupLayout": 286.81,
+      "waitExcluded": 0,
+      "navMedian": 12.67,
+      "navP95": 16.41,
+      "navMax": 67.765
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.015,
+      "heapSlopeBytesPerNav": 2572,
+      "heapSamples": [
+       [
+        20,
+        3611612
+       ],
+       [
+        80,
+        3879652
+       ],
+       [
+        140,
+        4004796
+       ],
+       [
+        200,
+        4084232
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.625,
+      "startup": 279.035,
+      "startupLayout": 279.05,
+      "waitExcluded": 0,
+      "navMedian": 12.57,
+      "navP95": 16.55,
+      "navMax": 83.25
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.015,
+      "heapSlopeBytesPerNav": 2572,
+      "heapSamples": [
+       [
+        20,
+        3611596
+       ],
+       [
+        80,
+        3879804
+       ],
+       [
+        140,
+        4004884
+       ],
+       [
+        200,
+        4084320
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.455,
+      "startup": 314.925,
+      "startupLayout": 314.945,
+      "waitExcluded": 0,
+      "navMedian": 12.605,
+      "navP95": 16.295,
+      "navMax": 72.565
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.015,
+      "heapSlopeBytesPerNav": 2551,
+      "heapSamples": [
+       [
+        20,
+        3615704
+       ],
+       [
+        80,
+        3879728
+       ],
+       [
+        140,
+        4004872
+       ],
+       [
+        200,
+        4084204
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.3,
+      "startup": 291.715,
+      "startupLayout": 291.735,
+      "waitExcluded": 0,
+      "navMedian": 12.745,
+      "navP95": 16.18,
+      "navMax": 69.865
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.015,
+      "heapSlopeBytesPerNav": 2572,
+      "heapSamples": [
+       [
+        20,
+        3611660
+       ],
+       [
+        80,
+        3879212
+       ],
+       [
+        140,
+        4004292
+       ],
+       [
+        200,
+        4084320
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.505,
+      "startup": 303.18,
+      "startupLayout": 303.195,
+      "waitExcluded": 0,
+      "navMedian": 12.725,
+      "navP95": 17.22,
+      "navMax": 68.665
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.015,
+      "heapSlopeBytesPerNav": 2571,
+      "heapSamples": [
+       [
+        20,
+        3611680
+       ],
+       [
+        80,
+        3878720
+       ],
+       [
+        140,
+        4003800
+       ],
+       [
+        200,
+        4084240
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.455,
+     "min": 0.625,
+     "max": 1.58,
+     "n": 5
+    },
+    "t.startup": {
+     "median": 291.715,
+     "min": 279.035,
+     "max": 314.925,
+     "n": 5
+    },
+    "t.startupLayout": {
+     "median": 291.735,
+     "min": 279.05,
+     "max": 314.945,
+     "n": 5
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5
+    },
+    "t.navMedian": {
+     "median": 12.67,
+     "min": 12.57,
+     "max": 12.745,
+     "n": 5
+    },
+    "t.navP95": {
+     "median": 16.41,
+     "min": 16.18,
+     "max": 17.22,
+     "n": 5
+    },
+    "t.navMax": {
+     "median": 69.865,
+     "min": 67.765,
+     "max": 83.25,
+     "n": 5
+    },
+    "nav.requestsPerNav": {
+     "median": 0.015,
+     "min": 0.015,
+     "max": 0.015,
+     "n": 5
+    },
+    "nav.heapSlopeBytesPerNav": {
+     "median": 2572,
+     "min": 2551,
+     "max": 2572,
+     "n": 5
+    },
+    "nav.nodeGrowth": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5
+    }
+   }
+  },
+  {
+   "key": "warm",
+   "sc": "warm",
+   "params": {
+    "cache": 1
+   },
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.75,
+      "startup": 300.7,
+      "startupLayout": 300.72,
+      "waitExcluded": 0,
+      "coldClick": 66.34,
+      "unprefetchedClick": 14.1
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.125,
+      "startup": 281.85,
+      "startupLayout": 281.86,
+      "waitExcluded": 0,
+      "coldClick": 62.98,
+      "unprefetchedClick": 14.68
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.865,
+      "startup": 300.225,
+      "startupLayout": 300.24,
+      "waitExcluded": 0,
+      "coldClick": 68.805,
+      "unprefetchedClick": 15.17
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.96,
+      "startup": 281.855,
+      "startupLayout": 281.87,
+      "waitExcluded": 0,
+      "coldClick": 64.005,
+      "unprefetchedClick": 14.31
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.525,
+      "startup": 279.8,
+      "startupLayout": 279.83,
+      "waitExcluded": 0,
+      "coldClick": 69.045,
+      "unprefetchedClick": 14.585
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.865,
+      "startup": 280.52,
+      "startupLayout": 280.815,
+      "waitExcluded": 0,
+      "coldClick": 81.93,
+      "unprefetchedClick": 14.31
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.63,
+      "startup": 281.13,
+      "startupLayout": 281.16,
+      "waitExcluded": 0,
+      "coldClick": 67.13,
+      "unprefetchedClick": 15.97
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 0
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.525,
+     "min": 0.865,
+     "max": 1.865,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 281.85,
+     "min": 279.8,
+     "max": 300.7,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 281.86,
+     "min": 279.83,
+     "max": 300.72,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.coldClick": {
+     "median": 67.13,
+     "min": 62.98,
+     "max": 81.93,
+     "n": 7
+    },
+    "t.unprefetchedClick": {
+     "median": 14.585,
+     "min": 14.1,
+     "max": 15.97,
+     "n": 7
+    },
+    "warm.prefetchRequestsOnHover": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "warm.requestsOnClick": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    }
+   }
+  },
+  {
+   "key": "mem-list",
+   "sc": "mem",
+   "params": {},
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.465,
+      "startup": 87.95,
+      "startupLayout": 87.965,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 2522692,
+      "heapAfter2Cycles": 3133444,
+      "heapAfterHalf": 3077976,
+      "heapAfterAll": 3101996,
+      "growth2toAll": -31448,
+      "bytesPerCycleSecondHalf": 240
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.145,
+      "startup": 85.37,
+      "startupLayout": 85.39,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 2522684,
+      "heapAfter2Cycles": 3139268,
+      "heapAfterHalf": 3077568,
+      "heapAfterAll": 3101592,
+      "growth2toAll": -37676,
+      "bytesPerCycleSecondHalf": 240
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.2,
+      "startup": 88.915,
+      "startupLayout": 88.93,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 2522684,
+      "heapAfter2Cycles": 3135292,
+      "heapAfterHalf": 3078336,
+      "heapAfterAll": 3088068,
+      "growth2toAll": -47224,
+      "bytesPerCycleSecondHalf": 97
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.105,
+      "startup": 84.37,
+      "startupLayout": 84.395,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 2522692,
+      "heapAfter2Cycles": 3140104,
+      "heapAfterHalf": 3077572,
+      "heapAfterAll": 3100372,
+      "growth2toAll": -39732,
+      "bytesPerCycleSecondHalf": 228
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.635,
+      "startup": 76.37,
+      "startupLayout": 76.38,
+      "waitExcluded": 0
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 2522696,
+      "heapAfter2Cycles": 3135304,
+      "heapAfterHalf": 3077016,
+      "heapAfterAll": 3100796,
+      "growth2toAll": -34508,
+      "bytesPerCycleSecondHalf": 238
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.145,
+     "min": 0.635,
+     "max": 1.465,
+     "n": 5
+    },
+    "t.startup": {
+     "median": 85.37,
+     "min": 76.37,
+     "max": 88.915,
+     "n": 5
+    },
+    "t.startupLayout": {
+     "median": 85.39,
+     "min": 76.38,
+     "max": 88.93,
+     "n": 5
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5
+    },
+    "mem.cycles": {
+     "median": 200,
+     "min": 200,
+     "max": 200,
+     "n": 5
+    },
+    "mem.heapAtStart": {
+     "median": 2522692,
+     "min": 2522684,
+     "max": 2522696,
+     "n": 5
+    },
+    "mem.heapAfter2Cycles": {
+     "median": 3135304,
+     "min": 3133444,
+     "max": 3140104,
+     "n": 5
+    },
+    "mem.heapAfterHalf": {
+     "median": 3077572,
+     "min": 3077016,
+     "max": 3078336,
+     "n": 5
+    },
+    "mem.heapAfterAll": {
+     "median": 3100796,
+     "min": 3088068,
+     "max": 3101996,
+     "n": 5
+    },
+    "mem.growth2toAll": {
+     "median": -37676,
+     "min": -47224,
+     "max": -31448,
+     "n": 5
+    },
+    "mem.bytesPerCycleSecondHalf": {
+     "median": 238,
+     "min": 97,
+     "max": 240,
+     "n": 5
+    }
+   }
+  },
+  {
+   "key": "idle-1000",
+   "sc": "startup",
+   "params": {
+    "n": 1000,
+    "count": 1
+   },
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.375,
+      "startup": 78.735,
+      "startupLayout": 78.755,
+      "waitExcluded": 0,
+      "firstClick": 0.55,
+      "secondClick": 0.085,
+      "readyPlusFirstClick": 79.285,
+      "deferred": 0,
+      "allWork": 79.285
+     },
+     "c": {
+      "afterStart": {
+       "listeners": {
+        "element": 2,
+        "document": 144,
+        "window": 17,
+        "other": 0,
+        "removed": 1,
+        "byType": {
+         "window:error": 1,
+         "window:test": 1,
+         "window:pagehide": 1,
+         "window:pageshow": 1,
+         "element:error": 2,
+         "document:abort": 1,
+         "document:auxclick": 2,
+         "document:beforetoggle": 1,
+         "document:cancel": 1,
+         "document:canplay": 1,
+         "document:canplaythrough": 1,
+         "document:click": 2,
+         "document:close": 1,
+         "document:contextmenu": 2,
+         "document:copy": 2,
+         "document:cut": 2,
+         "document:drag": 2,
+         "document:dragend": 2,
+         "document:dragenter": 2,
+         "document:dragexit": 2,
+         "document:dragleave": 2,
+         "document:dragover": 2,
+         "document:dragstart": 2,
+         "document:drop": 2,
+         "document:durationchange": 1,
+         "document:emptied": 1,
+         "document:encrypted": 1,
+         "document:ended": 1,
+         "document:error": 1,
+         "document:fullscreenchange": 2,
+         "document:fullscreenerror": 2,
+         "document:gotpointercapture": 2,
+         "document:input": 2,
+         "document:invalid": 1,
+         "document:keydown": 2,
+         "document:keypress": 2,
+         "document:keyup": 2,
+         "document:load": 1,
+         "document:loadeddata": 1,
+         "document:loadedmetadata": 1,
+         "document:loadstart": 1,
+         "document:lostpointercapture": 2,
+         "document:mousedown": 2,
+         "document:mousemove": 2,
+         "document:mouseout": 2,
+         "document:mouseover": 2,
+         "document:mouseup": 2,
+         "document:paste": 2,
+         "document:pause": 1,
+         "document:play": 1,
+         "document:playing": 1,
+         "document:pointercancel": 2,
+         "document:pointerdown": 2,
+         "document:pointermove": 2,
+         "document:pointerout": 2,
+         "document:pointerover": 2,
+         "document:pointerup": 2,
+         "document:progress": 1,
+         "document:ratechange": 1,
+         "document:reset": 2,
+         "document:resize": 1,
+         "document:seeked": 1,
+         "document:seeking": 1,
+         "document:stalled": 1,
+         "document:submit": 2,
+         "document:suspend": 1,
+         "document:timeupdate": 1,
+         "document:touchcancel": 2,
+         "document:touchend": 2,
+         "document:touchstart": 2,
+         "document:volumechange": 1,
+         "document:scroll": 1,
+         "document:toggle": 1,
+         "document:touchmove": 2,
+         "document:waiting": 1,
+         "document:wheel": 2,
+         "document:scrollend": 1,
+         "document:animationcancel": 2,
+         "document:animationend": 2,
+         "document:animationiteration": 2,
+         "document:animationstart": 2,
+         "document:dblclick": 2,
+         "document:focusin": 2,
+         "document:focusout": 2,
+         "document:transitionrun": 2,
+         "document:transitionstart": 2,
+         "document:transitioncancel": 2,
+         "document:transitionend": 2,
+         "document:change": 2,
+         "document:compositionend": 2,
+         "document:textInput": 2,
+         "document:compositionstart": 2,
+         "document:compositionupdate": 2,
+         "window:__playwright_global_listeners_check__": 1,
+         "window:mousemove": 1,
+         "window:pointerdown": 1,
+         "window:pointerup": 1,
+         "window:touchstart": 1,
+         "window:touchend": 1,
+         "window:touchcancel": 1,
+         "window:mousedown": 1,
+         "window:mouseup": 1,
+         "window:click": 1,
+         "window:auxclick": 1,
+         "window:dblclick": 1,
+         "window:contextmenu": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 1,
+        "timeoutsFired": 1,
+        "rafFired": 0
+       }
+      },
+      "afterClick": {
+       "listeners": {
+        "element": 2,
+        "document": 144,
+        "window": 17,
+        "other": 0,
+        "removed": 1,
+        "byType": {
+         "window:error": 1,
+         "window:test": 1,
+         "window:pagehide": 1,
+         "window:pageshow": 1,
+         "element:error": 2,
+         "document:abort": 1,
+         "document:auxclick": 2,
+         "document:beforetoggle": 1,
+         "document:cancel": 1,
+         "document:canplay": 1,
+         "document:canplaythrough": 1,
+         "document:click": 2,
+         "document:close": 1,
+         "document:contextmenu": 2,
+         "document:copy": 2,
+         "document:cut": 2,
+         "document:drag": 2,
+         "document:dragend": 2,
+         "document:dragenter": 2,
+         "document:dragexit": 2,
+         "document:dragleave": 2,
+         "document:dragover": 2,
+         "document:dragstart": 2,
+         "document:drop": 2,
+         "document:durationchange": 1,
+         "document:emptied": 1,
+         "document:encrypted": 1,
+         "document:ended": 1,
+         "document:error": 1,
+         "document:fullscreenchange": 2,
+         "document:fullscreenerror": 2,
+         "document:gotpointercapture": 2,
+         "document:input": 2,
+         "document:invalid": 1,
+         "document:keydown": 2,
+         "document:keypress": 2,
+         "document:keyup": 2,
+         "document:load": 1,
+         "document:loadeddata": 1,
+         "document:loadedmetadata": 1,
+         "document:loadstart": 1,
+         "document:lostpointercapture": 2,
+         "document:mousedown": 2,
+         "document:mousemove": 2,
+         "document:mouseout": 2,
+         "document:mouseover": 2,
+         "document:mouseup": 2,
+         "document:paste": 2,
+         "document:pause": 1,
+         "document:play": 1,
+         "document:playing": 1,
+         "document:pointercancel": 2,
+         "document:pointerdown": 2,
+         "document:pointermove": 2,
+         "document:pointerout": 2,
+         "document:pointerover": 2,
+         "document:pointerup": 2,
+         "document:progress": 1,
+         "document:ratechange": 1,
+         "document:reset": 2,
+         "document:resize": 1,
+         "document:seeked": 1,
+         "document:seeking": 1,
+         "document:stalled": 1,
+         "document:submit": 2,
+         "document:suspend": 1,
+         "document:timeupdate": 1,
+         "document:touchcancel": 2,
+         "document:touchend": 2,
+         "document:touchstart": 2,
+         "document:volumechange": 1,
+         "document:scroll": 1,
+         "document:toggle": 1,
+         "document:touchmove": 2,
+         "document:waiting": 1,
+         "document:wheel": 2,
+         "document:scrollend": 1,
+         "document:animationcancel": 2,
+         "document:animationend": 2,
+         "document:animationiteration": 2,
+         "document:animationstart": 2,
+         "document:dblclick": 2,
+         "document:focusin": 2,
+         "document:focusout": 2,
+         "document:transitionrun": 2,
+         "document:transitionstart": 2,
+         "document:transitioncancel": 2,
+         "document:transitionend": 2,
+         "document:change": 2,
+         "document:compositionend": 2,
+         "document:textInput": 2,
+         "document:compositionstart": 2,
+         "document:compositionupdate": 2,
+         "window:__playwright_global_listeners_check__": 1,
+         "window:mousemove": 1,
+         "window:pointerdown": 1,
+         "window:pointerup": 1,
+         "window:touchstart": 1,
+         "window:touchend": 1,
+         "window:touchcancel": 1,
+         "window:mousedown": 1,
+         "window:mouseup": 1,
+         "window:click": 1,
+         "window:auxclick": 1,
+         "window:dblclick": 1,
+         "window:contextmenu": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 1,
+        "timeoutsFired": 1,
+        "rafFired": 0
+       }
+      },
+      "idle": {
+       "ms": 1000,
+       "intervalsActive": 0,
+       "intervalTicks": 0,
+       "timeoutsFired": 19,
+       "rafFired": 0
+      }
+     },
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.45,
+      "startup": 102.375,
+      "startupLayout": 102.39,
+      "waitExcluded": 0,
+      "firstClick": 0.475,
+      "secondClick": 0.085,
+      "readyPlusFirstClick": 102.85,
+      "deferred": 0,
+      "allWork": 102.85
+     },
+     "c": {
+      "afterStart": {
+       "listeners": {
+        "element": 2,
+        "document": 145,
+        "window": 17,
+        "other": 0,
+        "removed": 1,
+        "byType": {
+         "window:error": 1,
+         "window:test": 1,
+         "window:pagehide": 1,
+         "window:pageshow": 1,
+         "document:DOMContentLoaded": 1,
+         "element:error": 2,
+         "document:abort": 1,
+         "document:auxclick": 2,
+         "document:beforetoggle": 1,
+         "document:cancel": 1,
+         "document:canplay": 1,
+         "document:canplaythrough": 1,
+         "document:click": 2,
+         "document:close": 1,
+         "document:contextmenu": 2,
+         "document:copy": 2,
+         "document:cut": 2,
+         "document:drag": 2,
+         "document:dragend": 2,
+         "document:dragenter": 2,
+         "document:dragexit": 2,
+         "document:dragleave": 2,
+         "document:dragover": 2,
+         "document:dragstart": 2,
+         "document:drop": 2,
+         "document:durationchange": 1,
+         "document:emptied": 1,
+         "document:encrypted": 1,
+         "document:ended": 1,
+         "document:error": 1,
+         "document:fullscreenchange": 2,
+         "document:fullscreenerror": 2,
+         "document:gotpointercapture": 2,
+         "document:input": 2,
+         "document:invalid": 1,
+         "document:keydown": 2,
+         "document:keypress": 2,
+         "document:keyup": 2,
+         "document:load": 1,
+         "document:loadeddata": 1,
+         "document:loadedmetadata": 1,
+         "document:loadstart": 1,
+         "document:lostpointercapture": 2,
+         "document:mousedown": 2,
+         "document:mousemove": 2,
+         "document:mouseout": 2,
+         "document:mouseover": 2,
+         "document:mouseup": 2,
+         "document:paste": 2,
+         "document:pause": 1,
+         "document:play": 1,
+         "document:playing": 1,
+         "document:pointercancel": 2,
+         "document:pointerdown": 2,
+         "document:pointermove": 2,
+         "document:pointerout": 2,
+         "document:pointerover": 2,
+         "document:pointerup": 2,
+         "document:progress": 1,
+         "document:ratechange": 1,
+         "document:reset": 2,
+         "document:resize": 1,
+         "document:seeked": 1,
+         "document:seeking": 1,
+         "document:stalled": 1,
+         "document:submit": 2,
+         "document:suspend": 1,
+         "document:timeupdate": 1,
+         "document:touchcancel": 2,
+         "document:touchend": 2,
+         "document:touchstart": 2,
+         "document:volumechange": 1,
+         "document:scroll": 1,
+         "document:toggle": 1,
+         "document:touchmove": 2,
+         "document:waiting": 1,
+         "document:wheel": 2,
+         "document:scrollend": 1,
+         "document:animationcancel": 2,
+         "document:animationend": 2,
+         "document:animationiteration": 2,
+         "document:animationstart": 2,
+         "document:dblclick": 2,
+         "document:focusin": 2,
+         "document:focusout": 2,
+         "document:transitionrun": 2,
+         "document:transitionstart": 2,
+         "document:transitioncancel": 2,
+         "document:transitionend": 2,
+         "document:change": 2,
+         "document:compositionend": 2,
+         "document:textInput": 2,
+         "document:compositionstart": 2,
+         "document:compositionupdate": 2,
+         "window:__playwright_global_listeners_check__": 1,
+         "window:mousemove": 1,
+         "window:pointerdown": 1,
+         "window:pointerup": 1,
+         "window:touchstart": 1,
+         "window:touchend": 1,
+         "window:touchcancel": 1,
+         "window:mousedown": 1,
+         "window:mouseup": 1,
+         "window:click": 1,
+         "window:auxclick": 1,
+         "window:dblclick": 1,
+         "window:contextmenu": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 0,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "afterClick": {
+       "listeners": {
+        "element": 2,
+        "document": 145,
+        "window": 17,
+        "other": 0,
+        "removed": 1,
+        "byType": {
+         "window:error": 1,
+         "window:test": 1,
+         "window:pagehide": 1,
+         "window:pageshow": 1,
+         "document:DOMContentLoaded": 1,
+         "element:error": 2,
+         "document:abort": 1,
+         "document:auxclick": 2,
+         "document:beforetoggle": 1,
+         "document:cancel": 1,
+         "document:canplay": 1,
+         "document:canplaythrough": 1,
+         "document:click": 2,
+         "document:close": 1,
+         "document:contextmenu": 2,
+         "document:copy": 2,
+         "document:cut": 2,
+         "document:drag": 2,
+         "document:dragend": 2,
+         "document:dragenter": 2,
+         "document:dragexit": 2,
+         "document:dragleave": 2,
+         "document:dragover": 2,
+         "document:dragstart": 2,
+         "document:drop": 2,
+         "document:durationchange": 1,
+         "document:emptied": 1,
+         "document:encrypted": 1,
+         "document:ended": 1,
+         "document:error": 1,
+         "document:fullscreenchange": 2,
+         "document:fullscreenerror": 2,
+         "document:gotpointercapture": 2,
+         "document:input": 2,
+         "document:invalid": 1,
+         "document:keydown": 2,
+         "document:keypress": 2,
+         "document:keyup": 2,
+         "document:load": 1,
+         "document:loadeddata": 1,
+         "document:loadedmetadata": 1,
+         "document:loadstart": 1,
+         "document:lostpointercapture": 2,
+         "document:mousedown": 2,
+         "document:mousemove": 2,
+         "document:mouseout": 2,
+         "document:mouseover": 2,
+         "document:mouseup": 2,
+         "document:paste": 2,
+         "document:pause": 1,
+         "document:play": 1,
+         "document:playing": 1,
+         "document:pointercancel": 2,
+         "document:pointerdown": 2,
+         "document:pointermove": 2,
+         "document:pointerout": 2,
+         "document:pointerover": 2,
+         "document:pointerup": 2,
+         "document:progress": 1,
+         "document:ratechange": 1,
+         "document:reset": 2,
+         "document:resize": 1,
+         "document:seeked": 1,
+         "document:seeking": 1,
+         "document:stalled": 1,
+         "document:submit": 2,
+         "document:suspend": 1,
+         "document:timeupdate": 1,
+         "document:touchcancel": 2,
+         "document:touchend": 2,
+         "document:touchstart": 2,
+         "document:volumechange": 1,
+         "document:scroll": 1,
+         "document:toggle": 1,
+         "document:touchmove": 2,
+         "document:waiting": 1,
+         "document:wheel": 2,
+         "document:scrollend": 1,
+         "document:animationcancel": 2,
+         "document:animationend": 2,
+         "document:animationiteration": 2,
+         "document:animationstart": 2,
+         "document:dblclick": 2,
+         "document:focusin": 2,
+         "document:focusout": 2,
+         "document:transitionrun": 2,
+         "document:transitionstart": 2,
+         "document:transitioncancel": 2,
+         "document:transitionend": 2,
+         "document:change": 2,
+         "document:compositionend": 2,
+         "document:textInput": 2,
+         "document:compositionstart": 2,
+         "document:compositionupdate": 2,
+         "window:__playwright_global_listeners_check__": 1,
+         "window:mousemove": 1,
+         "window:pointerdown": 1,
+         "window:pointerup": 1,
+         "window:touchstart": 1,
+         "window:touchend": 1,
+         "window:touchcancel": 1,
+         "window:mousedown": 1,
+         "window:mouseup": 1,
+         "window:click": 1,
+         "window:auxclick": 1,
+         "window:dblclick": 1,
+         "window:contextmenu": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 0,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "idle": {
+       "ms": 1000,
+       "intervalsActive": 0,
+       "intervalTicks": 0,
+       "timeoutsFired": 19,
+       "rafFired": 0
+      }
+     },
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    },
+    {
+     "lib": "nextjs",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.475,
+      "startup": 77.43,
+      "startupLayout": 77.465,
+      "waitExcluded": 0,
+      "firstClick": 0.52,
+      "secondClick": 0.08,
+      "readyPlusFirstClick": 77.95,
+      "deferred": 0,
+      "allWork": 77.95
+     },
+     "c": {
+      "afterStart": {
+       "listeners": {
+        "element": 2,
+        "document": 145,
+        "window": 17,
+        "other": 0,
+        "removed": 1,
+        "byType": {
+         "window:error": 1,
+         "window:test": 1,
+         "window:pagehide": 1,
+         "window:pageshow": 1,
+         "document:DOMContentLoaded": 1,
+         "element:error": 2,
+         "document:abort": 1,
+         "document:auxclick": 2,
+         "document:beforetoggle": 1,
+         "document:cancel": 1,
+         "document:canplay": 1,
+         "document:canplaythrough": 1,
+         "document:click": 2,
+         "document:close": 1,
+         "document:contextmenu": 2,
+         "document:copy": 2,
+         "document:cut": 2,
+         "document:drag": 2,
+         "document:dragend": 2,
+         "document:dragenter": 2,
+         "document:dragexit": 2,
+         "document:dragleave": 2,
+         "document:dragover": 2,
+         "document:dragstart": 2,
+         "document:drop": 2,
+         "document:durationchange": 1,
+         "document:emptied": 1,
+         "document:encrypted": 1,
+         "document:ended": 1,
+         "document:error": 1,
+         "document:fullscreenchange": 2,
+         "document:fullscreenerror": 2,
+         "document:gotpointercapture": 2,
+         "document:input": 2,
+         "document:invalid": 1,
+         "document:keydown": 2,
+         "document:keypress": 2,
+         "document:keyup": 2,
+         "document:load": 1,
+         "document:loadeddata": 1,
+         "document:loadedmetadata": 1,
+         "document:loadstart": 1,
+         "document:lostpointercapture": 2,
+         "document:mousedown": 2,
+         "document:mousemove": 2,
+         "document:mouseout": 2,
+         "document:mouseover": 2,
+         "document:mouseup": 2,
+         "document:paste": 2,
+         "document:pause": 1,
+         "document:play": 1,
+         "document:playing": 1,
+         "document:pointercancel": 2,
+         "document:pointerdown": 2,
+         "document:pointermove": 2,
+         "document:pointerout": 2,
+         "document:pointerover": 2,
+         "document:pointerup": 2,
+         "document:progress": 1,
+         "document:ratechange": 1,
+         "document:reset": 2,
+         "document:resize": 1,
+         "document:seeked": 1,
+         "document:seeking": 1,
+         "document:stalled": 1,
+         "document:submit": 2,
+         "document:suspend": 1,
+         "document:timeupdate": 1,
+         "document:touchcancel": 2,
+         "document:touchend": 2,
+         "document:touchstart": 2,
+         "document:volumechange": 1,
+         "document:scroll": 1,
+         "document:toggle": 1,
+         "document:touchmove": 2,
+         "document:waiting": 1,
+         "document:wheel": 2,
+         "document:scrollend": 1,
+         "document:animationcancel": 2,
+         "document:animationend": 2,
+         "document:animationiteration": 2,
+         "document:animationstart": 2,
+         "document:dblclick": 2,
+         "document:focusin": 2,
+         "document:focusout": 2,
+         "document:transitionrun": 2,
+         "document:transitionstart": 2,
+         "document:transitioncancel": 2,
+         "document:transitionend": 2,
+         "document:change": 2,
+         "document:compositionend": 2,
+         "document:textInput": 2,
+         "document:compositionstart": 2,
+         "document:compositionupdate": 2,
+         "window:__playwright_global_listeners_check__": 1,
+         "window:mousemove": 1,
+         "window:pointerdown": 1,
+         "window:pointerup": 1,
+         "window:touchstart": 1,
+         "window:touchend": 1,
+         "window:touchcancel": 1,
+         "window:mousedown": 1,
+         "window:mouseup": 1,
+         "window:click": 1,
+         "window:auxclick": 1,
+         "window:dblclick": 1,
+         "window:contextmenu": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 0,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "afterClick": {
+       "listeners": {
+        "element": 2,
+        "document": 145,
+        "window": 17,
+        "other": 0,
+        "removed": 1,
+        "byType": {
+         "window:error": 1,
+         "window:test": 1,
+         "window:pagehide": 1,
+         "window:pageshow": 1,
+         "document:DOMContentLoaded": 1,
+         "element:error": 2,
+         "document:abort": 1,
+         "document:auxclick": 2,
+         "document:beforetoggle": 1,
+         "document:cancel": 1,
+         "document:canplay": 1,
+         "document:canplaythrough": 1,
+         "document:click": 2,
+         "document:close": 1,
+         "document:contextmenu": 2,
+         "document:copy": 2,
+         "document:cut": 2,
+         "document:drag": 2,
+         "document:dragend": 2,
+         "document:dragenter": 2,
+         "document:dragexit": 2,
+         "document:dragleave": 2,
+         "document:dragover": 2,
+         "document:dragstart": 2,
+         "document:drop": 2,
+         "document:durationchange": 1,
+         "document:emptied": 1,
+         "document:encrypted": 1,
+         "document:ended": 1,
+         "document:error": 1,
+         "document:fullscreenchange": 2,
+         "document:fullscreenerror": 2,
+         "document:gotpointercapture": 2,
+         "document:input": 2,
+         "document:invalid": 1,
+         "document:keydown": 2,
+         "document:keypress": 2,
+         "document:keyup": 2,
+         "document:load": 1,
+         "document:loadeddata": 1,
+         "document:loadedmetadata": 1,
+         "document:loadstart": 1,
+         "document:lostpointercapture": 2,
+         "document:mousedown": 2,
+         "document:mousemove": 2,
+         "document:mouseout": 2,
+         "document:mouseover": 2,
+         "document:mouseup": 2,
+         "document:paste": 2,
+         "document:pause": 1,
+         "document:play": 1,
+         "document:playing": 1,
+         "document:pointercancel": 2,
+         "document:pointerdown": 2,
+         "document:pointermove": 2,
+         "document:pointerout": 2,
+         "document:pointerover": 2,
+         "document:pointerup": 2,
+         "document:progress": 1,
+         "document:ratechange": 1,
+         "document:reset": 2,
+         "document:resize": 1,
+         "document:seeked": 1,
+         "document:seeking": 1,
+         "document:stalled": 1,
+         "document:submit": 2,
+         "document:suspend": 1,
+         "document:timeupdate": 1,
+         "document:touchcancel": 2,
+         "document:touchend": 2,
+         "document:touchstart": 2,
+         "document:volumechange": 1,
+         "document:scroll": 1,
+         "document:toggle": 1,
+         "document:touchmove": 2,
+         "document:waiting": 1,
+         "document:wheel": 2,
+         "document:scrollend": 1,
+         "document:animationcancel": 2,
+         "document:animationend": 2,
+         "document:animationiteration": 2,
+         "document:animationstart": 2,
+         "document:dblclick": 2,
+         "document:focusin": 2,
+         "document:focusout": 2,
+         "document:transitionrun": 2,
+         "document:transitionstart": 2,
+         "document:transitioncancel": 2,
+         "document:transitionend": 2,
+         "document:change": 2,
+         "document:compositionend": 2,
+         "document:textInput": 2,
+         "document:compositionstart": 2,
+         "document:compositionupdate": 2,
+         "window:__playwright_global_listeners_check__": 1,
+         "window:mousemove": 1,
+         "window:pointerdown": 1,
+         "window:pointerup": 1,
+         "window:touchstart": 1,
+         "window:touchend": 1,
+         "window:touchcancel": 1,
+         "window:mousedown": 1,
+         "window:mouseup": 1,
+         "window:click": 1,
+         "window:auxclick": 1,
+         "window:dblclick": 1,
+         "window:contextmenu": 1
+        }
+       },
+       "timers": {
+        "intervalsActive": 0,
+        "intervalsCreated": 0,
+        "intervalTicks": 0,
+        "timeoutsCreated": 0,
+        "timeoutsFired": 0,
+        "rafFired": 0
+       }
+      },
+      "idle": {
+       "ms": 1000,
+       "intervalsActive": 0,
+       "intervalTicks": 0,
+       "timeoutsFired": 19,
+       "rafFired": 0
+      }
+     },
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 0.475,
+     "min": 0.375,
+     "max": 1.45,
+     "n": 3
+    },
+    "t.startup": {
+     "median": 78.735,
+     "min": 77.43,
+     "max": 102.375,
+     "n": 3
+    },
+    "t.startupLayout": {
+     "median": 78.755,
+     "min": 77.465,
+     "max": 102.39,
+     "n": 3
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "t.firstClick": {
+     "median": 0.52,
+     "min": 0.475,
+     "max": 0.55,
+     "n": 3
+    },
+    "t.secondClick": {
+     "median": 0.085,
+     "min": 0.08,
+     "max": 0.085,
+     "n": 3
+    },
+    "t.readyPlusFirstClick": {
+     "median": 79.285,
+     "min": 77.95,
+     "max": 102.85,
+     "n": 3
+    },
+    "t.deferred": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "t.allWork": {
+     "median": 79.285,
+     "min": 77.95,
+     "max": 102.85,
+     "n": 3
+    },
+    "c.afterStart.listeners.element": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.document": {
+     "median": 145,
+     "min": 144,
+     "max": 145,
+     "n": 3
+    },
+    "c.afterStart.listeners.window": {
+     "median": 17,
+     "min": 17,
+     "max": 17,
+     "n": 3
+    },
+    "c.afterStart.listeners.other": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.listeners.removed": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:error": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:test": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:pagehide": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:pageshow": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.element:error": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:abort": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:auxclick": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:beforetoggle": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:cancel": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:canplay": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:canplaythrough": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:click": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:close": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:contextmenu": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:copy": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:cut": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:drag": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:dragend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:dragenter": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:dragexit": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:dragleave": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:dragover": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:dragstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:drop": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:durationchange": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:emptied": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:encrypted": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:ended": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:error": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:fullscreenchange": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:fullscreenerror": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:gotpointercapture": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:input": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:invalid": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:keydown": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:keypress": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:keyup": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:load": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:loadeddata": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:loadedmetadata": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:loadstart": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:lostpointercapture": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:mousedown": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:mousemove": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:mouseout": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:mouseover": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:mouseup": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:paste": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:pause": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:play": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:playing": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:pointercancel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:pointerdown": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:pointermove": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:pointerout": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:pointerover": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:pointerup": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:progress": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:ratechange": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:reset": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:resize": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:seeked": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:seeking": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:stalled": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:submit": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:suspend": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:timeupdate": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:touchcancel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:touchend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:touchstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:volumechange": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:scroll": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:toggle": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:touchmove": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:waiting": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:wheel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:scrollend": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:animationcancel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:animationend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:animationiteration": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:animationstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:dblclick": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:focusin": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:focusout": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:transitionrun": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:transitionstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:transitioncancel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:transitionend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:change": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:compositionend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:textInput": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:compositionstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:compositionupdate": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:__playwright_global_listeners_check__": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:mousemove": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:pointerdown": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:pointerup": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:touchstart": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:touchend": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:touchcancel": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:mousedown": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:mouseup": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:click": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:auxclick": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:dblclick": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.window:contextmenu": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.timers.intervalsActive": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.timers.intervalsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.timers.intervalTicks": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.timers.timeoutsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.timers.timeoutsFired": {
+     "median": 0,
+     "min": 0,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterStart.timers.rafFired": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.listeners.element": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.document": {
+     "median": 145,
+     "min": 144,
+     "max": 145,
+     "n": 3
+    },
+    "c.afterClick.listeners.window": {
+     "median": 17,
+     "min": 17,
+     "max": 17,
+     "n": 3
+    },
+    "c.afterClick.listeners.other": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.listeners.removed": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:error": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:test": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:pagehide": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:pageshow": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.element:error": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:abort": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:auxclick": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:beforetoggle": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:cancel": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:canplay": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:canplaythrough": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:click": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:close": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:contextmenu": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:copy": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:cut": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:drag": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:dragend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:dragenter": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:dragexit": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:dragleave": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:dragover": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:dragstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:drop": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:durationchange": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:emptied": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:encrypted": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:ended": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:error": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:fullscreenchange": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:fullscreenerror": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:gotpointercapture": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:input": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:invalid": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:keydown": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:keypress": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:keyup": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:load": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:loadeddata": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:loadedmetadata": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:loadstart": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:lostpointercapture": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:mousedown": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:mousemove": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:mouseout": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:mouseover": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:mouseup": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:paste": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:pause": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:play": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:playing": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:pointercancel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:pointerdown": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:pointermove": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:pointerout": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:pointerover": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:pointerup": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:progress": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:ratechange": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:reset": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:resize": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:seeked": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:seeking": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:stalled": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:submit": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:suspend": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:timeupdate": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:touchcancel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:touchend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:touchstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:volumechange": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:scroll": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:toggle": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:touchmove": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:waiting": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:wheel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:scrollend": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:animationcancel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:animationend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:animationiteration": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:animationstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:dblclick": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:focusin": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:focusout": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:transitionrun": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:transitionstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:transitioncancel": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:transitionend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:change": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:compositionend": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:textInput": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:compositionstart": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.document:compositionupdate": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:__playwright_global_listeners_check__": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:mousemove": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:pointerdown": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:pointerup": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:touchstart": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:touchend": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:touchcancel": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:mousedown": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:mouseup": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:click": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:auxclick": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:dblclick": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.listeners.byType.window:contextmenu": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.timers.intervalsActive": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.timers.intervalsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.timers.intervalTicks": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterClick.timers.timeoutsCreated": {
+     "median": 0,
+     "min": 0,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.timers.timeoutsFired": {
+     "median": 0,
+     "min": 0,
+     "max": 1,
+     "n": 3
+    },
+    "c.afterClick.timers.rafFired": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.idle.ms": {
+     "median": 1000,
+     "min": 1000,
+     "max": 1000,
+     "n": 3
+    },
+    "c.idle.intervalsActive": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.idle.intervalTicks": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.idle.timeoutsFired": {
+     "median": 19,
+     "min": 19,
+     "max": 19,
+     "n": 3
+    },
+    "c.idle.rafFired": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    },
+    "c.afterStart.listeners.byType.document:DOMContentLoaded": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 2
+    },
+    "c.afterClick.listeners.byType.document:DOMContentLoaded": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 2
+    }
+   }
+  },
+  {
+   "key": "nav-noprefetch",
+   "sc": "nav",
+   "params": {},
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.96,
+      "startup": 123.735,
+      "startupLayout": 123.755,
+      "waitExcluded": 0,
+      "navMedian": 4.61,
+      "navP95": 5.96,
+      "navMax": 17.45
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.015,
+      "heapSlopeBytesPerNav": 3049,
+      "heapSamples": [
+       [
+        20,
+        3617260
+       ],
+       [
+        80,
+        3961372
+       ],
+       [
+        140,
+        4126324
+       ],
+       [
+        200,
+        4172112
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.245,
+      "startup": 94.305,
+      "startupLayout": 94.33,
+      "waitExcluded": 0,
+      "navMedian": 4.64,
+      "navP95": 6.3,
+      "navMax": 13.965
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.015,
+      "heapSlopeBytesPerNav": 3031,
+      "heapSamples": [
+       [
+        20,
+        3619652
+       ],
+       [
+        80,
+        3961464
+       ],
+       [
+        140,
+        4125360
+       ],
+       [
+        200,
+        4171132
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.125,
+      "startup": 140.175,
+      "startupLayout": 140.19,
+      "waitExcluded": 0,
+      "navMedian": 4.63,
+      "navP95": 6.24,
+      "navMax": 13.67
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.015,
+      "heapSlopeBytesPerNav": 3024,
+      "heapSamples": [
+       [
+        20,
+        3621352
+       ],
+       [
+        80,
+        3961728
+       ],
+       [
+        140,
+        4125724
+       ],
+       [
+        200,
+        4171496
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.93,
+      "startup": 95.965,
+      "startupLayout": 95.995,
+      "waitExcluded": 0,
+      "navMedian": 4.555,
+      "navP95": 6.15,
+      "navMax": 13.305
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.015,
+      "heapSlopeBytesPerNav": 3033,
+      "heapSamples": [
+       [
+        20,
+        3619620
+       ],
+       [
+        80,
+        3961692
+       ],
+       [
+        140,
+        4125688
+       ],
+       [
+        200,
+        4171460
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.935,
+      "startup": 88.21,
+      "startupLayout": 88.22,
+      "waitExcluded": 0,
+      "navMedian": 4.58,
+      "navP95": 6.005,
+      "navMax": 13.69
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.015,
+      "heapSlopeBytesPerNav": 3042,
+      "heapSamples": [
+       [
+        20,
+        3617232
+       ],
+       [
+        80,
+        3961324
+       ],
+       [
+        140,
+        4125220
+       ],
+       [
+        200,
+        4170992
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 0.96,
+     "min": 0.93,
+     "max": 1.245,
+     "n": 5
+    },
+    "t.startup": {
+     "median": 95.965,
+     "min": 88.21,
+     "max": 140.175,
+     "n": 5
+    },
+    "t.startupLayout": {
+     "median": 95.995,
+     "min": 88.22,
+     "max": 140.19,
+     "n": 5
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5
+    },
+    "t.navMedian": {
+     "median": 4.61,
+     "min": 4.555,
+     "max": 4.64,
+     "n": 5
+    },
+    "t.navP95": {
+     "median": 6.15,
+     "min": 5.96,
+     "max": 6.3,
+     "n": 5
+    },
+    "t.navMax": {
+     "median": 13.69,
+     "min": 13.305,
+     "max": 17.45,
+     "n": 5
+    },
+    "nav.requestsPerNav": {
+     "median": 0.015,
+     "min": 0.015,
+     "max": 0.015,
+     "n": 5
+    },
+    "nav.heapSlopeBytesPerNav": {
+     "median": 3033,
+     "min": 3024,
+     "max": 3049,
+     "n": 5
+    },
+    "nav.nodeGrowth": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5
+    }
+   },
+   "note": "same app, both links with prefetch={false} (scenarios/nextjs-noprefetch)"
+  },
+  {
+   "key": "warm-noprefetch",
+   "sc": "warm",
+   "params": {
+    "cache": 1
+   },
+   "throttle": 1,
+   "runs": [
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.475,
+      "startup": 52.885,
+      "startupLayout": 52.915,
+      "waitExcluded": 0,
+      "coldClick": 14.405,
+      "unprefetchedClick": 18.29
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.1,
+      "startup": 87.58,
+      "startupLayout": 87.595,
+      "waitExcluded": 0,
+      "coldClick": 13.29,
+      "unprefetchedClick": 18.58
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.21,
+      "startup": 86.75,
+      "startupLayout": 86.765,
+      "waitExcluded": 0,
+      "coldClick": 14.575,
+      "unprefetchedClick": 18.62
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.215,
+      "startup": 95.225,
+      "startupLayout": 95.245,
+      "waitExcluded": 0,
+      "coldClick": 14.575,
+      "unprefetchedClick": 10.13
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.24,
+      "startup": 85.23,
+      "startupLayout": 85.245,
+      "waitExcluded": 0,
+      "coldClick": 13.765,
+      "unprefetchedClick": 17.23
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.2,
+      "startup": 86.885,
+      "startupLayout": 86.92,
+      "waitExcluded": 0,
+      "coldClick": 13.23,
+      "unprefetchedClick": 9.505
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.205,
+      "startup": 98.675,
+      "startupLayout": 98.695,
+      "waitExcluded": 0,
+      "coldClick": 14.905,
+      "unprefetchedClick": 10.99
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.205,
+     "min": 0.475,
+     "max": 1.24,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 86.885,
+     "min": 52.885,
+     "max": 98.675,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 86.92,
+     "min": 52.915,
+     "max": 98.695,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.coldClick": {
+     "median": 14.405,
+     "min": 13.23,
+     "max": 14.905,
+     "n": 7
+    },
+    "t.unprefetchedClick": {
+     "median": 17.23,
+     "min": 9.505,
+     "max": 18.62,
+     "n": 7
+    },
+    "warm.prefetchRequestsOnHover": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "warm.requestsOnClick": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    }
+   },
+   "note": "same app, both links with prefetch={false} (scenarios/nextjs-noprefetch)"
+  },
+  {
+   "key": "nav-noprefetch",
+   "sc": "nav",
+   "params": {},
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.225,
+      "startup": 295.185,
+      "startupLayout": 295.2,
+      "waitExcluded": 0,
+      "navMedian": 19.3,
+      "navP95": 24.33,
+      "navMax": 50.07
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.015,
+      "heapSlopeBytesPerNav": 2946,
+      "heapSamples": [
+       [
+        20,
+        3620688
+       ],
+       [
+        80,
+        3921988
+       ],
+       [
+        140,
+        4104680
+       ],
+       [
+        200,
+        4149004
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 2.055,
+      "startup": 282.405,
+      "startupLayout": 282.425,
+      "waitExcluded": 0,
+      "navMedian": 19.1,
+      "navP95": 24.58,
+      "navMax": 50.56
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.015,
+      "heapSlopeBytesPerNav": 3017,
+      "heapSamples": [
+       [
+        20,
+        3620700
+       ],
+       [
+        80,
+        3932340
+       ],
+       [
+        140,
+        4116688
+       ],
+       [
+        200,
+        4162688
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.87,
+      "startup": 276.28,
+      "startupLayout": 276.295,
+      "waitExcluded": 0,
+      "navMedian": 18.995,
+      "navP95": 23.1,
+      "navMax": 55.275
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.015,
+      "heapSlopeBytesPerNav": 3016,
+      "heapSamples": [
+       [
+        20,
+        3620696
+       ],
+       [
+        80,
+        3929580
+       ],
+       [
+        140,
+        4115600
+       ],
+       [
+        200,
+        4161940
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.4,
+      "startup": 276.085,
+      "startupLayout": 276.105,
+      "waitExcluded": 0,
+      "navMedian": 18.94,
+      "navP95": 23.585,
+      "navMax": 56.94
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.015,
+      "heapSlopeBytesPerNav": 3023,
+      "heapSamples": [
+       [
+        20,
+        3620740
+       ],
+       [
+        80,
+        3932236
+       ],
+       [
+        140,
+        4117544
+       ],
+       [
+        200,
+        4163604
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.025,
+      "startup": 282.715,
+      "startupLayout": 282.73,
+      "waitExcluded": 0,
+      "navMedian": 19.37,
+      "navP95": 24.66,
+      "navMax": 51.85
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 0.015,
+      "heapSlopeBytesPerNav": 2844,
+      "heapSamples": [
+       [
+        20,
+        3620712
+       ],
+       [
+        80,
+        3930508
+       ],
+       [
+        140,
+        4116476
+       ],
+       [
+        200,
+        4127496
+       ]
+      ],
+      "nodesAt20": 60,
+      "nodesAtEnd": 60,
+      "urlChanged": false
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.4,
+     "min": 1.025,
+     "max": 2.055,
+     "n": 5
+    },
+    "t.startup": {
+     "median": 282.405,
+     "min": 276.085,
+     "max": 295.185,
+     "n": 5
+    },
+    "t.startupLayout": {
+     "median": 282.425,
+     "min": 276.105,
+     "max": 295.2,
+     "n": 5
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5
+    },
+    "t.navMedian": {
+     "median": 19.1,
+     "min": 18.94,
+     "max": 19.37,
+     "n": 5
+    },
+    "t.navP95": {
+     "median": 24.33,
+     "min": 23.1,
+     "max": 24.66,
+     "n": 5
+    },
+    "t.navMax": {
+     "median": 51.85,
+     "min": 50.07,
+     "max": 56.94,
+     "n": 5
+    },
+    "nav.requestsPerNav": {
+     "median": 0.015,
+     "min": 0.015,
+     "max": 0.015,
+     "n": 5
+    },
+    "nav.heapSlopeBytesPerNav": {
+     "median": 3016,
+     "min": 2844,
+     "max": 3023,
+     "n": 5
+    },
+    "nav.nodeGrowth": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5
+    }
+   },
+   "note": "same app, both links with prefetch={false} (scenarios/nextjs-noprefetch)"
+  },
+  {
+   "key": "warm-noprefetch",
+   "sc": "warm",
+   "params": {
+    "cache": 1
+   },
+   "throttle": 4,
+   "runs": [
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 2.185,
+      "startup": 303.095,
+      "startupLayout": 303.14,
+      "waitExcluded": 0,
+      "coldClick": 56.565,
+      "unprefetchedClick": 22.47
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.735,
+      "startup": 313.105,
+      "startupLayout": 313.12,
+      "waitExcluded": 0,
+      "coldClick": 58.285,
+      "unprefetchedClick": 22.66
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.575,
+      "startup": 282.805,
+      "startupLayout": 282.82,
+      "waitExcluded": 0,
+      "coldClick": 53.39,
+      "unprefetchedClick": 22.215
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.575,
+      "startup": 288.96,
+      "startupLayout": 288.97,
+      "waitExcluded": 0,
+      "coldClick": 51.04,
+      "unprefetchedClick": 21.495
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.315,
+      "startup": 275.29,
+      "startupLayout": 275.31,
+      "waitExcluded": 0,
+      "coldClick": 51.585,
+      "unprefetchedClick": 28.745
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 0.945,
+      "startup": 274.395,
+      "startupLayout": 274.415,
+      "waitExcluded": 0,
+      "coldClick": 51.425,
+      "unprefetchedClick": 21.12
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    },
+    {
+     "lib": "nextjs-noprefetch",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 1.42,
+      "startup": 284.135,
+      "startupLayout": 284.155,
+      "waitExcluded": 0,
+      "coldClick": 52.74,
+      "unprefetchedClick": 20.21
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "16.4.6",
+      "react": "19.3.0-canary-278794d7-20261002"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 0,
+      "requestsOnClick": 1
+     }
+    }
+   ],
+   "agg": {
+    "t.scriptTag": {
+     "median": 1.575,
+     "min": 0.945,
+     "max": 2.185,
+     "n": 7
+    },
+    "t.startup": {
+     "median": 284.135,
+     "min": 274.395,
+     "max": 313.105,
+     "n": 7
+    },
+    "t.startupLayout": {
+     "median": 284.155,
+     "min": 274.415,
+     "max": 313.12,
+     "n": 7
+    },
+    "t.waitExcluded": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "t.coldClick": {
+     "median": 52.74,
+     "min": 51.04,
+     "max": 58.285,
+     "n": 7
+    },
+    "t.unprefetchedClick": {
+     "median": 22.215,
+     "min": 20.21,
+     "max": 28.745,
+     "n": 7
+    },
+    "warm.prefetchRequestsOnHover": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 7
+    },
+    "warm.requestsOnClick": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 7
+    }
+   },
+   "note": "same app, both links with prefetch={false} (scenarios/nextjs-noprefetch)"
+  }
+ ],
+ "download": {
+  "page": "list",
+  "files": [
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/2urr6-fm2smyv.js",
+    "raw": 32999,
+    "gzip": 8668
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/39_j1bdzreq0m.js",
+    "raw": 229288,
+    "gzip": 71586
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/3qsw1t9r5au36.js",
+    "raw": 166032,
+    "gzip": 45595
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+    "raw": 9974,
+    "gzip": 3905
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/3qfy96eoyh-ek.js",
+    "raw": 13994,
+    "gzip": 3513
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/3o35uu-v-y2xj.js",
+    "raw": 1702,
+    "gzip": 713
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/310vm2bl3xxpt.js",
+    "raw": 5364,
+    "gzip": 1969
+   }
+  ],
+  "requests": 7,
+  "raw": 459353,
+  "gzip": 135949
+ },
+ "downloadNav": {
+  "page": "nav",
+  "files": [
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/2urr6-fm2smyv.js",
+    "raw": 32999,
+    "gzip": 8668
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/39_j1bdzreq0m.js",
+    "raw": 229288,
+    "gzip": 71586
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/3qsw1t9r5au36.js",
+    "raw": 166032,
+    "gzip": 45595
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+    "raw": 9974,
+    "gzip": 3905
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/3qfy96eoyh-ek.js",
+    "raw": 13994,
+    "gzip": 3513
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/3zt_16xndew4w.js",
+    "raw": 7862,
+    "gzip": 3300
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/3o35uu-v-y2xj.js",
+    "raw": 1702,
+    "gzip": 713
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/310vm2bl3xxpt.js",
+    "raw": 5364,
+    "gzip": 1969
+   }
+  ],
+  "requests": 8,
+  "raw": 467215,
+  "gzip": 139249
+ },
+ "noprefetchDate": "2026-11-30T20:06:42.015Z",
+ "notes": [
+  "React inside Next: the version Next bundles for the App Router (info.react in the runs)",
+  "pages are server-rendered at build time (static export) and hydrated: startup includes hydration",
+  "t.scriptTag is not meaningful for Next.js: its scripts stay async and run after the s1 mark"
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "lib": "petite-vue",
  "label": "petite-vue",
- "date": "2026-11-29T18:17:44.682Z",
+ "date": "2026-11-30T16:03:57.852Z",
  "chrome": "143.0.7499.169",
  "configs": [
   {
@@ -16,10 +16,10 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.785,
-      "startup": 10.78,
-      "startupLayout": 10.99,
-      "waitExcluded": 2.24
+      "scriptTag": 5.29,
+      "startup": 10.39,
+      "startupLayout": 10.575,
+      "waitExcluded": 2.045
      },
      "c": {},
      "notes": [],
@@ -31,10 +31,10 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.3,
-      "startup": 10.19,
-      "startupLayout": 10.38,
-      "waitExcluded": 1.665
+      "scriptTag": 5.425,
+      "startup": 10.54,
+      "startupLayout": 10.76,
+      "waitExcluded": 2.41
      },
      "c": {},
      "notes": [],
@@ -46,10 +46,10 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.295,
-      "startup": 10.1,
-      "startupLayout": 10.285,
-      "waitExcluded": 2.275
+      "scriptTag": 5.22,
+      "startup": 10.125,
+      "startupLayout": 10.345,
+      "waitExcluded": 2.325
      },
      "c": {},
      "notes": [],
@@ -61,10 +61,10 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.465,
-      "startup": 11.19,
-      "startupLayout": 11.37,
-      "waitExcluded": 2.26
+      "scriptTag": 5.395,
+      "startup": 10.21,
+      "startupLayout": 10.4,
+      "waitExcluded": 2.13
      },
      "c": {},
      "notes": [],
@@ -76,10 +76,10 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 1.54,
-      "startup": 2.845,
-      "startupLayout": 2.96,
-      "waitExcluded": 0.305
+      "scriptTag": 5.18,
+      "startup": 10.255,
+      "startupLayout": 10.44,
+      "waitExcluded": 2.105
      },
      "c": {},
      "notes": [],
@@ -91,10 +91,10 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.21,
-      "startup": 10.25,
-      "startupLayout": 10.475,
-      "waitExcluded": 2.12
+      "scriptTag": 3.165,
+      "startup": 6.525,
+      "startupLayout": 6.66,
+      "waitExcluded": 1.555
      },
      "c": {},
      "notes": [],
@@ -106,10 +106,10 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.195,
-      "startup": 10.315,
-      "startupLayout": 10.495,
-      "waitExcluded": 2.305
+      "scriptTag": 4.085,
+      "startup": 9.095,
+      "startupLayout": 9.28,
+      "waitExcluded": 2.085
      },
      "c": {},
      "notes": [],
@@ -118,27 +118,27 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 5.295,
-     "min": 1.54,
-     "max": 5.785,
+     "median": 5.22,
+     "min": 3.165,
+     "max": 5.425,
      "n": 7
     },
     "t.startup": {
-     "median": 10.25,
-     "min": 2.845,
-     "max": 11.19,
+     "median": 10.21,
+     "min": 6.525,
+     "max": 10.54,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 10.475,
-     "min": 2.96,
-     "max": 11.37,
+     "median": 10.4,
+     "min": 6.66,
+     "max": 10.76,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 2.24,
-     "min": 0.305,
-     "max": 2.305,
+     "median": 2.105,
+     "min": 1.555,
+     "max": 2.41,
      "n": 7
     }
    }
@@ -157,55 +157,15 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 3.015,
-      "startup": 21.54,
-      "startupLayout": 21.65,
-      "waitExcluded": 1.06,
-      "firstClick": 0.275,
-      "secondClick": 0.04,
-      "readyPlusFirstClick": 21.815,
-      "deferred": 0.005,
-      "allWork": 21.82
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "startup",
-     "n": 1000,
-     "ok": true,
-     "t": {
-      "scriptTag": 5.425,
-      "startup": 34.715,
-      "startupLayout": 34.815,
-      "waitExcluded": 1.6,
-      "firstClick": 0.28,
-      "secondClick": 0.04,
-      "readyPlusFirstClick": 34.995,
+      "scriptTag": 5.1,
+      "startup": 36.865,
+      "startupLayout": 37.02,
+      "waitExcluded": 2.01,
+      "firstClick": 0.29,
+      "secondClick": 0.035,
+      "readyPlusFirstClick": 37.155,
       "deferred": 0,
-      "allWork": 34.995
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "startup",
-     "n": 1000,
-     "ok": true,
-     "t": {
-      "scriptTag": 1.755,
-      "startup": 12.305,
-      "startupLayout": 12.38,
-      "waitExcluded": 0.975,
-      "firstClick": 0.15,
-      "secondClick": 0.02,
-      "readyPlusFirstClick": 12.455,
-      "deferred": 0,
-      "allWork": 12.455
+      "allWork": 37.155
      },
      "c": {},
      "notes": [],
@@ -218,34 +178,34 @@
      "ok": true,
      "t": {
       "scriptTag": 5.125,
-      "startup": 33.91,
-      "startupLayout": 34.015,
-      "waitExcluded": 1.445,
-      "firstClick": 0.28,
-      "secondClick": 0.045,
-      "readyPlusFirstClick": 34.19,
-      "deferred": 0,
-      "allWork": 34.19
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "startup",
-     "n": 1000,
-     "ok": true,
-     "t": {
-      "scriptTag": 5.12,
-      "startup": 35.935,
-      "startupLayout": 36.04,
-      "waitExcluded": 1.385,
+      "startup": 34.725,
+      "startupLayout": 34.845,
+      "waitExcluded": 0.98,
       "firstClick": 0.295,
+      "secondClick": 0.045,
+      "readyPlusFirstClick": 35.02,
+      "deferred": 0,
+      "allWork": 35.02
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.3,
+      "startup": 38.235,
+      "startupLayout": 38.35,
+      "waitExcluded": 1.52,
+      "firstClick": 0.29,
       "secondClick": 0.035,
-      "readyPlusFirstClick": 36.23,
+      "readyPlusFirstClick": 38.525,
       "deferred": 0,
-      "allWork": 36.23
+      "allWork": 38.525
      },
      "c": {},
      "notes": [],
@@ -257,15 +217,55 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 5.295,
-      "startup": 33.935,
-      "startupLayout": 34.04,
-      "waitExcluded": 1.42,
+      "scriptTag": 5.455,
+      "startup": 36.45,
+      "startupLayout": 36.555,
+      "waitExcluded": 1.57,
+      "firstClick": 0.28,
+      "secondClick": 0.035,
+      "readyPlusFirstClick": 36.73,
+      "deferred": 0,
+      "allWork": 36.73
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.395,
+      "startup": 37.805,
+      "startupLayout": 37.915,
+      "waitExcluded": 1.415,
+      "firstClick": 0.245,
+      "secondClick": 0.025,
+      "readyPlusFirstClick": 38.05,
+      "deferred": 0,
+      "allWork": 38.05
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.29,
+      "startup": 34.68,
+      "startupLayout": 34.825,
+      "waitExcluded": 0.965,
       "firstClick": 0.285,
-      "secondClick": 0.04,
-      "readyPlusFirstClick": 34.22,
-      "deferred": 0,
-      "allWork": 34.22
+      "secondClick": 0.035,
+      "readyPlusFirstClick": 34.965,
+      "deferred": 0.005,
+      "allWork": 34.97
      },
      "c": {},
      "notes": [],
@@ -277,15 +277,15 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 5.09,
-      "startup": 34.755,
-      "startupLayout": 34.86,
-      "waitExcluded": 1.625,
-      "firstClick": 0.27,
-      "secondClick": 0.04,
-      "readyPlusFirstClick": 35.025,
+      "scriptTag": 5.17,
+      "startup": 35.99,
+      "startupLayout": 36.11,
+      "waitExcluded": 1.46,
+      "firstClick": 0.275,
+      "secondClick": 0.035,
+      "readyPlusFirstClick": 36.265,
       "deferred": 0,
-      "allWork": 35.025
+      "allWork": 36.265
      },
      "c": {},
      "notes": [],
@@ -294,45 +294,45 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 5.12,
-     "min": 1.755,
-     "max": 5.425,
+     "median": 5.29,
+     "min": 5.1,
+     "max": 5.455,
      "n": 7
     },
     "t.startup": {
-     "median": 33.935,
-     "min": 12.305,
-     "max": 35.935,
+     "median": 36.45,
+     "min": 34.68,
+     "max": 38.235,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 34.04,
-     "min": 12.38,
-     "max": 36.04,
+     "median": 36.555,
+     "min": 34.825,
+     "max": 38.35,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 1.42,
-     "min": 0.975,
-     "max": 1.625,
+     "median": 1.46,
+     "min": 0.965,
+     "max": 2.01,
      "n": 7
     },
     "t.firstClick": {
-     "median": 0.28,
-     "min": 0.15,
+     "median": 0.285,
+     "min": 0.245,
      "max": 0.295,
      "n": 7
     },
     "t.secondClick": {
-     "median": 0.04,
-     "min": 0.02,
+     "median": 0.035,
+     "min": 0.025,
      "max": 0.045,
      "n": 7
     },
     "t.readyPlusFirstClick": {
-     "median": 34.22,
-     "min": 12.455,
-     "max": 36.23,
+     "median": 36.73,
+     "min": 34.965,
+     "max": 38.525,
      "n": 7
     },
     "t.deferred": {
@@ -342,9 +342,9 @@
      "n": 7
     },
     "t.allWork": {
-     "median": 34.22,
-     "min": 12.455,
-     "max": 36.23,
+     "median": 36.73,
+     "min": 34.97,
+     "max": 38.525,
      "n": 7
     }
    }
@@ -363,115 +363,15 @@
      "n": 10000,
      "ok": true,
      "t": {
-      "scriptTag": 5.755,
-      "startup": 79.97,
-      "startupLayout": 80.035,
-      "waitExcluded": 2.32,
-      "firstClick": 0.175,
-      "secondClick": 0.02,
-      "readyPlusFirstClick": 80.145,
-      "deferred": 0,
-      "allWork": 80.145
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 5.665,
-      "startup": 80.67,
-      "startupLayout": 80.725,
-      "waitExcluded": 2.005,
-      "firstClick": 0.135,
-      "secondClick": 0.025,
-      "readyPlusFirstClick": 80.805,
-      "deferred": 0,
-      "allWork": 80.805
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 5.735,
-      "startup": 78.73,
-      "startupLayout": 78.82,
-      "waitExcluded": 1.06,
-      "firstClick": 0.15,
-      "secondClick": 0.015,
-      "readyPlusFirstClick": 78.88,
-      "deferred": 0,
-      "allWork": 78.88
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 5.94,
-      "startup": 86.055,
-      "startupLayout": 86.11,
-      "waitExcluded": 2.135,
-      "firstClick": 0.145,
-      "secondClick": 0.02,
-      "readyPlusFirstClick": 86.2,
-      "deferred": 0,
-      "allWork": 86.2
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 6.055,
-      "startup": 76.935,
-      "startupLayout": 77,
+      "scriptTag": 6.325,
+      "startup": 75.98,
+      "startupLayout": 76.075,
       "waitExcluded": 1.055,
-      "firstClick": 0.15,
-      "secondClick": 0.02,
-      "readyPlusFirstClick": 77.085,
-      "deferred": 0,
-      "allWork": 77.085
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 5.6,
-      "startup": 79.665,
-      "startupLayout": 79.72,
-      "waitExcluded": 2.05,
       "firstClick": 0.145,
       "secondClick": 0.015,
-      "readyPlusFirstClick": 79.81,
+      "readyPlusFirstClick": 76.125,
       "deferred": 0,
-      "allWork": 79.81
+      "allWork": 76.125
      },
      "c": {},
      "notes": [],
@@ -483,15 +383,115 @@
      "n": 10000,
      "ok": true,
      "t": {
-      "scriptTag": 5.74,
-      "startup": 79.015,
-      "startupLayout": 79.1,
-      "waitExcluded": 2.275,
-      "firstClick": 0.15,
-      "secondClick": 0.025,
-      "readyPlusFirstClick": 79.165,
+      "scriptTag": 5.8,
+      "startup": 78.13,
+      "startupLayout": 78.21,
+      "waitExcluded": 1.035,
+      "firstClick": 0.33,
+      "secondClick": 0.045,
+      "readyPlusFirstClick": 78.46,
       "deferred": 0,
-      "allWork": 79.165
+      "allWork": 78.46
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.65,
+      "startup": 88.595,
+      "startupLayout": 88.66,
+      "waitExcluded": 2.075,
+      "firstClick": 0.2,
+      "secondClick": 0.02,
+      "readyPlusFirstClick": 88.795,
+      "deferred": 0,
+      "allWork": 88.795
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.81,
+      "startup": 87.41,
+      "startupLayout": 87.5,
+      "waitExcluded": 2.125,
+      "firstClick": 0.14,
+      "secondClick": 0.02,
+      "readyPlusFirstClick": 87.55,
+      "deferred": 0,
+      "allWork": 87.55
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.905,
+      "startup": 80.515,
+      "startupLayout": 80.62,
+      "waitExcluded": 2.925,
+      "firstClick": 0.3,
+      "secondClick": 0.035,
+      "readyPlusFirstClick": 80.815,
+      "deferred": 0,
+      "allWork": 80.815
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.8,
+      "startup": 78.67,
+      "startupLayout": 78.74,
+      "waitExcluded": 0.985,
+      "firstClick": 0.15,
+      "secondClick": 0.015,
+      "readyPlusFirstClick": 78.82,
+      "deferred": 0,
+      "allWork": 78.82
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.695,
+      "startup": 78.01,
+      "startupLayout": 78.075,
+      "waitExcluded": 1.06,
+      "firstClick": 0.14,
+      "secondClick": 0.02,
+      "readyPlusFirstClick": 78.15,
+      "deferred": 0,
+      "allWork": 78.15
      },
      "c": {},
      "notes": [],
@@ -500,45 +500,45 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 5.74,
-     "min": 5.6,
-     "max": 6.055,
+     "median": 5.8,
+     "min": 5.65,
+     "max": 6.325,
      "n": 7
     },
     "t.startup": {
-     "median": 79.665,
-     "min": 76.935,
-     "max": 86.055,
+     "median": 78.67,
+     "min": 75.98,
+     "max": 88.595,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 79.72,
-     "min": 77,
-     "max": 86.11,
+     "median": 78.74,
+     "min": 76.075,
+     "max": 88.66,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 2.05,
-     "min": 1.055,
-     "max": 2.32,
+     "median": 1.06,
+     "min": 0.985,
+     "max": 2.925,
      "n": 7
     },
     "t.firstClick": {
      "median": 0.15,
-     "min": 0.135,
-     "max": 0.175,
+     "min": 0.14,
+     "max": 0.33,
      "n": 7
     },
     "t.secondClick": {
      "median": 0.02,
      "min": 0.015,
-     "max": 0.025,
+     "max": 0.045,
      "n": 7
     },
     "t.readyPlusFirstClick": {
-     "median": 79.81,
-     "min": 77.085,
-     "max": 86.2,
+     "median": 78.82,
+     "min": 76.125,
+     "max": 88.795,
      "n": 7
     },
     "t.deferred": {
@@ -548,9 +548,9 @@
      "n": 7
     },
     "t.allWork": {
-     "median": 79.81,
-     "min": 77.085,
-     "max": 86.2,
+     "median": 78.82,
+     "min": 76.125,
+     "max": 88.795,
      "n": 7
     }
    }
@@ -569,12 +569,12 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 5.395,
-      "startup": 21.635,
-      "startupLayout": 21.82,
-      "waitExcluded": 5.04,
-      "writes": 49.075,
-      "writesLayout": 49.48
+      "scriptTag": 5.35,
+      "startup": 20.575,
+      "startupLayout": 20.775,
+      "waitExcluded": 5.145,
+      "writes": 50.74,
+      "writesLayout": 51.07
      },
      "c": {},
      "notes": [],
@@ -587,12 +587,66 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 6.865,
-      "startup": 24.745,
-      "startupLayout": 24.95,
-      "waitExcluded": 5.465,
-      "writes": 43.465,
-      "writesLayout": 43.795
+      "scriptTag": 5.37,
+      "startup": 20.01,
+      "startupLayout": 20.32,
+      "waitExcluded": 5.285,
+      "writes": 50.195,
+      "writesLayout": 50.545
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "writes": 10000
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.2,
+      "startup": 21.01,
+      "startupLayout": 21.25,
+      "waitExcluded": 5.195,
+      "writes": 50.8,
+      "writesLayout": 51.27
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "writes": 10000
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.17,
+      "startup": 22,
+      "startupLayout": 22.28,
+      "waitExcluded": 5.345,
+      "writes": 48.995,
+      "writesLayout": 49.335
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "writes": 10000
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.285,
+      "startup": 19.805,
+      "startupLayout": 20.125,
+      "waitExcluded": 5.585,
+      "writes": 47.44,
+      "writesLayout": 47.805
      },
      "c": {},
      "notes": [],
@@ -606,11 +660,11 @@
      "ok": true,
      "t": {
       "scriptTag": 5.43,
-      "startup": 20.025,
-      "startupLayout": 20.21,
-      "waitExcluded": 5.08,
-      "writes": 46.845,
-      "writesLayout": 47.18
+      "startup": 21.985,
+      "startupLayout": 22.195,
+      "waitExcluded": 5.715,
+      "writes": 44.18,
+      "writesLayout": 44.525
      },
      "c": {},
      "notes": [],
@@ -623,66 +677,12 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 5.92,
-      "startup": 20.9,
-      "startupLayout": 21.09,
-      "waitExcluded": 5.275,
-      "writes": 54.11,
-      "writesLayout": 54.435
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "writes": 10000
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "bind",
-     "n": 100,
-     "ok": true,
-     "t": {
-      "scriptTag": 1.82,
-      "startup": 6.4,
-      "startupLayout": 6.47,
-      "waitExcluded": 1.875,
-      "writes": 41.71,
-      "writesLayout": 42.05
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "writes": 10000
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "bind",
-     "n": 100,
-     "ok": true,
-     "t": {
-      "scriptTag": 8.145,
-      "startup": 24.39,
-      "startupLayout": 24.595,
-      "waitExcluded": 4.94,
-      "writes": 44.84,
-      "writesLayout": 45.165
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "writes": 10000
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "bind",
-     "n": 100,
-     "ok": true,
-     "t": {
-      "scriptTag": 6.045,
-      "startup": 20.385,
-      "startupLayout": 20.63,
-      "waitExcluded": 5.48,
-      "writes": 48.555,
-      "writesLayout": 48.89
+      "scriptTag": 5.385,
+      "startup": 20.65,
+      "startupLayout": 20.9,
+      "waitExcluded": 5.295,
+      "writes": 45.205,
+      "writesLayout": 45.55
      },
      "c": {},
      "notes": [],
@@ -692,39 +692,39 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 5.92,
-     "min": 1.82,
-     "max": 8.145,
+     "median": 5.35,
+     "min": 5.17,
+     "max": 5.43,
      "n": 7
     },
     "t.startup": {
-     "median": 20.9,
-     "min": 6.4,
-     "max": 24.745,
+     "median": 20.65,
+     "min": 19.805,
+     "max": 22,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 21.09,
-     "min": 6.47,
-     "max": 24.95,
+     "median": 20.9,
+     "min": 20.125,
+     "max": 22.28,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 5.08,
-     "min": 1.875,
-     "max": 5.48,
+     "median": 5.295,
+     "min": 5.145,
+     "max": 5.715,
      "n": 7
     },
     "t.writes": {
-     "median": 46.845,
-     "min": 41.71,
-     "max": 54.11,
+     "median": 48.995,
+     "min": 44.18,
+     "max": 50.8,
      "n": 7
     },
     "t.writesLayout": {
-     "median": 47.18,
-     "min": 42.05,
-     "max": 54.435,
+     "median": 49.335,
+     "min": 44.525,
+     "max": 51.27,
      "n": 7
     }
    }
@@ -741,18 +741,18 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.32,
-      "startup": 13.5,
-      "startupLayout": 13.705,
-      "waitExcluded": 2.625
+      "scriptTag": 5.51,
+      "startup": 13.73,
+      "startupLayout": 13.95,
+      "waitExcluded": 2.715
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "ops": {
       "create": {
-       "ms": 100.275,
-       "msLayout": 161.92,
+       "ms": 102.56,
+       "msLayout": 165.91,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -764,371 +764,8 @@
        }
       },
       "replace": {
-       "ms": 97.93,
-       "msLayout": 155.795,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 1000,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 2000
-       }
-      },
-      "update10th": {
-       "ms": 1.225,
-       "msLayout": 20.305,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 100,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 100
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "swap": {
-       "ms": 26.235,
-       "msLayout": 30.49,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 2,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 4
-       },
-       "focusKept": false,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "remove": {
-       "ms": 38.005,
-       "msLayout": 69.095,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 499,
-        "rowsRemoved": 1,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 999
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "append": {
-       "ms": 103.8,
-       "msLayout": 189.875,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1000
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "clear": {
-       "ms": 30.29,
-       "msLayout": 30.37,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 0,
-        "rowsRemoved": 1999,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1999
-       }
-      }
-     },
-     "rowClickWorks": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "list",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 5.445,
-      "startup": 14.175,
-      "startupLayout": 14.36,
-      "waitExcluded": 2.645
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "ops": {
-      "create": {
-       "ms": 103.405,
-       "msLayout": 165.045,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1000
-       }
-      },
-      "replace": {
-       "ms": 94.025,
-       "msLayout": 152.045,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 1000,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 2000
-       }
-      },
-      "update10th": {
-       "ms": 1.295,
-       "msLayout": 20.225,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 100,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 100
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "swap": {
-       "ms": 25.595,
-       "msLayout": 29.775,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 2,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 4
-       },
-       "focusKept": false,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "remove": {
-       "ms": 38.545,
-       "msLayout": 71.975,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 499,
-        "rowsRemoved": 1,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 999
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "append": {
-       "ms": 94.835,
-       "msLayout": 182.26,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1000
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "clear": {
-       "ms": 29.135,
-       "msLayout": 29.215,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 0,
-        "rowsRemoved": 1999,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1999
-       }
-      }
-     },
-     "rowClickWorks": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "list",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 5.24,
-      "startup": 13.42,
-      "startupLayout": 13.595,
-      "waitExcluded": 2.405
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "ops": {
-      "create": {
-       "ms": 100.155,
-       "msLayout": 162.185,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1000
-       }
-      },
-      "replace": {
-       "ms": 96.635,
-       "msLayout": 155.195,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 1000,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 2000
-       }
-      },
-      "update10th": {
-       "ms": 1.27,
-       "msLayout": 21.63,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 100,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 100
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "swap": {
-       "ms": 27.115,
-       "msLayout": 31.57,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 2,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 4
-       },
-       "focusKept": false,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "remove": {
-       "ms": 39.195,
-       "msLayout": 69.925,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 499,
-        "rowsRemoved": 1,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 999
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "append": {
-       "ms": 106.55,
-       "msLayout": 191.135,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1000
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "clear": {
-       "ms": 28.6,
-       "msLayout": 28.68,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 0,
-        "rowsRemoved": 1999,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1999
-       }
-      }
-     },
-     "rowClickWorks": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "list",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 5.43,
-      "startup": 13.965,
-      "startupLayout": 14.22,
-      "waitExcluded": 2.56
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "ops": {
-      "create": {
-       "ms": 98.26,
-       "msLayout": 161.15,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1000
-       }
-      },
-      "replace": {
-       "ms": 92.35,
-       "msLayout": 150.56,
+       "ms": 100.895,
+       "msLayout": 158.35,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1141,7 +778,7 @@
       },
       "update10th": {
        "ms": 1.23,
-       "msLayout": 20.745,
+       "msLayout": 20.475,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1156,8 +793,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 27.23,
-       "msLayout": 31.96,
+       "ms": 26.17,
+       "msLayout": 30.59,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -1172,8 +809,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 38.495,
-       "msLayout": 70.09,
+       "ms": 38.09,
+       "msLayout": 70.05,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 499,
@@ -1188,8 +825,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 94.955,
-       "msLayout": 177.95,
+       "ms": 98.625,
+       "msLayout": 183.84,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1204,8 +841,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 28.705,
-       "msLayout": 28.78,
+       "ms": 29.13,
+       "msLayout": 29.21,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1225,18 +862,18 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.23,
-      "startup": 13.545,
-      "startupLayout": 13.72,
-      "waitExcluded": 2.6
+      "scriptTag": 5.085,
+      "startup": 13.65,
+      "startupLayout": 13.915,
+      "waitExcluded": 2.655
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "ops": {
       "create": {
-       "ms": 101.11,
-       "msLayout": 163.575,
+       "ms": 102.94,
+       "msLayout": 166.035,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1248,8 +885,8 @@
        }
       },
       "replace": {
-       "ms": 92.67,
-       "msLayout": 153.675,
+       "ms": 97.79,
+       "msLayout": 156.18,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1261,8 +898,8 @@
        }
       },
       "update10th": {
-       "ms": 1.19,
-       "msLayout": 19.65,
+       "ms": 1.72,
+       "msLayout": 21.285,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1277,8 +914,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 26.89,
-       "msLayout": 31.67,
+       "ms": 28.275,
+       "msLayout": 32.59,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -1293,8 +930,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 41.625,
-       "msLayout": 74.815,
+       "ms": 38.305,
+       "msLayout": 70.295,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 499,
@@ -1309,8 +946,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 94.71,
-       "msLayout": 180.435,
+       "ms": 100.81,
+       "msLayout": 191.165,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1325,8 +962,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 28.775,
-       "msLayout": 28.85,
+       "ms": 29.285,
+       "msLayout": 29.365,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1346,9 +983,493 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.26,
-      "startup": 13.095,
-      "startupLayout": 13.335,
+      "scriptTag": 5.255,
+      "startup": 13.565,
+      "startupLayout": 13.765,
+      "waitExcluded": 2.545
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "ops": {
+      "create": {
+       "ms": 116.745,
+       "msLayout": 182.47,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 103.975,
+       "msLayout": 162.825,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 1.25,
+       "msLayout": 20.07,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 28.59,
+       "msLayout": 32.88,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 2,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": false,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 45.37,
+       "msLayout": 79.73,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 499,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 999
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 103.435,
+       "msLayout": 196.315,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 30.84,
+       "msLayout": 30.925,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.525,
+      "startup": 13.95,
+      "startupLayout": 14.18,
+      "waitExcluded": 2.485
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "ops": {
+      "create": {
+       "ms": 134.9,
+       "msLayout": 198.625,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 99.735,
+       "msLayout": 158.785,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 1.515,
+       "msLayout": 23.155,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 26.315,
+       "msLayout": 31.01,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 2,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": false,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 37.75,
+       "msLayout": 69.68,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 499,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 999
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 95.245,
+       "msLayout": 183.935,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 30.955,
+       "msLayout": 31.035,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 4.685,
+      "startup": 10.395,
+      "startupLayout": 10.54,
+      "waitExcluded": 1.52
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "ops": {
+      "create": {
+       "ms": 102.175,
+       "msLayout": 171.03,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 97.835,
+       "msLayout": 161.485,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 1.275,
+       "msLayout": 20.47,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 25.94,
+       "msLayout": 30.265,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 2,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": false,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 38.46,
+       "msLayout": 71.235,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 499,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 999
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 97.405,
+       "msLayout": 184.66,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 28.53,
+       "msLayout": 28.61,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.225,
+      "startup": 13.505,
+      "startupLayout": 13.7,
+      "waitExcluded": 2.51
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "ops": {
+      "create": {
+       "ms": 103.79,
+       "msLayout": 168.94,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       }
+      },
+      "replace": {
+       "ms": 104.34,
+       "msLayout": 162.965,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2000
+       }
+      },
+      "update10th": {
+       "ms": 1.505,
+       "msLayout": 20.42,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 25.27,
+       "msLayout": 29.525,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 2,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": false,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 37.455,
+       "msLayout": 69.57,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 499,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 999
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 95.22,
+       "msLayout": 181.07,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1000
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 28.72,
+       "msLayout": 28.8,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1999
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.17,
+      "startup": 13.47,
+      "startupLayout": 13.665,
       "waitExcluded": 2.415
      },
      "c": {},
@@ -1356,8 +1477,8 @@
      "isolated": true,
      "ops": {
       "create": {
-       "ms": 112.555,
-       "msLayout": 175.005,
+       "ms": 105.995,
+       "msLayout": 169.4,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1369,8 +1490,8 @@
        }
       },
       "replace": {
-       "ms": 98.495,
-       "msLayout": 156.27,
+       "ms": 100.345,
+       "msLayout": 159.39,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1382,8 +1503,8 @@
        }
       },
       "update10th": {
-       "ms": 1.225,
-       "msLayout": 20.43,
+       "ms": 1.295,
+       "msLayout": 20.87,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1398,8 +1519,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 26.275,
-       "msLayout": 30.765,
+       "ms": 25.255,
+       "msLayout": 29.505,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -1414,8 +1535,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 39.72,
-       "msLayout": 71.41,
+       "ms": 37.87,
+       "msLayout": 69.9,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 499,
@@ -1430,8 +1551,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 95.15,
-       "msLayout": 178.69,
+       "ms": 94.45,
+       "msLayout": 179.36,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1446,129 +1567,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 28.28,
-       "msLayout": 28.355,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 0,
-        "rowsRemoved": 1999,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1999
-       }
-      }
-     },
-     "rowClickWorks": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "list",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 5.315,
-      "startup": 13.535,
-      "startupLayout": 13.715,
-      "waitExcluded": 2.66
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "ops": {
-      "create": {
-       "ms": 100.29,
-       "msLayout": 164.26,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1000
-       }
-      },
-      "replace": {
-       "ms": 96.85,
-       "msLayout": 155.88,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 1000,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 2000
-       }
-      },
-      "update10th": {
-       "ms": 1.175,
-       "msLayout": 19.54,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 100,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 100
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "swap": {
-       "ms": 26.76,
-       "msLayout": 31.685,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 2,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 4
-       },
-       "focusKept": false,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "remove": {
-       "ms": 37.765,
-       "msLayout": 69,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 499,
-        "rowsRemoved": 1,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 999
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "append": {
-       "ms": 95.665,
-       "msLayout": 180.415,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1000
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "clear": {
-       "ms": 28.675,
-       "msLayout": 28.75,
+       "ms": 29.145,
+       "msLayout": 29.225,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1585,39 +1585,39 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 5.315,
-     "min": 5.23,
-     "max": 5.445,
+     "median": 5.225,
+     "min": 4.685,
+     "max": 5.525,
      "n": 7
     },
     "t.startup": {
-     "median": 13.535,
-     "min": 13.095,
-     "max": 14.175,
+     "median": 13.565,
+     "min": 10.395,
+     "max": 13.95,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 13.715,
-     "min": 13.335,
-     "max": 14.36,
+     "median": 13.765,
+     "min": 10.54,
+     "max": 14.18,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 2.6,
-     "min": 2.405,
-     "max": 2.66,
+     "median": 2.51,
+     "min": 1.52,
+     "max": 2.715,
      "n": 7
     },
     "ops.create.ms": {
-     "median": 100.29,
-     "min": 98.26,
-     "max": 112.555,
+     "median": 103.79,
+     "min": 102.175,
+     "max": 134.9,
      "n": 7
     },
     "ops.create.msLayout": {
-     "median": 163.575,
-     "min": 161.15,
-     "max": 175.005,
+     "median": 169.4,
+     "min": 165.91,
+     "max": 198.625,
      "n": 7
     },
     "ops.create.m.rowsCreated": {
@@ -1663,15 +1663,15 @@
      "n": 7
     },
     "ops.replace.ms": {
-     "median": 96.635,
-     "min": 92.35,
-     "max": 98.495,
+     "median": 100.345,
+     "min": 97.79,
+     "max": 104.34,
      "n": 7
     },
     "ops.replace.msLayout": {
-     "median": 155.195,
-     "min": 150.56,
-     "max": 156.27,
+     "median": 159.39,
+     "min": 156.18,
+     "max": 162.965,
      "n": 7
     },
     "ops.replace.m.rowsCreated": {
@@ -1717,15 +1717,15 @@
      "n": 7
     },
     "ops.update10th.ms": {
-     "median": 1.225,
-     "min": 1.175,
-     "max": 1.295,
+     "median": 1.295,
+     "min": 1.23,
+     "max": 1.72,
      "n": 7
     },
     "ops.update10th.msLayout": {
-     "median": 20.305,
-     "min": 19.54,
-     "max": 21.63,
+     "median": 20.475,
+     "min": 20.07,
+     "max": 23.155,
      "n": 7
     },
     "ops.update10th.m.rowsCreated": {
@@ -1789,15 +1789,15 @@
      "n": 7
     },
     "ops.swap.ms": {
-     "median": 26.76,
-     "min": 25.595,
-     "max": 27.23,
+     "median": 26.17,
+     "min": 25.255,
+     "max": 28.59,
      "n": 7
     },
     "ops.swap.msLayout": {
-     "median": 31.57,
-     "min": 29.775,
-     "max": 31.96,
+     "median": 30.59,
+     "min": 29.505,
+     "max": 32.88,
      "n": 7
     },
     "ops.swap.m.rowsCreated": {
@@ -1861,15 +1861,15 @@
      "n": 7
     },
     "ops.remove.ms": {
-     "median": 38.545,
-     "min": 37.765,
-     "max": 41.625,
+     "median": 38.09,
+     "min": 37.455,
+     "max": 45.37,
      "n": 7
     },
     "ops.remove.msLayout": {
-     "median": 70.09,
-     "min": 69,
-     "max": 74.815,
+     "median": 70.05,
+     "min": 69.57,
+     "max": 79.73,
      "n": 7
     },
     "ops.remove.m.rowsCreated": {
@@ -1933,15 +1933,15 @@
      "n": 7
     },
     "ops.append.ms": {
-     "median": 95.15,
-     "min": 94.71,
-     "max": 106.55,
+     "median": 97.405,
+     "min": 94.45,
+     "max": 103.435,
      "n": 7
     },
     "ops.append.msLayout": {
-     "median": 180.435,
-     "min": 177.95,
-     "max": 191.135,
+     "median": 183.935,
+     "min": 179.36,
+     "max": 196.315,
      "n": 7
     },
     "ops.append.m.rowsCreated": {
@@ -2005,15 +2005,15 @@
      "n": 7
     },
     "ops.clear.ms": {
-     "median": 28.705,
-     "min": 28.28,
-     "max": 30.29,
+     "median": 29.145,
+     "min": 28.53,
+     "max": 30.955,
      "n": 7
     },
     "ops.clear.msLayout": {
-     "median": 28.78,
-     "min": 28.355,
-     "max": 30.37,
+     "median": 29.225,
+     "min": 28.61,
+     "max": 31.035,
      "n": 7
     },
     "ops.clear.m.rowsCreated": {
@@ -2086,10 +2086,10 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.365,
-      "startup": 10.885,
-      "startupLayout": 10.935,
-      "waitExcluded": 2.75
+      "scriptTag": 5.52,
+      "startup": 11.23,
+      "startupLayout": 11.275,
+      "waitExcluded": 1.61
      },
      "c": {},
      "notes": [],
@@ -2101,10 +2101,10 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.96,
-      "startup": 10.975,
-      "startupLayout": 11.77,
-      "waitExcluded": 1.27
+      "scriptTag": 6.55,
+      "startup": 11.635,
+      "startupLayout": 11.68,
+      "waitExcluded": 2.445
      },
      "c": {},
      "notes": [],
@@ -2116,10 +2116,10 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.765,
-      "startup": 11.165,
-      "startupLayout": 11.21,
-      "waitExcluded": 1.85
+      "scriptTag": 5.92,
+      "startup": 11.54,
+      "startupLayout": 11.9,
+      "waitExcluded": 1.56
      },
      "c": {},
      "notes": [],
@@ -2131,10 +2131,10 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 6.92,
-      "startup": 12.945,
-      "startupLayout": 15.07,
-      "waitExcluded": 1.665
+      "scriptTag": 6.84,
+      "startup": 13.215,
+      "startupLayout": 13.71,
+      "waitExcluded": 3.275
      },
      "c": {},
      "notes": [],
@@ -2146,10 +2146,10 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.55,
-      "startup": 10.705,
-      "startupLayout": 10.755,
-      "waitExcluded": 1.835
+      "scriptTag": 5.67,
+      "startup": 10.92,
+      "startupLayout": 11.85,
+      "waitExcluded": 1.205
      },
      "c": {},
      "notes": [],
@@ -2161,10 +2161,10 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.5,
-      "startup": 10.87,
-      "startupLayout": 10.985,
-      "waitExcluded": 1.59
+      "scriptTag": 5.97,
+      "startup": 11.2,
+      "startupLayout": 11.27,
+      "waitExcluded": 1.995
      },
      "c": {},
      "notes": [],
@@ -2176,10 +2176,10 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 6.025,
-      "startup": 10.88,
-      "startupLayout": 10.93,
-      "waitExcluded": 1.97
+      "scriptTag": 5.725,
+      "startup": 10.4,
+      "startupLayout": 10.45,
+      "waitExcluded": 2.015
      },
      "c": {},
      "notes": [],
@@ -2188,27 +2188,27 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 5.765,
-     "min": 5.365,
-     "max": 6.92,
+     "median": 5.92,
+     "min": 5.52,
+     "max": 6.84,
      "n": 7
     },
     "t.startup": {
-     "median": 10.885,
-     "min": 10.705,
-     "max": 12.945,
+     "median": 11.23,
+     "min": 10.4,
+     "max": 13.215,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 10.985,
-     "min": 10.755,
-     "max": 15.07,
+     "median": 11.68,
+     "min": 10.45,
+     "max": 13.71,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 1.835,
-     "min": 1.27,
-     "max": 2.75,
+     "median": 1.995,
+     "min": 1.205,
+     "max": 3.275,
      "n": 7
     }
    }
@@ -2227,35 +2227,15 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 5.63,
-      "startup": 49.51,
-      "startupLayout": 49.875,
-      "waitExcluded": 4.36,
-      "firstClick": 0.48,
-      "secondClick": 0.385,
-      "readyPlusFirstClick": 49.99,
-      "deferred": 0,
-      "allWork": 49.99
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "startup",
-     "n": 1000,
-     "ok": true,
-     "t": {
-      "scriptTag": 6.4,
-      "startup": 42.375,
-      "startupLayout": 42.815,
-      "waitExcluded": 2.405,
-      "firstClick": 0.715,
+      "scriptTag": 6.415,
+      "startup": 41.07,
+      "startupLayout": 41.735,
+      "waitExcluded": 2.295,
+      "firstClick": 1.3,
       "secondClick": 0.02,
-      "readyPlusFirstClick": 43.09,
+      "readyPlusFirstClick": 42.37,
       "deferred": 0,
-      "allWork": 43.09
+      "allWork": 42.37
      },
      "c": {},
      "notes": [],
@@ -2267,15 +2247,15 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 5.715,
-      "startup": 40.685,
-      "startupLayout": 41.39,
-      "waitExcluded": 3.555,
-      "firstClick": 0.435,
-      "secondClick": 0.02,
-      "readyPlusFirstClick": 41.12,
+      "scriptTag": 5.905,
+      "startup": 38.57,
+      "startupLayout": 38.845,
+      "waitExcluded": 2.51,
+      "firstClick": 0.47,
+      "secondClick": 0.025,
+      "readyPlusFirstClick": 39.04,
       "deferred": 0,
-      "allWork": 41.12
+      "allWork": 39.04
      },
      "c": {},
      "notes": [],
@@ -2287,75 +2267,95 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 5.87,
-      "startup": 39.665,
-      "startupLayout": 39.715,
-      "waitExcluded": 2.54,
-      "firstClick": 0.45,
-      "secondClick": 0.02,
-      "readyPlusFirstClick": 40.115,
-      "deferred": 0.005,
-      "allWork": 40.12
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "startup",
-     "n": 1000,
-     "ok": true,
-     "t": {
-      "scriptTag": 6.305,
-      "startup": 41.265,
-      "startupLayout": 41.32,
-      "waitExcluded": 2.7,
-      "firstClick": 1.025,
-      "secondClick": 0.015,
-      "readyPlusFirstClick": 42.29,
-      "deferred": 0,
-      "allWork": 42.29
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "startup",
-     "n": 1000,
-     "ok": true,
-     "t": {
-      "scriptTag": 6.21,
-      "startup": 39.36,
-      "startupLayout": 39.415,
-      "waitExcluded": 2.43,
-      "firstClick": 0.895,
-      "secondClick": 0.015,
-      "readyPlusFirstClick": 40.255,
-      "deferred": 0,
-      "allWork": 40.255
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "startup",
-     "n": 1000,
-     "ok": true,
-     "t": {
-      "scriptTag": 6.53,
-      "startup": 44.2,
-      "startupLayout": 44.25,
-      "waitExcluded": 2.81,
+      "scriptTag": 4.805,
+      "startup": 41.495,
+      "startupLayout": 42.22,
+      "waitExcluded": 1.72,
       "firstClick": 0.555,
-      "secondClick": 0.475,
-      "readyPlusFirstClick": 44.755,
+      "secondClick": 0.02,
+      "readyPlusFirstClick": 42.05,
+      "deferred": 0,
+      "allWork": 42.05
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.97,
+      "startup": 50.195,
+      "startupLayout": 50.255,
+      "waitExcluded": 6.385,
+      "firstClick": 0.54,
+      "secondClick": 0.78,
+      "readyPlusFirstClick": 50.735,
       "deferred": 0.005,
-      "allWork": 44.76
+      "allWork": 50.74
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.85,
+      "startup": 39.07,
+      "startupLayout": 39.125,
+      "waitExcluded": 2.255,
+      "firstClick": 1.2,
+      "secondClick": 0.02,
+      "readyPlusFirstClick": 40.27,
+      "deferred": 0,
+      "allWork": 40.27
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.64,
+      "startup": 40.675,
+      "startupLayout": 40.725,
+      "waitExcluded": 2.505,
+      "firstClick": 0.135,
+      "secondClick": 0.02,
+      "readyPlusFirstClick": 40.81,
+      "deferred": 0,
+      "allWork": 40.81
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.24,
+      "startup": 51.8,
+      "startupLayout": 51.86,
+      "waitExcluded": 4.335,
+      "firstClick": 0.845,
+      "secondClick": 0.02,
+      "readyPlusFirstClick": 52.645,
+      "deferred": 0,
+      "allWork": 52.645
      },
      "c": {},
      "notes": [],
@@ -2364,45 +2364,45 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 6.21,
-     "min": 5.63,
-     "max": 6.53,
+     "median": 5.905,
+     "min": 4.805,
+     "max": 6.415,
      "n": 7
     },
     "t.startup": {
-     "median": 41.265,
-     "min": 39.36,
-     "max": 49.51,
+     "median": 41.07,
+     "min": 38.57,
+     "max": 51.8,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 41.39,
-     "min": 39.415,
-     "max": 49.875,
+     "median": 41.735,
+     "min": 38.845,
+     "max": 51.86,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 2.7,
-     "min": 2.405,
-     "max": 4.36,
+     "median": 2.505,
+     "min": 1.72,
+     "max": 6.385,
      "n": 7
     },
     "t.firstClick": {
      "median": 0.555,
-     "min": 0.435,
-     "max": 1.025,
+     "min": 0.135,
+     "max": 1.3,
      "n": 7
     },
     "t.secondClick": {
      "median": 0.02,
-     "min": 0.015,
-     "max": 0.475,
+     "min": 0.02,
+     "max": 0.78,
      "n": 7
     },
     "t.readyPlusFirstClick": {
-     "median": 42.29,
-     "min": 40.115,
-     "max": 49.99,
+     "median": 42.05,
+     "min": 39.04,
+     "max": 52.645,
      "n": 7
     },
     "t.deferred": {
@@ -2412,9 +2412,9 @@
      "n": 7
     },
     "t.allWork": {
-     "median": 42.29,
-     "min": 40.12,
-     "max": 49.99,
+     "median": 42.05,
+     "min": 39.04,
+     "max": 52.645,
      "n": 7
     }
    }
@@ -2433,15 +2433,15 @@
      "n": 10000,
      "ok": true,
      "t": {
-      "scriptTag": 6.71,
-      "startup": 170.635,
-      "startupLayout": 170.69,
-      "waitExcluded": 4.46,
-      "firstClick": 0.48,
+      "scriptTag": 5.83,
+      "startup": 191.535,
+      "startupLayout": 191.595,
+      "waitExcluded": 4.045,
+      "firstClick": 0.145,
       "secondClick": 0.02,
-      "readyPlusFirstClick": 171.115,
+      "readyPlusFirstClick": 191.68,
       "deferred": 0,
-      "allWork": 171.115
+      "allWork": 191.68
      },
      "c": {},
      "notes": [],
@@ -2453,15 +2453,15 @@
      "n": 10000,
      "ok": true,
      "t": {
-      "scriptTag": 6.15,
-      "startup": 171.605,
-      "startupLayout": 171.965,
-      "waitExcluded": 3.835,
-      "firstClick": 1.14,
+      "scriptTag": 6.705,
+      "startup": 182.68,
+      "startupLayout": 182.895,
+      "waitExcluded": 3.24,
+      "firstClick": 0.74,
       "secondClick": 0.02,
-      "readyPlusFirstClick": 172.745,
+      "readyPlusFirstClick": 183.42,
       "deferred": 0,
-      "allWork": 172.745
+      "allWork": 183.42
      },
      "c": {},
      "notes": [],
@@ -2473,15 +2473,55 @@
      "n": 10000,
      "ok": true,
      "t": {
-      "scriptTag": 6.355,
-      "startup": 203.34,
-      "startupLayout": 203.75,
-      "waitExcluded": 7.175,
-      "firstClick": 1.125,
-      "secondClick": 0.035,
-      "readyPlusFirstClick": 204.465,
+      "scriptTag": 6.43,
+      "startup": 205.255,
+      "startupLayout": 205.315,
+      "waitExcluded": 3.62,
+      "firstClick": 1,
+      "secondClick": 0.02,
+      "readyPlusFirstClick": 206.255,
+      "deferred": 0,
+      "allWork": 206.255
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.135,
+      "startup": 202.23,
+      "startupLayout": 202.285,
+      "waitExcluded": 4.125,
+      "firstClick": 1.25,
+      "secondClick": 0.02,
+      "readyPlusFirstClick": 203.48,
+      "deferred": 0,
+      "allWork": 203.48
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.56,
+      "startup": 208.72,
+      "startupLayout": 209.36,
+      "waitExcluded": 3.735,
+      "firstClick": 0.645,
+      "secondClick": 0.025,
+      "readyPlusFirstClick": 209.365,
       "deferred": 0.005,
-      "allWork": 204.47
+      "allWork": 209.37
      },
      "c": {},
      "notes": [],
@@ -2493,15 +2533,15 @@
      "n": 10000,
      "ok": true,
      "t": {
-      "scriptTag": 6.86,
-      "startup": 176.42,
-      "startupLayout": 176.475,
-      "waitExcluded": 4.46,
-      "firstClick": 0.15,
-      "secondClick": 0.015,
-      "readyPlusFirstClick": 176.57,
+      "scriptTag": 6.495,
+      "startup": 207.425,
+      "startupLayout": 207.485,
+      "waitExcluded": 3.965,
+      "firstClick": 1.035,
+      "secondClick": 0.02,
+      "readyPlusFirstClick": 208.46,
       "deferred": 0,
-      "allWork": 176.57
+      "allWork": 208.46
      },
      "c": {},
      "notes": [],
@@ -2513,55 +2553,15 @@
      "n": 10000,
      "ok": true,
      "t": {
-      "scriptTag": 6.085,
-      "startup": 206.425,
-      "startupLayout": 207.415,
-      "waitExcluded": 4.43,
-      "firstClick": 0.715,
-      "secondClick": 0.025,
-      "readyPlusFirstClick": 207.14,
+      "scriptTag": 6.805,
+      "startup": 176.485,
+      "startupLayout": 176.55,
+      "waitExcluded": 4.205,
+      "firstClick": 0.795,
+      "secondClick": 0.02,
+      "readyPlusFirstClick": 177.28,
       "deferred": 0,
-      "allWork": 207.14
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 6.97,
-      "startup": 263.345,
-      "startupLayout": 263.79,
-      "waitExcluded": 5.595,
-      "firstClick": 0.7,
-      "secondClick": 0.025,
-      "readyPlusFirstClick": 264.045,
-      "deferred": 0,
-      "allWork": 264.045
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 6.1,
-      "startup": 210.43,
-      "startupLayout": 210.485,
-      "waitExcluded": 4.15,
-      "firstClick": 0.565,
-      "secondClick": 0.015,
-      "readyPlusFirstClick": 210.995,
-      "deferred": 0,
-      "allWork": 210.995
+      "allWork": 177.28
      },
      "c": {},
      "notes": [],
@@ -2570,45 +2570,45 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 6.355,
-     "min": 6.085,
-     "max": 6.97,
+     "median": 6.495,
+     "min": 5.83,
+     "max": 6.805,
      "n": 7
     },
     "t.startup": {
-     "median": 203.34,
-     "min": 170.635,
-     "max": 263.345,
+     "median": 202.23,
+     "min": 176.485,
+     "max": 208.72,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 203.75,
-     "min": 170.69,
-     "max": 263.79,
+     "median": 202.285,
+     "min": 176.55,
+     "max": 209.36,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 4.46,
-     "min": 3.835,
-     "max": 7.175,
+     "median": 3.965,
+     "min": 3.24,
+     "max": 4.205,
      "n": 7
     },
     "t.firstClick": {
-     "median": 0.7,
-     "min": 0.15,
-     "max": 1.14,
+     "median": 0.795,
+     "min": 0.145,
+     "max": 1.25,
      "n": 7
     },
     "t.secondClick": {
      "median": 0.02,
-     "min": 0.015,
-     "max": 0.035,
+     "min": 0.02,
+     "max": 0.025,
      "n": 7
     },
     "t.readyPlusFirstClick": {
-     "median": 204.465,
-     "min": 171.115,
-     "max": 264.045,
+     "median": 203.48,
+     "min": 177.28,
+     "max": 209.365,
      "n": 7
     },
     "t.deferred": {
@@ -2618,9 +2618,9 @@
      "n": 7
     },
     "t.allWork": {
-     "median": 204.47,
-     "min": 171.115,
-     "max": 264.045,
+     "median": 203.48,
+     "min": 177.28,
+     "max": 209.37,
      "n": 7
     }
    }
@@ -2639,12 +2639,12 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 5.795,
-      "startup": 20.82,
-      "startupLayout": 20.89,
-      "waitExcluded": 6.13,
-      "writes": 204.055,
-      "writesLayout": 205.845
+      "scriptTag": 6.035,
+      "startup": 26.025,
+      "startupLayout": 26.51,
+      "waitExcluded": 5.575,
+      "writes": 135.815,
+      "writesLayout": 137.61
      },
      "c": {},
      "notes": [],
@@ -2657,12 +2657,12 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 6.52,
-      "startup": 27.56,
-      "startupLayout": 27.615,
-      "waitExcluded": 7.12,
-      "writes": 193.21,
-      "writesLayout": 194.72
+      "scriptTag": 7.01,
+      "startup": 29.035,
+      "startupLayout": 29.63,
+      "waitExcluded": 6.47,
+      "writes": 145.125,
+      "writesLayout": 146.55
      },
      "c": {},
      "notes": [],
@@ -2676,11 +2676,11 @@
      "ok": true,
      "t": {
       "scriptTag": 6.275,
-      "startup": 20.95,
-      "startupLayout": 21.78,
-      "waitExcluded": 5.98,
-      "writes": 146.4,
-      "writesLayout": 148.825
+      "startup": 22.44,
+      "startupLayout": 23.195,
+      "waitExcluded": 5.57,
+      "writes": 146.015,
+      "writesLayout": 147.8
      },
      "c": {},
      "notes": [],
@@ -2693,12 +2693,12 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 6.12,
-      "startup": 24.915,
-      "startupLayout": 24.965,
-      "waitExcluded": 6.91,
-      "writes": 137.24,
-      "writesLayout": 138.63
+      "scriptTag": 6.23,
+      "startup": 21.6,
+      "startupLayout": 21.68,
+      "waitExcluded": 6.975,
+      "writes": 145.375,
+      "writesLayout": 147.09
      },
      "c": {},
      "notes": [],
@@ -2711,12 +2711,12 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 7.085,
-      "startup": 23.005,
-      "startupLayout": 23.725,
-      "waitExcluded": 5.84,
-      "writes": 137.61,
-      "writesLayout": 138.78
+      "scriptTag": 5.535,
+      "startup": 27.42,
+      "startupLayout": 27.485,
+      "waitExcluded": 6.84,
+      "writes": 213.53,
+      "writesLayout": 214.715
      },
      "c": {},
      "notes": [],
@@ -2729,12 +2729,12 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 5.54,
-      "startup": 21.3,
-      "startupLayout": 21.81,
-      "waitExcluded": 7.2,
-      "writes": 142.27,
-      "writesLayout": 143.83
+      "scriptTag": 6.61,
+      "startup": 23.385,
+      "startupLayout": 24.165,
+      "waitExcluded": 6.195,
+      "writes": 137.91,
+      "writesLayout": 139.555
      },
      "c": {},
      "notes": [],
@@ -2747,12 +2747,12 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 7.535,
-      "startup": 24.945,
-      "startupLayout": 25.145,
-      "waitExcluded": 6.235,
-      "writes": 147.525,
-      "writesLayout": 148.36
+      "scriptTag": 5.875,
+      "startup": 21.89,
+      "startupLayout": 22.33,
+      "waitExcluded": 5.725,
+      "writes": 144.39,
+      "writesLayout": 145.495
      },
      "c": {},
      "notes": [],
@@ -2762,39 +2762,39 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 6.275,
-     "min": 5.54,
-     "max": 7.535,
+     "median": 6.23,
+     "min": 5.535,
+     "max": 7.01,
      "n": 7
     },
     "t.startup": {
-     "median": 23.005,
-     "min": 20.82,
-     "max": 27.56,
+     "median": 23.385,
+     "min": 21.6,
+     "max": 29.035,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 23.725,
-     "min": 20.89,
-     "max": 27.615,
+     "median": 24.165,
+     "min": 21.68,
+     "max": 29.63,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 6.235,
-     "min": 5.84,
-     "max": 7.2,
+     "median": 6.195,
+     "min": 5.57,
+     "max": 6.975,
      "n": 7
     },
     "t.writes": {
-     "median": 146.4,
-     "min": 137.24,
-     "max": 204.055,
+     "median": 145.125,
+     "min": 135.815,
+     "max": 213.53,
      "n": 7
     },
     "t.writesLayout": {
-     "median": 148.36,
-     "min": 138.63,
-     "max": 205.845,
+     "median": 146.55,
+     "min": 137.61,
+     "max": 214.715,
      "n": 7
     }
    }
@@ -2811,18 +2811,18 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 6.85,
-      "startup": 16.18,
-      "startupLayout": 16.235,
-      "waitExcluded": 2.87
+      "scriptTag": 5.945,
+      "startup": 15.17,
+      "startupLayout": 15.225,
+      "waitExcluded": 2.775
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "ops": {
       "create": {
-       "ms": 478.875,
-       "msLayout": 783.37,
+       "ms": 347.4,
+       "msLayout": 627.865,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -2834,8 +2834,8 @@
        }
       },
       "replace": {
-       "ms": 426.13,
-       "msLayout": 670.07,
+       "ms": 381.45,
+       "msLayout": 623.455,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -2847,8 +2847,8 @@
        }
       },
       "update10th": {
-       "ms": 4.67,
-       "msLayout": 78.725,
+       "ms": 6.935,
+       "msLayout": 89.215,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -2863,8 +2863,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 104.035,
-       "msLayout": 122.33,
+       "ms": 107.29,
+       "msLayout": 125.38,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -2879,8 +2879,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 160.355,
-       "msLayout": 295.455,
+       "ms": 160.52,
+       "msLayout": 297.045,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 499,
@@ -2895,8 +2895,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 501.155,
-       "msLayout": 874.135,
+       "ms": 419.645,
+       "msLayout": 761.58,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -2911,8 +2911,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 114.445,
-       "msLayout": 114.63,
+       "ms": 117.63,
+       "msLayout": 118.39,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -2932,18 +2932,18 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.675,
-      "startup": 15.005,
-      "startupLayout": 15.11,
-      "waitExcluded": 3.04
+      "scriptTag": 5.58,
+      "startup": 14.02,
+      "startupLayout": 14.505,
+      "waitExcluded": 3.345
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "ops": {
       "create": {
-       "ms": 360.96,
-       "msLayout": 636.665,
+       "ms": 360.055,
+       "msLayout": 644.34,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -2955,8 +2955,8 @@
        }
       },
       "replace": {
-       "ms": 383.83,
-       "msLayout": 627.065,
+       "ms": 452.95,
+       "msLayout": 697.855,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -2968,8 +2968,8 @@
        }
       },
       "update10th": {
-       "ms": 5.85,
-       "msLayout": 87.65,
+       "ms": 5.56,
+       "msLayout": 82.93,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -2984,8 +2984,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 154.845,
-       "msLayout": 176.075,
+       "ms": 120.055,
+       "msLayout": 138.42,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -3000,8 +3000,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 222.79,
-       "msLayout": 386.25,
+       "ms": 220.37,
+       "msLayout": 374.605,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 499,
@@ -3016,8 +3016,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 425.81,
-       "msLayout": 758.045,
+       "ms": 506.86,
+       "msLayout": 854.99,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3032,8 +3032,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 117.025,
-       "msLayout": 117.105,
+       "ms": 113.705,
+       "msLayout": 114.295,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3053,18 +3053,18 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.705,
-      "startup": 14.85,
-      "startupLayout": 15.095,
-      "waitExcluded": 3.115
+      "scriptTag": 6.245,
+      "startup": 14.47,
+      "startupLayout": 14.845,
+      "waitExcluded": 3.055
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "ops": {
       "create": {
-       "ms": 336.96,
-       "msLayout": 603.535,
+       "ms": 388.76,
+       "msLayout": 664.635,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3076,8 +3076,8 @@
        }
       },
       "replace": {
-       "ms": 373.705,
-       "msLayout": 609.74,
+       "ms": 386.54,
+       "msLayout": 639.485,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3089,8 +3089,8 @@
        }
       },
       "update10th": {
-       "ms": 5.42,
-       "msLayout": 82.875,
+       "ms": 5.11,
+       "msLayout": 80.56,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3105,8 +3105,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 103.12,
-       "msLayout": 120.86,
+       "ms": 109.51,
+       "msLayout": 127.37,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -3121,8 +3121,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 155.905,
-       "msLayout": 291.59,
+       "ms": 162.68,
+       "msLayout": 298.865,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 499,
@@ -3137,8 +3137,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 450.145,
-       "msLayout": 789.125,
+       "ms": 429.145,
+       "msLayout": 802.31,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3153,8 +3153,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 128.015,
-       "msLayout": 128.495,
+       "ms": 112.98,
+       "msLayout": 113.19,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3174,18 +3174,18 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 6.85,
-      "startup": 15.37,
-      "startupLayout": 15.585,
-      "waitExcluded": 3.15
+      "scriptTag": 6.905,
+      "startup": 16.135,
+      "startupLayout": 16.195,
+      "waitExcluded": 2.575
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "ops": {
       "create": {
-       "ms": 438.045,
-       "msLayout": 734.555,
+       "ms": 376.77,
+       "msLayout": 643.535,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3197,8 +3197,8 @@
        }
       },
       "replace": {
-       "ms": 396.685,
-       "msLayout": 630.72,
+       "ms": 396.36,
+       "msLayout": 642.2,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3210,8 +3210,8 @@
        }
       },
       "update10th": {
-       "ms": 5.07,
-       "msLayout": 81.935,
+       "ms": 5.59,
+       "msLayout": 82.025,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3226,8 +3226,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 105.455,
-       "msLayout": 123.375,
+       "ms": 105.315,
+       "msLayout": 123.55,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -3242,8 +3242,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 155.895,
-       "msLayout": 291.13,
+       "ms": 158.815,
+       "msLayout": 299.32,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 499,
@@ -3258,8 +3258,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 423.31,
-       "msLayout": 766.415,
+       "ms": 419.09,
+       "msLayout": 777.15,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3274,8 +3274,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 112.485,
-       "msLayout": 113.055,
+       "ms": 136.215,
+       "msLayout": 136.365,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3295,18 +3295,18 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.385,
-      "startup": 14.12,
-      "startupLayout": 14.18,
-      "waitExcluded": 2.76
+      "scriptTag": 5.86,
+      "startup": 15.995,
+      "startupLayout": 16.065,
+      "waitExcluded": 3.1
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "ops": {
       "create": {
-       "ms": 356.395,
-       "msLayout": 625.64,
+       "ms": 377.955,
+       "msLayout": 701.46,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3318,8 +3318,8 @@
        }
       },
       "replace": {
-       "ms": 389.445,
-       "msLayout": 629.555,
+       "ms": 403.16,
+       "msLayout": 648.695,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3331,8 +3331,8 @@
        }
       },
       "update10th": {
-       "ms": 4.705,
-       "msLayout": 79.295,
+       "ms": 4.555,
+       "msLayout": 80.48,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3347,8 +3347,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 116.11,
-       "msLayout": 134.53,
+       "ms": 107.315,
+       "msLayout": 125.925,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -3363,8 +3363,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 182.95,
-       "msLayout": 325.825,
+       "ms": 159.195,
+       "msLayout": 299.095,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 499,
@@ -3379,8 +3379,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 412.375,
-       "msLayout": 758.405,
+       "ms": 445.84,
+       "msLayout": 826.93,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3395,8 +3395,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 112.535,
-       "msLayout": 112.615,
+       "ms": 111.36,
+       "msLayout": 111.435,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3416,18 +3416,18 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.625,
-      "startup": 14.305,
-      "startupLayout": 14.36,
-      "waitExcluded": 2.685
+      "scriptTag": 5.735,
+      "startup": 15.215,
+      "startupLayout": 15.275,
+      "waitExcluded": 2.495
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "ops": {
       "create": {
-       "ms": 358.345,
-       "msLayout": 669.695,
+       "ms": 401.94,
+       "msLayout": 699.6,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3439,8 +3439,8 @@
        }
       },
       "replace": {
-       "ms": 389.15,
-       "msLayout": 625.865,
+       "ms": 416.56,
+       "msLayout": 656.06,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3452,8 +3452,8 @@
        }
       },
       "update10th": {
-       "ms": 5.255,
-       "msLayout": 81.52,
+       "ms": 4.695,
+       "msLayout": 79.675,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3468,8 +3468,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 102.555,
-       "msLayout": 119.88,
+       "ms": 109.75,
+       "msLayout": 127.92,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -3484,8 +3484,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 155.055,
-       "msLayout": 288.995,
+       "ms": 160.345,
+       "msLayout": 300.21,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 499,
@@ -3500,8 +3500,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 402.245,
-       "msLayout": 741.235,
+       "ms": 421.465,
+       "msLayout": 764.02,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3516,8 +3516,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 109.295,
-       "msLayout": 109.37,
+       "ms": 111.195,
+       "msLayout": 111.27,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3537,18 +3537,18 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 6.485,
-      "startup": 15.065,
-      "startupLayout": 15.12,
-      "waitExcluded": 3.075
+      "scriptTag": 6.44,
+      "startup": 16.24,
+      "startupLayout": 16.3,
+      "waitExcluded": 3.365
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "ops": {
       "create": {
-       "ms": 390.625,
-       "msLayout": 657.19,
+       "ms": 399.79,
+       "msLayout": 672.82,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3560,8 +3560,8 @@
        }
       },
       "replace": {
-       "ms": 391.705,
-       "msLayout": 668.715,
+       "ms": 418.85,
+       "msLayout": 668.65,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3573,8 +3573,8 @@
        }
       },
       "update10th": {
-       "ms": 4.765,
-       "msLayout": 85.9,
+       "ms": 5.005,
+       "msLayout": 82.965,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3589,8 +3589,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 103.07,
-       "msLayout": 121.73,
+       "ms": 108.855,
+       "msLayout": 129.245,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -3605,8 +3605,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 151.64,
-       "msLayout": 289.93,
+       "ms": 224.89,
+       "msLayout": 390.43,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 499,
@@ -3621,8 +3621,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 535.83,
-       "msLayout": 931.235,
+       "ms": 569.555,
+       "msLayout": 968.72,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3637,8 +3637,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 114.025,
-       "msLayout": 114.7,
+       "ms": 111.78,
+       "msLayout": 112.245,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3655,39 +3655,39 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 5.705,
-     "min": 5.385,
-     "max": 6.85,
+     "median": 5.945,
+     "min": 5.58,
+     "max": 6.905,
      "n": 7
     },
     "t.startup": {
-     "median": 15.005,
-     "min": 14.12,
-     "max": 16.18,
+     "median": 15.215,
+     "min": 14.02,
+     "max": 16.24,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 15.11,
-     "min": 14.18,
-     "max": 16.235,
+     "median": 15.275,
+     "min": 14.505,
+     "max": 16.3,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 3.04,
-     "min": 2.685,
-     "max": 3.15,
+     "median": 3.055,
+     "min": 2.495,
+     "max": 3.365,
      "n": 7
     },
     "ops.create.ms": {
-     "median": 360.96,
-     "min": 336.96,
-     "max": 478.875,
+     "median": 377.955,
+     "min": 347.4,
+     "max": 401.94,
      "n": 7
     },
     "ops.create.msLayout": {
-     "median": 657.19,
-     "min": 603.535,
-     "max": 783.37,
+     "median": 664.635,
+     "min": 627.865,
+     "max": 701.46,
      "n": 7
     },
     "ops.create.m.rowsCreated": {
@@ -3733,15 +3733,15 @@
      "n": 7
     },
     "ops.replace.ms": {
-     "median": 389.445,
-     "min": 373.705,
-     "max": 426.13,
+     "median": 403.16,
+     "min": 381.45,
+     "max": 452.95,
      "n": 7
     },
     "ops.replace.msLayout": {
-     "median": 629.555,
-     "min": 609.74,
-     "max": 670.07,
+     "median": 648.695,
+     "min": 623.455,
+     "max": 697.855,
      "n": 7
     },
     "ops.replace.m.rowsCreated": {
@@ -3787,15 +3787,15 @@
      "n": 7
     },
     "ops.update10th.ms": {
-     "median": 5.07,
-     "min": 4.67,
-     "max": 5.85,
+     "median": 5.11,
+     "min": 4.555,
+     "max": 6.935,
      "n": 7
     },
     "ops.update10th.msLayout": {
-     "median": 81.935,
-     "min": 78.725,
-     "max": 87.65,
+     "median": 82.025,
+     "min": 79.675,
+     "max": 89.215,
      "n": 7
     },
     "ops.update10th.m.rowsCreated": {
@@ -3859,15 +3859,15 @@
      "n": 7
     },
     "ops.swap.ms": {
-     "median": 104.035,
-     "min": 102.555,
-     "max": 154.845,
+     "median": 108.855,
+     "min": 105.315,
+     "max": 120.055,
      "n": 7
     },
     "ops.swap.msLayout": {
-     "median": 122.33,
-     "min": 119.88,
-     "max": 176.075,
+     "median": 127.37,
+     "min": 123.55,
+     "max": 138.42,
      "n": 7
     },
     "ops.swap.m.rowsCreated": {
@@ -3931,15 +3931,15 @@
      "n": 7
     },
     "ops.remove.ms": {
-     "median": 155.905,
-     "min": 151.64,
-     "max": 222.79,
+     "median": 160.52,
+     "min": 158.815,
+     "max": 224.89,
      "n": 7
     },
     "ops.remove.msLayout": {
-     "median": 291.59,
-     "min": 288.995,
-     "max": 386.25,
+     "median": 299.32,
+     "min": 297.045,
+     "max": 390.43,
      "n": 7
     },
     "ops.remove.m.rowsCreated": {
@@ -4003,15 +4003,15 @@
      "n": 7
     },
     "ops.append.ms": {
-     "median": 425.81,
-     "min": 402.245,
-     "max": 535.83,
+     "median": 429.145,
+     "min": 419.09,
+     "max": 569.555,
      "n": 7
     },
     "ops.append.msLayout": {
-     "median": 766.415,
-     "min": 741.235,
-     "max": 931.235,
+     "median": 802.31,
+     "min": 761.58,
+     "max": 968.72,
      "n": 7
     },
     "ops.append.m.rowsCreated": {
@@ -4075,15 +4075,15 @@
      "n": 7
     },
     "ops.clear.ms": {
-     "median": 114.025,
-     "min": 109.295,
-     "max": 128.015,
+     "median": 112.98,
+     "min": 111.195,
+     "max": 136.215,
      "n": 7
     },
     "ops.clear.msLayout": {
-     "median": 114.63,
-     "min": 109.37,
-     "max": 128.495,
+     "median": 113.19,
+     "min": 111.27,
+     "max": 136.365,
      "n": 7
     },
     "ops.clear.m.rowsCreated": {
@@ -4156,93 +4156,21 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.37,
-      "startup": 13.03,
-      "startupLayout": 13.21,
-      "waitExcluded": 2.46
+      "scriptTag": 5.105,
+      "startup": 13.585,
+      "startupLayout": 13.83,
+      "waitExcluded": 2.555
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "mem": {
       "cycles": 200,
-      "heapAtStart": 1224940,
-      "heapAfter2Cycles": 1710528,
-      "heapAfterHalf": 2582620,
-      "heapAfterAll": 2594180,
-      "growth2toAll": 883652,
-      "bytesPerCycleSecondHalf": 116
-     }
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "mem",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 4.795,
-      "startup": 11.875,
-      "startupLayout": 12.115,
-      "waitExcluded": 1.62
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "mem": {
-      "cycles": 200,
-      "heapAtStart": 1224940,
-      "heapAfter2Cycles": 1710528,
-      "heapAfterHalf": 3106980,
-      "heapAfterAll": 3118540,
-      "growth2toAll": 1408012,
-      "bytesPerCycleSecondHalf": 116
-     }
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "mem",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 4.69,
-      "startup": 11.645,
-      "startupLayout": 11.835,
-      "waitExcluded": 2.175
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "mem": {
-      "cycles": 200,
-      "heapAtStart": 1224940,
-      "heapAfter2Cycles": 1710528,
-      "heapAfterHalf": 2582788,
-      "heapAfterAll": 2594348,
-      "growth2toAll": 883820,
-      "bytesPerCycleSecondHalf": 116
-     }
-    },
-    {
-     "lib": "petite-vue",
-     "sc": "mem",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 1.575,
-      "startup": 3.985,
-      "startupLayout": 4.045,
-      "waitExcluded": 0.925
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "mem": {
-      "cycles": 200,
-      "heapAtStart": 1224940,
-      "heapAfter2Cycles": 1710528,
-      "heapAfterHalf": 3106908,
-      "heapAfterAll": 3118576,
-      "growth2toAll": 1408048,
+      "heapAtStart": 1224944,
+      "heapAfter2Cycles": 1710532,
+      "heapAfterHalf": 3106984,
+      "heapAfterAll": 3118664,
+      "growth2toAll": 1408132,
       "bytesPerCycleSecondHalf": 117
      }
     },
@@ -4252,48 +4180,120 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 5.125,
-      "startup": 12.89,
-      "startupLayout": 13.08,
-      "waitExcluded": 2.5
+      "scriptTag": 5.285,
+      "startup": 12.665,
+      "startupLayout": 12.825,
+      "waitExcluded": 2.375
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "mem": {
       "cycles": 200,
-      "heapAtStart": 1224940,
-      "heapAfter2Cycles": 1710464,
-      "heapAfterHalf": 2582680,
-      "heapAfterAll": 2594192,
-      "growth2toAll": 883728,
-      "bytesPerCycleSecondHalf": 115
+      "heapAtStart": 1224944,
+      "heapAfter2Cycles": 1708336,
+      "heapAfterHalf": 3104488,
+      "heapAfterAll": 3116492,
+      "growth2toAll": 1408156,
+      "bytesPerCycleSecondHalf": 120
+     }
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 4.635,
+      "startup": 11.345,
+      "startupLayout": 11.53,
+      "waitExcluded": 2.195
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 1224928,
+      "heapAfter2Cycles": 1710520,
+      "heapAfterHalf": 3106900,
+      "heapAfterAll": 3118460,
+      "growth2toAll": 1407940,
+      "bytesPerCycleSecondHalf": 116
+     }
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 4.655,
+      "startup": 12.245,
+      "startupLayout": 12.445,
+      "waitExcluded": 2.22
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 1224944,
+      "heapAfter2Cycles": 1710468,
+      "heapAfterHalf": 2582564,
+      "heapAfterAll": 2585656,
+      "growth2toAll": 875188,
+      "bytesPerCycleSecondHalf": 31
+     }
+    },
+    {
+     "lib": "petite-vue",
+     "sc": "mem",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.305,
+      "startup": 13.91,
+      "startupLayout": 14.085,
+      "waitExcluded": 2.575
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "mem": {
+      "cycles": 200,
+      "heapAtStart": 1224944,
+      "heapAfter2Cycles": 1710472,
+      "heapAfterHalf": 2582688,
+      "heapAfterAll": 2579452,
+      "growth2toAll": 868980,
+      "bytesPerCycleSecondHalf": -32
      }
     }
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 4.795,
-     "min": 1.575,
-     "max": 5.37,
+     "median": 5.105,
+     "min": 4.635,
+     "max": 5.305,
      "n": 5
     },
     "t.startup": {
-     "median": 11.875,
-     "min": 3.985,
-     "max": 13.03,
+     "median": 12.665,
+     "min": 11.345,
+     "max": 13.91,
      "n": 5
     },
     "t.startupLayout": {
-     "median": 12.115,
-     "min": 4.045,
-     "max": 13.21,
+     "median": 12.825,
+     "min": 11.53,
+     "max": 14.085,
      "n": 5
     },
     "t.waitExcluded": {
-     "median": 2.175,
-     "min": 0.925,
-     "max": 2.5,
+     "median": 2.375,
+     "min": 2.195,
+     "max": 2.575,
      "n": 5
     },
     "mem.cycles": {
@@ -4303,39 +4303,39 @@
      "n": 5
     },
     "mem.heapAtStart": {
-     "median": 1224940,
-     "min": 1224940,
-     "max": 1224940,
+     "median": 1224944,
+     "min": 1224928,
+     "max": 1224944,
      "n": 5
     },
     "mem.heapAfter2Cycles": {
-     "median": 1710528,
-     "min": 1710464,
-     "max": 1710528,
+     "median": 1710472,
+     "min": 1708336,
+     "max": 1710532,
      "n": 5
     },
     "mem.heapAfterHalf": {
-     "median": 2582788,
-     "min": 2582620,
-     "max": 3106980,
+     "median": 3104488,
+     "min": 2582564,
+     "max": 3106984,
      "n": 5
     },
     "mem.heapAfterAll": {
-     "median": 2594348,
-     "min": 2594180,
-     "max": 3118576,
+     "median": 3116492,
+     "min": 2579452,
+     "max": 3118664,
      "n": 5
     },
     "mem.growth2toAll": {
-     "median": 883820,
-     "min": 883652,
-     "max": 1408048,
+     "median": 1407940,
+     "min": 868980,
+     "max": 1408156,
      "n": 5
     },
     "mem.bytesPerCycleSecondHalf": {
      "median": 116,
-     "min": 115,
-     "max": 117,
+     "min": -32,
+     "max": 120,
      "n": 5
     }
    }
@@ -4355,15 +4355,15 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 4.305,
-      "startup": 33.09,
-      "startupLayout": 33.235,
-      "waitExcluded": 1.575,
-      "firstClick": 0.27,
-      "secondClick": 0.05,
-      "readyPlusFirstClick": 33.36,
+      "scriptTag": 4.255,
+      "startup": 34.075,
+      "startupLayout": 34.175,
+      "waitExcluded": 1.285,
+      "firstClick": 0.23,
+      "secondClick": 0.03,
+      "readyPlusFirstClick": 34.305,
       "deferred": 0.005,
-      "allWork": 33.365
+      "allWork": 34.31
      },
      "c": {
       "afterStart": {
@@ -4425,15 +4425,15 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 4.485,
-      "startup": 34.625,
-      "startupLayout": 34.725,
-      "waitExcluded": 1.505,
-      "firstClick": 0.255,
+      "scriptTag": 4.86,
+      "startup": 36.915,
+      "startupLayout": 37.03,
+      "waitExcluded": 1.655,
+      "firstClick": 0.225,
       "secondClick": 0.035,
-      "readyPlusFirstClick": 34.88,
+      "readyPlusFirstClick": 37.14,
       "deferred": 0,
-      "allWork": 34.88
+      "allWork": 37.14
      },
      "c": {
       "afterStart": {
@@ -4495,15 +4495,15 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 3.31,
-      "startup": 27.335,
-      "startupLayout": 27.445,
-      "waitExcluded": 1.63,
-      "firstClick": 0.245,
-      "secondClick": 0.045,
-      "readyPlusFirstClick": 27.58,
-      "deferred": 0.005,
-      "allWork": 27.585
+      "scriptTag": 5.53,
+      "startup": 36.055,
+      "startupLayout": 36.36,
+      "waitExcluded": 1.215,
+      "firstClick": 0.235,
+      "secondClick": 0.035,
+      "readyPlusFirstClick": 36.29,
+      "deferred": 0,
+      "allWork": 36.29
      },
      "c": {
       "afterStart": {
@@ -4562,57 +4562,57 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 4.305,
-     "min": 3.31,
-     "max": 4.485,
+     "median": 4.86,
+     "min": 4.255,
+     "max": 5.53,
      "n": 3
     },
     "t.startup": {
-     "median": 33.09,
-     "min": 27.335,
-     "max": 34.625,
+     "median": 36.055,
+     "min": 34.075,
+     "max": 36.915,
      "n": 3
     },
     "t.startupLayout": {
-     "median": 33.235,
-     "min": 27.445,
-     "max": 34.725,
+     "median": 36.36,
+     "min": 34.175,
+     "max": 37.03,
      "n": 3
     },
     "t.waitExcluded": {
-     "median": 1.575,
-     "min": 1.505,
-     "max": 1.63,
+     "median": 1.285,
+     "min": 1.215,
+     "max": 1.655,
      "n": 3
     },
     "t.firstClick": {
-     "median": 0.255,
-     "min": 0.245,
-     "max": 0.27,
+     "median": 0.23,
+     "min": 0.225,
+     "max": 0.235,
      "n": 3
     },
     "t.secondClick": {
-     "median": 0.045,
-     "min": 0.035,
-     "max": 0.05,
+     "median": 0.035,
+     "min": 0.03,
+     "max": 0.035,
      "n": 3
     },
     "t.readyPlusFirstClick": {
-     "median": 33.36,
-     "min": 27.58,
-     "max": 34.88,
+     "median": 36.29,
+     "min": 34.305,
+     "max": 37.14,
      "n": 3
     },
     "t.deferred": {
-     "median": 0.005,
+     "median": 0,
      "min": 0,
      "max": 0.005,
      "n": 3
     },
     "t.allWork": {
-     "median": 33.365,
-     "min": 27.585,
-     "max": 34.88,
+     "median": 36.29,
+     "min": 34.31,
+     "max": 37.14,
      "n": 3
     },
     "c.afterStart.listeners.element": {

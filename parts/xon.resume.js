@@ -1,4 +1,4 @@
-/*! XON 2.0.1 part: resume | MIT */
+/*! XON 2.1.0 part: resume | MIT */
 // RESUME: the server rendered the page and recorded what in it needs XON - so the browser does no work
 // at start-up at all. The core sees the note, searches for nothing and loads this part; the part wires the
 // recorded elements on the first interaction (or when the page is idle), and every other element is wired

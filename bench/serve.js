@@ -27,6 +27,8 @@ function gz(file) {
   return gzCache.get(key);
 }
 
+let nextServe = null;
+try { if (fs.existsSync(path.join(ROOT, 'scenarios', 'nextjs', 'out'))) nextServe = require('./scenarios/nextjs/serve-next'); } catch (e) { }
 function start(opts) {
   opts = opts || {};
   const port = opts.port || 8271;
@@ -105,6 +107,8 @@ function start(opts) {
     // cross-origin isolation: performance.now() then has 5 microsecond steps instead of 100
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin'); res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp');
     const url = new URL(req.url, 'http://x');
+    // Next.js: a static export with its own URLs (scenarios/nextjs/serve-next.js)
+    if (nextServe && nextServe.handles(url)) return nextServe.handle(req, res, url, state);
     let m;
     if ((m = /^\/p\/([\w-]+)\/([\w-]+)$/.exec(url.pathname))) return page(req, res, url, m[1], m[2]).catch(e => { try { res.end('<pre>' + esc(e.stack) + '</pre>'); } catch (x) { } });
     if ((m = /^\/(frag|fragc)\/([\w-]+)\/(p1|p2)$/.exec(url.pathname))) {

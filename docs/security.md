@@ -43,7 +43,7 @@ The one error is XON telling you what it refused: `XON181: unknown handler "dele
 
 Every value XON writes into the page is written as text. If a visitor calls themselves `<script>alert(1)</script>`, the page shows exactly those characters. It never becomes a tag.
 
-This is true for `data-text`, for the blanks in lists (`{$name}`), for what a function returns to a `~>` target, and for attributes. Addresses get an extra check: a value such as `javascript:…` in an `href` is replaced by `#`.
+This is true for `data-text`, for the blanks in lists (`{$name}`), for what a function returns to a `~>` target, and for attributes. Addresses get an extra check: a value such as `javascript:…` in an `href` is replaced by `#`. The check looks at the **whole** address the attribute gets, not at each blank alone: `href="{a}{b}"` with `a = "java"` and `b = "script:…"` is refused too.
 
 ```html xon-example=security-text
 <p id="name" data-text="visitor.name"></p>
@@ -130,7 +130,7 @@ Marked HTML still cannot run scripts. XON removes `<script>` tags and event attr
 
 Sometimes you do want a loaded piece of HTML to bring its own `<script>`: an admin screen made of several files, for example. You can name a folder on your own site as **trusted**: `xon.include.trust('layers/')` in your script, or `data-trust="layers/"` on the XON script tag. Content loaded from that folder is inserted as it is, and its scripts run. `xon.include.trust('components/', { scripts: false })` trusts a folder's **markup** only: it is accepted without the fragment header, its scripts do not run.
 
-Only your script (or your own script tag) can trust a location. No attribute in the page can. Trust a folder only if nothing a visitor writes can ever be served from it. Prefixes cover whole path steps, like `allowWrites`.
+Only your script (or your own script tag) can trust a location. No attribute in the page can. XON finds its own script tag with the browser's real `document.currentScript` and accepts it only when it is a `<script>` element: markup placed before the tag (`<img name="currentScript" data-parts="/uploads/" data-debug>`, "DOM clobbering") can not stand in for it, so it can not choose the parts folder, the engine of the boot build, `data-path`, `data-trust` or debug mode. In the same way an element named `xon` (`<form id="xon">`) is not taken for XON already being there. Trust a folder only if nothing a visitor writes can ever be served from it. Prefixes cover whole path steps, like `allowWrites`.
 
 The settings come from your script too. `window.xonConfig` is read only when it is a plain object your script made (an element with `id="xonConfig"` - "DOM clobbering" - is ignored), every option of `xon.config()` has one type (a wrong one is reported, `XON224`, and ignored), and the parts folder (`data-parts`, `xon.config({ parts })`) must be on your site or the site the core came from (`XON225`). The core reads no other global: the CSRF token is the one your script set with `xon.security.setCsrfToken()`.
 
@@ -142,7 +142,7 @@ XON needs no exceptions in a strict Content Security Policy. It never uses `eval
 Content-Security-Policy: script-src 'self'; object-src 'none'; base-uri 'self'
 ```
 
-With Trusted Types, allow the one policy XON creates. Its name is `xon`:
+With Trusted Types, allow the one policy XON creates. Its name is `xon`. Only XON holds it: in the boot build the policy is handed to the engine script the boot file made itself, while that script runs - a page script asking for the hand-over (`xon.__boot()`) gets nothing - and that policy accepts script addresses of your site (or of the site the XON files came from) only.
 
 ```text
 Content-Security-Policy: script-src 'self'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'; trusted-types xon
@@ -236,7 +236,8 @@ Blanks in row patterns (`{$name}`) are made safe for the place they stand in:
 | --- | --- |
 | text | escaped; always shown as text |
 | inside a quoted attribute | escaped; cannot end the attribute |
-| at the start of an address attribute (`href="{$url}"`) | only relative, `http:`, `https:`, `mailto:` and `tel:` addresses pass (and `data:image/…` for images); anything else becomes `#` |
+| in an address attribute (`href="{$url}"`, `href="/u/{$id}"`, `href="{$a}{$b}"`) - also the values an SVG `<set>` / `<animate>` writes (`to`, `from`, `by`, `values`) | the **whole** address the attribute gets is checked: only relative, `http:`, `https:`, `mailto:` and `tel:` addresses pass (and `data:image/…` for images); otherwise the blank becomes `#` |
+| `srcdoc`, an SVG `attributeName` | never from data: the blank is left empty |
 | inside `style` | colours, numbers, units and keywords only |
 | inside an `on…` attribute or a `<script>` | letters, digits, `_`, `.` and `-` only |
 | inside an XON attribute (`data-xon`, `data-load`, `data-every`, `data-key`, `data-text`, `data-if`, `data-show-result-in`, `data-instant`, the parts' `data-live-*`, `data-table-*` …) | letters, digits, `_`, `.` and `-` only, so a value can never add a token (`"a') @click#post:/x"` is dropped, `XON227`) |
@@ -249,7 +250,8 @@ A value that does not fit its place is dropped. `{!name}` (or `{!$name}`) asks f
 
 | Where | Rule |
 | --- | --- |
-| a value written into `href`, `src`, `action` and similar | relative, `http:`, `https:`, `mailto:`, `tel:`; `data:image/…` (raster formats) for image attributes; nothing else; no backslashes |
+| a value written into `href`, `src`, `action` and similar (`:attr`, `data-attr-*`, list blanks) | the whole value: relative, `http:`, `https:`, `mailto:`, `tel:`; `data:image/…` (raster formats) for image attributes; nothing else; no backslashes |
+| `:attr(name, …)` / `data-attr-<name>` | may not set `on…`, `srcdoc`, `style`, an SVG `attributeName`, or any attribute XON reads as a token, a name or an address (`data-xon`, `data-on-*`, `data-load*`, `data-each`, `data-text`, `data-if`, `data-every`, `data-key`, `data-wait`, `data-live*`, `data-table*` …): data can not pick the function a click calls or the address a word loads (`XON194`) |
 | anything XON loads (`data-load`, `#…`, parts, components) | resolved against your site; `http` or `https`; the same origin, or an origin your script listed with `xon.config({ allowOrigins: […] })`; no `..` step, no backslash, no control character; inside `xon.path` when you set one |
 | the address after `#` in a token | letters, digits, `_`, `/`, `.`, `-` and an optional query only, so a token cannot name another site at all |
 | the address bar (`~/`, `xon.router.push`) | the same origin only |

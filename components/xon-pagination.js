@@ -1,4 +1,4 @@
-/*! XON 2.0.1 component: xon-pagination | MIT */
+/*! XON 2.1.0 component: xon-pagination | MIT */
 // Pages: Previous, the page numbers (first, last and the ones around the current page), Next.
 //   href="/news?page={page}"   real links: they work without JavaScript and the server renders the page
 //   no href                    buttons: pressing one sets page="n" and says "choose" { page } on the tag

@@ -31,7 +31,7 @@ test('SEC-01 nothing resolves until the application registers it', () => {
   eq(REG.resolve('someGlobalFn'), null);
   eq(REG.resolve('eval'), null); eq(REG.resolve('setTimeout'), null); eq(REG.resolve('Function'), null);
   eq(REG.resolve('console.log'), null);
-  eq(U.functionExists('someGlobalFn'), false);
+  if (U.functionExists) eq(U.functionExists('someGlobalFn'), false); // full build (the dashboard layer's utils)
   if (U.exec) eq(silent(() => U.exec('someGlobalFn', globalThis, 1)), false); // full build
 });
 test('COR-16 a registered handler resolves; dangerous functions cannot be registered', () => {

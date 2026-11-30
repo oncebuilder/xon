@@ -145,6 +145,9 @@ something to keep the page safe), **warning** (shown in debug mode), **thrown** 
 | XON248 | parse | an event needs an action ($handler, #include, %template, &event or ~/route) |
 | XON250 | thrown | write a time, like data-every="30s", "500ms" or "2m" |
 | XON251 | thrown | write one key name, like data-key="Enter", "Escape" or "a" |
+| XON252 | thrown | Trusted Types policy "xon" could not be created (allow it in the trusted-types directive) |
+| XON253 | thrown | this browser is not supported (Proxy / WeakMap / Promise missing) |
+| XON254 | thrown | an xon.onError handler failed |
 
 ## Parts that print like the core
 
@@ -358,7 +361,7 @@ The accessible set of [ui.md](ui.md). Each prints its whole sentence.
 
 | Numbers | Where |
 | --- | --- |
-| 100 - 251 | the core (and the parts request, resume, router, templates) |
+| 100 - 254 | the core (and the parts request, resume, router, templates) |
 | 400 - 414 | the components part |
 | 450 - 455 | the official components |
 | 601 - 632 | the live part |

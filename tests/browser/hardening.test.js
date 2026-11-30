@@ -226,4 +226,87 @@ test('BULK lists: 1,000 rows in one pass still wire what they carry (data-on-cli
   eq(await page.evaluate(() => window.hits), 2, 'an appended row is wired on its first click');
 });
 
+// ---- XON 2.1.0 security audit (S21-xx) and correctness audit (C21-xx) -------------------------------------
+const MARK_JS = { type: 'application/javascript' };
+const marked = t => { for (const f of ['xon.live.js', 'xon.live.min.js', 'xon.devpanel.js', 'xon.devpanel.min.js', 'xon.engine.min.js', 'parts/xon.live.js', 'parts/xon.live.min.js', 'parts/xon.engine.min.js']) t.fragment('/uploads/' + f, 'window.MARK_UPLOAD = (window.MARK_UPLOAD || 0) + 1;', MARK_JS); };
+for (const tag of ['<img name="currentScript" src="/x.png" data-parts="/uploads/" data-debug data-path="/uploads">', '<form name="currentScript" data-parts="/uploads/" data-debug></form>']) {
+  test('S21-01 markup before the script tag can not stand in for it (' + tag.slice(1, 5) + ' name="currentScript"): parts / engine folder, debug, path stay the script\'s', async t => {
+    marked(t);
+    t.fragment('/f/ok', '<b id="okf">ok</b>', FR);
+    const p = await t.page(tag + '<div id="box" data-load="/f/ok"></div><div data-live="/events/none"></div>', { script: '' });
+    await t.until(p, () => !!document.getElementById('okf'), null, 4000).catch(() => {});
+    await p.waitForTimeout(400);
+    const r = await p.evaluate(() => ({ init: !!(window.xon && xon.initialized), debug: xon.debug.enabled, path: xon.path, mark: window.MARK_UPLOAD || 0, frag: !!document.getElementById('okf') }));
+    eq(r, { init: true, debug: false, path: '', mark: 0, frag: true });
+    eq(t.hitsFor(/^\/uploads\/(parts\/)?xon\./).map(h => h.path), [], 'nothing is asked from the folder the markup named');
+  });
+}
+
+test('S21-02 a URL attribute is checked as a WHOLE: two blanks, a blank before literal text, SVG animation values, srcdoc', async t => {
+  // row 1: direct form (text and plain attributes only); row 2: the markup form (a CSS blank forces it)
+  const row = '<li><a class="ab" href="{a}{b}">x</a><a class="as" href="{a}script:window.MARK_S=1">y</a><a class="ok" href="/u/{a}?q={b}">z</a>' +
+    '<svg><a class="sv"><set attributeName="href" to="{b}"/></a><set class="an" attributeName="{n}" to="x"/></svg><iframe class="fr" srcdoc="{h}"></iframe></li>';
+  const p = await t.page('<ul id="d" data-each="s.items">' + row + '</ul><ul id="m" data-each="s.items">' + row.replace('<li>', '<li style="color: {c}">') + '</ul>' +
+    '<a id="attr1" data-attr-href="s.items.0.b">a</a><svg><set id="attr2" attributeName="href" data-attr-to="s.items.1.b"/></svg>', {
+    script: "xon.data('s', { items: [{ a: '', b: 'javascript:window.MARK_A=1', n: 'href', h: '<script src=/x.js><\\/script>', c: 'red' }, { a: 'java', b: 'script:window.MARK_B=1', n: 'onclick', h: '<b>x</b>', c: 'red' }] });"
+  });
+  const r = await p.evaluate(() => {
+    const all = s => [...document.querySelectorAll(s)].map(e => e.getAttribute(e.localName === 'set' ? 'to' : (e.localName === 'iframe' ? 'srcdoc' : 'href')));
+    return { ab: all('.ab'), as: all('.as'), ok: all('.ok'), sv: all('.sv set'), an: [...document.querySelectorAll('.an')].map(e => e.getAttribute('attributeName')), fr: all('.fr'), attr: [document.getElementById('attr1').getAttribute('href'), document.getElementById('attr2').getAttribute('to')] };
+  });
+  const scriptURL = v => /^\s*(java|vb)script:/i.test(String(v).replace(/[\u0000- ]/g, ''));
+  for (const k of ['ab', 'as', 'sv', 'attr']) assert(r[k].every(v => !scriptURL(v)), k + ': ' + JSON.stringify(r[k]));
+  eq(r.ok, ['/u/?q=javascript:window.MARK_A=1', '/u/java?q=script:window.MARK_B=1', '/u/?q=javascript:window.MARK_A=1', '/u/java?q=script:window.MARK_B=1'], 'a blank after the scheme is free');
+  assert(r.an.every(v => v === ''), 'attributeName never comes from data: ' + r.an);
+  assert(r.fr.every(v => v === ''), 'srcdoc never comes from data: ' + r.fr);
+});
+
+test('S21-03 :attr / data-attr-* may not set an attribute XON reads (data-on-*, data-load, data-each ...)', async t => {
+  t.fragment('/api/u', 'loaded', FR);
+  const p = await t.page('<button id="a" data-xon=":attr(data-on-click, s.h)">a</button><button id="b" data-attr-data-on-click="s.h">b</button><div id="c" data-attr-data-load="s.u"></div><div id="d" data-attr-data-each="s.l"></div>', {
+    script: "window.calls = []; xon.use(function other() { calls.push('OTHER'); }); xon.data('s', { h: 'other', u: '/api/u', l: 's.x' });"
+  });
+  await p.click('#a'); await p.click('#b'); await p.waitForTimeout(300);
+  const r = await p.evaluate(() => ({ calls: window.calls, on: ['a', 'b'].map(id => document.getElementById(id).getAttribute('data-on-click')), load: document.getElementById('c').getAttribute('data-load'), each: document.getElementById('d').getAttribute('data-each'), errs: window.__errors.filter(e => e.phase === 'bind').length }));
+  eq(r.calls, [], 'data does not pick the function a click calls');
+  eq([r.on, r.load, r.each], [[null, null], null, null]);
+  eq(t.hitsFor(/\/api\/u/).length, 0);
+  assert(r.errs >= 4, 'each refusal is reported: ' + r.errs);
+});
+
+test('S21-05 a DOM element named "xon" (DOM clobbering) does not switch XON off', async t => {
+  t.fragment('/f/c', '<b id="cf">loaded</b>', FR);
+  const p = await t.page('<form id="xon"><input name="version"><input name="binder"><input name="part"></form><div data-load="/f/c"></div>', { script: '' });
+  await t.until(p, () => !!document.getElementById('cf'), null, 4000).catch(() => {});
+  eq(await p.evaluate(() => [!!document.getElementById('cf'), typeof xon.part, !(xon instanceof Node)]), [true, 'function', true]);
+});
+
+test('C21-01 a list made of another store\'s items (filter / [item]) follows a change of an item', async t => {
+  const p = await t.page('<ul id="o" data-each="t.open"><li>{title}</li></ul><ul id="s" data-each="t.sel"><li>{title}</li></ul><b id="x" data-text="t.sel.0.title"></b>', {
+    script: "var t = xon.data('t', { items: [{ title: 'Tea', done: false }, { title: 'Milk', done: true }], open: [], sel: [] }); t.open = t.items.filter(i => !i.done); t.sel = [t.items[0]]; window.t = t;"
+  });
+  await p.evaluate(() => { t.items[0].title = 'Green tea'; xon.flush(); });
+  eq(await p.evaluate(() => [document.querySelector('#o li').textContent, document.querySelector('#s li').textContent, document.getElementById('x').textContent]), ['Green tea', 'Green tea', 'Green tea']);
+});
+
+test('C21-06 xon.ready(fn) works on every build (a page written for the boot build runs on the core)', async t => {
+  const p = await t.page('<b id="r"></b>', { script: "xon.ready(function (x) { document.getElementById('r').textContent = x === window.xon ? 'ready' : 'other'; });" });
+  await t.until(p, () => document.getElementById('r').textContent !== '', null, 4000).catch(() => {});
+  eq(await p.evaluate(() => document.getElementById('r').textContent), 'ready');
+});
+
+test('C21-11 a data-on-* that is not a plain name is reported when the page loads, not at the first click', async t => {
+  const p = await t.page('<button id="b" data-on-click="hit()">b</button><button data-on-click="fine">c</button>', { script: 'xon.use(function hit() { }, function fine() { });' });
+  await t.until(p, () => window.__errors.length > 0, null, 3000).catch(() => {});
+  const errs = await p.evaluate(() => window.__errors.map(e => e.phase + ' ' + e.message));
+  eq(errs.length, 1, errs.join(' | '));
+  assert(/hit\(\)/.test(errs[0]), errs[0]);
+});
+
+test('C21-14 e.stopPropagation() in a handler stops an outer data-on-click', async t => {
+  const p = await t.page('<div data-on-click="outer"><button id="b" data-on-click="inner">b</button></div>', { script: "window.log = []; xon.use(function inner(e) { log.push('inner'); e.stopPropagation(); }, function outer() { log.push('outer'); });" });
+  await p.click('#b');
+  eq(await p.evaluate(() => window.log), ['inner']);
+});
+
 B.start().then(() => run({ context: B.context, after: B.stop, label: 'browser/hardening (' + B.BUILD + ')' }));

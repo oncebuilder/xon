@@ -1,7 +1,7 @@
 {
 	"name": "xon",
-	"version": "2.0.1",
-	"description": "Every attribute, symbol and API of XON 2.0.1, machine-readable: for editors, visual builders, linters and AI authoring. Built from docs/vocabulary/*.json by tools/vocab-build.js.",
+	"version": "2.1.0",
+	"description": "Every attribute, symbol and API of XON 2.1.0, machine-readable: for editors, visual builders, linters and AI authoring. Built from docs/vocabulary/*.json by tools/vocab-build.js.",
 	"parts": {
 		"core": {
 			"file": "docs/vocabulary/core.json",
@@ -2031,6 +2031,13 @@
 			"args": "markup text | element",
 			"does": "Checks markup with the lint part (loaded on first use). Resolves to a list of { rule, level, message, fix, where }.",
 			"example": "xon.validate('<div data-toogle=\"x\">').then(console.table)"
+		},
+		{
+			"part": "core",
+			"name": "xon.ready",
+			"args": "fn (optional)",
+			"does": "Runs fn(xon) once XON runs and resolves to xon: in the boot build after the engine has arrived and run what was queued, in the core at once. The same page works with either build.",
+			"example": "xon.ready(function () { xon.ui.open('welcome'); })"
 		},
 		{
 			"part": "core",

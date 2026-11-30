@@ -5,7 +5,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = __dirname, RES = path.join(ROOT, 'results');
-const ORDER = ['vanilla', 'xon', 'alpine', 'petite-vue', 'htmx', 'vue', 'react', 'preact', 'solid', 'lit', 'xon-prev'];
+const ORDER = ['vanilla', 'xon', 'xon-boot', 'xon-boot-cold', 'alpine', 'petite-vue', 'htmx', 'vue', 'react', 'preact', 'solid', 'lit', 'xon-prev'];
 const rd = f => { try { return JSON.parse(fs.readFileSync(path.join(RES, f), 'utf8')); } catch (e) { return null; } };
 
 function load() {

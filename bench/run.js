@@ -25,7 +25,7 @@ const RUNS = +arg('runs', 7), PORT = +arg('port', 8271);
 const THROTTLES = String(arg('throttle', '1,4')).split(',').map(Number).filter(Boolean);
 const ALL_SC = ['eval', 'startup', 'bind', 'list', 'nav', 'warm', 'mem', 'download'];
 const ONLY = arg('only') ? arg('only').split(',') : ALL_SC;
-const ORDER = ['vanilla', 'xon', 'xon-prev', 'alpine', 'petite-vue', 'htmx', 'vue', 'react', 'preact', 'solid', 'lit'];
+const ORDER = ['vanilla', 'xon', 'xon-boot', 'xon-boot-cold', 'xon-prev', 'alpine', 'petite-vue', 'htmx', 'vue', 'react', 'preact', 'solid', 'lit'];
 const RES = path.join(__dirname, 'results');
 const available = fs.readdirSync(path.join(__dirname, 'scenarios')).filter(f => fs.existsSync(path.join(__dirname, 'scenarios', f, 'adapter.js'))
   // the previous internal build is not shipped: put it at bench/lib/xon-prev.min.js yourself to compare with it
@@ -156,7 +156,7 @@ function aggregate(runs) {
     notes.forEach(n => console.log('  note: ' + n));
   }
   // {$label} is the spelling the XON guide teaches first (docs/guide.md: "{title}" is the same thing)
-  const extra = lib => lib === 'xon' ? { tpl: 'dollar', navattr: caps.navattr || 'boost' } : {};
+  const extra = lib => /^xon(-boot(-cold)?)?$/.test(lib) ? { tpl: 'dollar', navattr: caps.navattr || 'boost' } : {};
 
   const ua = await (async () => { const p = await browser.newPage(); const v = await p.evaluate(() => navigator.userAgent); await p.close(); return v; })();
   const env = {
@@ -204,7 +204,7 @@ function aggregate(runs) {
       if (o) {
         await o.page.waitForTimeout(300);
         const seen = new Map();
-        for (const s of server.state.served) if (/^(lib|xon)\//.test(s.file)) seen.set(s.file, s);
+        for (const s of server.state.served) if (/^(lib|xon|scenarios\/nextjs\/out\/_next)\//.test(s.file)) seen.set(s.file, s);
         const files = [...seen.values()];
         out.download = { page: 'list', files, requests: files.length, raw: files.reduce((a, f) => a + f.raw, 0), gzip: files.reduce((a, f) => a + f.gzip, 0) };
         await o.ctx.close();
@@ -217,7 +217,7 @@ function aggregate(runs) {
           await o2.page.evaluate(() => BENCH.navOne()).catch(() => { });
           await o2.page.waitForTimeout(300);
           const seen2 = new Map();
-          for (const s of server.state.served) if (/^(lib|xon)\//.test(s.file)) seen2.set(s.file, s);
+          for (const s of server.state.served) if (/^(lib|xon|scenarios\/nextjs\/out\/_next)\//.test(s.file)) seen2.set(s.file, s);
           const files2 = [...seen2.values()];
           out.downloadNav = { page: 'nav', files: files2, requests: files2.length, raw: files2.reduce((a, f) => a + f.raw, 0), gzip: files2.reduce((a, f) => a + f.gzip, 0) };
           await o2.ctx.close();

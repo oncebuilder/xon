@@ -313,12 +313,12 @@ test('TABLE the part file is only requested by a page that has a data-table', as
   let before = t.hits.length;
   let page = await t.page(`<table><caption>Plain</caption><thead><tr><th>A</th></tr></thead><tbody><tr><td>1</td></tr></tbody></table><p data-text="x.y"></p>`, { script: `xon.data('x', { y: 1 });` });
   await page.waitForTimeout(200);
-  eq(t.hits.slice(before).filter(h => /\/parts\//.test(h.path)).length, 0, 'no part was downloaded');
+  eq(t.hits.slice(before).filter(h => /\/parts\//.test(h.path) && !/xon\.engine\./.test(h.path)).length, 0, 'no part was downloaded'); // (the boot build's engine is the core)
   eq(await page.evaluate(() => [typeof xon.parts.table, document.querySelectorAll('th button').length]), ['undefined', 0]);
   before = t.hits.length;
   page = await t.page(table(), { script: DATA });
   await ready(t, page);
-  eq(t.hits.slice(before).filter(h => /\/parts\//.test(h.path)).map(h => h.path), ['/parts/xon.table.js'], 'exactly one request, for the table part');
+  eq(t.hits.slice(before).filter(h => /\/parts\//.test(h.path) && !/xon\.engine\./.test(h.path)).map(h => h.path), ['/parts/xon.table.js'], 'exactly one request, for the table part');
   eq(await page.evaluate(() => Object.keys(window.__timers.intervals).length), 0, 'no timer runs while the table is idle');
 });
 

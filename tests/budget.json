@@ -1,8 +1,8 @@
 {
   "coreGzipBytes": {
     "target": 15360,
-    "limit": 27648,
-    "note": "design target 15 KB; the real floor of the 2.0 core (parser, binder, plain words, sanitizer, reactivity, template compiler, registry) is ~25 KB - router, request, templates (%), morph, virtual, resume and the dashboard layer are parts. limit = today's size + ~1.5 KB so growth fails the build"
+    "limit": 30720,
+    "note": "design target 15 KB; the real floor of the 2.0 core (parser, binder, plain words, sanitizer, reactivity, template compiler, registry) is ~25 KB - router, request, templates (%), morph, virtual, resume and the dashboard layer are parts. limit raised to 30,720 by the owner (Nov 30 2026) for the 2.1 list engine and fast paths; growth beyond it fails the build"
   },
   "evalEmptyMs": {
     "target": 2
@@ -11,12 +11,14 @@
     "target": 5
   },
   "writes10kx100Ms": {
-    "target": 30
+    "target": 3,
+    "limit": 6,
+    "note": "10,000 writes to one key read by 100 bindings: a write to a key whose effects are already queued is one write and one lookup (2.0.1: ~13 ms in the bench)"
   },
   "create1kRowsMs": {
-    "target": 16,
-    "limit": 16,
-    "note": "data-each, 1,000 keyed rows into an empty list (2.3 built one string: 16.5 ms); warm, median of 7"
+    "target": 4,
+    "limit": 8,
+    "note": "data-each, 1,000 keyed rows into an empty list: rows are clones of one parsed prototype, blanks written with the DOM (2.0.1 parsed one string); warm, median of 7"
   },
   "updateEvery10thTextWrites": {
     "target": 100,
@@ -43,23 +45,63 @@
     "note": "bindings / effects made at start-up on a page with a data-xon-resume note (10,000 bound elements)"
   },
   "append1kRowsMs": {
-    "target": 16,
-    "limit": 16,
+    "target": 4,
+    "limit": 8,
     "note": "1,000 rows appended to 1,000 (one parse, one fragment insert)"
   },
   "replace1kRowsMs": {
-    "target": 18,
-    "limit": 18,
+    "target": 5,
+    "limit": 10,
     "note": "all 1,000 rows replaced by 1,000 new keys (the host is emptied at once)"
   },
   "updateEvery10thMs": {
-    "target": 4,
-    "limit": 4,
-    "note": "100 of 1,000 rows change one field: only those rows are rendered and patched"
+    "target": 0.6,
+    "limit": 1.5,
+    "note": "100 of 1,000 rows change one field: each row is its own subscriber, only those 100 rows run and write one text each"
   },
   "memory200CyclesBytes": {
-    "target": 1048576,
-    "limit": 1310720,
-    "note": "JS heap growth (2 forced GCs, Runtime.getHeapUsage) after 200 create(1,000 keyed rows) + clear cycles vs the same page at start, XON started and the list empty (the method of bench scenario 7); measured ~0.73 MB; 2.0.0 grew ~2.8 MB (five weak tables kept the size of their peak); the test also asserts 0 detached DOM nodes after clear"
+    "target": 262144,
+    "limit": 524288,
+    "note": "JS heap growth (2 forced GCs) after 200 create(1,000 keyed rows) + clear cycles vs the same page at start; rows live in a Map the list owns (no weak-table entry per item): measured ~0.18 MB (2.0.1: ~0.73 MB); the test also asserts 0 detached DOM nodes after clear"
+  },
+  "swap1kMs": {
+    "target": 0.5,
+    "limit": 1.5,
+    "note": "swap rows 1 and 998 of 1,000: two moves found without a search"
+  },
+  "remove1kMs": {
+    "target": 0.5,
+    "limit": 1.5,
+    "note": "splice one row out of 1,000: the mutator runs on the raw array and reports one change; one removeChild"
+  },
+  "firstClick10kMs": {
+    "target": 0.5,
+    "limit": 1.5,
+    "note": "first click on the last of 10,000 data-on-click buttons: called from the document listener, nothing is bound"
+  },
+  "bootGzipBytes": {
+    "target": 4096,
+    "limit": 6144,
+    "note": "the boot build (dist/xon.boot.min.js): listener, trigger detection, queue, part loader, stand-in API; the engine (= the core) follows as a part"
+  },
+  "engineGzipBytes": {
+    "target": 30720,
+    "limit": 31232,
+    "note": "the engine of the boot build (dist/parts/xon.engine.min.js): the core (limit 30,720) plus the hand-over blocks (XON-BOOT-START / -END: the boot's script tag, policy and queue, the replay) - an allowance of 512 bytes for them; 2.1.0: core 30,700 + glue 275 = 30,975"
+  },
+  "bootEvalEmptyMs": {
+    "target": 0.5,
+    "limit": 1.5,
+    "note": "boot build: compile + run of the boot file on an empty page (the engine is not loaded: data-engine=\"use\")"
+  },
+  "bootFirstClickIdleMs": {
+    "target": 0.5,
+    "limit": 1.5,
+    "note": "boot build: first click on the last of 1,000 data-on-click buttons after the engine loaded in idle time (= the core)"
+  },
+  "bootFirstClickColdMs": {
+    "target": 40,
+    "limit": 120,
+    "note": "boot build, data-engine=\"use\": the first click is queued, the engine is fetched (local server), run and started, then the click runs; median of 5 fresh pages"
   }
 }

@@ -3,3 +3,6 @@ bench/lib/
 bench/results/*.tmp
 *.log
 .DS_Store
+bench/scenarios/nextjs/out/
+bench/scenarios/nextjs/app-src/.next/
+bench/scenarios/nextjs/app-src/node_modules/

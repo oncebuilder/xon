@@ -1,7 +1,8 @@
 #!/bin/bash
 # XON test suite.   ./tests/run.sh [unit|browser|quick|all]      (default: all)
 #   unit     node tests: grammar, arguments, path safety, registry, reactivity, template compiler
-#   browser  Playwright (Chrome) tests on three builds: source | min (core) | dashboard (full).
+#   browser  Playwright (Chrome) tests on the builds: source | min (core) | dashboard (full) | core (readable min)
+#            | boot (dist/xon.boot.min.js, which loads the engine part).
 #            Every page is served with Content-Security-Policy: script-src 'self'.
 #   quick    unit + browser on the readable source only
 # Needs: node, and the "playwright" module reachable through NODE_PATH (it is not a dependency
@@ -31,7 +32,7 @@ if [ "$WHAT" != browser ]; then
   done
 fi
 if [ "$WHAT" != unit ]; then
-  for b in source min dashboard core; do   # core = dist/xon.core.js (readable production core)
+  for b in source min dashboard core boot; do   # core = dist/xon.core.js (readable production core); boot = dist/xon.boot.min.js + its engine part
     [ "$WHAT" = quick ] && [ "$b" != source ] && continue
     for f in $BROWSER; do XON_BUILD=$b runit node browser/$f.test.js; done
   done

@@ -25,7 +25,9 @@ const FULLMIN = MIN.replace(/xon\.min\.js$/, 'xon.dashboard.min.js');
 // builds: source (default, full readable file) | min (core for sites) | dashboard (full, minified)
 // core = dist/xon.core.js: the readable core (the min code with its messages) - it loads dist/parts like min
 const READABLE = MIN.replace(/xon\.min\.js$/, 'xon.core.js');
-const CORE = process.env.XON_BUILD === 'min' ? MIN : (process.env.XON_BUILD === 'dashboard' ? FULLMIN : (process.env.XON_BUILD === 'core' ? READABLE : SRC));
+// boot = dist/xon.boot.min.js: the small boot file; it loads the engine dist/parts/xon.engine.min.js (= the min core)
+const BOOT = MIN.replace(/xon\.min\.js$/, 'xon.boot.min.js');
+const CORE = process.env.XON_BUILD === 'min' ? MIN : (process.env.XON_BUILD === 'dashboard' ? FULLMIN : (process.env.XON_BUILD === 'core' ? READABLE : (process.env.XON_BUILD === 'boot' ? BOOT : SRC)));
 // diagnostics carry a code (XON123); the text exists only in the readable build. code('part of the text') -> 'XON123'
 const messages = {};
 // the texts of the core and of the parts (a part may use the core's formatter: xon._.fmt(301, 'text'))
@@ -38,7 +40,7 @@ function code(phrase) {
 }
 const DEFAULT_CSP = "script-src 'self'; object-src 'none'; base-uri 'self'";
 
-const pages = new Map(), scripts = new Map(), fragments = new Map();
+const pages = new Map(), scripts = new Map(), fragments = new Map(), partDelays = {};
 const hits = [];
 let seq = 0, server, other, browser;
 const PORT = +(process.env.XON_TEST_PORT || 8161), OTHER_PORT = PORT + 1;
@@ -68,7 +70,10 @@ function handler(req, res) {
   if (part) {
     hit.path = hit.path.replace(/\.min\.js/, '.js');
     const file = path.join(ROOT, CORE === SRC ? 'parts' : 'dist/parts', part[1] + (CORE === SRC ? '.js' : '.min.js'));
-    return fs.existsSync(file) ? send(200, 'application/javascript; charset=utf-8', fs.readFileSync(file)) : send(404, 'text/plain', 'no such part');
+    // t.slowPart('engine', 800): that part is answered late (a slow network, for the boot build's queue)
+    // (t.slowPart('engine', 'missing'): that part is not there - a 404, as for a parts folder without it)
+    const go = () => partDelays[part[1]] !== 'missing' && fs.existsSync(file) ? send(200, 'application/javascript; charset=utf-8', fs.readFileSync(file)) : send(404, 'text/plain', 'no such part');
+    return partDelays[part[1]] > 0 ? setTimeout(go, partDelays[part[1]]) : go();
   }
   // the service worker of the offline part must be served from the site root (its scope is its own folder)
   if (p === '/xon.sw.js') { const sw = path.join(ROOT, CORE === SRC ? 'parts' : 'dist', 'xon.sw.js'); return fs.existsSync(sw) ? send(200, 'application/javascript; charset=utf-8', fs.readFileSync(sw)) : send(404, 'text/plain', 'no worker'); }
@@ -131,6 +136,7 @@ async function context() {
   });
   const t = {
     base: BASE, other: OTHER, hits, consoleErrors: [], pageErrors: [], consoleLines: 0,
+    slowPart(name, ms) { partDelays['xon.' + name] = ms; },
     fragment(name, body, options) { fragments.set(name.startsWith('/') ? name : '/' + name, Object.assign({ body }, options || {})); },
     hitsFor(re) { return hits.filter(h => re.test(h.path)); },
     /** poll fn in the page until it is truthy (page.waitForFunction needs eval for some predicates - not under this CSP) */
@@ -156,7 +162,8 @@ async function context() {
       page.on('pageerror', e => t.pageErrors.push(String(e).slice(0, 300)));
       await page.goto(BASE + '/t/' + id + (options.path || ''));
       // polled with evaluate (waitForFunction may evaluate a string, which this CSP refuses: a page error)
-      await t.until(page, () => window.xon && window.xon.initialized && !(window.xon.binder.pending && window.xon.binder.pending()), null, 5000).catch(() => {});
+      // (noWait: return at once - the boot build's tests act before its engine is there)
+      if (!options.noWait) await t.until(page, () => window.xon && window.xon.initialized && !(window.xon.binder.pending && window.xon.binder.pending()), null, 5000).catch(() => {});
       t.id = id;
       return page;
     },
@@ -171,7 +178,7 @@ async function context() {
       await page.goto(BASE + '/t/' + id);
       return page;
     },
-    close: async () => { for (const c of (t.extra || [])) await c.close(); return ctx.close(); }
+    close: async () => { for (const k of Object.keys(partDelays)) delete partDelays[k]; for (const c of (t.extra || [])) await c.close(); return ctx.close(); }
   };
   return t;
 }

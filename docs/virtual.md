@@ -29,7 +29,9 @@ swaps them; spacers above and below keep the scroll bar honest.
 - **Screen readers** hear the real size: `aria-setsize` / `aria-posinset` on list items, `aria-rowcount` on
   the table and `aria-rowindex` on its rows.
 - **Keyboard.** Rows that can take focus (`tabindex`) are walked with Up / Down, Page Up / Page Down, Home
-  and End; the next row is brought on screen first. The row that has focus is never taken out of the page.
+  and End; the next row is brought on screen first. While the visitor scrolls or moves with the keys, the row that
+  has focus is never taken out of the page. When the data changes so that the focused item leaves the window
+  (`rows.reverse()`, a sort), its row goes too and the focus returns to the page.
 
 ## API
 

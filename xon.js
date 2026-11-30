@@ -1,6 +1,6 @@
-/*! XON v2.0.1 | (c) 2026 Adam Wysocki | MIT License | docs: README.md */
+/*! XON v2.1.0 | (c) 2026 Adam Wysocki | MIT License | docs: README.md */
 /*
- * XON v2.0.1 - declarative JS framework driven by the data-xon attribute
+ * XON v2.1.0 - declarative JS framework driven by the data-xon attribute
  *
  * Copyright (C) 2026 Adam Wysocki
  *
@@ -67,11 +67,12 @@
 		if (typeof fn === 'function') fn.apply(con, ['[XON]'].concat(Array.prototype.slice.call(args)));
 	}
 	if (typeof Proxy === 'undefined' || typeof WeakMap === 'undefined' || typeof Promise === 'undefined') {
-		emit('error', ['this browser is not supported (Proxy / WeakMap / Promise missing)']);
+		emit('error', [fmt(253, 'this browser is not supported (Proxy / WeakMap / Promise missing)')]);
 		return;
 	}
 	// loading the core twice must not reset state, listeners or loaded components
-	if (global.xon && global.xon.binder && global.xon.version) {
+	// (a DOM element named "xon" - DOM clobbering - is not XON: XON has functions, markup can not make one)
+	if (global.xon && global.xon.binder && typeof global.xon.part === 'function') {
 		if (typeof module === 'object' && module && module.exports) module.exports = global.xon;
 		return;
 	}
@@ -81,7 +82,19 @@
 	// window.xonConfig counts only as a PLAIN object a script made: markup can not set it (an element with
 	// id="xonConfig" is reachable as window.xonConfig too - "DOM clobbering" - and is ignored)
 	var config = null; // (read below, once the utils exist)
-	var selfScript = (document && document.currentScript) || null;
+	// the script tag of this file: read through the real getter and only when it IS a script element - markup before
+	// the tag (<img name="currentScript" data-parts=...>) shadows document.currentScript (DOM clobbering)
+	var selfScript = null;
+	try { var cs = Object.getOwnPropertyDescriptor(Document.prototype, 'currentScript').get.call(document); if (cs instanceof HTMLScriptElement) selfScript = cs; } catch (e) { }
+	/* >>> XON-BOOT-START */
+	// THE BOOT BUILD (dist/xon.boot.min.js, docs/parts.md "Boot build"): this file is then the part "engine", loaded by
+	// a small boot file that listened first. What the boot saw before this engine existed is handed over ONCE, through
+	// a function only the first caller gets: its script tag (data-path, data-allow ... and the parts folder are read
+	// from it), its Trusted Types policy "xon", the person's last press, the API calls and the events it queued.
+	// (the boot hands over only to the engine script element it made itself, while that one runs)
+	var boot = global.xon && typeof global.xon.__boot === 'function' ? global.xon.__boot() : null;
+	if (boot) selfScript = boot.script instanceof global.HTMLScriptElement ? boot.script : null;
+	/* <<< XON-BOOT-END */
 	var microtask = typeof global.queueMicrotask === 'function'
 		? function (fn) { global.queueMicrotask(fn); }
 		: function (fn) { Promise.resolve().then(fn); };
@@ -90,7 +103,7 @@
 	// 1. MAIN XON OBJECT
 	// -------------------------------------------------------------------------
 	var xon = {
-		version: '2.0.1',
+		version: '2.1.0',
 		initialized: false,
 		/** URL prefix of the application ('' = site root, '/xonry' = the dashboard). Includes may not leave it. */
 		path: '',
@@ -122,7 +135,7 @@
 	 * of codes is docs/errors.md (node tools/errors-doc.js).
 	 */
 	function fmt(code, text) {
-		var args = slice.call(arguments, 2);
+		var args = [].slice.call(arguments, 2); // (also before the utilities exist: the very first check uses it)
 		if (!text) return 'XON' + code + (args.length ? ': ' + args.join(' | ') : '');
 		return 'XON' + code + ': ' + String(text).replace(/\{(\d)\}/g, function (m, i) { return args[i]; });
 	}
@@ -147,7 +160,7 @@
 		// debug mode keeps the last reports, so a tool that arrives later (the panel) can show them
 		if (debug.enabled) { (debug.errors || (debug.errors = [])).push(info); if (debug.errors.length > 50) debug.errors.shift(); }
 		for (var i = 0; i < errorHandlers.length; i++) {
-			try { errorHandlers[i](info); } catch (e) { emit('error', ['an xon.onError handler failed', e]); }
+			try { errorHandlers[i](info); } catch (e) { emit('error', [fmt(254, 'an xon.onError handler failed'), e]); }
 		}
 		var line = phase + ': ' + info.message + (info.token ? '  [data-xon="' + info.token + '"]' : '') + (info.url ? '  [' + info.url + ']' : '');
 		if (info.error) emit('error', [line, info.error]); else emit('error', [line]);
@@ -172,11 +185,6 @@
 	var FORBIDDEN_SEGMENT = /^(__proto__|constructor|prototype)$/;
 
 	var U = xon.utils = {
-		isFunction: function (obj) { return typeof obj === 'function'; },
-		isObject: function (val) { return val !== null && (typeof val === 'object' || typeof val === 'function'); },
-		isArray: Array.isArray,
-		isNumeric: function (n) { return !isNaN(parseFloat(n)) && isFinite(n); },
-		isJson: function (str) { try { JSON.parse(str); return true; } catch (e) { return false; } },
 		isElement: function (el) { return !!el && typeof el === 'object' && (el.nodeType === 1 || el.nodeType === 9); },
 		isPlainObject: function (obj) {
 			if (!obj || typeof obj !== 'object') return false;
@@ -219,16 +227,22 @@
 		 * or a trusted namespace xon.registry.allow('xonry') - never window at large.
 		 * The second argument is ignored (it was the lookup context of the first XON).
 		 */
-		lookup: function (name) { return xon.registry.resolve(name); },
-		functionExists: function (name) { return !!xon.registry.resolve(name); },
 	};
 
 	config = U.isPlainObject(global.xonConfig) ? extend({}, global.xonConfig) : {};
 	function extend(target, more) { for (var key in more) if (hasOwn.call(more, key)) target[key] = more[key]; return target; }
 
 	/* >>> XON-DASHBOARD-START */
-	// helpers of the classic (dashboard) layer: handlers by name, URL parameter, stopwatch
+	// helpers of the classic (dashboard) layer: type checks, handlers by name, URL parameter, stopwatch
+	// (the core build has none of them: nothing in it, and nothing documented, uses them)
 	extend(U, {
+		isFunction: function (obj) { return typeof obj === 'function'; },
+		isObject: function (val) { return val !== null && (typeof val === 'object' || typeof val === 'function'); },
+		isArray: Array.isArray,
+		isNumeric: function (n) { return !isNaN(parseFloat(n)) && isFinite(n); },
+		isJson: function (str) { try { JSON.parse(str); return true; } catch (e) { return false; } },
+		lookup: function (name) { return xon.registry.resolve(name); },
+		functionExists: function (name) { return !!xon.registry.resolve(name); },
 		/**
 		 * Call a registered handler by name with one argument (the element that
 		 * triggered it). `this` inside the handler is xon - the contract the dashboard
@@ -283,6 +297,7 @@
 	// -------------------------------------------------------------------------
 	// 4. SECURITY - the one sink, the one sanitizer, escaping, URL policy, CSRF
 	// -------------------------------------------------------------------------
+	var NAMED = { __proto__: null, amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", colon: ':', tab: '\t', newline: '\n', nbsp: '\u00a0' };
 	var ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' };
 	var XHTML = 'http://www.w3.org/1999/xhtml';
 	var decoder = null;
@@ -291,14 +306,17 @@
 	// Trusted Types: one policy, used by the one sink below. The policy itself is a
 	// pass-through - what reaches it has been escaped / sanitized by this file.
 	var policy = null;
-	if (HAS_DOM && global.trustedTypes && typeof global.trustedTypes.createPolicy === 'function') {
+	/* >>> XON-BOOT-START */
+	if (boot) policy = boot.policy; // (the boot made the one policy "xon": a second one would be refused)
+	/* <<< XON-BOOT-END */
+	if (/* >>> XON-BOOT-START */!boot && /* <<< XON-BOOT-END */HAS_DOM && global.trustedTypes && typeof global.trustedTypes.createPolicy === 'function') {
 		try {
 			policy = global.trustedTypes.createPolicy('xon', {
 				createHTML: function (s) { return s; },
 				createScriptURL: function (s) { return s; },
 				createScript: function (s) { return s; }
 			});
-		} catch (e) { emit('error', ['Trusted Types policy "xon" could not be created (allow it in the trusted-types directive)', e]); }
+		} catch (e) { emit('error', [fmt(252, 'Trusted Types policy "xon" could not be created (allow it in the trusted-types directive)'), e]); }
 	}
 
 	/**
@@ -326,6 +344,8 @@
 	var STRICT_DROP_TAGS = words('style iframe template svg math form input button select textarea option optgroup meta link title head video audio source track canvas marquee dialog');
 	var URL_ATTRS = words('href src action formaction xlink:href poster data background ping cite manifest codebase');
 	var MEDIA_ATTRS = words('src poster background');
+	/** the attributes XON reads as tokens, names or addresses (templates: see contexts; :attr may not set them) */
+	var XON_ATTR = /^data-(xon(-[\w-]+)?|(on|attr|class|live|offline|table|optimistic|c)-[\w:.-]+|load[\w-]*|every|key|wait|show-result-in|instant|text|model|each(-key)?|if|virtual|swap|require|component|commands?|query|queries|trigger|event|onclick|tabs?|toggle|show|hide|open|close|live|table|optimistic|offline|morph|once|when-visible|enter|leave|move|step|rule|errors?-in)$/;
 
 	var S = xon.security = {
 		/**
@@ -355,24 +375,17 @@
 			if (v === undefined || v === null) return '';
 			v = String(v);
 			if (v.indexOf('&') === -1) return v;
-			if (!document) {
+			return v.replace(/&(#[0-9]+|#x[0-9a-f]+|[a-z][a-z0-9]*);/gi, function (ref, body) {
+				if (document) { sink(decoder || (decoder = document.createElement('textarea')), ref); return decoder.value; }
 				// no DOM (node): numeric references and the few named ones that matter for checks
-				var named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", colon: ':', tab: '\t', newline: '\n', nbsp: '\u00a0' };
-				return v.replace(/&(#[0-9]+|#x[0-9a-f]+|[a-z][a-z0-9]*);/gi, function (ref, body) {
-					if (body.charAt(0) !== '#') return hasOwn.call(named, body.toLowerCase()) ? named[body.toLowerCase()] : ref;
-					var code = body.charAt(1).toLowerCase() === 'x' ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
-					return code > 0 && code < 0x110000 ? String.fromCodePoint(code) : ref;
-				});
-			}
-			var t = decoder || (decoder = document.createElement('textarea'));
-			return v.replace(/&(#[0-9]+|#x[0-9a-f]+|[a-z][a-z0-9]*);/gi, function (ref) {
-				sink(t, ref);
-				return t.value;
+				var code = body.charAt(0) !== '#' ? 0 : /x/i.test(body.charAt(1)) ? parseInt(body.slice(2), 16) : +body.slice(1);
+				return code ? (code < 0x110000 ? String.fromCodePoint(code) : ref) : NAMED[body.toLowerCase()] || ref;
 			});
 		},
 
 		SAFE_TAG_ATTRIBUTES: ['checked', 'disabled', 'selected', 'readonly', 'required', 'hidden', 'multiple', 'src', 'alt', 'title', 'class', 'width', 'height'],
-		URL_ATTRIBUTES: Object.keys(URL_ATTRS).concat(['srcset']),
+		// (to / from / by / values: what an SVG <set> / <animate> writes into the attribute it names, e.g. href)
+		URL_ATTRIBUTES: Object.keys(URL_ATTRS).concat(['srcset', 'to', 'from', 'by', 'values']),
 		/**
 		 * URL allowlist for values that land in href / src / action ...: relative URLs,
 		 * http:, https:, mailto: and tel:. javascript:, vbscript:, data: and everything
@@ -793,16 +806,45 @@
 	 */
 	function person(e) {
 		var ua = global.navigator && global.navigator.userActivation;
+		/* >>> XON-BOOT-START */
+		// an event the boot queued, run now: judged by the facts of ITS moment (see replay below) - or the submit of
+		// its form that the re-fired click / requestSubmit makes during that same synchronous replay
+		var r = replaying && replaying.rec;
+		if (r && e && (e === r.e || e === r.clone || (e.type === 'submit' && e.target === r.form))) return replaying.person && !chain.redispatch;
+		/* <<< XON-BOOT-END */
 		return !!e && e.isTrusted === true && !chain.redispatch && (!ua || ua.isActive === true);
 	}
 	// the person's last own press (pointer or key): what a write must come from. A click the browser makes up for a
 	// <label for="...">, or a click on some other element of the page, did not START on the element that writes.
 	var press = { target: null, key: false, at: 0 };
-	if (HAS_DOM) {
+	/* >>> XON-BOOT-START */
+	if (boot) press = boot.press; // the boot noted every press from its first moment (and goes on doing so)
+	/* <<< XON-BOOT-END */
+	if (/* >>> XON-BOOT-START */!boot && /* <<< XON-BOOT-END */HAS_DOM) {
 		var notePress = function (e) { if (e.isTrusted) { press.target = e.target; press.key = e.type === 'keydown'; press.at = Date.now(); } };
 		document.addEventListener('pointerdown', notePress, true);
 		document.addEventListener('keydown', notePress, true);
 	}
+/* >>> XON-BOOT-START */
+	/**
+	 * Run an event the boot queued before this engine existed. The boot recorded, AT EVENT TIME, whether the browser
+	 * said a person was activating the page (navigator.userActivation) and which press came last; it never ran
+	 * anything. Checked here again: the original Event object must say isTrusted (no script can forge that), and the
+	 * moment must be recent (10 s) - else the event still runs, but as nobody's gesture: no write, no un-"auto" call.
+	 * fire() dispatches it (the original event to the document listener, or a re-fired click / requestSubmit for
+	 * the link or form whose default action the boot held back).
+	 */
+	var replaying = null;
+	function replay(rec, fire) {
+		var now = Date.now(), saved = [press.target, press.key, press.at];
+		var real = !!rec.e && rec.e.isTrusted === true && rec.active === true;
+		// late: the person's own event, too old now to write - a link / form of it is then left to the browser (the boot
+		// does its default: rec.no), so the visitor's message is not lost; XON itself writes nothing
+		replaying = { rec: rec, person: real && now - rec.at < 10000, late: real && now - rec.at >= 10000 };
+		press.target = rec.press[0]; press.key = rec.press[1]; press.at = rec.press[2] + now - rec.at; // the same age as then
+		try { fire(); } finally { replaying = null; press.target = saved[0]; press.key = saved[1]; press.at = saved[2]; }
+	}
+	/* <<< XON-BOOT-END */
 	function within(el, node) { return !!el && !!node && (node === el || (typeof el.contains === 'function' && el.contains(node))); }
 	/** Did the person's last press land on el (pointer), or happen while el (or something in it) had the focus (keyboard)? */
 	function pressedOn(el) {
@@ -893,7 +935,7 @@
 		},
 		/** true when the form must be sent as multipart/form-data: it has a file field, or enctype="multipart/form-data" */
 		multipart: function (form) {
-			return String(form.getAttribute('enctype') || '').toLowerCase() === 'multipart/form-data' || !!form.querySelector('input[type="file"]');
+			return String(form.getAttribute('enctype') || '').toLowerCase() === 'multipart/form-data' || !!form.querySelector('[type=file]');
 		},
 		/**
 		 * While its request is pending a form is locked: aria-disabled="true" on its submit buttons and a guard against
@@ -901,7 +943,7 @@
 		 * would fall back to <body>. Returns the function that unlocks it; focus is kept on the button that sent it.
 		 */
 		lock: function (form) {
-			var buttons = slice.call(form.querySelectorAll('button:not([type]), button[type="submit"], input[type="submit"]')).filter(function (b) { return !b.disabled && b.getAttribute('aria-disabled') !== 'true'; });
+			var buttons = slice.call(form.querySelectorAll('button:not([type]),[type=submit]')).filter(function (b) { return !b.disabled && b.getAttribute('aria-disabled') !== 'true'; });
 			var focused = document.activeElement;
 			buttons.forEach(function (b) { b.setAttribute('aria-disabled', 'true'); });
 			lockedForms.add(form);
@@ -1040,6 +1082,8 @@
 		var listeners = [];
 		var ITERATE = '\u0000iterate';
 		var active = null, queue = new Set(), scheduled = false, flushing = false, round = 1;
+		var tables = []; // the row tables of the list engine (see follow)
+		var lastT = null, lastM, lastR = null, lastK, lastS; // (the set trap's last object / key - forgotten at each flush)
 
 		function observable(v) {
 			if (!v || typeof v !== 'object') return false;
@@ -1058,34 +1102,49 @@
 			if (!set) map.set(key, set = new Set());
 			if (!set.has(active)) { set.add(active); active.deps.push(set); set.queued = 0; }
 		}
+		// (one collector for every trigger: no closure is made per write - 10,000 writes made 10,000 of them)
+		var schedulers = null, all = true;
+		function enqueue(e) {
+			if (e === active) { all = false; return; }
+			if (e.scheduler) { all = false; (schedulers || (schedulers = [])).push(e); } else queue.add(e);
+		}
+		function collect(set) {
+			// every effect of this key is already waiting in the queue: nothing to do (a hot
+			// key written 100,000 times costs 100,000 checks, not 100,000 x effects)
+			if (!set || set.queued === round) return;
+			all = true;
+			set.forEach(enqueue);
+			if (all) set.queued = round;
+		}
 		function trigger(target, key, structural) {
-			var map = (info.get(target) || 0).deps;
-			if (!map) return;
+			var r = info.get(target);
+			if (r) fire(r, target, key, structural);
+		}
+		function fire(r, target, key, structural) {
+			// list rows: found in the row tables of the lists (raw item -> row), not in a table per key - a row runs
+			// when one of the keys it shows changes
+			for (var t = 0, w = null; t < tables.length; t++) {
+				w = tables[t].get(target);
+				if (!w) continue;
+				if (!w.length) { if (w.keys[key] === 1) queue.add(w); }
+				else for (var j = 0; j < w.length; j++) if (w[j].keys[key] === 1) queue.add(w[j]);
+			}
+			var map = r.deps;
+			if (!map) { if (queue.size && !scheduled && !flushing) { scheduled = true; microtask(flush); } return; }
 			// computed values are invalidated now (a read right after the write is correct);
 			// effects go into the queue (a Set) and run once, however many keys changed
-			var schedulers = null;
-			var collect = function (set) {
-				// every effect of this key is already waiting in the queue: nothing to do (a hot
-				// key written 100,000 times costs 100,000 checks, not 100,000 x effects)
-				if (!set || set.queued === round) return;
-				var all = true;
-				set.forEach(function (e) {
-					if (e === active) { all = false; return; }
-					if (e.scheduler) { all = false; (schedulers || (schedulers = [])).push(e); } else queue.add(e);
-				});
-				if (all) set.queued = round;
-			};
 			collect(map.get(key));
 			if (structural) {
 				collect(map.get(ITERATE));
 				if (Array.isArray(target)) collect(map.get('length'));
 			}
-			if (schedulers) for (var i = 0; i < schedulers.length; i++) schedulers[i].scheduler();
+			if (schedulers) { var list = schedulers; schedulers = null; for (var i = 0; i < list.length; i++) list[i].scheduler(); }
 			if (queue.size && !scheduled && !flushing) { scheduled = true; microtask(flush); }
 		}
 		/** Run the queued effects now (they would run in the next microtask anyway). */
 		function flush() {
 			scheduled = false;
+			lastT = lastM = lastR = lastS = null;
 			if (flushing) return;
 			flushing = true;
 			try {
@@ -1123,35 +1182,79 @@
 			if (!listeners.length) return;
 			var m = info.get(target) || {};
 			for (var i = 0; i < listeners.length; i++) {
-				try { listeners[i]({ root: m.root, path: m.path, key: key, value: value, old: old, target: m.p }); } catch (error) { report('run', error); }
+				try { listeners[i]({ root: m.root, path: pathOf(m), key: key, value: value, old: old, target: m.p }); } catch (error) { report('run', error); }
 			}
 		}
 
+		var MUTATORS = { push: 1, pop: 1, shift: 1, unshift: 1, splice: 1 }, mutators = {};
+		Object.keys(MUTATORS).forEach(function (name) {
+			mutators[name] = function () {
+				var t = toRaw(this), before = t.length, args = [], i;
+				for (i = 0; i < arguments.length; i++) args.push(toRaw(arguments[i]));
+				var result = Array.prototype[name].apply(t, args), after = t.length, from = 0, to = Math.max(before, after);
+				// the positions that changed: an append changes only the new ones, a same-length splice only its range
+				if (name === 'push') from = before;
+				else if (name === 'pop') from = after;
+				else if (name === 'splice') {
+					from = Math.min(Math.max(args[0] < 0 ? before + (+args[0] || 0) : (+args[0] || 0), 0), before);
+					if (after === before) to = from + args.length - 2;
+				}
+				var map = (info.get(t) || 0).deps;
+				if (map) for (i = from; i < to; i++) if (map.has(String(i))) collect(map.get(String(i)));
+				trigger(t, 'length', true);
+				// what comes out is what a read would give: the reactive proxy of an object
+				if (name === 'splice') return result.map(function (v) { return reactive(v); });
+				return name === 'pop' || name === 'shift' ? reactive(result) : result;
+			};
+		});
 		var handler = {
 			get: function (t, k, r) {
 				if (k === RAW) return t;
 				var v = Reflect.get(t, k, r);
 				if (typeof k === 'symbol') return v;
-				if (typeof v === 'function') return v; // methods run on the proxy, so what they read is tracked
+				// methods run on the proxy, so what they read is tracked - except the array mutators: they run on the raw
+				// array and report one change (a splice of one row out of 1,000 went through 1,000 traps)
+				if (typeof v === 'function') return MUTATORS[k] === 1 && Array.isArray(t) && v === Array.prototype[k] && !listeners.length ? mutators[k] : v;
 				track(t, k);
-				if (observable(v)) {
-					var m = info.get(t) || {};
-					return reactive(v, (m.path ? m.path + '.' : '') + k, m.root);
+				if (v && typeof v === 'object') {
+					// the proxy of an object seen before: no path string is built (a splice of 1,000 rows read each one)
+					var known = info.get(v);
+					if (known && known.p) return known.p;
+					if (observable(v)) {
+						var m = info.get(t) || {};
+						return reactive(v, m, m.root, k);
+					}
 				}
 				return v;
 			},
 			set: function (t, k, v, r) {
-				v = toRaw(v);
-				var had = hasOwn.call(t, k), old = had ? t[k] : undefined;
-				var ok = Reflect.set(t, k, v, r);
-				if (ok && typeof k !== 'symbol' && (!had || old !== v)) {
-					// in an array every write is a change of the list (a keyed list reads only its length)
-					trigger(t, k, !had || Array.isArray(t));
-					notify(t, k, v, old);
+				// THE HOTTEST PATH: the same key of the same store again, its effects still queued (a loop of writes)
+				if (r === lastR && k === lastK && typeof v !== 'object' && lastS.queued === round && !tables.length && !listeners.length) { t[k] = v; return true; }
+				// (the object written last is remembered: a loop of writes to one store looks it up once)
+				var m = t === lastT ? lastM : (lastM = info.get(lastT = t)), set;
+				// THE HOT PATH: a new plain value for a key that is already there, whose effects are already queued
+				// (10,000 writes before the next flush): one write, one lookup - no change event, no queue work
+				if (m && m.p === r && m.deps && !tables.length && typeof v !== 'object' && !listeners.length && hasOwn.call(t, k) && !Array.isArray(t)) {
+					if (t[k] === v) return true;
+					set = m.deps.get(k);
+					if (set === undefined) { t[k] = v; return true; }
+					if (set.queued === round) { lastR = r; lastK = k; lastS = set; t[k] = v; return true; }
 				}
-				return ok;
+				if (v && typeof v === 'object') v = toRaw(v);
+				var had = hasOwn.call(t, k), old = had ? t[k] : undefined;
+				// a write through the object's own proxy is a plain write (Reflect.set with the proxy as receiver
+				// goes through the slow path of the engine: half the cost of 10,000 writes)
+				if (m && m.p === r) t[k] = v;
+				else if (!Reflect.set(t, k, v, r)) return false;
+				if ((!had || old !== v) && typeof k !== 'symbol') {
+					// in an array every write is a change of the list (a keyed list reads only its length)
+					if (m) fire(m, t, k, !had || Array.isArray(t));
+					if (listeners.length) notify(t, k, v, old);
+				}
+				return true;
 			},
 			deleteProperty: function (t, k) {
+				lastR = null;
 				var had = hasOwn.call(t, k), old = had ? t[k] : undefined;
 				var ok = Reflect.deleteProperty(t, k);
 				if (ok && had) { trigger(t, k, true); notify(t, k, undefined, old); }
@@ -1161,12 +1264,19 @@
 			ownKeys: function (t) { track(t, ITERATE); return Reflect.ownKeys(t); }
 		};
 
-		function reactive(obj, path, root) {
+		function pathOf(m) {
+			if (!m) return '';
+			if (m.path === undefined) { var up = pathOf(m.up); m.path = (up ? up + '.' : '') + m.k; }
+			return m.path;
+		}
+		function reactive(obj, path, root, k) {
 			if (!observable(obj)) return obj;
 			if (rawOf(obj)) return obj; // already a proxy
 			var r = rec(obj);
 			if (r.p) return r.p;
-			r.path = path || ''; r.root = root || path || '';
+			// a nested object keeps its parent and key: its path is spelled only when a change listener asks for it
+			if (path && typeof path === 'object') { r.up = path; r.k = k; r.root = root || ''; }
+			else { r.path = path || ''; r.root = root || path || ''; }
 			return (r.p = new Proxy(obj, handler));
 		}
 
@@ -1269,7 +1379,30 @@
 			/** The computed registered under name (tracked: a binding re-runs when it is registered later). */
 			getComputed: function (name) { track(registry, name); return computeds.get(name); },
 			isReactive: function (obj) { return !!rawOf(obj); },
-			toRaw: toRaw
+			toRaw: toRaw,
+			/**
+			 * For the list engine (a row is its own effect, without a closure): own(e, fn, arg) runs fn.call(e, arg) as
+			 * the effect e - an object with deps: [] and run() - so what it reads becomes e's dependencies;
+			 * dep(raw, key) adds one dependency of the running effect; untrack(e) drops them all.
+			 */
+			own: function (e, fn, arg) {
+				cleanup(e);
+				var previous = active;
+				active = e;
+				try { return fn.call(e, arg); } finally { active = previous; }
+			},
+			dep: track,
+			untrack: cleanup,
+			/**
+			 * follow(table, on): a Map(raw object -> watcher | [watchers]) of the list engine. After a write to key k of
+			 * such an object, every watcher w with w.keys[k] === 1 runs (w.run(), batched, once). A plain Map that the
+			 * list owns: no weak table gets an entry per row (a weak table keeps the size of its peak).
+			 */
+			follow: function (table, on) {
+				var i = tables.indexOf(table);
+				if (on && i < 0) tables.push(table);
+				else if (!on && i > -1) tables.splice(i, 1);
+			}
 		};
 		/* >>> XON-DASHBOARD-START */
 		// older names, kept for the dashboard and extras: createState, computed properties on a store, memo, change listeners
@@ -1463,7 +1596,8 @@
 		function islandText(node) {
 			var out = '';
 			var escText = function (s) {
-				return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\u00a0/g, '&nbsp;').replace(/&amp;/g, '&');
+				// (an "&" stays as it is: the island's text is JSON, its "&amp;" were undone by the browser's parse)
+				return s.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\u00a0/g, '&nbsp;');
 			};
 			node.childNodes.forEach(function (child) {
 				if (child.nodeType === 3) {
@@ -1531,7 +1665,6 @@
 		 * data-* words): a {blank} in them could add a token - "a') @click#post:/x @click$b('" - so only
 		 * [A-Za-z0-9_.-] passes there ('xon' context), and a data-on-* value never comes from data at all.
 		 */
-		var XON_ATTR = /^data-(xon(-[\w-]+)?|(on|attr|class|live|offline|table|optimistic|c)-[\w:.-]+|load(-into)?|every|key|wait|show-result-in|instant|text|model|each|if|virtual|swap|require|component|commands?|query|queries|trigger|event|onclick|tab|toggle|show|hide|open|close|live|table|optimistic|enter|leave|move|step|rule|errors?-in)$/;
 		function contexts(code, found) {
 			var res = [], state = 0, i = 0, tagStart = -1, raw = '', attr = '', valueStart = -1;
 			// state: 0 text, 1 in tag, 2 "attr", 3 'attr', 4 comment, 5 script/style body
@@ -1569,16 +1702,15 @@
 				}
 				if (state === 2 || state === 3) {
 					res.push({
-						type: attr === 'style' ? 'css' : (/^on/.test(attr) ? 'script' : (XON_ATTR.test(attr) ? 'xon' : 'attr')),
+						// srcdoc (a document) and attributeName (which attribute an SVG animation writes): no blank at all
+						type: attr === 'style' ? 'css' : (/^(on|srcdoc$|attributename$)/.test(attr) ? 'script' : (XON_ATTR.test(attr) ? 'xon' : 'attr')),
 						attr: attr,
-						urlStart: S.URL_ATTRIBUTES.indexOf(attr) > -1 && /^\s*$/.test(code.slice(valueStart, stop)),
+						// a URL attribute is checked as a WHOLE (fill / siteText): at = which attribute, lead = the text before
+						// its first blank
+						url: S.URL_ATTRIBUTES.indexOf(attr) > -1, at: valueStart, lead: code.slice(valueStart, stop),
 						media: attr === 'src' || attr === 'poster' || attr === 'background' || attr === 'srcset'
 					});
-				} else if (state === 5) {
-					res.push({ type: raw === '</style' ? 'css' : 'script', urlStart: false });
-				} else {
-					res.push({ type: state === 1 ? 'tag' : 'text', urlStart: false });
-				}
+				} else res.push({ type: state === 5 ? (raw === '</style' ? 'css' : 'script') : state === 1 ? 'tag' : 'text' });
 			}
 			return res;
 		}
@@ -1664,7 +1796,7 @@
 				return '';
 			}
 			if (context.type === 'script') {
-				if (/^[\w.\-]*$/.test(value)) return value;
+				if (/^[\w.\-]*$/.test(value) && !/^[sa]/.test(context.attr)) return value;
 				debug.warn(fmt(118, 'Template: value of {${0}} is not allowed in a script context; dropped', slot.key));
 				return '';
 			}
@@ -1673,7 +1805,6 @@
 				debug.warn(fmt(119, 'Template: value of {${0}} is not allowed in a CSS context; dropped', slot.key));
 				return '';
 			}
-			if (context.urlStart && !S.isAllowedURL(value, context.media)) value = '#';
 			return S.esc(value);
 		}
 
@@ -1696,10 +1827,21 @@
 		function fill(compiled, values, options, vals) {
 			options = options || {};
 			vals = vals || slotValues(compiled, values, options);
-			var rawKeys = options.raw || [], out = compiled.parts[0];
+			var rawKeys = options.raw || [], out = compiled.parts[0], acc = '', at, v, c;
 			for (var i = 0; i < compiled.slots.length; i++) {
-				var slot = compiled.slots[i];
-				out += (slot.literal || fillValue(vals[i], slot, slot.raw || rawKeys.indexOf(slot.key) > -1, options)) + compiled.parts[i + 1];
+				var slot = compiled.slots[i], next = compiled.parts[i + 1];
+				v = slot.literal || fillValue(vals[i], slot, slot.raw || rawKeys.indexOf(slot.key) > -1, options);
+				c = slot.context;
+				// a URL attribute is checked as a WHOLE - href="{a}{b}" or "{a}script:..." can not put a script URL
+				// together: its value up to here, this blank and the text after it (to a quote: no scheme has one);
+				// refused -> this blank is "#"
+				if (c.url) {
+					if (at !== c.at) acc = c.lead;
+					at = c.at;
+					if (!S.isAllowedURL(acc + v + next.split(/["']/)[0], c.media)) v = '#';
+					acc += v + next;
+				}
+				out += v + next;
 			}
 			return out;
 		}
@@ -1736,7 +1878,7 @@
 			return itemsOf(json);
 		}
 
-		var lists = new WeakMap(); // host element -> { markup, compiled, rows: Map(key -> { html, nodes }) }
+		var lists = new WeakMap(); // host element -> { markup, compiled, form, rows: [Row], keys: Map(key -> Row) }
 
 		function rowNodes(html) {
 			var box = document.createElement('template');
@@ -1786,28 +1928,181 @@
 			if (rebind) xon.binder.parse(a);
 			return true;
 		}
-		/** Indexes (into seq) of a longest increasing run of the values >= 0: the rows that need no move. */
-		function longestRun(seq) {
-			var tails = [], prev = new Array(seq.length), i, lo, hi, mid;
-			for (i = 0; i < seq.length; i++) {
+		/** Indexes (into seq, from..to) of a longest increasing run of the values >= 0 get mark: the rows that need no move. */
+		var tails = [], prevs = [];
+		function longestRun(seq, rows, from, mark) {
+			var n = seq.length, len = 0, i, lo, hi, mid;
+			for (i = 0; i < n; i++) {
 				if (seq[i] < 0) continue;
-				lo = 0; hi = tails.length;
+				lo = 0; hi = len;
 				while (lo < hi) { mid = (lo + hi) >> 1; if (seq[tails[mid]] < seq[i]) lo = mid + 1; else hi = mid; }
-				prev[i] = lo > 0 ? tails[lo - 1] : -1;
+				prevs[i] = lo > 0 ? tails[lo - 1] : -1;
 				tails[lo] = i;
+				if (lo === len) len++;
 			}
-			var keep = {}, k = tails.length ? tails[tails.length - 1] : -1;
-			while (k >= 0) { keep[k] = true; k = prev[k]; }
-			return keep;
+			for (i = len ? tails[len - 1] : -1; i >= 0; i = prevs[i]) rows[from + i].keep = mark;
 		}
+
+		// ---- the DIRECT form of a row: no HTML is parsed per row -------------------------------------
+		// When every blank of the row markup is plain text or a plain attribute value, the markup is parsed ONCE
+		// (with a marker in each blank) into a prototype; a row is a clone of it, and a blank is a text node or an
+		// attribute written with the DOM (never parsed as HTML: a value can not add markup). The same output rule
+		// as fillValue: text as text, a URL that opens href / src ... only when it is allowed (else "#").
+		// Anything else (raw HTML {!x}, CSS, script, XON attributes, a blank inside a tag, a comment) -> the
+		// markup form: the row is rendered as a string and patched, as before.
+		var MARK = '⁣', MARKS = /⁣(\d+)⁣/, NO_TEXT = /^(script|style|textarea|title|noscript|iframe|xmp|noembed|noframes|plaintext|table|tbody|thead|tfoot|tr|colgroup|select|template)$/;
+		function directForm(compiled, raw) {
+			var html = compiled.parts[0], slots = compiled.slots, wanted = 0, sites = [], i;
+			for (i = 0; i < slots.length; i++) {
+				var s = slots[i], c = s.context;
+				if (s.literal) { html += s.literal + compiled.parts[i + 1]; continue; }
+				if (s.raw || (raw && raw.indexOf(s.key) > -1) || (c.type !== 'text' && c.type !== 'attr')) return null;
+				html += MARK + i + MARK + compiled.parts[i + 1];
+				wanted++;
+			}
+			var nodes = rowNodes(html), found = 0;
+			var site = function (text, path, name) {
+				var bits = text.split(MARKS);
+				for (var b = 1; b < bits.length; b += 2) { bits[b] = +bits[b]; found++; }
+				sites.push({ path: path, name: name, bits: bits });
+			};
+			var visit = function (node, path) {
+				var k, at;
+				if (node.nodeType === 3) {
+					if (node.data.indexOf(MARK) < 0) return true;
+					if (NO_TEXT.test(node.parentNode ? node.parentNode.localName : '')) return false;
+					site(node.data, path, null);
+					node.data = '';
+				} else if (node.nodeType === 1) {
+					for (k = 0; k < node.attributes.length; k++) {
+						at = node.attributes[k];
+						if (at.value.indexOf(MARK) > -1) { site(at.value, path, at.name); node.setAttribute(at.name, ''); }
+					}
+					for (k = 0, at = node.firstChild; at; at = at.nextSibling, k++) if (!visit(at, path.concat(k))) return false;
+				} else if (node.nodeType === 8 && node.data.indexOf(MARK) > -1) return false;
+				return true;
+			};
+			for (i = 0; i < nodes.length; i++) if (!visit(nodes[i], [i])) return null;
+			return found === wanted ? { nodes: nodes, sites: sites } : null;
+		}
+		function siteNode(nodes, path) {
+			var node = nodes[path[0]];
+			for (var i = 1; i < path.length; i++) for (var k = path[i], n = node.firstChild; ; n = n.nextSibling) if (!k--) { node = n; break; }
+			return node;
+		}
+		function siteText(state, site, vals) {
+			var bits = site.bits, out = bits[0], c;
+			for (var b = 1; b < bits.length; b += 2) {
+				var v = vals[bits[b]];
+				c = state.compiled.slots[bits[b]].context;
+				out += (v === undefined || v === null ? '' : String(v)) + bits[b + 1];
+			}
+			// a URL attribute: the WHOLE value it gets is checked (href="{a}{b}")
+			return c.url && !S.isAllowedURL(out, c.media) ? '#' : out;
+		}
+		/** Write the blanks of a direct row (old: the values it shows now - only the blanks that changed are written). */
+		function writeSites(state, nodes, vals, old, row) {
+			var sites = state.form.sites;
+			for (var i = 0; i < sites.length; i++) {
+				var site = sites[i], b, same = !!old;
+				for (b = 1; same && b < site.bits.length; b += 2) same = old[site.bits[b]] === vals[site.bits[b]];
+				if (same) continue;
+				// a row that changes keeps its blanks' nodes (found once; a row that never changes keeps none)
+				var node = row ? (row.sn || (row.sn = []))[i] || (row.sn[i] = siteNode(nodes, site.path)) : siteNode(nodes, site.path), text = siteText(state, site, vals);
+				if (site.name === null) { if (node.data !== text) node.data = text; }
+				else if (node.getAttribute(site.name) !== text) {
+					node.setAttribute(site.name, text);
+					// a form field shows its property, not its attribute; what the user is typing wins
+					if (old && site.name === 'value' && 'value' in node && node !== document.activeElement) node.value = text;
+				}
+			}
+		}
+
+		// ---- a row is its own effect: it reads only the fields it shows, and a change of one of them
+		// writes that row's blanks - the list itself is not walked (update every 10th row = 100 rows run)
+		var Rx = null;
+		function Row(state, key, item, index) {
+			this.state = state; this.key = key; this.item = item; this.i = index; this.keys = state.keys;
+			this.deps = []; this.vals = null; this.nodes = null; this.sn = null; this.html = ''; this.at = -1; this.mark = 0; this.keep = 0; this.off = false;
+		}
+		/** the values of the row's blanks; read inside the row's own effect when the list is reactive */
+		/** the values of the row's blanks; tracked: read as the row's own effect (what it reads becomes its dependencies) */
+		Row.prototype.read = function (tracked) {
+			var state = this.state, opts = state.opts, item = this.item;
+			opts.index = this.i;
+			if (!tracked) return slotValues(state.compiled, item, opts);
+			if (state.nested) return slotValues(state.compiled, Rx.reactive(item), opts);
+			var vals = slotValues(state.compiled, item, opts), slots = state.compiled.slots;
+			for (var i = 0; i < slots.length; i++) if (!slots[i].literal) Rx.dep(item, slots[i].key);
+			return vals;
+		};
+		/** the values, and the row subscribed to them: a watcher of its item (plain fields) or an effect (a nested path) */
+		Row.prototype.track = function () {
+			var state = this.state;
+			if (!state.reactive) return this.read(false);
+			if (state.nested) return Rx.own(this, this.read, true);
+			var w = state.watch.get(this.item);
+			state.watch.set(this.item, !w ? this : (w.length ? w.concat(this) : [w, this]));
+			return this.read(false);
+		};
+		/** the same key, another object: the row follows the new one */
+		Row.prototype.set = function (item, at) {
+			unwatch(this);
+			this.item = item; this.i = at;
+			this.update(this.track());
+		};
+		/** a field it shows changed (the queue of the reactivity runs this) */
+		Row.prototype.run = function () {
+			var state = this.state;
+			if (this.off) return;
+			// the fields of one item are its dependencies for good: only a nested path is tracked again
+			var vals = state.nested ? this.track() : this.read(false);
+			if (!state.form) activeEl = document.activeElement;
+			this.update(vals);
+		};
+		Row.prototype.update = function (vals) {
+			var state = this.state, old = this.vals, n;
+			for (n = 0; n < vals.length && vals[n] === old[n]; n++);
+			if (n === vals.length) return;
+			this.vals = vals;
+			if (state.form) return writeSites(state, this.nodes, vals, old, this);
+			var html = fill(state.compiled, this.item, state.opts, vals);
+			if (html === this.html) return;
+			this.html = html;
+			var fresh = rowNodes(html), host = state.host, same = fresh.length === this.nodes.length;
+			for (n = 0; same && n < fresh.length; n++) same = patch(this.nodes[n], fresh[n]);
+			if (same) return;
+			// too different to patch: the row is replaced where it stands
+			var anchor = this.nodes[this.nodes.length - 1];
+			anchor = anchor && anchor.parentNode === host ? anchor.nextSibling : null;
+			for (n = 0; n < this.nodes.length; n++) if (this.nodes[n].parentNode === host) host.removeChild(this.nodes[n]);
+			for (n = 0; n < fresh.length; n++) host.insertBefore(fresh[n], anchor);
+			this.nodes = fresh;
+			if (state.live) for (n = 0; n < fresh.length; n++) if (fresh[n].nodeType === 1) xon.binder.rows(fresh[n], state.markup, true);
+		};
+		// a stopped row lets go of its nodes at once; its item forgets it the next time it is watched (a clear of
+		// 1,000 rows does not visit 1,000 items)
+		Row.prototype.stop = function () { this.off = true; this.nodes = this.sn = null; if (this.deps.length) Rx.untrack(this); };
+		function dropRow(row, host) {
+			for (var r = 0; r < row.nodes.length; r++) if (row.nodes[r].parentNode === host) host.removeChild(row.nodes[r]);
+			row.stop();
+			unwatch(row);
+		}
+		function unwatch(row) {
+			var watch = row.state.watch, w = watch.get(row.item);
+			if (w === row) watch.delete(row.item);
+			else if (w && w.length) { w = w.filter(function (x) { return x !== row; }); if (w.length) watch.set(row.item, w.length > 1 ? w : w[0]); else watch.delete(row.item); }
+		}
+
 		/**
 		 * Render `list` through row markup into host - keyed. options.key names a field of
 		 * the items (default: the position). On an update
-		 *   - a row whose data did not change is not touched;
+		 *   - a row whose data did not change is not touched; a reactive list subscribes each row to the
+		 *     fields it shows, so a change of one field writes one row and nothing else runs;
 		 *   - a changed row is PATCHED in place (text / attributes), so focus, typed text and
 		 *     scroll survive - also when only its {$index} changed;
-		 *   - new rows are inserted, missing ones removed, and a reorder MOVES the fewest
-		 *     nodes possible (swapping two rows moves two).
+		 *   - new rows are inserted, missing ones removed (one removal is one removeChild), and a reorder
+		 *     MOVES the fewest nodes possible (swapping two rows moves two).
 		 * The markup is compiled once per host and never read back from the rendered output.
 		 * Slots: {$field}, {$nested.path}, {$index}; {{$field}} is passed through as {$field}
 		 * (the row markup of a nested list).
@@ -1824,85 +2119,142 @@
 			}
 			return cut.length === htmls.length ? cut : htmls.map(rowNodes);
 		}
+		/** forget the list of host (its element is gone): its rows stop, its row table is no longer followed */
+		function release(host) {
+			var state = lists.get(host);
+			if (!state) return;
+			for (var i = 0; i < state.rows.length; i++) state.rows[i].stop();
+			Rx.follow(state.watch, false);
+			lists.delete(host);
+		}
+		var epoch = 0, seq = [];
 		function each(host, markup, list, options) {
 			host = one(host);
 			if (!host) return false;
+			Rx = xon.reactivity;
 			options = options || {};
 			list = Array.isArray(list) ? list : [];
-			var state = lists.get(host);
-			if (!state || state.markup !== markup) {
-				// live: the rows can carry XON (data-*, a custom element) - only then are new rows wired
+			var state = lists.get(host), raw = options.raw || null, i, n, row;
+			if (!state || state.markup !== markup || String(state.raw) !== String(raw)) {
+				if (state) release(host);
+				var compiled = compile(markup, null);
 				// live: rows carry XON that must work without an event (a binding, a custom tag ...): only then are new rows
 				// queried; event-only words (data-on-click ...) are wired by their first event
-				state = { markup: markup, compiled: compile(markup, null), rows: new Map(), live: /<[a-z][\w]*-|\sdata-(?!(on-[\w:-]+|key|wait|once|confirm|id)=)/i.test(markup) };
+				state = {
+					host: host, markup: markup, raw: raw, compiled: compiled, rows: [], byKey: new Map(), watch: new Map(), keys: {}, opts: { decode: false, raw: raw, index: 0 },
+					live: /<[a-z][\w]*-|\sdata-(?!(on-[\w:-]+|key|wait|once|confirm|id)=)/i.test(markup),
+					form: directForm(compiled, raw), reactive: false,
+					index: compiled.slots.some(function (s) { return s.key === 'index'; }),
+					nested: compiled.slots.some(function (s) { return s.key.indexOf('.') > -1; })
+				};
+				for (i = 0; i < compiled.slots.length; i++) state.keys[compiled.slots[i].key] = 1;
 				markup.replace(/data-on-([\w:-]+)/g, function (m, type) { xon.binder.listenFor(type); });
 				lists.set(host, state);
 				host.textContent = '';
 			}
-			var fillOptions = { decode: false, raw: options.raw, index: 0 };
-			var next = new Map(), order = [], created = [], changed = [], i, n, row, reused = 0;
 			// a reactive list is read through its raw array: ONE dependency on its length (an index write counts as
-			// a change of the list) instead of one per row; each row stays reactive for the fields it shows
-			var Rx = xon.reactivity, src = Rx.toRaw(list);
-			if (src !== list) n = list.length;
-			for (i = 0; i < src.length; i++) {
-				var item = src !== list ? Rx.reactive(src[i]) : src[i];
-				if (item === null || typeof item !== 'object') item = { value: item, item: item };
-				var key = options.key && item[options.key] !== undefined ? 'k:' + item[options.key] : 'i:' + i;
-				if (next.has(key)) key = key + ':' + i; // duplicate key: fall back to the position
-				fillOptions.index = i;
-				// a row renders only when one of its values changed (an update of 100 rows of 1,000 builds 100 strings)
-				var vals = slotValues(state.compiled, item, fillOptions);
-				row = state.rows.get(key);
-				if (!row) {
-					row = { html: fill(state.compiled, item, fillOptions, vals), vals: vals, nodes: null, at: -1 };
-					created.push(row);
+			// a change of the list) instead of one per row; each row is subscribed to the fields it shows
+			var src = Rx.toRaw(list), key = options.key, old = state.rows, keys = state.byKey, len = src.length, olen = old.length;
+			if (src !== list) { n = list.length; if (!state.reactive) Rx.follow(state.watch, state.reactive = true); }
+			var mark = ++epoch, rows = new Array(len), created = [], start = 0, oend = olen - 1, end = len - 1, reused = 0;
+			var keyOf = function (item, at) {
+				var k = key && item[key] !== undefined ? item[key] : at;
+				if (typeof k !== 'number' && typeof k !== 'string') k = String(k);
+				return key && item[key] === undefined ? '\u0000' + at : k;
+			};
+			// (a reactive list may hold the proxies of another store's items - t.open = t.items.filter(...): a row follows
+			// the raw item, which is what a change reports; a plain list is read as given, inside its caller's effect)
+			var itemAt = function (at) { var item = src !== list ? Rx.toRaw(src[at]) : src[at]; return item === null || typeof item !== 'object' ? { value: item, item: item } : item; };
+			var reuse = function (row, item, at) {
+				row.mark = mark;
+				if (row.item !== item) row.set(item, at);
+				// a plain list is read again (its items may have changed in place); a reactive one only for {index}
+				else if (!state.reactive || (state.index && row.i !== at)) { row.i = at; row.update(row.read(false)); }
+				rows[at] = row;
+				reused++;
+			};
+			activeEl = document.activeElement;
+			// the same rows at the start and at the end (an append, a removal, a swap leave most of them in place)
+			var item, k, a, b, ia, ib;
+			for (;;) {
+				for (; start <= end && start <= oend; start++) {
+					item = itemAt(start); k = keyOf(item, start);
+					if (old[start].key !== k) break;
+					reuse(old[start], item, start);
+				}
+				for (; end >= start && oend >= start; end--, oend--) {
+					item = itemAt(end); k = keyOf(item, end);
+					if (old[oend].key !== k) break;
+					reuse(old[oend], item, end);
+				}
+				// the first and the last row of the middle traded places (a swap): two moves, no search
+				if (start >= end || start >= oend) break;
+				a = old[start]; b = old[oend]; ia = itemAt(start); ib = itemAt(end);
+				if (a.key !== keyOf(ib, end) || b.key !== keyOf(ia, start) || !a.nodes.length || !b.nodes.length || a.nodes[0].parentNode !== host || b.nodes[0].parentNode !== host) break;
+				var after = b.nodes[b.nodes.length - 1].nextSibling;
+				for (n = 0; n < b.nodes.length; n++) host.insertBefore(b.nodes[n], a.nodes[0]);
+				for (n = 0; n < a.nodes.length; n++) host.insertBefore(a.nodes[n], after);
+				xon.binder.done(a.nodes); xon.binder.done(b.nodes);
+				reuse(b, ia, start); reuse(a, ib, end);
+				start++; end--; oend--;
+			}
+			// the middle: rows found by key, new rows made, the rest removed; the rows of the longest run that is
+			// already in order stay, the others are moved (no move at all when the order did not change)
+			var moved = false, last = -1;
+			for (i = start; i <= oend; i++) old[i].at = i;
+			seq.length = 0;
+			for (i = start; i <= end; i++) {
+				item = itemAt(i); k = keyOf(item, i);
+				row = keys.get(k);
+				if (row && row.mark === mark) { k = '\u0000' + i; row = null; } // duplicate key: by position
+				if (row) {
+					reuse(row, item, i);
+					if (row.at < last) moved = true; else last = row.at;
+					seq.push(row.at);
 				} else {
-					reused++;
-					for (n = 0; n < vals.length && vals[n] === row.vals[n]; n++);
-					if (n < vals.length) {
-						row.vals = vals;
-						var html = fill(state.compiled, item, fillOptions, vals);
-						if (row.html !== html) { row.html = html; changed.push(row); }
-					}
-				}
-				next.set(key, row);
-				order.push(row);
-			}
-			// changed rows: parsed together, then PATCHED in place (focus, typed text and scroll survive)
-			if (changed.length) {
-				activeEl = document.activeElement;
-				var parsedRows = parseRows(changed.map(function (r) { return r.html; }));
-				for (i = 0; i < changed.length; i++) {
-					var fresh = parsedRows[i], old = changed[i], same = fresh.length === old.nodes.length;
-					for (n = 0; same && n < fresh.length; n++) same = patch(old.nodes[n], fresh[n]);
-					if (!same) {
-						for (n = 0; n < old.nodes.length; n++) if (old.nodes[n].parentNode === host) host.removeChild(old.nodes[n]);
-						old.nodes = rowNodes(old.html);
-						old.at = -1;
-						created.push(old);
-					}
+					row = new Row(state, k, item, i);
+					row.vals = row.track();
+					row.mark = mark;
+					rows[i] = row; created.push(row); keys.set(k, row);
+					seq.push(-1);
 				}
 			}
-			// new rows: one parse for all of them (the bulk path of a first render, an append or a replace)
-			var news = created.filter(function (r) { return r.nodes === null; });
-			if (news.length) {
-				var made = parseRows(news.map(function (r) { return r.html; }));
-				for (n = 0; n < news.length; n++) news[n].nodes = made[n];
+			// rows that are gone (one removal = one removeChild); when none of the old rows stays, the host is emptied at once
+			if (reused) for (i = start; i <= oend; i++) {
+				row = old[i];
+				if (row.mark === mark) continue;
+				if (keys.get(row.key) === row) keys.delete(row.key);
+				dropRow(row, host);
+			} else if (olen) {
+				// nothing stays: one new key table, and the host emptied at once
+				for (i = 0; i < olen; i++) { old[i].stop(); if (len) unwatch(old[i]); }
+				if (!len) state.watch.clear();
+				state.byKey = keys = new Map();
+				for (i = 0; i < created.length; i++) keys.set(created[i].key, created[i]);
+				host.textContent = '';
 			}
-			// rows that are gone: when none of the old rows stays, the host is emptied at once
-			if (!reused) host.textContent = '';
-			else state.rows.forEach(function (old, oldKey) {
-				if (next.get(oldKey) === old) return;
-				for (var r = 0; r < old.nodes.length; r++) if (old.nodes[r].parentNode === host) host.removeChild(old.nodes[r]);
-			});
-			// place: rows of the longest run that is already in order stay; the others go in, a run of
-			// neighbours at a time (one insert of a fragment, not one per row)
-			var keep = reused ? longestRun(order.map(function (r) { return r.at; })) : {};
+			// new rows: cloned from the prototype (direct form), or one parse for all of them (markup form)
+			if (created.length) {
+				if (state.form) {
+					var proto = state.form.nodes || (state.form = directForm(state.compiled, raw)).nodes;
+					for (i = 0; i < created.length; i++) {
+						row = created[i];
+						var nodes = row.nodes = new Array(proto.length);
+						for (n = 0; n < proto.length; n++) nodes[n] = proto[n].cloneNode(true);
+						writeSites(state, nodes, row.vals, null);
+					}
+				} else {
+					var made = parseRows(created.map(function (r) { return (r.html = fill(state.compiled, r.item, state.opts, r.vals)); }));
+					for (i = 0; i < created.length; i++) created[i].nodes = made[i];
+				}
+			}
+			// place the middle: new rows, and the moved ones - a run of neighbours at a time (one insert of a fragment)
+			if (moved) longestRun(seq, rows, start, mark);
 			var before = null, batch = null;
-			for (i = order.length - 1; i >= 0; i--) {
-				row = order[i];
-				if (!keep[i]) {
+			for (i = end + 1; i < len && !before; i++) before = rows[i].nodes[0] || null;
+			for (i = end; i >= start; i--) {
+				row = rows[i];
+				if (row.at < 0 || (moved && row.keep !== mark)) {
 					if (!batch) batch = document.createDocumentFragment();
 					for (n = row.nodes.length - 1; n >= 0; n--) batch.insertBefore(row.nodes[n], batch.firstChild);
 					xon.binder.done(row.nodes); // put in (new or moved): the document observer does not scan it again
@@ -1910,18 +2262,18 @@
 					if (batch) { host.insertBefore(batch, before); batch = null; }
 					if (row.nodes.length) before = row.nodes[0];
 				}
-				row.at = i;
+				row.at = -1;
 			}
 			if (batch) host.insertBefore(batch, before);
-			state.rows = next;
+			state.rows = rows;
+			// an empty list keeps no prototype row (detached nodes): it is made again for the next row
+			if (!len && state.form) state.form.nodes = null;
 			// new rows may carry XON: wired here (one pass over the host for many rows)
-			if (created.length) {
-				var nodes = [];
-				for (i = 0; i < created.length; i++) for (n = 0; n < created[i].nodes.length; n++) if (created[i].nodes[n].nodeType === 1) nodes.push(created[i].nodes[n]);
-				if (state.live) {
-					if (nodes.length > 16) xon.binder.rows(host, markup, false);
-					else for (n = 0; n < nodes.length; n++) xon.binder.rows(nodes[n], markup, true);
-				}
+			if (created.length && state.live) {
+				var els = [];
+				for (i = 0; i < created.length; i++) for (n = 0; n < created[i].nodes.length; n++) if (created[i].nodes[n].nodeType === 1) els.push(created[i].nodes[n]);
+				if (els.length > 16) xon.binder.rows(host, markup, false);
+				else for (n = 0; n < els.length; n++) xon.binder.rows(els[n], markup, true);
 			}
 			return true;
 		}
@@ -1931,6 +2283,7 @@
 			items: items,
 			itemsOf: itemsOf,
 			each: each,
+			release: release,
 			islandText: islandText,
 			sanitize: S.esc,
 			compile: compile,
@@ -3012,6 +3365,11 @@
 		 * The form is validated first (checkValidity; "novalidate" skips it), its submit
 		 * buttons are disabled while the request is pending.
 		 */
+		/** the address a write goes to, under xon.path (what xon.http.allowWrites is asked about) */
+		function writePath(file) {
+			var name = file.split('?')[0];
+			return (name.charAt(0) === '/' && xon.path && name.indexOf(xon.path + '/') === 0 ? '' : xon.path) + (name.charAt(0) === '/' ? '' : '/') + file;
+		}
 		function includeAction(el, node, c) {
 			var a = node.action, target = null, me = c.target || el;
 			if (node.target) {
@@ -3026,9 +3384,8 @@
 				var e = c.event, tag = me.tagName;
 				var gesture = person(e) && !!e.target && within(me, e.target) && pressedOn(me) &&
 					((e.type === 'submit' && e.target.tagName === 'FORM') || (e.type === 'click' && (tag === 'BUTTON' || tag === 'A' || me.type === 'submit')));
-				if (!gesture) { report('security', fmt(220, '{0} request refused: a write needs a real click on a button / link or a form submit - "{1}"', a.method, a.file), { token: node.source, element: el }); return undefined; }
-				var name = a.file.split('?')[0], where = (name.charAt(0) === '/' && xon.path && name.indexOf(xon.path + '/') === 0 ? '' : xon.path) + (name.charAt(0) === '/' ? '' : '/') + a.file;
-				if (!H.writeAllowed(where)) { report('security', fmt(221, '{0} request refused: "{1}" is not an address the page allowed for writes (xon.http.allowWrites)', a.method, a.file), { token: node.source, element: el }); return undefined; }
+				if (!gesture) { /* >>> XON-BOOT-START */if (replaying && replaying.late) replaying.rec.no = 1; /* <<< XON-BOOT-END */report('security', fmt(220, '{0} request refused: a write needs a real click on a button / link or a form submit - "{1}"', a.method, a.file), { token: node.source, element: el }); return undefined; }
+				if (!H.writeAllowed(writePath(a.file))) {report('security', fmt(221, '{0} request refused: "{1}" is not an address the page allowed for writes (xon.http.allowWrites)', a.method, a.file), { token: node.source, element: el }); return undefined; }
 			}
 			if (a.method) {
 				var form = me.tagName === 'FORM' ? me : ((c.event && c.event.type === 'submit' && c.event.target && c.event.target.tagName === 'FORM') ? c.event.target : (a.method !== 'GET' ? me.closest('form') : null));
@@ -3152,26 +3509,60 @@
 
 		function dispatch(e) {
 			var type = e.type, node = e.target, direct = NO_BUBBLE[type] === 1;
-			var lazy = LAZY[type] === 1;
+			var lazy = LAZY[type] === 1, word = WORD_OF[type] || (WORD_OF[type] = 'data-on-' + type);
 			while (node && node !== document) {
+				var stopped = false;
 				if (node.nodeType === 1) {
 					// nothing was bound at start-up: an element is wired the first time an event reaches it
 					if (lazy && node.hasAttribute('data-xon')) wake(node);
 					if (level1.event !== null) level1.event(e, node);
-				}
-				var map = node.nodeType === 1 ? entriesOf.get(node) : null, list = map ? map[type] : null;
-				if (list) {
-					var stopped = false;
-					list = list.slice();
-					for (var i = 0; i < list.length; i++) {
-						if (direct && !list[i].delegate && node !== e.target) continue;
-						if (list[i].handle(e) === STOP) stopped = true;
+					var map = entriesOf.get(node), list = map ? map[type] : null;
+					if (list) {
+						list = list.slice();
+						for (var i = 0; i < list.length; i++) {
+							if (direct && !list[i].delegate && node !== e.target) continue;
+							if (list[i].handle(e) === STOP) stopped = true;
+						}
 					}
-					if (stopped) return;
+					// data-on-<event>="name" without modifiers is never bound: it is called from here (see plain)
+					var name = OWN_TRIGGER[type] === 1 ? null : node.getAttribute(word);
+					if (name !== null && (!direct || node === e.target) && plain(node, name)) callPlain(e, node, name);
+					// (a handler that called e.stopPropagation() ends the walk: an outer data-on-* does not run)
+					if (stopped || e.cancelBubble) return;
 				}
 				node = node.parentNode;
 			}
 		}
+		var WORD_OF = {}, warm = null;
+		/** the triggers of XON itself (@load runs when bound, @every on a timer ...): never a plain call */
+		var OWN_TRIGGER = { init: 1, load: 1, destroy: 1, every: 1, visible: 1 };
+		/** data-on-<event>="name" with none of the words that change it (data-wait, data-once, data-key, data-confirm) */
+		function plain(el, name) {
+			return NAME_ONLY.test(name) && !el.hasAttribute('data-wait') && !el.hasAttribute('data-once') && !el.hasAttribute('data-key') && !el.hasAttribute('data-confirm');
+		}
+		var NAME_ONLY = /^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*$/;
+		/**
+		 * data-on-click="hit" is "@click$hit($event, $this)", run at once: the registered handler (only what xon.use
+		 * offered; on an event nobody made, only an { auto: true } one), else the token itself (a store method, the
+		 * "unknown handler" report). Nothing is stored per element, so 10,000 such elements cost nothing at start-up.
+		 */
+		function callPlain(e, el, name) {
+			var found = xon.registry.resolve(name), c = { source: el, target: null, event: e };
+			if (el === warm) return deliberate(e, el); // (the warm-up of start: nothing is called)
+			if (!found) return run(el, parsed('@' + e.type + '$' + name + '($event, $this)').nodes[0], c);
+			if (!deliberate(e, el) && !found.auto) return run(el, { action: { kind: 'call', name: name, args: [] }, source: 'data-on-' + e.type + '="' + name + '"' }, c);
+			try {
+				var result = found.fn.call(found.owner, e, el);
+				if (result && typeof result.then === 'function') {
+					// async handler: awaited, with the same busy state as a request
+					el.setAttribute('aria-busy', 'true');
+					result.then(function () { el.removeAttribute('aria-busy'); }, function (error) { el.removeAttribute('aria-busy'); report('run', error, { token: 'data-on-' + e.type + '="' + name + '"', element: el }); });
+				}
+			} catch (error) { report('run', error, { token: 'data-on-' + e.type + '="' + name + '"', element: el }); }
+		}
+		/* >>> XON-BOOT-START */
+		if (boot) boot.dispatch = dispatch;
+		/* <<< XON-BOOT-END */
 		function delegate(el, type, entry) {
 			var map = entriesOf.get(el);
 			if (!map) entriesOf.set(el, map = {});
@@ -3233,8 +3624,7 @@
 			var navigates = node.action.kind === 'include' || node.action.kind === 'route' || !!node.route;
 			var writes = null;
 			if (node.action.kind === 'include' && node.action.method && node.action.method !== 'GET') {
-				var wn = node.action.file.split('?')[0];
-				writes = (wn.charAt(0) === '/' && xon.path && wn.indexOf(xon.path + '/') === 0 ? '' : xon.path) + (wn.charAt(0) === '/' ? '' : '/') + wn;
+				writes = writePath(node.action.file.split('?')[0]);
 			}
 			var timer = null, last = 0, entry = null, direct = null;
 			var handle = function (e) {
@@ -3340,7 +3730,8 @@
 				update = function () { var on = !!read(); node.name.split('.').forEach(function (name) { if (name) el.classList.toggle(name, on); }); };
 			} else if (kind === 'attr') {
 				var name = node.name.toLowerCase();
-				if (/^on/.test(name) || name === 'srcdoc' || name === 'style' || name === 'data-xon') throw new Error(fmt(194, ':attr may not set {0}', node.name));
+				// (nor any attribute XON reads: data-on-* would let data pick the function a click calls)
+				if (/^(on|srcdoc$|style$|attributename$)/.test(name) || XON_ATTR.test(name)) throw new Error(fmt(194, ':attr may not set {0}', node.name));
 				update = function () {
 					var v = read();
 					// aria-* states are words: false stays "false" (aria-pressed="false" means "not pressed", not "no state")
@@ -3379,6 +3770,7 @@
 					return;
 				}
 				update = function () { xon.template.each(el, markup, xon.template.itemsOf(read()).items, { key: key }); };
+				onDestroy(el, function () { xon.template.release(el); });
 			}
 			var effect = R.effect(update);
 			stats.effects++;
@@ -3601,7 +3993,11 @@
 			draining = false;
 		}
 		/** Queue what needs wiring under node (not the event-only elements). defer: start in a later task. */
+		var scans = [];
+		function scanLater() { var list = scans; scans = []; for (var i = 0; i < list.length; i++) autoMount(list[i]); }
 		function autoMount(node, defer) {
+			// defer: even the search waits for a later task (start-up does nothing but listen)
+			if (defer) { if (scans.push(node) === 1) later(scanLater); return; }
 			var list = collect(node, true, level1.selector ? EAGER + ',' + level1.selector : EAGER);
 			if (level1.extra !== null) list = list.concat(level1.extra(node || document));
 			if (!list.length) return;
@@ -3609,12 +4005,21 @@
 			queue.push(list);
 			if (draining) return;
 			draining = true;
-			if (defer) later(drain); else drain(false);
+			drain(false);
 		}
 		/** Start: listen for the common events, wire the rest of the page after this task. */
 		function start() {
 			var i;
 			for (i = 0; i < COMMON.length; i++) listenFor(COMMON[i]);
+			// the path of the first click runs once now, on a detached element that calls nothing: the engine
+			// compiles it at start-up instead of inside the first click
+			// (a real click event, dispatched on the detached element itself: the engine learns the shape of the events it
+			// will see - a plain object here made the first real click slower)
+			warm = document.createElement('b');
+			warm.setAttribute('data-on-click', 'x');
+			warm.addEventListener('click', dispatch);
+			warm.click();
+			warm = null;
 			if (debug.enabled) EAGER = '[data-xon]'; // debug mode: check every attribute now, so mistakes show at once
 			if (debug.enabled) xon.part('devpanel').then(undefined, function () { });
 			// RESUME: a server that rendered the page can record what needs wiring (part "resume", docs/resume.md):
@@ -3684,12 +4089,13 @@
 			},
 			start: start,
 			/** finish queued wiring now (xon.flush() calls it) */
-			settle: function () { if (queue.length) drain(true); },
+			settle: function () { if (scans.length) scanLater(); if (queue.length) drain(true); },
 			/** for the part "resume": queue a list of elements for wiring (in time slices); wire one element now */
 			wire: wire,
 			/** wiring still queued, or a part still loading (tests and tools wait for this) */
-			pending: function () { return queue.length > 0 || partsLoading > 0; },
+			pending: function () { return queue.length > 0 || scans.length > 0 || partsLoading > 0; },
 			level1: level1,
+			plain: function (el, name, type) { return OWN_TRIGGER[type] !== 1 && plain(el, name); },
 			bindTokens: bindTokens,
 			delegate: delegate,
 			listenFor: listenFor,
@@ -4235,6 +4641,8 @@
 						if (word.indexOf('attr-') === 0 && WORD.test(word.slice(5))) tokens = ':attr(' + word.slice(5) + ', ' + v + ')';
 						else if (word.indexOf('class-') === 0 && WORD.test(word.slice(6))) tokens = ':class(' + word.slice(6) + ', ' + v + ')';
 						else if (word.indexOf('on-') === 0 && WORD.test(word.slice(3))) {
+							// the plain spelling is called by the document listener itself (binder: callPlain)
+							if (B.plain(el, attrs[i].value, word.slice(3))) { B.listenFor(word.slice(3)); break; }
 							if (!NAME.test(v)) { bad(el, name, v, fmt(247, 'write only the name of your function, like {0}="showMenu" (and offer it with xon.use(showMenu))', name)); break; }
 							var mods = '', wait = el.getAttribute('data-wait'), key = el.getAttribute('data-key');
 							if (wait !== null) mods += '.debounce(' + (parseInt(wait, 10) || 300) + ')';
@@ -4255,15 +4663,26 @@
 		}
 
 		// what the wiring pass looks for (events on these also wake them at event time)
-		var extraPath = './/*[@*[starts-with(name(),"data-attr-") or starts-with(name(),"data-class-") or starts-with(name(),"data-on-")' +
-			Object.keys(PREFIXES).map(function (p) { return ' or starts-with(name(),"data-' + p + '-")'; }).join('') + ']]';
-		B.level1.selector = '[data-text],[data-model],[data-each],[data-if],[data-load],[data-tabs],[data-tab],[data-toggle],[data-show],[data-hide],[data-open],[data-show-result-in],[data-swap="morph"],' +
+		// (data-on-<a common event> is left out: the document listens for those from the start and calls them itself)
+		// (data-wait / data-key / data-once / data-confirm change a data-on-*: those are bound in the wiring pass, so a
+		// mistake in them is reported at once)
+		B.level1.selector = '[data-text],[data-model],[data-each],[data-if],[data-load],[data-tabs],[data-tab],[data-toggle],[data-show],[data-hide],[data-open],[data-show-result-in],[data-swap="morph"],[data-wait],[data-key],[data-once],[data-confirm],' +
 			Object.keys(TRIGGERS).map(function (a) { return '[' + a + ']'; }).join(',') + ',:not(:defined)';
+		// The attributes found by the start of their NAME (data-attr-*, data-class-* ...): CSS can not select them, and
+		// an XPath query over 10,000 elements took 15-20 ms. The serialized markup is read once instead, the names in
+		// it collected (a mention in a text is harmless: it selects nothing), and the elements found with one CSS query.
+		var EXTRA_NAMES = new RegExp('\\sdata-(?:(?:attr|class|' + Object.keys(PREFIXES).join('|') + ')-[\\w:.-]+|on-(?!(?:click|submit|input|change|keydown|keyup|focusin|focusout|mouseover|touchstart)[=\\s>/])[\\w:.-]+|(on-[\\w:.-]+)="(?![A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*)*")([^"&{\\\\\\n]*)")(?=[=\\s>/])', 'gi');
 		B.level1.extra = function (root) {
-			var out = [], found, node;
-			try { found = document.evaluate(extraPath, root, null, 7, null); } catch (e) { return out; }
-			for (var i = 0; i < found.snapshotLength; i++) {
-				node = found.snapshotItem(i);
+			var out = [], found, node, names = {}, list = [], html = root.nodeType === 9 ? root.documentElement.outerHTML : root.innerHTML;
+			// (a fragment has no innerHTML: the markup of its elements)
+			if (typeof html !== 'string') { html = ''; for (node = root.firstChild; node; node = node.nextSibling) html += node.outerHTML || ''; }
+			// (and a data-on-* of a common event whose value is not a plain name - data-on-click="hit()": bound now, so
+			// the mistake is reported at load, not at the first click)
+			html.replace(EXTRA_NAMES, function (m, n, v) { m = n ? '[data-' + CSS.escape(n) + '="' + CSS.escape(v) + '"]' : '[' + CSS.escape(m.slice(1).toLowerCase()) + ']'; if (names[m] !== 1) { names[m] = 1; list.push(m); } });
+			if (!list.length) return out;
+			found = root.querySelectorAll(list.join(','));
+			for (var i = 0; i < found.length; i++) {
+				node = found[i];
 				out.push(node);
 				// an event the document does not listen for yet (data-on-chosen): listen now
 				for (var a = 0; a < node.attributes.length; a++) if (node.attributes[a].name.indexOf('data-on-') === 0) B.listenFor(node.attributes[a].name.slice(8));
@@ -4271,7 +4690,16 @@
 			return out;
 		};
 		B.level1.bind = bind;
-		B.level1.event = function (e, el) { if (!wired.has(el)) bind(el); };
+		// at event time: an element with no plain word other than data-on-<event>="name" (called by the document
+		// listener itself) is not bound at all - the first click on one of 10,000 buttons does no wiring
+		B.level1.event = function (e, el) {
+			if (wired.has(el)) return;
+			if (el.tagName.indexOf('-') > 0) return bind(el);
+			for (var a = el.attributes, i = 0; i < a.length; i++) {
+				var n = a[i].name;
+				if (n.charCodeAt(0) === 100 && n.charCodeAt(4) === 45 && n !== 'data-xon' && !(n.charCodeAt(5) === 111 && n.charCodeAt(6) === 110 && n.charCodeAt(7) === 45 && B.plain(el, a[i].value, n.slice(8)))) return bind(el);
+			}
+		};
 		xon.words = { bind: bind };
 	})();
 
@@ -4677,6 +5105,9 @@
 		xon.binder.observe();
 		if (perf) { perf.mark('xon:init:end'); try { perf.measure('xon:init', 'xon:init:start', 'xon:init:end'); } catch (e) { } }
 		if (debug.enabled) debug.log(fmt(213, 'XON {0} initialised in {1} ms', xon.version, ((global.performance ? global.performance.now() : 0) - started).toFixed(2)));
+		/* >>> XON-BOOT-START */
+		if (boot) boot.started(xon, replay); // the queued events run now, then xon.ready() resolves
+		/* <<< XON-BOOT-END */
 		return xon;
 	};
 
@@ -4721,7 +5152,10 @@
 
 	// component namespaces defined before the core loaded (xon = { modals: ... }) are kept
 	var previous = global.xon;
-	if (previous && typeof previous === 'object') {
+	/* >>> XON-BOOT-START */
+	if (boot) previous = boot.own; // only what the page itself put on xon before (the boot's own stand-ins are not kept)
+	/* <<< XON-BOOT-END */
+	if (U.isPlainObject(previous)) {
 		Object.keys(previous).forEach(function (key) { if (!(key in xon)) xon[key] = previous[key]; });
 	}
 
@@ -4879,6 +5313,12 @@
 		if (tag.trust !== undefined && config.trust === undefined) config.trust = list(tag.trust);
 	}
 	xon.config(config);
+	/** xon.ready(fn) -> Promise of xon (the boot build: once the engine runs; the core: at once) - one page, both builds */
+	xon.ready = function (fn) { return Promise.resolve(xon).then(fn); };
+	/* >>> XON-BOOT-START */
+	// the API calls the page made to the boot (xon.use, xon.data ...) run now, in their order, before the start
+	if (boot) boot.arrive(xon);
+	/* <<< XON-BOOT-END */
 
 	if (HAS_DOM && config.autoInit !== false) {
 		if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { xon.init(); });

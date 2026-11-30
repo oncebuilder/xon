@@ -7,6 +7,10 @@
 #   dist/xon.dashboard.min.js       core + the dashboard layer (classic "&" forms, 2.3 names, compat) - for Xonry
 #                                   (xon.js, the source, is this full file: core + dashboard layer)
 #   dist/parts/xon.<part>.min.js    every file of parts/, loaded by the core on first use (xon.triggers)
+#   dist/xon.boot.min.js            the BOOT build (optional, docs/parts.md "Boot build"): a ~2 KB file (xon.boot.js) that
+#                                   listens and queues; the engine follows as dist/parts/xon.engine.min.js
+#   dist/parts/xon.engine.min.js    the engine of the boot build: THE SAME core as xon.min.js (same source, same
+#                                   build), plus the hand-over blocks (XON-BOOT-START / -END) that xon.min.js leaves out
 #   dist/xon.sw.js                  the service worker of the part "offline" - at the root of dist/, because
 #                                   a worker controls only its own folder and below (serve it from the site root)
 #   dist/xon.vocabulary.json        every attribute, symbol and API, machine-readable (tools/build-vocabulary.js,
@@ -17,7 +21,8 @@
 #
 # What happens to the source (node + a few regular expressions):
 #   - xon.min.js only: everything between XON-DASHBOARD-START / -END markers is dropped;
-#   - the text of diagnostics is dropped: fmt(123, 'text {0}', x) -> fmt(123, 0, x); the
+#   - every build but the engine: everything between XON-BOOT-START / -END markers is dropped;
+#   - the text of diagnostics is dropped: fmt(123, 'text {0}', x) -> fmt(123, 0, x), fmt(123, 'text') -> fmt(123); the
 #     production files report "XON123: x" (the table is docs/errors.md);
 #   - the built core asks for parts/xon.<name>.min.js (the readable xon.js for parts/xon.<name>.js);
 #   - the version of xon.js, of every part banner (/*! XON 2.0.0 part: name) and of package.json must agree;
@@ -37,17 +42,31 @@ for p in "$DIR"/parts/xon.*.js; do [ -f "$p" ] && node --check "$p"; done
 VERSION=$(node -e '
 	const fs = require("fs"), path = require("path");
 	const [src, out] = process.argv.slice(1), dir = path.dirname(src);
-	const text = fs.readFileSync(src, "utf8");
+	let text = fs.readFileSync(src, "utf8");
 	const version = require(src).version;
 	const wanted = JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8")).version;
 	if (version !== wanted) { console.error("build: xon.js says " + version + ", package.json says " + wanted); process.exit(3); }
 	const starts = (text.match(/>>> XON-DASHBOARD-START/g) || []).length, ends = (text.match(/<<< XON-DASHBOARD-END/g) || []).length;
 	if (!starts || starts !== ends) { console.error("build: XON-DASHBOARD markers are unbalanced"); process.exit(3); }
 	if (text.indexOf("var PART_FILE = \x27.js\x27;") === -1) { console.error("build: the line  var PART_FILE = \x27.js\x27;  is missing in xon.js"); process.exit(3); }
-	const strip = s => s.replace(/\bfmt\((\d+), \x27(?:[^\x27\\]|\\.)*\x27/g, "fmt($1, 0");
+	// (a message with no values loses the text argument too: fmt(123, 'text') -> fmt(123))
+	const strip = s => s.replace(/\bfmt\((\d+), \x27(?:[^\x27\\]|\\.)*\x27\)/g, "fmt($1)").replace(/\bfmt\((\d+), \x27(?:[^\x27\\]|\\.)*\x27/g, "fmt($1, 0");
 	const built = s => s.replace("var PART_FILE = \x27.js\x27;", "var PART_FILE = \x27.min.js\x27;");
-	const core = text.replace(/\/\* >>> XON-DASHBOARD-START \*\/[\s\S]*?\/\* <<< XON-DASHBOARD-END \*\//g, "");
+	const bootStarts = (text.match(/>>> XON-BOOT-START/g) || []).length, bootEnds = (text.match(/<<< XON-BOOT-END/g) || []).length;
+	if (bootStarts !== bootEnds) { console.error("build: XON-BOOT markers are unbalanced"); process.exit(3); }
+	// the boot build: its engine is the core WITH the hand-over blocks; every other build is without them
+	const noBoot = s => s.replace(/[ \t]*\/\* >>> XON-BOOT-START \*\/[\s\S]*?\/\* <<< XON-BOOT-END \*\/(?:[ \t]*\n)?/g, "");
+	const withBoot = text.replace(/\/\* >>> XON-DASHBOARD-START \*\/[\s\S]*?\/\* <<< XON-DASHBOARD-END \*\//g, "");
+	const core = noBoot(withBoot);
+	text = noBoot(text);
 	fs.writeFileSync(path.join(out, "core.js"), built(strip(core)));
+	fs.writeFileSync(path.join(out, "engine.js"), built(strip(withBoot)));
+	const bootSrc = path.join(dir, "xon.boot.js");
+	if (fs.existsSync(bootSrc)) {
+		const b = fs.readFileSync(bootSrc, "utf8"), banner = /^\/\*! XON (\S+) boot/.exec(b);
+		if (!banner || banner[1] !== version) { console.error("build: xon.boot.js says XON " + (banner && banner[1]) + ", xon.js says " + version); process.exit(3); }
+		fs.writeFileSync(path.join(out, "boot.js"), b);
+	}
 	// the READABLE core: the same code as xon.min.js (no dashboard layer), with its comments and messages
 	fs.writeFileSync(path.join(out, "out-xon.core.js"), built(core.replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, "\n\n")));
 	fs.writeFileSync(path.join(out, "full.js"), built(strip(text)));
@@ -61,14 +80,20 @@ VERSION=$(node -e '
 ' "$SRC" "$TMPD")
 FILES=""
 min() { # <input> <output name: "__" stands for "/">
-	"$TERSER" "$TMPD/$1" --compress passes=2 --mangle --comments '/^!/' --output "$TMPD/out-$2"
+	# ES2015 output (every supported browser has it), but NO arrow functions and no parentheses around function
+	# arguments: V8 parses an arrow - and a "(function" - in full at once wherever its surroundings are compiled (the
+	# whole file runs once at load), a plain function only when it is first called. Arrows were ~110 bytes (gzip)
+	# smaller and ~0.3 ms (8%) slower to evaluate (tests/browser/budget.test.js evalEmptyMs).
+	"$TERSER" "$TMPD/$1" --ecma 2015 --compress passes=3,arrows=false,unsafe_methods=true --mangle --format wrap_func_args=false --comments '/^!/' --output "$TMPD/out-$2"
 	node --check "$TMPD/out-$2"
 	FILES="$FILES $2"
 }
 min core.js xon.min.js
 min full.js xon.dashboard.min.js
+min engine.js parts__xon.engine.min.js
+[ -f "$TMPD/boot.js" ] && min boot.js xon.boot.min.js
 node --check "$TMPD/out-xon.core.js"; FILES="$FILES xon.core.js" 
-node -e 'for (const f of process.argv.slice(2)) if (require(f).version !== process.argv[1]) process.exit(4)' "$VERSION" "$TMPD/out-xon.min.js" "$TMPD/out-xon.dashboard.min.js" "$TMPD/out-xon.core.js"
+node -e 'for (const f of process.argv.slice(2)) if (require(f).version !== process.argv[1]) process.exit(4)' "$VERSION" "$TMPD/out-xon.min.js" "$TMPD/out-xon.dashboard.min.js" "$TMPD/out-xon.core.js" "$TMPD/out-parts__xon.engine.min.js"
 for p in "$TMPD"/part-*.js; do
 	[ -f "$p" ] || continue; n=$(basename "$p" .js); n=${n#part-}
 	# the service worker must be served from the site root: it is built next to the core, not into parts/

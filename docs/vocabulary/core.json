@@ -883,6 +883,12 @@
       "example": "xon.validate('<div data-toogle=\"x\">').then(console.table)"
     },
     {
+      "name": "xon.ready",
+      "args": "fn (optional)",
+      "does": "Runs fn(xon) once XON runs and resolves to xon: in the boot build after the engine has arrived and run what was queued, in the core at once. The same page works with either build.",
+      "example": "xon.ready(function () { xon.ui.open('welcome'); })"
+    },
+    {
       "name": "xon.render",
       "args": "[element | selector]",
       "does": "Wires markup you inserted yourself, now. (Inserted markup is also wired automatically.)"

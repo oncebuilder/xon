@@ -42,7 +42,7 @@ test('BUDGET start-up with 10,000 interactive elements does no per-element work'
   check('startup10kMs', median(runs), 'ms');
   console.log('     (empty page on the same run: ' + median(base).toFixed(2) + ' ms)');
   const click = await page.evaluate(() => { const b = document.querySelectorAll('.x'), t0 = performance.now(); b[9999].click(); return [performance.now() - t0, window.n >= 1]; });
-  eq(click[1], true); console.log('     first click on element 10,000: ' + click[0].toFixed(2) + ' ms');
+  eq(click[1], true); check('firstClick10kMs', click[0], 'ms');
 });
 
 test('BUDGET 10,000 data writes read by 100 bindings', async t => {
@@ -91,6 +91,14 @@ test('BUDGET lists: create 1,000 rows; update every 10th = 100 text writes and n
   }));
   eq(counts.order, ['row 998', 'row 1']);
   check('updateEvery10thTextWrites', counts.update.text, 'writes'); check('updateEvery10thMoves', counts.update.moved, 'moves'); check('swapMoves', counts.swap, 'moves');
+  // one swap, one removal on 1,000 rows (timed, median of 7 fresh lists)
+  const swap = [], remove = [];
+  for (let i = 0; i < 7; i++) {
+    await page.evaluate(fill);
+    swap.push(await page.evaluate(() => { const rows = xon.data('rows'), t0 = performance.now(); const a = rows[1]; rows[1] = rows[998]; rows[998] = a; xon.flush(); return performance.now() - t0; }));
+    remove.push(await page.evaluate(() => { const rows = xon.data('rows'), t0 = performance.now(); rows.splice(500, 1); xon.flush(); const ms = performance.now() - t0; if (document.querySelectorAll('#list > li').length !== 999) throw new Error('remove'); return ms; }));
+  }
+  check('swap1kMs', median(swap), 'ms'); check('remove1kMs', median(remove), 'ms');
 });
 
 // memory: the method of bench scenario 7 - JS heap (two forced collections, then Runtime.getHeapUsage) of a list

@@ -1,4 +1,4 @@
-/*! XON 2.0.1 part: optimistic | MIT */
+/*! XON 2.1.0 part: optimistic | MIT */
 // Update first, roll back when the server refuses.
 //
 //   <form action="/todos" method="post" data-show-result-in="list" data-optimistic="todo-row">

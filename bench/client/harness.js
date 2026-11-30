@@ -106,6 +106,8 @@
     // no task has run since "ready" (only microtasks), so work the library scheduled for later is still waiting
     var d0 = now(); if (A.settle) await A.settle(); R.t.deferred = now() - d0;
     R.t.allWork = R.t.startup + R.t.firstClick + R.t.deferred;
+    // an adapter may report times of its own (the XON boot build: how long the engine took to arrive after "ready")
+    if (A.times) { var own = A.times(); for (var k in own) R.t[k] = own[k]; }
     if (B.qa('button.b').length !== n) fail(R, 'DOM check after click: button count changed');
     if (counters.on) {
       R.c.afterClick = snapCounters();

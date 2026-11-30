@@ -13,7 +13,7 @@ async function run(options) {
   options = options || {};
   const only = process.env.ONLY ? new RegExp(process.env.ONLY, 'i') : null;
   // tests named [full] need the dashboard layer / 2.3 names: skipped for the core-only build
-  const skip = process.env.XON_BUILD === 'min' || process.env.XON_BUILD === 'core' ? /\[full\]/ : null;
+  const skip = process.env.XON_BUILD === 'min' || process.env.XON_BUILD === 'core' || process.env.XON_BUILD === 'boot' ? /\[full\]/ : null;
   let passed = 0, failed = 0;
   if (options.before) await options.before();
   for (const t of tests) {
