@@ -11,7 +11,7 @@
 // Every file in docs/vocabulary/ describes one part ("core", "live", "table" ...):
 //   { "part": "live", "description": "...", "attributes": [ { "name": "data-live", ... } ],
 //     "symbols": [ { "form": "@event", ... } ], "api": [ { "name": "xon.parts.live.connect", ... } ],
-//     "events": [ { "name": "xon:live", ... } ], ... }
+//     "events": [ { "name": "xon:live", ... } ], "config": [ { "name": "debug", "type": "boolean", ... } ], ... }
 // The result (dist/xon.vocabulary.json) has every list merged, each entry tagged with its part:
 //   { "name": "xon", "version": "2.0.0", "parts": { "core": { "description", "file" }, ... },
 //     "attributes": [ { "part": "core", "name": "data-toggle", ... } ], "symbols": [...], "api": [...], ... }
@@ -25,8 +25,8 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const DIR = path.join(ROOT, 'docs', 'vocabulary');
 // list name -> the field that names an entry (and must be unique across all parts)
-const KEYS = { attributes: 'name', symbols: 'form', api: 'name', events: 'name', elements: 'name' };
-const STRINGS = ['does', 'value', 'kind', 'symbol', 'a11y', 'security', 'example', 'syntax', 'group', 'word', 'args', 'status', 'notes', 'needs', 'build', 'description', 'returns'];
+const KEYS = { attributes: 'name', symbols: 'form', api: 'name', events: 'name', elements: 'name', config: 'name' };
+const STRINGS = ['does', 'value', 'kind', 'symbol', 'a11y', 'security', 'example', 'syntax', 'group', 'word', 'args', 'status', 'notes', 'needs', 'build', 'description', 'returns', 'type'];
 
 /** problems of one vocabulary file: [] when it is fine */
 function validate(data, file) {
@@ -57,6 +57,7 @@ function validate(data, file) {
 			}
 			if (list === 'symbols' && typeof entry.does !== 'string') out.push(label + ': a symbol needs "does" - one sentence on what it does');
 			if (list === 'api' && !/^xon(\.|$)/.test(id)) out.push(label + ': an API name starts with xon, like xon.use');
+			if (list === 'config' && (!/^[a-z][A-Za-z0-9]*$/.test(id) || !/^(boolean|string|number|object|function|string\[\])(\|(boolean|string|number|object|function|string\[\]))*$/.test(entry.type || ''))) out.push(label + ': a setting needs a name in camelCase and a "type", like "type": "string|string[]"');
 		});
 	}
 	if (!lists) out.push(where + ': the file lists nothing - add "attributes", "symbols" or "api"');
@@ -93,7 +94,7 @@ function merge(files, version) {
 /** read docs/vocabulary/*.json (or the given folder) and merge them */
 function build(dir) {
 	dir = dir || DIR;
-	let version = '2.1.0';
+	let version = '2.1.1';
 	try { version = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version || version; } catch (e) { /* the version stays */ }
 	const names = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /\.json$/.test(f)).sort() : [];
 	const files = [], problems = [];

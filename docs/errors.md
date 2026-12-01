@@ -138,16 +138,16 @@ something to keep the page safe), **warning** (shown in debug mode), **thrown** 
 | XON241 | thrown | write the id of the <dialog> to open, like data-open="signup" |
 | XON242 | thrown | leave it empty inside the <dialog>, or write the id to close |
 | XON243 | thrown | write the id of the panel this tab shows, like data-tab="prices" |
-| XON244 | thrown | write an address on this site, like data-load="/latest-news" |
 | XON245 | thrown | put it on a <form> and write the id of the element that shows the answer |
 | XON246 | thrown | the form needs an action on this site and method="get" or "post" |
 | XON247 | thrown | write only the name of your function, like ‹0›="showMenu" (and offer it with xon.use(showMenu)) |
 | XON248 | parse | an event needs an action ($handler, #include, %template, &event or ~/route) |
-| XON250 | thrown | write a time, like data-every="30s", "500ms" or "2m" |
 | XON251 | thrown | write one key name, like data-key="Enter", "Escape" or "a" |
 | XON252 | thrown | Trusted Types policy "xon" could not be created (allow it in the trusted-types directive) |
 | XON253 | thrown | this browser is not supported (Proxy / WeakMap / Promise missing) |
 | XON254 | thrown | an xon.onError handler failed |
+| XON255 | thrown | Trusted Types: the policy "xon" takes only markup and script text that XON itself hands over (its sanitizer and sink) - refused |
+| XON256 | thrown | Trusted Types: not a script address of this site (or of the site of the xon script) - refused |
 
 ## Parts that print like the core
 
@@ -172,7 +172,10 @@ only the number and the values (look the number up here).
 | XON174 | request | failed: ‹0› |
 | XON217 | security | handler "‹0›" may not run by itself - only on a click or submit (register it with { auto: true } if it only reads) |
 | XON218 | security | the answer of "‹0›" is not a marked fragment (text/html + X-Xon-Fragment: 1) - inserted as text |
+| XON236 | parse | ‹0›="‹1›" - ‹2› |
+| XON244 | thrown | write an address on this site, like data-load="/latest-news" |
 | XON249 | request | refused: a #component must be sent as text/html with the header X-Xon-Fragment: 1, or come from a folder the script trusted - xon.include.trust('components/', { scripts: false }) |
+| XON250 | thrown | write a time, like data-every="30s", "500ms" or "2m" |
 
 ### resume (parts/xon.resume.js)
 
@@ -361,7 +364,7 @@ The accessible set of [ui.md](ui.md). Each prints its whole sentence.
 
 | Numbers | Where |
 | --- | --- |
-| 100 - 254 | the core (and the parts request, resume, router, templates) |
+| 100 - 256 | the core (and the parts request, resume, router, templates) |
 | 400 - 414 | the components part |
 | 450 - 455 | the official components |
 | 601 - 632 | the live part |

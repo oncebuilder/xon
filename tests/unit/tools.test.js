@@ -17,6 +17,19 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'xon-tools-'));
 const capture = () => { const o = { out: '', err: '' }; o.io = { out: s => { o.out += s; }, err: s => { o.err += s; }, stdin: () => o.stdin || '' }; return o; };
 const check = (markup, options) => lint.check(markup, Object.assign({ parser: xon.parser }, options || {}));
 
+// ------------------------------------------------------------------ install lines name this release
+test('DOCS every install line (CDN tag, release zip) in README.md, AGENTS.md and docs/ names the current version', () => {
+  const files = ['README.md', 'AGENTS.md'].concat(fs.readdirSync(path.join(ROOT, 'docs')).filter(f => f.endsWith('.md')).map(f => 'docs/' + f));
+  const bad = [];
+  for (const f of files) {
+    const p = path.join(ROOT, f); if (!fs.existsSync(p)) continue;
+    const text = fs.readFileSync(p, 'utf8');
+    const re = /oncebuilder\/xon@(\d+\.\d+\.\d+)|refs\/tags\/v(\d+\.\d+\.\d+)\.zip|xon-(\d+\.\d+\.\d+)\/dist/g;
+    let m; while ((m = re.exec(text))) { const v = m[1] || m[2] || m[3]; if (v !== xon.version) bad.push(f + ': ' + m[0]); }
+  }
+  eq(bad, []);
+});
+
 // ------------------------------------------------------------------ the vocabulary
 test('VOCAB every file in docs/vocabulary is valid and the merged build has no duplicates', () => {
   const r = vocab.build();
@@ -151,11 +164,38 @@ test('LINT the command line: plain-English output, line numbers, exit code 1 on 
   o = capture();
   eq(cli.main(['--json', bad], o.io), 1);
   const list = JSON.parse(o.out);
-  eq(list[0].file, bad); eq(list[0].line, 2); eq(list[0].level, 'error');
+  eq(list[0].file, bad); eq(list[0].line, 2); eq(list[0].severity, 'error');
   o = capture(); eq(cli.main([], o.io), 2);
   o = capture(); eq(cli.main([path.join(dir, 'missing.html')], o.io), 2);
   o = capture(); eq(cli.main(['--bogus', ok], o.io), 2);
   o = capture(); o.stdin = '<img src="a.png">'; eq(cli.main(['-'], o.io), 1); assert(/\(stdin\):1:/.test(o.out), o.out);
+});
+
+test('LINT --json: the machine-readable shape, codes, fixes with a replacement, --stdin / --name, exit codes 0 / 1 / 2', () => {
+  let o = capture();
+  o.stdin = '<button data-on-click="hit()">x</button>\n<b data-onclick="x">y</b>\n<img src="a.png">';
+  eq(cli.main(['--json', '--fragment', '--stdin'], o.io), 1);
+  const list = JSON.parse(o.out);
+  for (const f of list) {
+    eq(Object.keys(f).slice(0, 7), ['file', 'line', 'col', 'code', 'severity', 'message', 'fix']);
+    assert(typeof f.line === 'number' && typeof f.col === 'number' && /^(error|warning)$/.test(f.severity) && typeof f.fix.description === 'string', JSON.stringify(f));
+    assert(/^XON\d+$/.test(f.code) || /^(html|a11y|xon)\//.test(f.code), f.code);
+  }
+  const by = c => list.find(f => f.code === c) || {};
+  eq([by('XON854').line, by('XON854').col, by('XON854').fix.replacement], [1, 9, 'data-on-click="hit"']);
+  eq([by('XON852').severity, by('XON852').fix.replacement], ['warning', 'data-on-click']);
+  eq([by('a11y/img-alt').line, by('a11y/img-alt').fix.replacement], [3, undefined]);
+  eq(list[0].file, '(stdin)');
+  // clean -> 0 and an empty list; warnings only -> 0
+  o = capture(); o.stdin = '<p>fine</p>'; eq(cli.main(['--json', '--stdin', '--fragment'], o.io), 0); eq(JSON.parse(o.out), []);
+  o = capture(); o.stdin = '<b data-onclick="x">y</b>'; eq(cli.main(['--json', '--stdin', '--fragment'], o.io), 0); eq(JSON.parse(o.out).length, 1);
+  // --name: the name in the findings, and a .md name checks the ```html examples
+  o = capture(); o.stdin = '# T\n\n```html\n<img src="x.png">\n```\n'; eq(cli.main(['--json', '--stdin', '--name', 'page.md'], o.io), 1);
+  eq(JSON.parse(o.out).map(f => [f.file, f.line, f.code]), [['page.md', 4, 'a11y/img-alt']]);
+  // usage errors: 2
+  o = capture(); eq(cli.main(['--json', '--name'], o.io), 2);
+  o = capture(); eq(cli.main(['--json', '--vocabulary'], o.io), 2);
+  eq([cli.replacementOf('did you mean data-on-input? (ignore …)'), cli.replacementOf('write data-every="30s" (ms)'), cli.replacementOf('add an alt text')], ['data-on-input', 'data-every="30s"', undefined]);
 });
 
 test('LINT the command line checks the html examples of a Markdown file at their own line numbers', () => {
@@ -180,7 +220,7 @@ test('LINT <option> directly inside a custom element is invalid HTML (COR-12); i
 });
 
 test('LINT the shipped docs, README and components pass the shipped linter (COR-14)', () => {
-  const files = ['README.md'].concat(fs.readdirSync(path.join(ROOT, 'docs')).filter(f => /\.md$/.test(f)).map(f => 'docs/' + f), fs.readdirSync(path.join(ROOT, 'components')).filter(f => /\.html$/.test(f)).map(f => 'components/' + f));
+  const files = ['README.md', 'AGENTS.md'].concat(fs.readdirSync(path.join(ROOT, 'docs')).filter(f => /\.md$/.test(f)).map(f => 'docs/' + f), fs.readdirSync(path.join(ROOT, 'components')).filter(f => /\.html$/.test(f)).map(f => 'components/' + f));
   const errors = [];
   for (const f of files) for (const x of cli.lintText(f, fs.readFileSync(path.join(ROOT, f), 'utf8'))) if (x.level === 'error') errors.push(f + ':' + x.line + ' ' + x.message);
   // docs/security.md belongs to another batch: its deliberate refusal example needs <!-- xon-lint-ignore xon/write-token --> (reported)
@@ -397,6 +437,94 @@ test('ADD symbolic links are refused (the folder and every target); temp files a
   eq(fs.readdirSync(into).filter(f => /^\.xon-add-/.test(f)), [], 'the private temp folder is removed');
   const source = fs.readFileSync(path.join(ROOT, 'tools', 'add-component.js'), 'utf8');
   assert(/openSync\(tmp, 'wx'/.test(source) && /mkdtempSync/.test(source), 'O_EXCL temp files in a private mkdtemp folder');
+});
+
+// ------------------------------------------------------------------ JSON Schema (tools/schema-build.js -> dist/xon.schema.json)
+const schemaTool = require(path.join(ROOT, 'tools', 'schema-build.js'));
+const mdFiles = () => ['README.md', 'AGENTS.md'].concat(fs.readdirSync(path.join(ROOT, 'docs')).filter(f => /\.md$/.test(f)).map(f => 'docs/' + f));
+
+test('SCHEMA dist/xon.schema.json is what tools/schema-build.js writes, and the vocabulary validates against it', () => {
+  const v = vocab.build().vocabulary, schema = schemaTool.build(v);
+  eq(fs.readFileSync(path.join(ROOT, 'dist', 'xon.schema.json'), 'utf8'), schemaTool.text(v), 'run ./build.sh');
+  eq(schema.$schema, 'https://json-schema.org/draft/2020-12/schema');
+  eq(schemaTool.validate(schema, v), []);
+  eq(schemaTool.validate(schema, JSON.parse(fs.readFileSync(path.join(ROOT, 'dist', 'xon.vocabulary.json'), 'utf8'))), []);
+  // every attribute, symbol, setting and API is in it
+  const attrs = schema.$defs.attributes, fam = Object.values(attrs.patternProperties).map(p => p['x-xon-word']);
+  for (const a of v.attributes) assert(attrs.properties[a.name] || fam.indexOf(a.name) > -1, 'missing ' + a.name);
+  eq(schema.$defs.symbol.oneOf.map(s => s.const), v.symbols.map(s => s.form));
+  eq(Object.keys(schema.$defs.config.properties), v.config.map(c => c.name));
+  eq(schema.$defs.api.enum, v.api.map(a => a.name));
+  // a broken vocabulary does not validate
+  const broken = JSON.parse(JSON.stringify(v)); broken.attributes[0].name = 'data-nope'; delete broken.symbols[0].does; broken.version = '0';
+  eq(schemaTool.validate(schema, broken).length, 3);
+});
+
+test('SCHEMA #/$defs/attributes: the XON attributes of every html example of the docs and of the vocabulary are valid', () => {
+  const v = vocab.build().vocabulary, schema = schemaTool.build(v), bad = [];
+  let n = 0;
+  for (const f of mdFiles()) fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/^```html([^\n]*)\n([\s\S]*?)^```/gm, (m, info, body) => {
+    if (/xon-(bad|lint-ignore)/.test(info)) return m;
+    for (const e of schemaTool.elementsOf(body)) { n += Object.keys(e.attributes).length; bad.push(...schemaTool.validate(schema.$defs.attributes, e.attributes, schema, f + ' <' + e.tag + '>')); }
+    return m;
+  });
+  for (const a of v.attributes) for (const e of schemaTool.elementsOf(a.example || '')) bad.push(...schemaTool.validate(schema.$defs.attributes, e.attributes, schema, 'vocabulary ' + a.name));
+  assert(n > 250, 'only ' + n + ' attributes found');
+  eq(bad, []);
+});
+
+test('SCHEMA refuses wrong values and shapes: times, function names, script addresses, swaps, settings', () => {
+  const schema = schemaTool.build(), A = x => schemaTool.validate(schema.$defs.attributes, x, schema).length, C = x => schemaTool.validate(schema.$defs.config, x, schema).length;
+  eq([A({ 'data-every': '30s' }), A({ 'data-every': 'soon' })], [0, 1]);
+  eq([A({ 'data-on-click': 'save' }), A({ 'data-on-click': 'save()' }), A({ 'data-on-my-event': 'a.b' })], [0, 1, 0]);
+  eq([A({ 'data-load': '/news' }), A({ 'data-load': 'javascript:alert(1)' }), A({ 'data-load': ' JavaScript:x' })], [0, 1, 1]);
+  eq([A({ 'data-toggle': 'menu' }), A({ 'data-toggle': '#menu' })], [0, 1]);
+  eq([A({ 'data-swap': 'morph' }), A({ 'data-swap': 'sideways' })], [0, 1]);
+  eq([A({ 'data-model': 'user.name' }), A({ 'data-model': 'user name' })], [0, 1]);
+  eq(A({ 'data-mine': 'anything', 'data-attr-href': 'user.page' }), 0, 'own data-* and families are fine');
+  eq([C({ debug: true, allow: ['app'], allowOrigins: 'https://x.example' }), C({ debug: 'yes' }), C({ bogus: 1 }), C({ allow: [1] })], [0, 1, 1, 1]);
+  // the command
+  const prev = process.stdout.write; let out = '';
+  process.stdout.write = s => { out += s; return true; };
+  try { eq(schemaTool.main(['--validate-attributes', '{"data-every":"later"}']), 1); eq(schemaTool.main(['--validate-attributes', '{"data-every":"1m"}']), 0); }
+  finally { process.stdout.write = prev; }
+  assert(/data-every/.test(out) && /fine/.test(out), out);
+});
+
+// ------------------------------------------------------------------ files for AI assistants (tools/llms-build.js)
+const llms = require(path.join(ROOT, 'tools', 'llms-build.js'));
+test('LLMS AGENTS.md, llms.txt and llms-full.txt are what tools/llms-build.js writes (build.sh --check fails otherwise)', () => {
+  const out = llms.build();
+  for (const f of ['AGENTS.md', 'llms.txt', 'llms-full.txt']) eq(fs.readFileSync(path.join(ROOT, f), 'utf8') === out[f], true, f + ' is stale - run node tools/llms-build.js');
+  // llms.txt: the llmstxt.org shape - one H1, a > summary, H2 sections of links; every page of docs/ is linked
+  const txt = out['llms.txt'];
+  assert(/^# XON\n\n> \S/.test(txt), 'title + summary');
+  eq((txt.match(/^# /gm) || []).length, 1);
+  for (const f of llms.docFiles().concat(['README.md', 'AGENTS.md'])) assert(txt.indexOf('/' + f + ')') > -1, f + ' not linked');
+  assert(txt.split('\n').filter(l => /^- \[/.test(l)).every(l => /^- \[[^\]]+\]\(https:\/\/[^)\s]+\)(: \S.*)?$/.test(l)), 'every link line is - [title](https://…): note');
+  // llms-full.txt: every doc, whole
+  for (const f of ['AGENTS.md', 'README.md'].concat(llms.docFiles())) {
+    assert(out['llms-full.txt'].indexOf('FILE: ' + f + '\n') > -1, f + ' missing in llms-full.txt');
+    assert(out['llms-full.txt'].indexOf(out[f] !== undefined ? out[f].replace(/\s+$/, '') : fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\s+$/, '')) > -1, f + ' not whole');
+  }
+  // the generated sections follow the vocabulary
+  const v = vocab.build().vocabulary, a = out['AGENTS.md'];
+  for (const w of v.attributes.filter(x => x.part === 'core')) assert(a.indexOf('| `' + w.name + '` |') > -1, w.name);
+  for (const c of v.config) assert(a.indexOf('| `' + c.name + '` |') > -1, c.name);
+  for (const x of v.api) assert(a.indexOf('- `' + x.name + '(') > -1, x.name);
+  assert(a.indexOf('XON ' + v.version) > -1);
+  // a missing or unknown section is an error, not a silent skip
+  let e = null; try { llms.agents('no sections', v); } catch (err) { e = err; } assert(e && /missing/.test(e.message));
+  e = null; try { llms.agents('<!-- llms-build: words -->\n<!-- /llms-build -->\n<!-- llms-build: nope -->\n<!-- /llms-build -->', v); } catch (err) { e = err; } assert(e && /unknown/.test(e.message));
+});
+
+test('LLMS every html example of AGENTS.md passes the linter, and AGENTS.md has the runnable patterns (docs test runs them)', () => {
+  const text = fs.readFileSync(path.join(ROOT, 'AGENTS.md'), 'utf8');
+  eq(cli.lintText('AGENTS.md', text).filter(f => f.level === 'error').map(f => f.line + ' ' + f.message), []);
+  for (const name of ['counter', 'form', 'list', 'fetch', 'nav', 'component', 'ready']) {
+    assert(new RegExp('```html xon-example=agents-' + name + '\\n').test(text) && new RegExp('```text xon-expect=agents-' + name + '\\n').test(text), 'pattern ' + name);
+  }
+  assert(/node tools\/lint\.js --json/.test(text) && /docs\/errors\.md/.test(text) && /allowWrites/.test(text) && /X-Xon-Fragment: 1/.test(text) && /\$window/.test(text), 'the essentials');
 });
 
 run({ label: 'unit/tools (' + (process.env.XON_BUILD || 'source') + ')' });

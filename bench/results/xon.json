@@ -1,7 +1,7 @@
 {
  "lib": "xon",
  "label": "XON",
- "date": "2026-11-30T16:03:57.852Z",
+ "date": "2026-12-01T08:09:29.923Z",
  "chrome": "143.0.7499.169",
  "xonBuild": "dist/xon.min.js (snapshot)",
  "caps": {
@@ -25,16 +25,88 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.89,
-      "startup": 16.41,
-      "startupLayout": 16.575,
+      "scriptTag": 11.08,
+      "startup": 15.645,
+      "startupLayout": 15.82,
+      "waitExcluded": 1.18
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.38,
+      "startup": 16.105,
+      "startupLayout": 16.3,
+      "waitExcluded": 1.295
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 12,
+      "startup": 16.61,
+      "startupLayout": 16.8,
+      "waitExcluded": 1.245
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.055,
+      "startup": 15.425,
+      "startupLayout": 15.615,
+      "waitExcluded": 1.24
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "eval",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.365,
+      "startup": 15.785,
+      "startupLayout": 15.97,
       "waitExcluded": 1.185
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -43,16 +115,16 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.69,
-      "startup": 16.08,
-      "startupLayout": 16.255,
-      "waitExcluded": 1.3
+      "scriptTag": 11.825,
+      "startup": 17.74,
+      "startupLayout": 17.99,
+      "waitExcluded": 1.35
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -61,114 +133,42 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.265,
-      "startup": 15.755,
-      "startupLayout": 15.925,
-      "waitExcluded": 1.125
+      "scriptTag": 11.165,
+      "startup": 15.71,
+      "startupLayout": 15.885,
+      "waitExcluded": 1.13
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "eval",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 11.51,
-      "startup": 15.795,
-      "startupLayout": 15.99,
-      "waitExcluded": 1.395
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "eval",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 8.765,
-      "startup": 13.115,
-      "startupLayout": 13.315,
-      "waitExcluded": 2.05
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "eval",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 7.84,
-      "startup": 10.915,
-      "startupLayout": 11.055,
-      "waitExcluded": 1.42
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "eval",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 11.33,
-      "startup": 15.525,
-      "startupLayout": 15.735,
-      "waitExcluded": 1.115
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     }
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 11.33,
-     "min": 7.84,
-     "max": 11.89,
+     "median": 11.365,
+     "min": 11.055,
+     "max": 12,
      "n": 7
     },
     "t.startup": {
-     "median": 15.755,
-     "min": 10.915,
-     "max": 16.41,
+     "median": 15.785,
+     "min": 15.425,
+     "max": 17.74,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 15.925,
-     "min": 11.055,
-     "max": 16.575,
+     "median": 15.97,
+     "min": 15.615,
+     "max": 17.99,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 1.3,
-     "min": 1.115,
-     "max": 2.05,
+     "median": 1.24,
+     "min": 1.13,
+     "max": 1.35,
      "n": 7
     }
    }
@@ -189,44 +189,21 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 10.97,
-      "startup": 16.075,
-      "startupLayout": 16.295,
-      "waitExcluded": 1.315,
-      "firstClick": 0.34,
-      "secondClick": 0.455,
-      "readyPlusFirstClick": 16.415,
-      "deferred": 5.365,
-      "allWork": 21.78
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "startup",
-     "n": 1000,
-     "ok": true,
-     "t": {
-      "scriptTag": 7.73,
-      "startup": 12.245,
-      "startupLayout": 12.415,
-      "waitExcluded": 2.6,
+      "scriptTag": 10.885,
+      "startup": 15.465,
+      "startupLayout": 15.64,
+      "waitExcluded": 1.22,
       "firstClick": 0.29,
-      "secondClick": 0.47,
-      "readyPlusFirstClick": 12.535,
-      "deferred": 5.46,
-      "allWork": 17.995
+      "secondClick": 0.43,
+      "readyPlusFirstClick": 15.755,
+      "deferred": 3.63,
+      "allWork": 19.385
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -235,21 +212,21 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 7.47,
-      "startup": 11.6,
-      "startupLayout": 11.76,
-      "waitExcluded": 2.445,
-      "firstClick": 0.295,
-      "secondClick": 0.46,
-      "readyPlusFirstClick": 11.895,
-      "deferred": 4.935,
-      "allWork": 16.83
+      "scriptTag": 9.605,
+      "startup": 13.305,
+      "startupLayout": 13.42,
+      "waitExcluded": 2.435,
+      "firstClick": 0.215,
+      "secondClick": 0.295,
+      "readyPlusFirstClick": 13.52,
+      "deferred": 2.195,
+      "allWork": 15.715
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -258,21 +235,21 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 10.84,
-      "startup": 16.015,
-      "startupLayout": 16.19,
-      "waitExcluded": 1.505,
-      "firstClick": 0.415,
-      "secondClick": 0.575,
-      "readyPlusFirstClick": 16.43,
-      "deferred": 5.525,
-      "allWork": 21.955
+      "scriptTag": 10.585,
+      "startup": 15.235,
+      "startupLayout": 15.41,
+      "waitExcluded": 1.185,
+      "firstClick": 0.27,
+      "secondClick": 0.415,
+      "readyPlusFirstClick": 15.505,
+      "deferred": 3.56,
+      "allWork": 19.065
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -281,21 +258,21 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 10.69,
-      "startup": 15.42,
-      "startupLayout": 15.59,
-      "waitExcluded": 1.23,
-      "firstClick": 0.315,
-      "secondClick": 0.42,
-      "readyPlusFirstClick": 15.735,
-      "deferred": 5.735,
-      "allWork": 21.47
+      "scriptTag": 10.6,
+      "startup": 15.48,
+      "startupLayout": 15.66,
+      "waitExcluded": 1.12,
+      "firstClick": 0.285,
+      "secondClick": 0.475,
+      "readyPlusFirstClick": 15.765,
+      "deferred": 3.635,
+      "allWork": 19.4
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -304,21 +281,21 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 3.43,
-      "startup": 5.15,
-      "startupLayout": 5.21,
-      "waitExcluded": 0.925,
-      "firstClick": 0.095,
-      "secondClick": 0.14,
-      "readyPlusFirstClick": 5.245,
-      "deferred": 1.76,
-      "allWork": 7.005
+      "scriptTag": 11.495,
+      "startup": 16.47,
+      "startupLayout": 16.64,
+      "waitExcluded": 1.19,
+      "firstClick": 0.275,
+      "secondClick": 0.44,
+      "readyPlusFirstClick": 16.745,
+      "deferred": 3.49,
+      "allWork": 20.235
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -327,77 +304,100 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 11.655,
-      "startup": 16.51,
-      "startupLayout": 16.685,
-      "waitExcluded": 1.17,
-      "firstClick": 0.295,
-      "secondClick": 0.48,
-      "readyPlusFirstClick": 16.805,
-      "deferred": 5.2,
-      "allWork": 22.005
+      "scriptTag": 10.73,
+      "startup": 15.67,
+      "startupLayout": 15.84,
+      "waitExcluded": 1.355,
+      "firstClick": 0.29,
+      "secondClick": 0.455,
+      "readyPlusFirstClick": 15.96,
+      "deferred": 3.665,
+      "allWork": 19.625
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "startup",
+     "n": 1000,
+     "ok": true,
+     "t": {
+      "scriptTag": 5.925,
+      "startup": 8.89,
+      "startupLayout": 9,
+      "waitExcluded": 1.86,
+      "firstClick": 0.185,
+      "secondClick": 0.275,
+      "readyPlusFirstClick": 9.075,
+      "deferred": 2.345,
+      "allWork": 11.42
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
      }
     }
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 10.69,
-     "min": 3.43,
-     "max": 11.655,
+     "median": 10.6,
+     "min": 5.925,
+     "max": 11.495,
      "n": 7
     },
     "t.startup": {
-     "median": 15.42,
-     "min": 5.15,
-     "max": 16.51,
+     "median": 15.465,
+     "min": 8.89,
+     "max": 16.47,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 15.59,
-     "min": 5.21,
-     "max": 16.685,
+     "median": 15.64,
+     "min": 9,
+     "max": 16.64,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 1.315,
-     "min": 0.925,
-     "max": 2.6,
+     "median": 1.22,
+     "min": 1.12,
+     "max": 2.435,
      "n": 7
     },
     "t.firstClick": {
-     "median": 0.295,
-     "min": 0.095,
-     "max": 0.415,
+     "median": 0.275,
+     "min": 0.185,
+     "max": 0.29,
      "n": 7
     },
     "t.secondClick": {
-     "median": 0.46,
-     "min": 0.14,
-     "max": 0.575,
+     "median": 0.43,
+     "min": 0.275,
+     "max": 0.475,
      "n": 7
     },
     "t.readyPlusFirstClick": {
-     "median": 15.735,
-     "min": 5.245,
-     "max": 16.805,
+     "median": 15.755,
+     "min": 9.075,
+     "max": 16.745,
      "n": 7
     },
     "t.deferred": {
-     "median": 5.365,
-     "min": 1.76,
-     "max": 5.735,
+     "median": 3.56,
+     "min": 2.195,
+     "max": 3.665,
      "n": 7
     },
     "t.allWork": {
-     "median": 21.47,
-     "min": 7.005,
-     "max": 22.005,
+     "median": 19.385,
+     "min": 11.42,
+     "max": 20.235,
      "n": 7
     }
    }
@@ -418,90 +418,21 @@
      "n": 10000,
      "ok": true,
      "t": {
-      "scriptTag": 10.825,
-      "startup": 18.58,
-      "startupLayout": 18.75,
-      "waitExcluded": 1.19,
-      "firstClick": 0.155,
-      "secondClick": 0.25,
-      "readyPlusFirstClick": 18.735,
-      "deferred": 14.775,
-      "allWork": 33.51
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 14.395,
-      "startup": 21.3,
-      "startupLayout": 21.475,
-      "waitExcluded": 1.315,
-      "firstClick": 0.25,
-      "secondClick": 0.245,
-      "readyPlusFirstClick": 21.55,
-      "deferred": 17.05,
-      "allWork": 38.6
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 14.76,
-      "startup": 21.965,
-      "startupLayout": 22.175,
-      "waitExcluded": 1.24,
-      "firstClick": 0.215,
-      "secondClick": 0.275,
-      "readyPlusFirstClick": 22.18,
-      "deferred": 13.555,
-      "allWork": 35.735
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 14.175,
-      "startup": 21.265,
-      "startupLayout": 21.44,
-      "waitExcluded": 1.115,
+      "scriptTag": 10.7,
+      "startup": 19.57,
+      "startupLayout": 19.815,
+      "waitExcluded": 1.2,
       "firstClick": 0.21,
-      "secondClick": 0.295,
-      "readyPlusFirstClick": 21.475,
-      "deferred": 16.79,
-      "allWork": 38.265
+      "secondClick": 0.24,
+      "readyPlusFirstClick": 19.78,
+      "deferred": 9.02,
+      "allWork": 28.8
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -510,123 +441,192 @@
      "n": 10000,
      "ok": true,
      "t": {
-      "scriptTag": 18.03,
-      "startup": 25.445,
-      "startupLayout": 25.62,
-      "waitExcluded": 1.26,
-      "firstClick": 0.255,
-      "secondClick": 0.295,
-      "readyPlusFirstClick": 25.7,
-      "deferred": 16.475,
-      "allWork": 42.175
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 5.55,
-      "startup": 10.06,
-      "startupLayout": 10.245,
-      "waitExcluded": 0.69,
-      "firstClick": 0.375,
-      "secondClick": 0.305,
-      "readyPlusFirstClick": 10.435,
-      "deferred": 21.315,
-      "allWork": 31.75
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 13.95,
-      "startup": 20.785,
-      "startupLayout": 20.96,
-      "waitExcluded": 1.17,
-      "firstClick": 0.22,
+      "scriptTag": 14.075,
+      "startup": 21.23,
+      "startupLayout": 21.445,
+      "waitExcluded": 1.135,
+      "firstClick": 0.215,
       "secondClick": 0.325,
-      "readyPlusFirstClick": 21.005,
-      "deferred": 16.625,
-      "allWork": 37.63
+      "readyPlusFirstClick": 21.445,
+      "deferred": 9.59,
+      "allWork": 31.035
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.06,
+      "startup": 18.64,
+      "startupLayout": 18.845,
+      "waitExcluded": 1.195,
+      "firstClick": 0.225,
+      "secondClick": 0.305,
+      "readyPlusFirstClick": 18.865,
+      "deferred": 9.42,
+      "allWork": 28.285
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 14.155,
+      "startup": 21.12,
+      "startupLayout": 21.315,
+      "waitExcluded": 1.09,
+      "firstClick": 0.205,
+      "secondClick": 0.325,
+      "readyPlusFirstClick": 21.325,
+      "deferred": 10.655,
+      "allWork": 31.98
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 10.83,
+      "startup": 17.815,
+      "startupLayout": 18.015,
+      "waitExcluded": 1.175,
+      "firstClick": 0.165,
+      "secondClick": 0.235,
+      "readyPlusFirstClick": 17.98,
+      "deferred": 8.89,
+      "allWork": 26.87
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 10.815,
+      "startup": 18.515,
+      "startupLayout": 18.71,
+      "waitExcluded": 1.59,
+      "firstClick": 0.195,
+      "secondClick": 0.34,
+      "readyPlusFirstClick": 18.71,
+      "deferred": 9.61,
+      "allWork": 28.32
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 10.8,
+      "startup": 18.06,
+      "startupLayout": 18.27,
+      "waitExcluded": 1.175,
+      "firstClick": 0.16,
+      "secondClick": 0.24,
+      "readyPlusFirstClick": 18.22,
+      "deferred": 8.585,
+      "allWork": 26.805
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
      }
     }
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 14.175,
-     "min": 5.55,
-     "max": 18.03,
+     "median": 10.83,
+     "min": 10.7,
+     "max": 14.155,
      "n": 7
     },
     "t.startup": {
-     "median": 21.265,
-     "min": 10.06,
-     "max": 25.445,
+     "median": 18.64,
+     "min": 17.815,
+     "max": 21.23,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 21.44,
-     "min": 10.245,
-     "max": 25.62,
+     "median": 18.845,
+     "min": 18.015,
+     "max": 21.445,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 1.19,
-     "min": 0.69,
-     "max": 1.315,
+     "median": 1.175,
+     "min": 1.09,
+     "max": 1.59,
      "n": 7
     },
     "t.firstClick": {
-     "median": 0.22,
-     "min": 0.155,
-     "max": 0.375,
+     "median": 0.205,
+     "min": 0.16,
+     "max": 0.225,
      "n": 7
     },
     "t.secondClick": {
-     "median": 0.295,
-     "min": 0.245,
-     "max": 0.325,
+     "median": 0.305,
+     "min": 0.235,
+     "max": 0.34,
      "n": 7
     },
     "t.readyPlusFirstClick": {
-     "median": 21.475,
-     "min": 10.435,
-     "max": 25.7,
+     "median": 18.865,
+     "min": 17.98,
+     "max": 21.445,
      "n": 7
     },
     "t.deferred": {
-     "median": 16.625,
-     "min": 13.555,
-     "max": 21.315,
+     "median": 9.42,
+     "min": 8.585,
+     "max": 10.655,
      "n": 7
     },
     "t.allWork": {
-     "median": 37.63,
-     "min": 31.75,
-     "max": 42.175,
+     "median": 28.32,
+     "min": 26.805,
+     "max": 31.98,
      "n": 7
     }
    }
@@ -647,18 +647,18 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 11.3,
-      "startup": 16.56,
-      "startupLayout": 16.775,
-      "waitExcluded": 1.26,
-      "writes": 4.83,
-      "writesLayout": 6.13
+      "scriptTag": 11.355,
+      "startup": 16.37,
+      "startupLayout": 16.55,
+      "waitExcluded": 1.145,
+      "writes": 3.375,
+      "writesLayout": 4.525
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "writes": 10000
     },
@@ -668,18 +668,18 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 11.685,
-      "startup": 16.71,
-      "startupLayout": 16.925,
-      "waitExcluded": 1.13,
-      "writes": 4.57,
-      "writesLayout": 5.79
+      "scriptTag": 11.105,
+      "startup": 16.385,
+      "startupLayout": 16.59,
+      "waitExcluded": 1.17,
+      "writes": 3.795,
+      "writesLayout": 4.96
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "writes": 10000
     },
@@ -689,60 +689,18 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 11.095,
-      "startup": 16.23,
-      "startupLayout": 16.415,
-      "waitExcluded": 1.125,
-      "writes": 5.13,
-      "writesLayout": 6.295
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     },
-     "writes": 10000
-    },
-    {
-     "lib": "xon",
-     "sc": "bind",
-     "n": 100,
-     "ok": true,
-     "t": {
-      "scriptTag": 11.3,
-      "startup": 16.71,
-      "startupLayout": 16.885,
-      "waitExcluded": 1.37,
-      "writes": 4.165,
-      "writesLayout": 5.33
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     },
-     "writes": 10000
-    },
-    {
-     "lib": "xon",
-     "sc": "bind",
-     "n": 100,
-     "ok": true,
-     "t": {
-      "scriptTag": 10.86,
-      "startup": 15.985,
-      "startupLayout": 16.17,
+      "scriptTag": 10.9,
+      "startup": 15.925,
+      "startupLayout": 16.11,
       "waitExcluded": 1.135,
-      "writes": 4.415,
-      "writesLayout": 5.715
+      "writes": 3.555,
+      "writesLayout": 4.735
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "writes": 10000
     },
@@ -752,78 +710,120 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 11.385,
-      "startup": 16.395,
-      "startupLayout": 16.61,
-      "waitExcluded": 1.09,
-      "writes": 4.535,
-      "writesLayout": 5.71
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     },
-     "writes": 10000
-    },
-    {
-     "lib": "xon",
-     "sc": "bind",
-     "n": 100,
-     "ok": true,
-     "t": {
-      "scriptTag": 12.07,
-      "startup": 17.34,
+      "scriptTag": 12,
+      "startup": 17.365,
       "startupLayout": 17.545,
-      "waitExcluded": 1.13,
-      "writes": 4.1,
-      "writesLayout": 5.31
+      "waitExcluded": 1.11,
+      "writes": 4.13,
+      "writesLayout": 5.34
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "xon",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.67,
+      "startup": 17.08,
+      "startupLayout": 17.26,
+      "waitExcluded": 1.215,
+      "writes": 3.845,
+      "writesLayout": 5
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "xon",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 6.99,
+      "startup": 10.485,
+      "startupLayout": 10.605,
+      "waitExcluded": 1.47,
+      "writes": 3.995,
+      "writesLayout": 5.495
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     },
+     "writes": 10000
+    },
+    {
+     "lib": "xon",
+     "sc": "bind",
+     "n": 100,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.48,
+      "startup": 16.43,
+      "startupLayout": 16.605,
+      "waitExcluded": 1.165,
+      "writes": 3.3,
+      "writesLayout": 4.47
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
      },
      "writes": 10000
     }
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 11.3,
-     "min": 10.86,
-     "max": 12.07,
+     "median": 11.355,
+     "min": 6.99,
+     "max": 12,
      "n": 7
     },
     "t.startup": {
-     "median": 16.56,
-     "min": 15.985,
-     "max": 17.34,
+     "median": 16.385,
+     "min": 10.485,
+     "max": 17.365,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 16.775,
-     "min": 16.17,
+     "median": 16.59,
+     "min": 10.605,
      "max": 17.545,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 1.13,
-     "min": 1.09,
-     "max": 1.37,
+     "median": 1.165,
+     "min": 1.11,
+     "max": 1.47,
      "n": 7
     },
     "t.writes": {
-     "median": 4.535,
-     "min": 4.1,
-     "max": 5.13,
+     "median": 3.795,
+     "min": 3.3,
+     "max": 4.13,
      "n": 7
     },
     "t.writesLayout": {
-     "median": 5.715,
-     "min": 5.31,
-     "max": 6.295,
+     "median": 4.96,
+     "min": 4.47,
+     "max": 5.495,
      "n": 7
     }
    }
@@ -843,21 +843,21 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 6.81,
-      "startup": 10.475,
-      "startupLayout": 10.61,
-      "waitExcluded": 1.68
+      "scriptTag": 11.205,
+      "startup": 16.235,
+      "startupLayout": 16.42,
+      "waitExcluded": 1.2
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "ops": {
       "create": {
-       "ms": 25.91,
-       "msLayout": 88.995,
+       "ms": 18.825,
+       "msLayout": 80.135,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -869,8 +869,8 @@
        }
       },
       "replace": {
-       "ms": 21.93,
-       "msLayout": 83.17,
+       "ms": 17.505,
+       "msLayout": 76.83,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -882,8 +882,8 @@
        }
       },
       "update10th": {
-       "ms": 1.35,
-       "msLayout": 18.87,
+       "ms": 1.285,
+       "msLayout": 18.275,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -898,8 +898,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 1.13,
-       "msLayout": 6.555,
+       "ms": 0.935,
+       "msLayout": 5.985,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -914,8 +914,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 0.51,
-       "msLayout": 4.875,
+       "ms": 0.64,
+       "msLayout": 4.8,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -930,8 +930,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 10.025,
-       "msLayout": 76.14,
+       "ms": 9.465,
+       "msLayout": 73.805,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -946,8 +946,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 14.74,
-       "msLayout": 14.835,
+       "ms": 15.95,
+       "msLayout": 16.02,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -967,21 +967,21 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.305,
-      "startup": 16.765,
-      "startupLayout": 16.95,
-      "waitExcluded": 1.275
+      "scriptTag": 11.36,
+      "startup": 16.445,
+      "startupLayout": 16.695,
+      "waitExcluded": 1.12
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "ops": {
       "create": {
-       "ms": 17.82,
-       "msLayout": 83.16,
+       "ms": 18.155,
+       "msLayout": 81.325,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -993,8 +993,8 @@
        }
       },
       "replace": {
-       "ms": 18.815,
-       "msLayout": 85.115,
+       "ms": 17.915,
+       "msLayout": 79.77,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1006,8 +1006,132 @@
        }
       },
       "update10th": {
-       "ms": 1.44,
-       "msLayout": 19.81,
+       "ms": 1.285,
+       "msLayout": 18.855,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 0.955,
+       "msLayout": 5.96,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 2,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": false,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 0.79,
+       "msLayout": 5.195,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 9.735,
+       "msLayout": 74.225,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 14.46,
+       "msLayout": 14.525,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "xon",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.31,
+      "startup": 16.395,
+      "startupLayout": 16.565,
+      "waitExcluded": 1.18
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 17.675,
+       "msLayout": 79.245,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       }
+      },
+      "replace": {
+       "ms": 18.935,
+       "msLayout": 78.86,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2
+       }
+      },
+      "update10th": {
+       "ms": 1.33,
+       "msLayout": 18.98,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1023,7 +1147,7 @@
       },
       "swap": {
        "ms": 1.18,
-       "msLayout": 6.395,
+       "msLayout": 6.66,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -1038,8 +1162,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 0.57,
-       "msLayout": 5.035,
+       "ms": 0.54,
+       "msLayout": 5.365,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1054,8 +1178,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 9.915,
-       "msLayout": 75.18,
+       "ms": 9.735,
+       "msLayout": 76.655,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1070,8 +1194,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 14.04,
-       "msLayout": 14.105,
+       "ms": 14.315,
+       "msLayout": 14.38,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1091,21 +1215,21 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.635,
-      "startup": 16.73,
-      "startupLayout": 16.93,
-      "waitExcluded": 1.415
+      "scriptTag": 11.215,
+      "startup": 16.36,
+      "startupLayout": 16.53,
+      "waitExcluded": 1.21
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "ops": {
       "create": {
-       "ms": 15.905,
-       "msLayout": 79.39,
+       "ms": 18.545,
+       "msLayout": 80.275,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1117,8 +1241,8 @@
        }
       },
       "replace": {
-       "ms": 18.495,
-       "msLayout": 78.74,
+       "ms": 17.905,
+       "msLayout": 79.8,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1130,8 +1254,8 @@
        }
       },
       "update10th": {
-       "ms": 1.33,
-       "msLayout": 19.44,
+       "ms": 1.15,
+       "msLayout": 18.29,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1146,8 +1270,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 1.085,
-       "msLayout": 7.115,
+       "ms": 1.135,
+       "msLayout": 5.895,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -1162,8 +1286,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 0.565,
-       "msLayout": 4.785,
+       "ms": 0.515,
+       "msLayout": 4.715,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1178,8 +1302,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 11.365,
-       "msLayout": 78.85,
+       "ms": 9.66,
+       "msLayout": 75.51,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1194,8 +1318,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 15.635,
-       "msLayout": 15.715,
+       "ms": 15.79,
+       "msLayout": 15.86,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1215,21 +1339,21 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.4,
-      "startup": 16.995,
-      "startupLayout": 17.175,
-      "waitExcluded": 1.235
+      "scriptTag": 11.225,
+      "startup": 16.61,
+      "startupLayout": 16.8,
+      "waitExcluded": 1.125
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "ops": {
       "create": {
-       "ms": 14.9,
-       "msLayout": 78.36,
+       "ms": 22.655,
+       "msLayout": 86.435,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1241,8 +1365,8 @@
        }
       },
       "replace": {
-       "ms": 19.925,
-       "msLayout": 81.535,
+       "ms": 17.215,
+       "msLayout": 77.765,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1254,8 +1378,8 @@
        }
       },
       "update10th": {
-       "ms": 1.545,
-       "msLayout": 20.815,
+       "ms": 1.07,
+       "msLayout": 18.45,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1270,8 +1394,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 1.245,
-       "msLayout": 6.62,
+       "ms": 1.205,
+       "msLayout": 6.39,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -1286,8 +1410,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 0.52,
-       "msLayout": 4.725,
+       "ms": 0.72,
+       "msLayout": 5.35,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1302,8 +1426,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 10.295,
-       "msLayout": 76.8,
+       "ms": 9.595,
+       "msLayout": 74.58,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1318,255 +1442,7 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 14.155,
-       "msLayout": 14.22,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 0,
-        "rowsRemoved": 1999,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1
-       }
-      }
-     },
-     "rowClickWorks": true
-    },
-    {
-     "lib": "xon",
-     "sc": "list",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 12.355,
-      "startup": 17.63,
-      "startupLayout": 17.815,
-      "waitExcluded": 1.115
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     },
-     "ops": {
-      "create": {
-       "ms": 17.41,
-       "msLayout": 81.545,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1
-       }
-      },
-      "replace": {
-       "ms": 19,
-       "msLayout": 81,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 1000,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 2
-       }
-      },
-      "update10th": {
-       "ms": 0.98,
-       "msLayout": 18.305,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 100,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 100
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "swap": {
-       "ms": 1.005,
-       "msLayout": 6.555,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 2,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 4
-       },
-       "focusKept": false,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "remove": {
-       "ms": 0.59,
-       "msLayout": 4.77,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 0,
-        "rowsRemoved": 1,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "append": {
-       "ms": 10.205,
-       "msLayout": 74.945,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "clear": {
-       "ms": 14.745,
-       "msLayout": 14.81,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 0,
-        "rowsRemoved": 1999,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1
-       }
-      }
-     },
-     "rowClickWorks": true
-    },
-    {
-     "lib": "xon",
-     "sc": "list",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 9.09,
-      "startup": 13.17,
-      "startupLayout": 13.31,
-      "waitExcluded": 1.895
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     },
-     "ops": {
-      "create": {
-       "ms": 16.855,
-       "msLayout": 83.355,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1
-       }
-      },
-      "replace": {
-       "ms": 19.265,
-       "msLayout": 82.91,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 1000,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 2
-       }
-      },
-      "update10th": {
-       "ms": 1.46,
-       "msLayout": 18.9,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 100,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 100
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "swap": {
-       "ms": 1.005,
-       "msLayout": 7.62,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 2,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 4
-       },
-       "focusKept": false,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "remove": {
-       "ms": 0.51,
-       "msLayout": 4.585,
-       "m": {
-        "rowsCreated": 0,
-        "rowsMoved": 0,
-        "rowsRemoved": 1,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "append": {
-       "ms": 9.03,
-       "msLayout": 77.035,
-       "m": {
-        "rowsCreated": 1000,
-        "rowsMoved": 0,
-        "rowsRemoved": 0,
-        "textWrites": 0,
-        "attrWrites": 0,
-        "otherNodeOps": 0,
-        "records": 1
-       },
-       "focusKept": true,
-       "valueKept": true,
-       "rowNodeKept": true
-      },
-      "clear": {
-       "ms": 14.19,
+       "ms": 14.2,
        "msLayout": 14.26,
        "m": {
         "rowsCreated": 0,
@@ -1587,21 +1463,21 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.65,
-      "startup": 16.92,
-      "startupLayout": 17.1,
-      "waitExcluded": 1.185
+      "scriptTag": 11.495,
+      "startup": 16.54,
+      "startupLayout": 16.735,
+      "waitExcluded": 1.24
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "ops": {
       "create": {
-       "ms": 16,
-       "msLayout": 78.58,
+       "ms": 19.26,
+       "msLayout": 80.57,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1613,8 +1489,8 @@
        }
       },
       "replace": {
-       "ms": 19.685,
-       "msLayout": 80.465,
+       "ms": 18.215,
+       "msLayout": 79.515,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1626,8 +1502,8 @@
        }
       },
       "update10th": {
-       "ms": 1.045,
-       "msLayout": 18.295,
+       "ms": 1.205,
+       "msLayout": 18.355,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1642,8 +1518,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 1.085,
-       "msLayout": 6.3,
+       "ms": 0.98,
+       "msLayout": 5.97,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -1658,8 +1534,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 0.535,
-       "msLayout": 4.835,
+       "ms": 0.565,
+       "msLayout": 4.65,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1674,8 +1550,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 9.195,
-       "msLayout": 73.455,
+       "ms": 9.39,
+       "msLayout": 75.575,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -1690,8 +1566,132 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 13.85,
-       "msLayout": 13.915,
+       "ms": 14.54,
+       "msLayout": 14.605,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1999,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       }
+      }
+     },
+     "rowClickWorks": true
+    },
+    {
+     "lib": "xon",
+     "sc": "list",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 12.555,
+      "startup": 18.26,
+      "startupLayout": 18.435,
+      "waitExcluded": 1.255
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     },
+     "ops": {
+      "create": {
+       "ms": 17.535,
+       "msLayout": 78.985,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       }
+      },
+      "replace": {
+       "ms": 17.585,
+       "msLayout": 77.445,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 1000,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 2
+       }
+      },
+      "update10th": {
+       "ms": 1.545,
+       "msLayout": 18.865,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 100,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 100
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "swap": {
+       "ms": 1.035,
+       "msLayout": 6.44,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 2,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 4
+       },
+       "focusKept": false,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "remove": {
+       "ms": 0.755,
+       "msLayout": 5.275,
+       "m": {
+        "rowsCreated": 0,
+        "rowsMoved": 0,
+        "rowsRemoved": 1,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "append": {
+       "ms": 10.11,
+       "msLayout": 75.36,
+       "m": {
+        "rowsCreated": 1000,
+        "rowsMoved": 0,
+        "rowsRemoved": 0,
+        "textWrites": 0,
+        "attrWrites": 0,
+        "otherNodeOps": 0,
+        "records": 1
+       },
+       "focusKept": true,
+       "valueKept": true,
+       "rowNodeKept": true
+      },
+      "clear": {
+       "ms": 14.735,
+       "msLayout": 14.82,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -1708,39 +1708,39 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 11.4,
-     "min": 6.81,
-     "max": 12.355,
+     "median": 11.31,
+     "min": 11.205,
+     "max": 12.555,
      "n": 7
     },
     "t.startup": {
-     "median": 16.765,
-     "min": 10.475,
-     "max": 17.63,
+     "median": 16.445,
+     "min": 16.235,
+     "max": 18.26,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 16.95,
-     "min": 10.61,
-     "max": 17.815,
+     "median": 16.695,
+     "min": 16.42,
+     "max": 18.435,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 1.275,
-     "min": 1.115,
-     "max": 1.895,
+     "median": 1.2,
+     "min": 1.12,
+     "max": 1.255,
      "n": 7
     },
     "ops.create.ms": {
-     "median": 16.855,
-     "min": 14.9,
-     "max": 25.91,
+     "median": 18.545,
+     "min": 17.535,
+     "max": 22.655,
      "n": 7
     },
     "ops.create.msLayout": {
-     "median": 81.545,
-     "min": 78.36,
-     "max": 88.995,
+     "median": 80.275,
+     "min": 78.985,
+     "max": 86.435,
      "n": 7
     },
     "ops.create.m.rowsCreated": {
@@ -1786,15 +1786,15 @@
      "n": 7
     },
     "ops.replace.ms": {
-     "median": 19.265,
-     "min": 18.495,
-     "max": 21.93,
+     "median": 17.905,
+     "min": 17.215,
+     "max": 18.935,
      "n": 7
     },
     "ops.replace.msLayout": {
-     "median": 81.535,
-     "min": 78.74,
-     "max": 85.115,
+     "median": 78.86,
+     "min": 76.83,
+     "max": 79.8,
      "n": 7
     },
     "ops.replace.m.rowsCreated": {
@@ -1840,15 +1840,15 @@
      "n": 7
     },
     "ops.update10th.ms": {
-     "median": 1.35,
-     "min": 0.98,
+     "median": 1.285,
+     "min": 1.07,
      "max": 1.545,
      "n": 7
     },
     "ops.update10th.msLayout": {
-     "median": 18.9,
-     "min": 18.295,
-     "max": 20.815,
+     "median": 18.45,
+     "min": 18.275,
+     "max": 18.98,
      "n": 7
     },
     "ops.update10th.m.rowsCreated": {
@@ -1912,15 +1912,15 @@
      "n": 7
     },
     "ops.swap.ms": {
-     "median": 1.085,
-     "min": 1.005,
-     "max": 1.245,
+     "median": 1.035,
+     "min": 0.935,
+     "max": 1.205,
      "n": 7
     },
     "ops.swap.msLayout": {
-     "median": 6.555,
-     "min": 6.3,
-     "max": 7.62,
+     "median": 5.985,
+     "min": 5.895,
+     "max": 6.66,
      "n": 7
     },
     "ops.swap.m.rowsCreated": {
@@ -1984,15 +1984,15 @@
      "n": 7
     },
     "ops.remove.ms": {
-     "median": 0.535,
-     "min": 0.51,
-     "max": 0.59,
+     "median": 0.64,
+     "min": 0.515,
+     "max": 0.79,
      "n": 7
     },
     "ops.remove.msLayout": {
-     "median": 4.785,
-     "min": 4.585,
-     "max": 5.035,
+     "median": 5.195,
+     "min": 4.65,
+     "max": 5.365,
      "n": 7
     },
     "ops.remove.m.rowsCreated": {
@@ -2056,15 +2056,15 @@
      "n": 7
     },
     "ops.append.ms": {
-     "median": 10.025,
-     "min": 9.03,
-     "max": 11.365,
+     "median": 9.66,
+     "min": 9.39,
+     "max": 10.11,
      "n": 7
     },
     "ops.append.msLayout": {
-     "median": 76.14,
-     "min": 73.455,
-     "max": 78.85,
+     "median": 75.36,
+     "min": 73.805,
+     "max": 76.655,
      "n": 7
     },
     "ops.append.m.rowsCreated": {
@@ -2128,15 +2128,15 @@
      "n": 7
     },
     "ops.clear.ms": {
-     "median": 14.19,
-     "min": 13.85,
-     "max": 15.635,
+     "median": 14.54,
+     "min": 14.2,
+     "max": 15.95,
      "n": 7
     },
     "ops.clear.msLayout": {
-     "median": 14.26,
-     "min": 13.915,
-     "max": 15.715,
+     "median": 14.605,
+     "min": 14.26,
+     "max": 16.02,
      "n": 7
     },
     "ops.clear.m.rowsCreated": {
@@ -2198,134 +2198,40 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.34,
-      "startup": 19.55,
-      "startupLayout": 19.74,
-      "waitExcluded": 1.235,
-      "navMedian": 5.095,
-      "navP95": 6.605,
-      "navMax": 10.325
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     },
-     "nav": {
-      "navigations": 200,
-      "requestsPerNav": 1,
-      "heapSlopeBytesPerNav": 198,
-      "heapSamples": [
-       [
-        20,
-        1560000
-       ],
-       [
-        80,
-        1577912
-       ],
-       [
-        140,
-        1590532
-       ],
-       [
-        200,
-        1595412
-       ]
-      ],
-      "nodesAt20": 42,
-      "nodesAtEnd": 42,
-      "urlChanged": true
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "nav",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 8.06,
-      "startup": 16.325,
-      "startupLayout": 16.555,
-      "waitExcluded": 2.22,
-      "navMedian": 5.285,
-      "navP95": 7.07,
-      "navMax": 10.63
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     },
-     "nav": {
-      "navigations": 200,
-      "requestsPerNav": 1,
-      "heapSlopeBytesPerNav": 205,
-      "heapSamples": [
-       [
-        20,
-        1560000
-       ],
-       [
-        80,
-        1577912
-       ],
-       [
-        140,
-        1590532
-       ],
-       [
-        200,
-        1596804
-       ]
-      ],
-      "nodesAt20": 42,
-      "nodesAtEnd": 42,
-      "urlChanged": true
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "nav",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 6.05,
-      "startup": 11.795,
-      "startupLayout": 11.935,
-      "waitExcluded": 1.51,
-      "navMedian": 5.08,
+      "scriptTag": 11.235,
+      "startup": 19.675,
+      "startupLayout": 19.94,
+      "waitExcluded": 1.215,
+      "navMedian": 4.98,
       "navP95": 6.35,
-      "navMax": 10.545
+      "navMax": 11.59
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "nav": {
       "navigations": 200,
       "requestsPerNav": 1,
-      "heapSlopeBytesPerNav": 191,
+      "heapSlopeBytesPerNav": 199,
       "heapSamples": [
        [
         20,
-        1561392
+        1569072
        ],
        [
         80,
-        1577912
+        1587136
        ],
        [
         140,
-        1590532
+        1599756
        ],
        [
         200,
-        1595412
+        1604636
        ]
       ],
       "nodesAt20": 42,
@@ -2339,40 +2245,40 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.135,
-      "startup": 19.26,
-      "startupLayout": 19.54,
-      "waitExcluded": 1.12,
-      "navMedian": 5.02,
-      "navP95": 6.34,
-      "navMax": 9.015
+      "scriptTag": 8.185,
+      "startup": 15.99,
+      "startupLayout": 16.175,
+      "waitExcluded": 2.135,
+      "navMedian": 5.21,
+      "navP95": 6.79,
+      "navMax": 10.175
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "nav": {
       "navigations": 200,
       "requestsPerNav": 1,
-      "heapSlopeBytesPerNav": 198,
+      "heapSlopeBytesPerNav": 194,
       "heapSamples": [
        [
         20,
-        1561392
+        1569072
        ],
        [
         80,
-        1577912
+        1585744
        ],
        [
         140,
-        1590532
+        1599756
        ],
        [
         200,
-        1596804
+        1603244
        ]
       ],
       "nodesAt20": 42,
@@ -2386,40 +2292,134 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.325,
-      "startup": 18.8,
-      "startupLayout": 19.055,
-      "waitExcluded": 1.17,
-      "navMedian": 5.29,
-      "navP95": 6.565,
-      "navMax": 9.44
+      "scriptTag": 9.545,
+      "startup": 17.82,
+      "startupLayout": 18.01,
+      "waitExcluded": 2.22,
+      "navMedian": 4.995,
+      "navP95": 6.215,
+      "navMax": 10.93
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "nav": {
       "navigations": 200,
       "requestsPerNav": 1,
-      "heapSlopeBytesPerNav": 191,
+      "heapSlopeBytesPerNav": 199,
       "heapSamples": [
        [
         20,
-        1561392
+        1567680
        ],
        [
         80,
-        1577912
+        1585744
        ],
        [
         140,
-        1590532
+        1598364
        ],
        [
         200,
-        1595412
+        1603244
+       ]
+      ],
+      "nodesAt20": 42,
+      "nodesAtEnd": 42,
+      "urlChanged": true
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.55,
+      "startup": 19.845,
+      "startupLayout": 20.04,
+      "waitExcluded": 1.14,
+      "navMedian": 5.075,
+      "navP95": 6.45,
+      "navMax": 12.675
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 1,
+      "heapSlopeBytesPerNav": 203,
+      "heapSamples": [
+       [
+        20,
+        1567680
+       ],
+       [
+        80,
+        1587136
+       ],
+       [
+        140,
+        1598364
+       ],
+       [
+        200,
+        1604636
+       ]
+      ],
+      "nodesAt20": 42,
+      "nodesAtEnd": 42,
+      "urlChanged": true
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "nav",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.46,
+      "startup": 19.06,
+      "startupLayout": 19.27,
+      "waitExcluded": 1.195,
+      "navMedian": 4.845,
+      "navP95": 6.135,
+      "navMax": 10.21
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     },
+     "nav": {
+      "navigations": 200,
+      "requestsPerNav": 1,
+      "heapSlopeBytesPerNav": 201,
+      "heapSamples": [
+       [
+        20,
+        1569056
+       ],
+       [
+        80,
+        1585728
+       ],
+       [
+        140,
+        1599740
+       ],
+       [
+        200,
+        1604620
        ]
       ],
       "nodesAt20": 42,
@@ -2430,45 +2430,45 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 11.135,
-     "min": 6.05,
-     "max": 11.34,
+     "median": 11.235,
+     "min": 8.185,
+     "max": 11.55,
      "n": 5
     },
     "t.startup": {
-     "median": 18.8,
-     "min": 11.795,
-     "max": 19.55,
+     "median": 19.06,
+     "min": 15.99,
+     "max": 19.845,
      "n": 5
     },
     "t.startupLayout": {
-     "median": 19.055,
-     "min": 11.935,
-     "max": 19.74,
+     "median": 19.27,
+     "min": 16.175,
+     "max": 20.04,
      "n": 5
     },
     "t.waitExcluded": {
-     "median": 1.235,
-     "min": 1.12,
+     "median": 1.215,
+     "min": 1.14,
      "max": 2.22,
      "n": 5
     },
     "t.navMedian": {
-     "median": 5.095,
-     "min": 5.02,
-     "max": 5.29,
+     "median": 4.995,
+     "min": 4.845,
+     "max": 5.21,
      "n": 5
     },
     "t.navP95": {
-     "median": 6.565,
-     "min": 6.34,
-     "max": 7.07,
+     "median": 6.35,
+     "min": 6.135,
+     "max": 6.79,
      "n": 5
     },
     "t.navMax": {
-     "median": 10.325,
-     "min": 9.015,
-     "max": 10.63,
+     "median": 10.93,
+     "min": 10.175,
+     "max": 12.675,
      "n": 5
     },
     "nav.requestsPerNav": {
@@ -2478,9 +2478,9 @@
      "n": 5
     },
     "nav.heapSlopeBytesPerNav": {
-     "median": 198,
-     "min": 191,
-     "max": 205,
+     "median": 199,
+     "min": 194,
+     "max": 203,
      "n": 5
     },
     "nav.nodeGrowth": {
@@ -2507,18 +2507,114 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 6.13,
-      "startup": 12.255,
-      "startupLayout": 12.4,
-      "waitExcluded": 1.735,
-      "coldClick": 11.235,
-      "warmClick": 5.955
+      "scriptTag": 11.005,
+      "startup": 18.74,
+      "startupLayout": 18.91,
+      "waitExcluded": 1.14,
+      "coldClick": 10.185,
+      "warmClick": 4.83
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.3,
+      "startup": 19.445,
+      "startupLayout": 19.64,
+      "waitExcluded": 1.3,
+      "coldClick": 10.92,
+      "warmClick": 4.6
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.775,
+      "startup": 20.69,
+      "startupLayout": 20.99,
+      "waitExcluded": 1.405,
+      "coldClick": 11.02,
+      "warmClick": 4.81
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.135,
+      "startup": 19.575,
+      "startupLayout": 19.795,
+      "waitExcluded": 1.135,
+      "coldClick": 11.485,
+      "warmClick": 4.615
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.185,
+      "startup": 19.6,
+      "startupLayout": 19.91,
+      "waitExcluded": 1.115,
+      "coldClick": 10.225,
+      "warmClick": 4.525
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
      },
      "warm": {
       "prefetchRequestsOnHover": 1,
@@ -2532,89 +2628,17 @@
      "ok": true,
      "t": {
       "scriptTag": 11.495,
-      "startup": 19.535,
-      "startupLayout": 19.76,
-      "waitExcluded": 1.095,
-      "coldClick": 10.075,
-      "warmClick": 4.95
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     },
-     "warm": {
-      "prefetchRequestsOnHover": 1,
-      "requestsOnClick": 0
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "warm",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 14.365,
-      "startup": 22.26,
-      "startupLayout": 22.455,
-      "waitExcluded": 1.11,
-      "coldClick": 9.675,
-      "warmClick": 4.865
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     },
-     "warm": {
-      "prefetchRequestsOnHover": 1,
-      "requestsOnClick": 0
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "warm",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 10.96,
-      "startup": 19.08,
-      "startupLayout": 19.275,
-      "waitExcluded": 1.155,
-      "coldClick": 11.675,
-      "warmClick": 5.125
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     },
-     "warm": {
-      "prefetchRequestsOnHover": 1,
-      "requestsOnClick": 0
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "warm",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 9.36,
-      "startup": 17.5,
-      "startupLayout": 17.69,
-      "waitExcluded": 2.18,
+      "startup": 19.275,
+      "startupLayout": 19.51,
+      "waitExcluded": 1.255,
       "coldClick": 9.435,
-      "warmClick": 5.385
+      "warmClick": 4.685
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "warm": {
       "prefetchRequestsOnHover": 1,
@@ -2627,42 +2651,18 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 3.51,
-      "startup": 6.01,
-      "startupLayout": 6.085,
-      "waitExcluded": 0.81,
-      "coldClick": 8.985,
-      "warmClick": 4.81
+      "scriptTag": 12.07,
+      "startup": 21.12,
+      "startupLayout": 21.31,
+      "waitExcluded": 1.215,
+      "coldClick": 10.73,
+      "warmClick": 5.32
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
-     },
-     "warm": {
-      "prefetchRequestsOnHover": 1,
-      "requestsOnClick": 0
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "warm",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 14.73,
-      "startup": 22.445,
-      "startupLayout": 22.635,
-      "waitExcluded": 1.15,
-      "coldClick": 9.74,
-      "warmClick": 5.25
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "warm": {
       "prefetchRequestsOnHover": 1,
@@ -2672,39 +2672,39 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 10.96,
-     "min": 3.51,
-     "max": 14.73,
+     "median": 11.3,
+     "min": 11.005,
+     "max": 12.07,
      "n": 7
     },
     "t.startup": {
-     "median": 19.08,
-     "min": 6.01,
-     "max": 22.445,
+     "median": 19.575,
+     "min": 18.74,
+     "max": 21.12,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 19.275,
-     "min": 6.085,
-     "max": 22.635,
+     "median": 19.795,
+     "min": 18.91,
+     "max": 21.31,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 1.15,
-     "min": 0.81,
-     "max": 2.18,
+     "median": 1.215,
+     "min": 1.115,
+     "max": 1.405,
      "n": 7
     },
     "t.coldClick": {
-     "median": 9.74,
-     "min": 8.985,
-     "max": 11.675,
+     "median": 10.73,
+     "min": 9.435,
+     "max": 11.485,
      "n": 7
     },
     "t.warmClick": {
-     "median": 5.125,
-     "min": 4.81,
-     "max": 5.955,
+     "median": 4.685,
+     "min": 4.525,
+     "max": 5.32,
      "n": 7
     },
     "warm.prefetchRequestsOnHover": {
@@ -2736,16 +2736,16 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 13.07,
-      "startup": 16.755,
-      "startupLayout": 16.81,
-      "waitExcluded": 2.16
+      "scriptTag": 11.35,
+      "startup": 16.62,
+      "startupLayout": 16.67,
+      "waitExcluded": 0.845
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -2754,16 +2754,16 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 15.265,
-      "startup": 19.53,
-      "startupLayout": 20.34,
-      "waitExcluded": 1.55
+      "scriptTag": 13.515,
+      "startup": 17.865,
+      "startupLayout": 17.915,
+      "waitExcluded": 1.17
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -2772,16 +2772,16 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 12.19,
-      "startup": 16.39,
-      "startupLayout": 16.43,
-      "waitExcluded": 1.285
+      "scriptTag": 11.985,
+      "startup": 16.88,
+      "startupLayout": 16.925,
+      "waitExcluded": 1.17
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -2790,16 +2790,16 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.5,
-      "startup": 16.28,
-      "startupLayout": 16.325,
-      "waitExcluded": 1.025
+      "scriptTag": 11.665,
+      "startup": 16.17,
+      "startupLayout": 16.385,
+      "waitExcluded": 1.75
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -2808,16 +2808,16 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 12.405,
-      "startup": 16.715,
-      "startupLayout": 17.465,
-      "waitExcluded": 1.355
+      "scriptTag": 11.495,
+      "startup": 16.935,
+      "startupLayout": 16.98,
+      "waitExcluded": 0.87
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -2826,16 +2826,16 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 13.665,
-      "startup": 20,
-      "startupLayout": 20.085,
-      "waitExcluded": 1.27
+      "scriptTag": 10.61,
+      "startup": 14.915,
+      "startupLayout": 15.55,
+      "waitExcluded": 1.62
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -2844,42 +2844,42 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.215,
-      "startup": 16.305,
-      "startupLayout": 16.35,
-      "waitExcluded": 1.265
+      "scriptTag": 13.555,
+      "startup": 18.485,
+      "startupLayout": 18.845,
+      "waitExcluded": 1.575
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     }
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 12.405,
-     "min": 11.215,
-     "max": 15.265,
+     "median": 11.665,
+     "min": 10.61,
+     "max": 13.555,
      "n": 7
     },
     "t.startup": {
-     "median": 16.715,
-     "min": 16.28,
-     "max": 20,
+     "median": 16.88,
+     "min": 14.915,
+     "max": 18.485,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 16.81,
-     "min": 16.325,
-     "max": 20.34,
+     "median": 16.925,
+     "min": 15.55,
+     "max": 18.845,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 1.285,
-     "min": 1.025,
-     "max": 2.16,
+     "median": 1.17,
+     "min": 0.845,
+     "max": 1.75,
      "n": 7
     }
    }
@@ -2900,21 +2900,21 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 13.3,
-      "startup": 19.675,
-      "startupLayout": 19.73,
-      "waitExcluded": 2.08,
-      "firstClick": 0.535,
-      "secondClick": 0.425,
-      "readyPlusFirstClick": 20.21,
-      "deferred": 9.675,
-      "allWork": 29.885
+      "scriptTag": 12.36,
+      "startup": 17.475,
+      "startupLayout": 17.525,
+      "waitExcluded": 1.325,
+      "firstClick": 0.1,
+      "secondClick": 0.83,
+      "readyPlusFirstClick": 17.575,
+      "deferred": 3.685,
+      "allWork": 21.26
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -2923,21 +2923,21 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 13.595,
-      "startup": 19.5,
-      "startupLayout": 19.72,
-      "waitExcluded": 2.325,
-      "firstClick": 0.09,
-      "secondClick": 0.785,
-      "readyPlusFirstClick": 19.59,
-      "deferred": 8.59,
-      "allWork": 28.18
+      "scriptTag": 12.29,
+      "startup": 16.735,
+      "startupLayout": 17.185,
+      "waitExcluded": 1.2,
+      "firstClick": 0.79,
+      "secondClick": 0.56,
+      "readyPlusFirstClick": 17.525,
+      "deferred": 2.84,
+      "allWork": 20.365
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -2946,21 +2946,21 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 13.465,
-      "startup": 18.485,
-      "startupLayout": 18.88,
-      "waitExcluded": 1.91,
-      "firstClick": 0.075,
-      "secondClick": 0.105,
-      "readyPlusFirstClick": 18.56,
-      "deferred": 5.08,
-      "allWork": 23.64
+      "scriptTag": 12.235,
+      "startup": 16.375,
+      "startupLayout": 16.42,
+      "waitExcluded": 1.81,
+      "firstClick": 0.07,
+      "secondClick": 0.815,
+      "readyPlusFirstClick": 16.445,
+      "deferred": 4.12,
+      "allWork": 20.565
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -2969,21 +2969,21 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 12.89,
-      "startup": 18.79,
-      "startupLayout": 18.84,
-      "waitExcluded": 2.12,
-      "firstClick": 0.53,
-      "secondClick": 0.42,
-      "readyPlusFirstClick": 19.32,
-      "deferred": 9.245,
-      "allWork": 28.565
+      "scriptTag": 11.59,
+      "startup": 16.505,
+      "startupLayout": 16.545,
+      "waitExcluded": 1.265,
+      "firstClick": 0.255,
+      "secondClick": 0.43,
+      "readyPlusFirstClick": 16.76,
+      "deferred": 3.815,
+      "allWork": 20.575
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -2992,21 +2992,21 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 12.395,
-      "startup": 17.35,
-      "startupLayout": 17.4,
-      "waitExcluded": 1.395,
-      "firstClick": 0.71,
-      "secondClick": 0.1,
-      "readyPlusFirstClick": 18.06,
-      "deferred": 6.155,
-      "allWork": 24.215
+      "scriptTag": 11.795,
+      "startup": 16.47,
+      "startupLayout": 16.515,
+      "waitExcluded": 1.07,
+      "firstClick": 0.065,
+      "secondClick": 0.2,
+      "readyPlusFirstClick": 16.535,
+      "deferred": 3.745,
+      "allWork": 20.28
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -3015,21 +3015,21 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 11.375,
-      "startup": 17.6,
-      "startupLayout": 17.65,
+      "scriptTag": 12.11,
+      "startup": 17.32,
+      "startupLayout": 17.805,
       "waitExcluded": 1.16,
-      "firstClick": 0.82,
-      "secondClick": 0.555,
-      "readyPlusFirstClick": 18.42,
-      "deferred": 5.545,
-      "allWork": 23.965
+      "firstClick": 0.07,
+      "secondClick": 0.7,
+      "readyPlusFirstClick": 17.39,
+      "deferred": 3.44,
+      "allWork": 20.83
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -3038,77 +3038,77 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 11.705,
-      "startup": 16.36,
-      "startupLayout": 16.405,
-      "waitExcluded": 1.555,
-      "firstClick": 0.09,
-      "secondClick": 0.7,
-      "readyPlusFirstClick": 16.45,
-      "deferred": 5.4,
-      "allWork": 21.85
+      "scriptTag": 13.7,
+      "startup": 19.99,
+      "startupLayout": 20.325,
+      "waitExcluded": 1.945,
+      "firstClick": 0.755,
+      "secondClick": 0.115,
+      "readyPlusFirstClick": 20.745,
+      "deferred": 4.18,
+      "allWork": 24.925
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     }
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 12.89,
-     "min": 11.375,
-     "max": 13.595,
+     "median": 12.235,
+     "min": 11.59,
+     "max": 13.7,
      "n": 7
     },
     "t.startup": {
-     "median": 18.485,
-     "min": 16.36,
-     "max": 19.675,
+     "median": 16.735,
+     "min": 16.375,
+     "max": 19.99,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 18.84,
-     "min": 16.405,
-     "max": 19.73,
+     "median": 17.185,
+     "min": 16.42,
+     "max": 20.325,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 1.91,
-     "min": 1.16,
-     "max": 2.325,
+     "median": 1.265,
+     "min": 1.07,
+     "max": 1.945,
      "n": 7
     },
     "t.firstClick": {
-     "median": 0.53,
-     "min": 0.075,
-     "max": 0.82,
+     "median": 0.1,
+     "min": 0.065,
+     "max": 0.79,
      "n": 7
     },
     "t.secondClick": {
-     "median": 0.425,
-     "min": 0.1,
-     "max": 0.785,
+     "median": 0.56,
+     "min": 0.115,
+     "max": 0.83,
      "n": 7
     },
     "t.readyPlusFirstClick": {
-     "median": 18.56,
-     "min": 16.45,
-     "max": 20.21,
+     "median": 17.39,
+     "min": 16.445,
+     "max": 20.745,
      "n": 7
     },
     "t.deferred": {
-     "median": 6.155,
-     "min": 5.08,
-     "max": 9.675,
+     "median": 3.745,
+     "min": 2.84,
+     "max": 4.18,
      "n": 7
     },
     "t.allWork": {
-     "median": 24.215,
-     "min": 21.85,
-     "max": 29.885,
+     "median": 20.575,
+     "min": 20.28,
+     "max": 24.925,
      "n": 7
     }
    }
@@ -3129,21 +3129,21 @@
      "n": 10000,
      "ok": true,
      "t": {
-      "scriptTag": 14.435,
-      "startup": 21.805,
-      "startupLayout": 21.865,
-      "waitExcluded": 1.45,
-      "firstClick": 0.46,
+      "scriptTag": 13.11,
+      "startup": 20.36,
+      "startupLayout": 20.41,
+      "waitExcluded": 1.65,
+      "firstClick": 0.685,
       "secondClick": 0.11,
-      "readyPlusFirstClick": 22.265,
-      "deferred": 45.825,
-      "allWork": 68.09
+      "readyPlusFirstClick": 21.045,
+      "deferred": 19.25,
+      "allWork": 40.295
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -3152,113 +3152,21 @@
      "n": 10000,
      "ok": true,
      "t": {
-      "scriptTag": 11.115,
-      "startup": 19.035,
-      "startupLayout": 19.315,
-      "waitExcluded": 1.22,
-      "firstClick": 0.81,
-      "secondClick": 0.5,
-      "readyPlusFirstClick": 19.845,
-      "deferred": 42.75,
-      "allWork": 62.595
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 11.72,
-      "startup": 18.43,
-      "startupLayout": 18.475,
-      "waitExcluded": 1.43,
-      "firstClick": 0.42,
-      "secondClick": 0.115,
-      "readyPlusFirstClick": 18.85,
-      "deferred": 37.7,
-      "allWork": 56.55
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 12.205,
-      "startup": 19.35,
-      "startupLayout": 19.42,
-      "waitExcluded": 1.97,
-      "firstClick": 1.425,
-      "secondClick": 0.115,
-      "readyPlusFirstClick": 20.775,
-      "deferred": 45.965,
-      "allWork": 66.74
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 12.08,
-      "startup": 20.295,
-      "startupLayout": 20.45,
-      "waitExcluded": 0.985,
-      "firstClick": 0.28,
-      "secondClick": 0.45,
-      "readyPlusFirstClick": 20.575,
-      "deferred": 40.03,
-      "allWork": 60.605
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "startup",
-     "n": 10000,
-     "ok": true,
-     "t": {
-      "scriptTag": 11.35,
-      "startup": 18.95,
-      "startupLayout": 19,
-      "waitExcluded": 1.25,
+      "scriptTag": 11.69,
+      "startup": 19.125,
+      "startupLayout": 19.165,
+      "waitExcluded": 1.175,
       "firstClick": 0.105,
-      "secondClick": 0.875,
-      "readyPlusFirstClick": 19.055,
-      "deferred": 38.845,
-      "allWork": 57.9
+      "secondClick": 0.83,
+      "readyPlusFirstClick": 19.23,
+      "deferred": 22.595,
+      "allWork": 41.825
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -3267,77 +3175,169 @@
      "n": 10000,
      "ok": true,
      "t": {
-      "scriptTag": 27.475,
-      "startup": 38.135,
-      "startupLayout": 38.195,
-      "waitExcluded": 2.005,
-      "firstClick": 0.85,
-      "secondClick": 0.435,
-      "readyPlusFirstClick": 38.985,
-      "deferred": 38.29,
-      "allWork": 77.275
+      "scriptTag": 11.99,
+      "startup": 19.42,
+      "startupLayout": 19.69,
+      "waitExcluded": 1.5,
+      "firstClick": 0.64,
+      "secondClick": 0.115,
+      "readyPlusFirstClick": 20.06,
+      "deferred": 19.725,
+      "allWork": 39.785
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.035,
+      "startup": 21.215,
+      "startupLayout": 21.92,
+      "waitExcluded": 1.49,
+      "firstClick": 0.43,
+      "secondClick": 0.115,
+      "readyPlusFirstClick": 21.645,
+      "deferred": 35.885,
+      "allWork": 57.53
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.705,
+      "startup": 19.265,
+      "startupLayout": 19.98,
+      "waitExcluded": 1.14,
+      "firstClick": 0.115,
+      "secondClick": 0.82,
+      "readyPlusFirstClick": 19.38,
+      "deferred": 19.64,
+      "allWork": 39.02
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.495,
+      "startup": 18.345,
+      "startupLayout": 18.395,
+      "waitExcluded": 1.73,
+      "firstClick": 0.72,
+      "secondClick": 0.11,
+      "readyPlusFirstClick": 19.065,
+      "deferred": 19.675,
+      "allWork": 38.74
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "startup",
+     "n": 10000,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.48,
+      "startup": 18.205,
+      "startupLayout": 18.25,
+      "waitExcluded": 1.705,
+      "firstClick": 0.12,
+      "secondClick": 0.76,
+      "readyPlusFirstClick": 18.325,
+      "deferred": 20.145,
+      "allWork": 38.47
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
      }
     }
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 12.08,
-     "min": 11.115,
-     "max": 27.475,
+     "median": 11.69,
+     "min": 11.035,
+     "max": 13.11,
      "n": 7
     },
     "t.startup": {
-     "median": 19.35,
-     "min": 18.43,
-     "max": 38.135,
+     "median": 19.265,
+     "min": 18.205,
+     "max": 21.215,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 19.42,
-     "min": 18.475,
-     "max": 38.195,
+     "median": 19.69,
+     "min": 18.25,
+     "max": 21.92,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 1.43,
-     "min": 0.985,
-     "max": 2.005,
+     "median": 1.5,
+     "min": 1.14,
+     "max": 1.73,
      "n": 7
     },
     "t.firstClick": {
-     "median": 0.46,
+     "median": 0.43,
      "min": 0.105,
-     "max": 1.425,
+     "max": 0.72,
      "n": 7
     },
     "t.secondClick": {
-     "median": 0.435,
+     "median": 0.115,
      "min": 0.11,
-     "max": 0.875,
+     "max": 0.83,
      "n": 7
     },
     "t.readyPlusFirstClick": {
-     "median": 20.575,
-     "min": 18.85,
-     "max": 38.985,
+     "median": 19.38,
+     "min": 18.325,
+     "max": 21.645,
      "n": 7
     },
     "t.deferred": {
-     "median": 40.03,
-     "min": 37.7,
-     "max": 45.965,
+     "median": 19.725,
+     "min": 19.25,
+     "max": 35.885,
      "n": 7
     },
     "t.allWork": {
-     "median": 62.595,
-     "min": 56.55,
-     "max": 77.275,
+     "median": 39.785,
+     "min": 38.47,
+     "max": 57.53,
      "n": 7
     }
    }
@@ -3358,18 +3358,18 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 11.345,
-      "startup": 16.76,
-      "startupLayout": 16.805,
-      "waitExcluded": 1.64,
-      "writes": 8.25,
-      "writesLayout": 11.055
+      "scriptTag": 11.235,
+      "startup": 17.115,
+      "startupLayout": 17.16,
+      "waitExcluded": 0.86,
+      "writes": 8.885,
+      "writesLayout": 11.765
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "writes": 10000
     },
@@ -3379,18 +3379,18 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 11.945,
-      "startup": 17.04,
-      "startupLayout": 17.09,
-      "waitExcluded": 1.51,
-      "writes": 7.595,
-      "writesLayout": 10.305
+      "scriptTag": 10.99,
+      "startup": 17.225,
+      "startupLayout": 17.275,
+      "waitExcluded": 1.15,
+      "writes": 6.065,
+      "writesLayout": 8.46
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "writes": 10000
     },
@@ -3400,18 +3400,18 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 14.01,
-      "startup": 19.86,
-      "startupLayout": 19.915,
-      "waitExcluded": 2.1,
-      "writes": 12.245,
-      "writesLayout": 14.935
+      "scriptTag": 11.85,
+      "startup": 17.16,
+      "startupLayout": 17.21,
+      "waitExcluded": 1.41,
+      "writes": 6.24,
+      "writesLayout": 9.08
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "writes": 10000
     },
@@ -3421,18 +3421,18 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 12.08,
-      "startup": 18.18,
-      "startupLayout": 18.225,
-      "waitExcluded": 0.815,
-      "writes": 7.01,
-      "writesLayout": 8.965
+      "scriptTag": 11.805,
+      "startup": 16.84,
+      "startupLayout": 17.3,
+      "waitExcluded": 1.405,
+      "writes": 5.42,
+      "writesLayout": 8.37
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "writes": 10000
     },
@@ -3442,18 +3442,18 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 13.9,
-      "startup": 19.405,
-      "startupLayout": 20.095,
-      "waitExcluded": 2.6,
-      "writes": 11.715,
-      "writesLayout": 14.745
+      "scriptTag": 11.795,
+      "startup": 18.125,
+      "startupLayout": 18.175,
+      "waitExcluded": 1.445,
+      "writes": 5.85,
+      "writesLayout": 8.375
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "writes": 10000
     },
@@ -3463,18 +3463,18 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 11.955,
-      "startup": 17.66,
-      "startupLayout": 18.33,
-      "waitExcluded": 1.07,
-      "writes": 7.87,
-      "writesLayout": 10.77
+      "scriptTag": 12.335,
+      "startup": 17.165,
+      "startupLayout": 17.22,
+      "waitExcluded": 1.56,
+      "writes": 6.29,
+      "writesLayout": 9.005
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "writes": 10000
     },
@@ -3484,57 +3484,57 @@
      "n": 100,
      "ok": true,
      "t": {
-      "scriptTag": 12.82,
-      "startup": 18.595,
-      "startupLayout": 18.645,
-      "waitExcluded": 1.425,
-      "writes": 7.68,
-      "writesLayout": 10.435
+      "scriptTag": 11.295,
+      "startup": 16.08,
+      "startupLayout": 16.125,
+      "waitExcluded": 1.615,
+      "writes": 5.625,
+      "writesLayout": 8.445
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "writes": 10000
     }
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 12.08,
-     "min": 11.345,
-     "max": 14.01,
+     "median": 11.795,
+     "min": 10.99,
+     "max": 12.335,
      "n": 7
     },
     "t.startup": {
-     "median": 18.18,
-     "min": 16.76,
-     "max": 19.86,
+     "median": 17.16,
+     "min": 16.08,
+     "max": 18.125,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 18.33,
-     "min": 16.805,
-     "max": 20.095,
+     "median": 17.22,
+     "min": 16.125,
+     "max": 18.175,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 1.51,
-     "min": 0.815,
-     "max": 2.6,
+     "median": 1.41,
+     "min": 0.86,
+     "max": 1.615,
      "n": 7
     },
     "t.writes": {
-     "median": 7.87,
-     "min": 7.01,
-     "max": 12.245,
+     "median": 6.065,
+     "min": 5.42,
+     "max": 8.885,
      "n": 7
     },
     "t.writesLayout": {
-     "median": 10.77,
-     "min": 8.965,
-     "max": 14.935,
+     "median": 8.46,
+     "min": 8.37,
+     "max": 11.765,
      "n": 7
     }
    }
@@ -3554,21 +3554,21 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 12.26,
-      "startup": 17.215,
-      "startupLayout": 17.255,
-      "waitExcluded": 1.645
+      "scriptTag": 10.695,
+      "startup": 16.875,
+      "startupLayout": 16.92,
+      "waitExcluded": 0.985
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "ops": {
       "create": {
-       "ms": 45.995,
-       "msLayout": 315.445,
+       "ms": 43.32,
+       "msLayout": 302.93,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3580,8 +3580,8 @@
        }
       },
       "replace": {
-       "ms": 95.35,
-       "msLayout": 373.14,
+       "ms": 88.39,
+       "msLayout": 380.755,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3593,8 +3593,8 @@
        }
       },
       "update10th": {
-       "ms": 3.385,
-       "msLayout": 74.405,
+       "ms": 3.095,
+       "msLayout": 71.8,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3609,8 +3609,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 2.355,
-       "msLayout": 18.715,
+       "ms": 2.985,
+       "msLayout": 18.455,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -3625,8 +3625,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 2.17,
-       "msLayout": 17.41,
+       "ms": 1.58,
+       "msLayout": 18.215,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3641,8 +3641,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 36.985,
-       "msLayout": 322.85,
+       "ms": 37.43,
+       "msLayout": 307.97,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3657,8 +3657,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 56.97,
-       "msLayout": 57.84,
+       "ms": 59.295,
+       "msLayout": 59.36,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3678,21 +3678,21 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 13.265,
-      "startup": 18.445,
-      "startupLayout": 18.975,
-      "waitExcluded": 1.85
+      "scriptTag": 13.235,
+      "startup": 19.185,
+      "startupLayout": 19.25,
+      "waitExcluded": 2.27
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "ops": {
       "create": {
-       "ms": 55.23,
-       "msLayout": 348.875,
+       "ms": 53.69,
+       "msLayout": 310.15,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3704,8 +3704,8 @@
        }
       },
       "replace": {
-       "ms": 72.555,
-       "msLayout": 351.8,
+       "ms": 67.18,
+       "msLayout": 322.115,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3717,8 +3717,8 @@
        }
       },
       "update10th": {
-       "ms": 2.855,
-       "msLayout": 70.875,
+       "ms": 3.965,
+       "msLayout": 76.165,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3733,8 +3733,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 2.85,
-       "msLayout": 19.255,
+       "ms": 3.455,
+       "msLayout": 21.15,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -3749,8 +3749,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 1.865,
-       "msLayout": 18.145,
+       "ms": 2.115,
+       "msLayout": 17.755,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3765,8 +3765,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 37.735,
-       "msLayout": 332.6,
+       "ms": 38.5,
+       "msLayout": 311.865,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3781,8 +3781,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 66.465,
-       "msLayout": 66.93,
+       "ms": 59.305,
+       "msLayout": 59.385,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3802,21 +3802,21 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.39,
-      "startup": 16.655,
-      "startupLayout": 16.695,
-      "waitExcluded": 1.155
+      "scriptTag": 11.54,
+      "startup": 17.62,
+      "startupLayout": 17.66,
+      "waitExcluded": 0.905
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "ops": {
       "create": {
-       "ms": 44.53,
-       "msLayout": 321.05,
+       "ms": 48.11,
+       "msLayout": 315.45,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3828,8 +3828,8 @@
        }
       },
       "replace": {
-       "ms": 70.035,
-       "msLayout": 331.355,
+       "ms": 68.095,
+       "msLayout": 327.83,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3841,8 +3841,8 @@
        }
       },
       "update10th": {
-       "ms": 3.405,
-       "msLayout": 73.96,
+       "ms": 3.515,
+       "msLayout": 71.905,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3857,8 +3857,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 2.33,
-       "msLayout": 20.665,
+       "ms": 3.085,
+       "msLayout": 20.095,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -3873,8 +3873,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 2.395,
-       "msLayout": 19.645,
+       "ms": 2.125,
+       "msLayout": 18.565,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3889,8 +3889,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 41.53,
-       "msLayout": 378.52,
+       "ms": 38.73,
+       "msLayout": 327.015,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3905,8 +3905,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 69.9,
-       "msLayout": 69.97,
+       "ms": 57.62,
+       "msLayout": 58.38,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3926,21 +3926,21 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 13.355,
-      "startup": 19.015,
-      "startupLayout": 19.735,
-      "waitExcluded": 1.74
+      "scriptTag": 11.13,
+      "startup": 16.73,
+      "startupLayout": 16.78,
+      "waitExcluded": 1.46
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "ops": {
       "create": {
-       "ms": 59.425,
-       "msLayout": 358,
+       "ms": 47.85,
+       "msLayout": 303.585,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3952,8 +3952,8 @@
        }
       },
       "replace": {
-       "ms": 91.01,
-       "msLayout": 387.635,
+       "ms": 67.305,
+       "msLayout": 324.14,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -3965,8 +3965,8 @@
        }
       },
       "update10th": {
-       "ms": 4.86,
-       "msLayout": 85.18,
+       "ms": 3.47,
+       "msLayout": 70.605,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -3981,8 +3981,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 3.17,
-       "msLayout": 21.495,
+       "ms": 3.165,
+       "msLayout": 19.765,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -3997,8 +3997,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 2.32,
-       "msLayout": 18.35,
+       "ms": 1.81,
+       "msLayout": 18.045,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -4013,8 +4013,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 39.47,
-       "msLayout": 344.275,
+       "ms": 38.855,
+       "msLayout": 313.61,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -4029,8 +4029,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 59.28,
-       "msLayout": 59.705,
+       "ms": 56.38,
+       "msLayout": 56.88,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -4050,21 +4050,21 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 12.16,
-      "startup": 20.405,
-      "startupLayout": 20.465,
-      "waitExcluded": 1.595
+      "scriptTag": 11.68,
+      "startup": 16.945,
+      "startupLayout": 16.985,
+      "waitExcluded": 1.865
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "ops": {
       "create": {
-       "ms": 47.38,
-       "msLayout": 331.97,
+       "ms": 49.275,
+       "msLayout": 315.645,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -4076,8 +4076,8 @@
        }
       },
       "replace": {
-       "ms": 73.26,
-       "msLayout": 375.92,
+       "ms": 76.095,
+       "msLayout": 353.275,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -4089,8 +4089,8 @@
        }
       },
       "update10th": {
-       "ms": 2.83,
-       "msLayout": 74.245,
+       "ms": 4.26,
+       "msLayout": 83.04,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -4105,8 +4105,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 3.11,
-       "msLayout": 19.165,
+       "ms": 2.455,
+       "msLayout": 19.695,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -4121,8 +4121,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 1.42,
-       "msLayout": 19.14,
+       "ms": 1.775,
+       "msLayout": 18.065,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -4137,8 +4137,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 40.485,
-       "msLayout": 382.38,
+       "ms": 53.365,
+       "msLayout": 381.04,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -4153,8 +4153,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 57.64,
-       "msLayout": 57.705,
+       "ms": 70.195,
+       "msLayout": 70.26,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -4174,21 +4174,21 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.025,
-      "startup": 16.44,
-      "startupLayout": 17.115,
-      "waitExcluded": 0.89
+      "scriptTag": 12.165,
+      "startup": 17.12,
+      "startupLayout": 17.17,
+      "waitExcluded": 1.375
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "ops": {
       "create": {
-       "ms": 43.365,
-       "msLayout": 311.5,
+       "ms": 50.705,
+       "msLayout": 313.105,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -4200,8 +4200,8 @@
        }
       },
       "replace": {
-       "ms": 86.12,
-       "msLayout": 378.53,
+       "ms": 80.92,
+       "msLayout": 353.69,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -4213,8 +4213,8 @@
        }
       },
       "update10th": {
-       "ms": 3.86,
-       "msLayout": 78.69,
+       "ms": 3.2,
+       "msLayout": 72.25,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -4229,8 +4229,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 3.065,
-       "msLayout": 21.57,
+       "ms": 3.87,
+       "msLayout": 22.09,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -4245,8 +4245,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 2.015,
-       "msLayout": 19.275,
+       "ms": 2.205,
+       "msLayout": 17.78,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -4261,8 +4261,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 39.99,
-       "msLayout": 323.885,
+       "ms": 41.845,
+       "msLayout": 311.455,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -4277,8 +4277,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 61.91,
-       "msLayout": 61.985,
+       "ms": 57.155,
+       "msLayout": 57.22,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -4298,21 +4298,21 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 14.25,
-      "startup": 20.14,
-      "startupLayout": 20.185,
-      "waitExcluded": 1.325
+      "scriptTag": 11.305,
+      "startup": 15.815,
+      "startupLayout": 15.865,
+      "waitExcluded": 1.95
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "ops": {
       "create": {
-       "ms": 54.205,
-       "msLayout": 366.315,
+       "ms": 48.805,
+       "msLayout": 317.32,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -4324,8 +4324,8 @@
        }
       },
       "replace": {
-       "ms": 102.405,
-       "msLayout": 428.61,
+       "ms": 67.68,
+       "msLayout": 326.585,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -4337,8 +4337,8 @@
        }
       },
       "update10th": {
-       "ms": 3.525,
-       "msLayout": 92.195,
+       "ms": 3.12,
+       "msLayout": 73.79,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -4353,8 +4353,8 @@
        "rowNodeKept": true
       },
       "swap": {
-       "ms": 2.45,
-       "msLayout": 19.34,
+       "ms": 3.355,
+       "msLayout": 20.18,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 2,
@@ -4369,8 +4369,8 @@
        "rowNodeKept": true
       },
       "remove": {
-       "ms": 2.235,
-       "msLayout": 18.95,
+       "ms": 2.405,
+       "msLayout": 18.355,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -4385,8 +4385,8 @@
        "rowNodeKept": true
       },
       "append": {
-       "ms": 38.2,
-       "msLayout": 328.63,
+       "ms": 45.145,
+       "msLayout": 322.84,
        "m": {
         "rowsCreated": 1000,
         "rowsMoved": 0,
@@ -4401,8 +4401,8 @@
        "rowNodeKept": true
       },
       "clear": {
-       "ms": 57.06,
-       "msLayout": 57.435,
+       "ms": 58.03,
+       "msLayout": 58.48,
        "m": {
         "rowsCreated": 0,
         "rowsMoved": 0,
@@ -4419,39 +4419,39 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 12.26,
-     "min": 11.025,
-     "max": 14.25,
+     "median": 11.54,
+     "min": 10.695,
+     "max": 13.235,
      "n": 7
     },
     "t.startup": {
-     "median": 18.445,
-     "min": 16.44,
-     "max": 20.405,
+     "median": 16.945,
+     "min": 15.815,
+     "max": 19.185,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 18.975,
-     "min": 16.695,
-     "max": 20.465,
+     "median": 16.985,
+     "min": 15.865,
+     "max": 19.25,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 1.595,
-     "min": 0.89,
-     "max": 1.85,
+     "median": 1.46,
+     "min": 0.905,
+     "max": 2.27,
      "n": 7
     },
     "ops.create.ms": {
-     "median": 47.38,
-     "min": 43.365,
-     "max": 59.425,
+     "median": 48.805,
+     "min": 43.32,
+     "max": 53.69,
      "n": 7
     },
     "ops.create.msLayout": {
-     "median": 331.97,
-     "min": 311.5,
-     "max": 366.315,
+     "median": 313.105,
+     "min": 302.93,
+     "max": 317.32,
      "n": 7
     },
     "ops.create.m.rowsCreated": {
@@ -4497,15 +4497,15 @@
      "n": 7
     },
     "ops.replace.ms": {
-     "median": 86.12,
-     "min": 70.035,
-     "max": 102.405,
+     "median": 68.095,
+     "min": 67.18,
+     "max": 88.39,
      "n": 7
     },
     "ops.replace.msLayout": {
-     "median": 375.92,
-     "min": 331.355,
-     "max": 428.61,
+     "median": 327.83,
+     "min": 322.115,
+     "max": 380.755,
      "n": 7
     },
     "ops.replace.m.rowsCreated": {
@@ -4551,15 +4551,15 @@
      "n": 7
     },
     "ops.update10th.ms": {
-     "median": 3.405,
-     "min": 2.83,
-     "max": 4.86,
+     "median": 3.47,
+     "min": 3.095,
+     "max": 4.26,
      "n": 7
     },
     "ops.update10th.msLayout": {
-     "median": 74.405,
-     "min": 70.875,
-     "max": 92.195,
+     "median": 72.25,
+     "min": 70.605,
+     "max": 83.04,
      "n": 7
     },
     "ops.update10th.m.rowsCreated": {
@@ -4623,15 +4623,15 @@
      "n": 7
     },
     "ops.swap.ms": {
-     "median": 2.85,
-     "min": 2.33,
-     "max": 3.17,
+     "median": 3.165,
+     "min": 2.455,
+     "max": 3.87,
      "n": 7
     },
     "ops.swap.msLayout": {
-     "median": 19.34,
-     "min": 18.715,
-     "max": 21.57,
+     "median": 20.095,
+     "min": 18.455,
+     "max": 22.09,
      "n": 7
     },
     "ops.swap.m.rowsCreated": {
@@ -4695,15 +4695,15 @@
      "n": 7
     },
     "ops.remove.ms": {
-     "median": 2.17,
-     "min": 1.42,
-     "max": 2.395,
+     "median": 2.115,
+     "min": 1.58,
+     "max": 2.405,
      "n": 7
     },
     "ops.remove.msLayout": {
-     "median": 18.95,
-     "min": 17.41,
-     "max": 19.645,
+     "median": 18.065,
+     "min": 17.755,
+     "max": 18.565,
      "n": 7
     },
     "ops.remove.m.rowsCreated": {
@@ -4767,15 +4767,15 @@
      "n": 7
     },
     "ops.append.ms": {
-     "median": 39.47,
-     "min": 36.985,
-     "max": 41.53,
+     "median": 38.855,
+     "min": 37.43,
+     "max": 53.365,
      "n": 7
     },
     "ops.append.msLayout": {
-     "median": 332.6,
-     "min": 322.85,
-     "max": 382.38,
+     "median": 313.61,
+     "min": 307.97,
+     "max": 381.04,
      "n": 7
     },
     "ops.append.m.rowsCreated": {
@@ -4839,15 +4839,15 @@
      "n": 7
     },
     "ops.clear.ms": {
-     "median": 59.28,
-     "min": 56.97,
-     "max": 69.9,
+     "median": 58.03,
+     "min": 56.38,
+     "max": 70.195,
      "n": 7
     },
     "ops.clear.msLayout": {
-     "median": 59.705,
-     "min": 57.435,
-     "max": 69.97,
+     "median": 58.48,
+     "min": 56.88,
+     "max": 70.26,
      "n": 7
     },
     "ops.clear.m.rowsCreated": {
@@ -4909,40 +4909,40 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 12.035,
-      "startup": 21.455,
-      "startupLayout": 22.12,
-      "waitExcluded": 1.515,
-      "navMedian": 13.44,
-      "navP95": 15.57,
-      "navMax": 33.725
+      "scriptTag": 12.95,
+      "startup": 23.845,
+      "startupLayout": 23.905,
+      "waitExcluded": 1.605,
+      "navMedian": 13.235,
+      "navP95": 14.945,
+      "navMax": 33.71
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "nav": {
       "navigations": 200,
       "requestsPerNav": 1,
-      "heapSlopeBytesPerNav": 198,
+      "heapSlopeBytesPerNav": 199,
       "heapSamples": [
        [
         20,
-        1560000
+        1567664
        ],
        [
         80,
-        1577912
+        1585728
        ],
        [
         140,
-        1590532
+        1598348
        ],
        [
         200,
-        1595412
+        1603228
        ]
       ],
       "nodesAt20": 42,
@@ -4956,40 +4956,40 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 12.53,
-      "startup": 22.345,
-      "startupLayout": 22.425,
-      "waitExcluded": 1.17,
-      "navMedian": 13.805,
-      "navP95": 17.39,
-      "navMax": 36.715
+      "scriptTag": 12.27,
+      "startup": 21.765,
+      "startupLayout": 21.82,
+      "waitExcluded": 1.65,
+      "navMedian": 13.42,
+      "navP95": 15.54,
+      "navMax": 34.21
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "nav": {
       "navigations": 200,
       "requestsPerNav": 1,
-      "heapSlopeBytesPerNav": 198,
+      "heapSlopeBytesPerNav": 199,
       "heapSamples": [
        [
         20,
-        1559972
+        1567664
        ],
        [
         80,
-        1577884
+        1585728
        ],
        [
         140,
-        1590504
+        1598348
        ],
        [
         200,
-        1595384
+        1603228
        ]
       ],
       "nodesAt20": 42,
@@ -5003,40 +5003,40 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 12.605,
-      "startup": 22.845,
-      "startupLayout": 22.9,
-      "waitExcluded": 1.575,
-      "navMedian": 14.385,
-      "navP95": 17.98,
-      "navMax": 35.48
+      "scriptTag": 16.095,
+      "startup": 26.31,
+      "startupLayout": 26.365,
+      "waitExcluded": 1.615,
+      "navMedian": 13.18,
+      "navP95": 15.625,
+      "navMax": 34.755
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "nav": {
       "navigations": 200,
       "requestsPerNav": 1,
-      "heapSlopeBytesPerNav": 198,
+      "heapSlopeBytesPerNav": 199,
       "heapSamples": [
        [
         20,
-        1559984
+        1567664
        ],
        [
         80,
-        1577896
+        1585728
        ],
        [
         140,
-        1590516
+        1598348
        ],
        [
         200,
-        1595396
+        1603228
        ]
       ],
       "nodesAt20": 42,
@@ -5050,40 +5050,40 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 18.845,
-      "startup": 31.88,
-      "startupLayout": 32.545,
-      "waitExcluded": 2.625,
-      "navMedian": 15.645,
-      "navP95": 18.635,
-      "navMax": 37.86
+      "scriptTag": 11.465,
+      "startup": 21.635,
+      "startupLayout": 22.265,
+      "waitExcluded": 1.26,
+      "navMedian": 13.24,
+      "navP95": 15.22,
+      "navMax": 34.485
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "nav": {
       "navigations": 200,
       "requestsPerNav": 1,
-      "heapSlopeBytesPerNav": 198,
+      "heapSlopeBytesPerNav": 199,
       "heapSamples": [
        [
         20,
-        1559984
+        1567664
        ],
        [
         80,
-        1577896
+        1585728
        ],
        [
         140,
-        1590516
+        1598348
        ],
        [
         200,
-        1595396
+        1603228
        ]
       ],
       "nodesAt20": 42,
@@ -5097,40 +5097,40 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 12.295,
-      "startup": 21.99,
-      "startupLayout": 22.045,
-      "waitExcluded": 0.83,
-      "navMedian": 15.495,
-      "navP95": 19.98,
-      "navMax": 32.9
+      "scriptTag": 11.085,
+      "startup": 21.625,
+      "startupLayout": 21.68,
+      "waitExcluded": 1.19,
+      "navMedian": 13.145,
+      "navP95": 15.145,
+      "navMax": 34.18
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "nav": {
       "navigations": 200,
       "requestsPerNav": 1,
-      "heapSlopeBytesPerNav": 198,
+      "heapSlopeBytesPerNav": 199,
       "heapSamples": [
        [
         20,
-        1559984
+        1567664
        ],
        [
         80,
-        1577896
+        1585728
        ],
        [
         140,
-        1590516
+        1598348
        ],
        [
         200,
-        1595396
+        1603228
        ]
       ],
       "nodesAt20": 42,
@@ -5141,45 +5141,45 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 12.53,
-     "min": 12.035,
-     "max": 18.845,
+     "median": 12.27,
+     "min": 11.085,
+     "max": 16.095,
      "n": 5
     },
     "t.startup": {
-     "median": 22.345,
-     "min": 21.455,
-     "max": 31.88,
+     "median": 21.765,
+     "min": 21.625,
+     "max": 26.31,
      "n": 5
     },
     "t.startupLayout": {
-     "median": 22.425,
-     "min": 22.045,
-     "max": 32.545,
+     "median": 22.265,
+     "min": 21.68,
+     "max": 26.365,
      "n": 5
     },
     "t.waitExcluded": {
-     "median": 1.515,
-     "min": 0.83,
-     "max": 2.625,
+     "median": 1.605,
+     "min": 1.19,
+     "max": 1.65,
      "n": 5
     },
     "t.navMedian": {
-     "median": 14.385,
-     "min": 13.44,
-     "max": 15.645,
+     "median": 13.235,
+     "min": 13.145,
+     "max": 13.42,
      "n": 5
     },
     "t.navP95": {
-     "median": 17.98,
-     "min": 15.57,
-     "max": 19.98,
+     "median": 15.22,
+     "min": 14.945,
+     "max": 15.625,
      "n": 5
     },
     "t.navMax": {
-     "median": 35.48,
-     "min": 32.9,
-     "max": 37.86,
+     "median": 34.21,
+     "min": 33.71,
+     "max": 34.755,
      "n": 5
     },
     "nav.requestsPerNav": {
@@ -5189,9 +5189,9 @@
      "n": 5
     },
     "nav.heapSlopeBytesPerNav": {
-     "median": 198,
-     "min": 198,
-     "max": 198,
+     "median": 199,
+     "min": 199,
+     "max": 199,
      "n": 5
     },
     "nav.nodeGrowth": {
@@ -5218,114 +5218,18 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 16.14,
-      "startup": 29,
-      "startupLayout": 29.075,
-      "waitExcluded": 1.225,
-      "coldClick": 33.35,
-      "warmClick": 8.48
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     },
-     "warm": {
-      "prefetchRequestsOnHover": 1,
-      "requestsOnClick": 0
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "warm",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 17.825,
-      "startup": 28.425,
-      "startupLayout": 28.935,
-      "waitExcluded": 2.455,
-      "coldClick": 39.355,
-      "warmClick": 8.37
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     },
-     "warm": {
-      "prefetchRequestsOnHover": 1,
-      "requestsOnClick": 0
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "warm",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 14.865,
-      "startup": 26.51,
-      "startupLayout": 26.575,
-      "waitExcluded": 1.61,
-      "coldClick": 40.28,
-      "warmClick": 8.685
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     },
-     "warm": {
-      "prefetchRequestsOnHover": 1,
-      "requestsOnClick": 0
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "warm",
-     "n": 0,
-     "ok": true,
-     "t": {
-      "scriptTag": 13.88,
-      "startup": 25.19,
-      "startupLayout": 25.255,
-      "waitExcluded": 2.085,
-      "coldClick": 33.3,
-      "warmClick": 7.145
-     },
-     "c": {},
-     "notes": [],
-     "isolated": true,
-     "info": {
-      "version": "2.1.0"
-     },
-     "warm": {
-      "prefetchRequestsOnHover": 1,
-      "requestsOnClick": 0
-     }
-    },
-    {
-     "lib": "xon",
-     "sc": "warm",
-     "n": 0,
-     "ok": true,
-     "t": {
       "scriptTag": 11.6,
-      "startup": 20.58,
-      "startupLayout": 20.625,
-      "waitExcluded": 1.1,
-      "coldClick": 33.725,
-      "warmClick": 7.245
+      "startup": 20.895,
+      "startupLayout": 20.945,
+      "waitExcluded": 1.095,
+      "coldClick": 31.78,
+      "warmClick": 6.79
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "warm": {
       "prefetchRequestsOnHover": 1,
@@ -5338,18 +5242,18 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 12.71,
-      "startup": 21.94,
-      "startupLayout": 21.995,
-      "waitExcluded": 1.295,
-      "coldClick": 32.995,
-      "warmClick": 9.635
+      "scriptTag": 12.585,
+      "startup": 21.795,
+      "startupLayout": 22.47,
+      "waitExcluded": 0.965,
+      "coldClick": 34.155,
+      "warmClick": 8.09
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "warm": {
       "prefetchRequestsOnHover": 1,
@@ -5362,18 +5266,114 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 15.11,
-      "startup": 24.66,
-      "startupLayout": 24.71,
-      "waitExcluded": 2.11,
-      "coldClick": 37.56,
-      "warmClick": 8.8
+      "scriptTag": 14.28,
+      "startup": 26.15,
+      "startupLayout": 26.22,
+      "waitExcluded": 1.425,
+      "coldClick": 35.305,
+      "warmClick": 8.585
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 13.125,
+      "startup": 23.075,
+      "startupLayout": 23.135,
+      "waitExcluded": 1.38,
+      "coldClick": 34.86,
+      "warmClick": 8.925
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 12.065,
+      "startup": 21.12,
+      "startupLayout": 21.775,
+      "waitExcluded": 1.845,
+      "coldClick": 33.655,
+      "warmClick": 9.675
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 11.495,
+      "startup": 21.13,
+      "startupLayout": 21.18,
+      "waitExcluded": 1.655,
+      "coldClick": 35.75,
+      "warmClick": 9.6
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
+     },
+     "warm": {
+      "prefetchRequestsOnHover": 1,
+      "requestsOnClick": 0
+     }
+    },
+    {
+     "lib": "xon",
+     "sc": "warm",
+     "n": 0,
+     "ok": true,
+     "t": {
+      "scriptTag": 13.925,
+      "startup": 23.95,
+      "startupLayout": 24.845,
+      "waitExcluded": 1.45,
+      "coldClick": 34.87,
+      "warmClick": 6.705
+     },
+     "c": {},
+     "notes": [],
+     "isolated": true,
+     "info": {
+      "version": "2.1.1"
      },
      "warm": {
       "prefetchRequestsOnHover": 1,
@@ -5383,39 +5383,39 @@
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 14.865,
-     "min": 11.6,
-     "max": 17.825,
+     "median": 12.585,
+     "min": 11.495,
+     "max": 14.28,
      "n": 7
     },
     "t.startup": {
-     "median": 25.19,
-     "min": 20.58,
-     "max": 29,
+     "median": 21.795,
+     "min": 20.895,
+     "max": 26.15,
      "n": 7
     },
     "t.startupLayout": {
-     "median": 25.255,
-     "min": 20.625,
-     "max": 29.075,
+     "median": 22.47,
+     "min": 20.945,
+     "max": 26.22,
      "n": 7
     },
     "t.waitExcluded": {
-     "median": 1.61,
-     "min": 1.1,
-     "max": 2.455,
+     "median": 1.425,
+     "min": 0.965,
+     "max": 1.845,
      "n": 7
     },
     "t.coldClick": {
-     "median": 33.725,
-     "min": 32.995,
-     "max": 40.28,
+     "median": 34.86,
+     "min": 31.78,
+     "max": 35.75,
      "n": 7
     },
     "t.warmClick": {
-     "median": 8.48,
-     "min": 7.145,
-     "max": 9.635,
+     "median": 8.585,
+     "min": 6.705,
+     "max": 9.675,
      "n": 7
     },
     "warm.prefetchRequestsOnHover": {
@@ -5447,25 +5447,25 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.145,
-      "startup": 16.88,
-      "startupLayout": 17.055,
-      "waitExcluded": 1.125
+      "scriptTag": 11.395,
+      "startup": 16.63,
+      "startupLayout": 16.82,
+      "waitExcluded": 1.095
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "mem": {
       "cycles": 200,
-      "heapAtStart": 1464636,
-      "heapAfter2Cycles": 1611052,
-      "heapAfterHalf": 1676940,
-      "heapAfterAll": 1654856,
-      "growth2toAll": 43804,
-      "bytesPerCycleSecondHalf": -221
+      "heapAtStart": 1475488,
+      "heapAfter2Cycles": 1619360,
+      "heapAfterHalf": 1683636,
+      "heapAfterAll": 1662988,
+      "growth2toAll": 43628,
+      "bytesPerCycleSecondHalf": -206
      }
     },
     {
@@ -5474,25 +5474,25 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 7.45,
-      "startup": 9.32,
-      "startupLayout": 9.435,
-      "waitExcluded": 1.1
+      "scriptTag": 11.325,
+      "startup": 16.555,
+      "startupLayout": 16.745,
+      "waitExcluded": 1.305
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "mem": {
       "cycles": 200,
-      "heapAtStart": 1464652,
-      "heapAfter2Cycles": 1611068,
-      "heapAfterHalf": 1677052,
-      "heapAfterAll": 1654884,
-      "growth2toAll": 43816,
-      "bytesPerCycleSecondHalf": -222
+      "heapAtStart": 1475440,
+      "heapAfter2Cycles": 1619312,
+      "heapAfterHalf": 1684016,
+      "heapAfterAll": 1663384,
+      "growth2toAll": 44072,
+      "bytesPerCycleSecondHalf": -206
      }
     },
     {
@@ -5501,25 +5501,25 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.215,
-      "startup": 16.33,
-      "startupLayout": 16.535,
-      "waitExcluded": 1.065
+      "scriptTag": 11.45,
+      "startup": 16.785,
+      "startupLayout": 16.975,
+      "waitExcluded": 1.26
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "mem": {
       "cycles": 200,
-      "heapAtStart": 1464652,
-      "heapAfter2Cycles": 1611068,
-      "heapAfterHalf": 1677096,
-      "heapAfterAll": 1655036,
-      "growth2toAll": 43968,
-      "bytesPerCycleSecondHalf": -221
+      "heapAtStart": 1475440,
+      "heapAfter2Cycles": 1619312,
+      "heapAfterHalf": 1684052,
+      "heapAfterAll": 1662880,
+      "growth2toAll": 43568,
+      "bytesPerCycleSecondHalf": -212
      }
     },
     {
@@ -5528,25 +5528,25 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 9.31,
-      "startup": 13.575,
-      "startupLayout": 13.705,
-      "waitExcluded": 2.195
+      "scriptTag": 11.14,
+      "startup": 16.145,
+      "startupLayout": 16.3,
+      "waitExcluded": 1.145
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "mem": {
       "cycles": 200,
-      "heapAtStart": 1464652,
-      "heapAfter2Cycles": 1611068,
-      "heapAfterHalf": 1677040,
-      "heapAfterAll": 1654872,
-      "growth2toAll": 43804,
-      "bytesPerCycleSecondHalf": -222
+      "heapAtStart": 1475488,
+      "heapAfter2Cycles": 1619324,
+      "heapAfterHalf": 1684376,
+      "heapAfterAll": 1663168,
+      "growth2toAll": 43844,
+      "bytesPerCycleSecondHalf": -212
      }
     },
     {
@@ -5555,51 +5555,51 @@
      "n": 0,
      "ok": true,
      "t": {
-      "scriptTag": 11.11,
-      "startup": 15.77,
-      "startupLayout": 15.935,
-      "waitExcluded": 0.995
+      "scriptTag": 11.025,
+      "startup": 15.79,
+      "startupLayout": 15.945,
+      "waitExcluded": 1.15
      },
      "c": {},
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      },
      "mem": {
       "cycles": 200,
-      "heapAtStart": 1464652,
-      "heapAfter2Cycles": 1611068,
-      "heapAfterHalf": 1676992,
-      "heapAfterAll": 1654872,
-      "growth2toAll": 43804,
-      "bytesPerCycleSecondHalf": -221
+      "heapAtStart": 1475488,
+      "heapAfter2Cycles": 1619360,
+      "heapAfterHalf": 1683344,
+      "heapAfterAll": 1662472,
+      "growth2toAll": 43112,
+      "bytesPerCycleSecondHalf": -209
      }
     }
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 11.11,
-     "min": 7.45,
-     "max": 11.215,
+     "median": 11.325,
+     "min": 11.025,
+     "max": 11.45,
      "n": 5
     },
     "t.startup": {
-     "median": 15.77,
-     "min": 9.32,
-     "max": 16.88,
+     "median": 16.555,
+     "min": 15.79,
+     "max": 16.785,
      "n": 5
     },
     "t.startupLayout": {
-     "median": 15.935,
-     "min": 9.435,
-     "max": 17.055,
+     "median": 16.745,
+     "min": 15.945,
+     "max": 16.975,
      "n": 5
     },
     "t.waitExcluded": {
-     "median": 1.1,
-     "min": 0.995,
-     "max": 2.195,
+     "median": 1.15,
+     "min": 1.095,
+     "max": 1.305,
      "n": 5
     },
     "mem.cycles": {
@@ -5609,39 +5609,39 @@
      "n": 5
     },
     "mem.heapAtStart": {
-     "median": 1464652,
-     "min": 1464636,
-     "max": 1464652,
+     "median": 1475488,
+     "min": 1475440,
+     "max": 1475488,
      "n": 5
     },
     "mem.heapAfter2Cycles": {
-     "median": 1611068,
-     "min": 1611052,
-     "max": 1611068,
+     "median": 1619324,
+     "min": 1619312,
+     "max": 1619360,
      "n": 5
     },
     "mem.heapAfterHalf": {
-     "median": 1677040,
-     "min": 1676940,
-     "max": 1677096,
+     "median": 1684016,
+     "min": 1683344,
+     "max": 1684376,
      "n": 5
     },
     "mem.heapAfterAll": {
-     "median": 1654872,
-     "min": 1654856,
-     "max": 1655036,
+     "median": 1662988,
+     "min": 1662472,
+     "max": 1663384,
      "n": 5
     },
     "mem.growth2toAll": {
-     "median": 43804,
-     "min": 43804,
-     "max": 43968,
+     "median": 43628,
+     "min": 43112,
+     "max": 44072,
      "n": 5
     },
     "mem.bytesPerCycleSecondHalf": {
-     "median": -221,
-     "min": -222,
-     "max": -221,
+     "median": -209,
+     "min": -212,
+     "max": -206,
      "n": 5
     }
    }
@@ -5663,15 +5663,15 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 9.265,
-      "startup": 13.51,
-      "startupLayout": 13.71,
-      "waitExcluded": 2.17,
-      "firstClick": 0.27,
-      "secondClick": 0.355,
-      "readyPlusFirstClick": 13.78,
-      "deferred": 4.895,
-      "allWork": 18.675
+      "scriptTag": 9.65,
+      "startup": 14.21,
+      "startupLayout": 14.37,
+      "waitExcluded": 2.315,
+      "firstClick": 0.275,
+      "secondClick": 0.365,
+      "readyPlusFirstClick": 14.485,
+      "deferred": 3.24,
+      "allWork": 17.725
      },
      "c": {
       "afterStart": {
@@ -5751,7 +5751,7 @@
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -5760,15 +5760,15 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 10.71,
-      "startup": 15.54,
+      "scriptTag": 10.62,
+      "startup": 15.53,
       "startupLayout": 15.72,
-      "waitExcluded": 1.185,
-      "firstClick": 0.305,
-      "secondClick": 0.45,
-      "readyPlusFirstClick": 15.845,
-      "deferred": 5.73,
-      "allWork": 21.575
+      "waitExcluded": 1.31,
+      "firstClick": 0.355,
+      "secondClick": 0.54,
+      "readyPlusFirstClick": 15.885,
+      "deferred": 3.63,
+      "allWork": 19.515
      },
      "c": {
       "afterStart": {
@@ -5848,7 +5848,7 @@
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     },
     {
@@ -5857,15 +5857,15 @@
      "n": 1000,
      "ok": true,
      "t": {
-      "scriptTag": 11.14,
-      "startup": 15.895,
-      "startupLayout": 16.07,
-      "waitExcluded": 1.135,
-      "firstClick": 0.305,
-      "secondClick": 0.465,
-      "readyPlusFirstClick": 16.2,
-      "deferred": 5.39,
-      "allWork": 21.59
+      "scriptTag": 10.26,
+      "startup": 14.94,
+      "startupLayout": 15.11,
+      "waitExcluded": 1.12,
+      "firstClick": 0.31,
+      "secondClick": 0.49,
+      "readyPlusFirstClick": 15.25,
+      "deferred": 3.595,
+      "allWork": 18.845
      },
      "c": {
       "afterStart": {
@@ -5945,63 +5945,63 @@
      "notes": [],
      "isolated": true,
      "info": {
-      "version": "2.1.0"
+      "version": "2.1.1"
      }
     }
    ],
    "agg": {
     "t.scriptTag": {
-     "median": 10.71,
-     "min": 9.265,
-     "max": 11.14,
+     "median": 10.26,
+     "min": 9.65,
+     "max": 10.62,
      "n": 3
     },
     "t.startup": {
-     "median": 15.54,
-     "min": 13.51,
-     "max": 15.895,
+     "median": 14.94,
+     "min": 14.21,
+     "max": 15.53,
      "n": 3
     },
     "t.startupLayout": {
-     "median": 15.72,
-     "min": 13.71,
-     "max": 16.07,
+     "median": 15.11,
+     "min": 14.37,
+     "max": 15.72,
      "n": 3
     },
     "t.waitExcluded": {
-     "median": 1.185,
-     "min": 1.135,
-     "max": 2.17,
+     "median": 1.31,
+     "min": 1.12,
+     "max": 2.315,
      "n": 3
     },
     "t.firstClick": {
-     "median": 0.305,
-     "min": 0.27,
-     "max": 0.305,
+     "median": 0.31,
+     "min": 0.275,
+     "max": 0.355,
      "n": 3
     },
     "t.secondClick": {
-     "median": 0.45,
-     "min": 0.355,
-     "max": 0.465,
+     "median": 0.49,
+     "min": 0.365,
+     "max": 0.54,
      "n": 3
     },
     "t.readyPlusFirstClick": {
-     "median": 15.845,
-     "min": 13.78,
-     "max": 16.2,
+     "median": 15.25,
+     "min": 14.485,
+     "max": 15.885,
      "n": 3
     },
     "t.deferred": {
-     "median": 5.39,
-     "min": 4.895,
-     "max": 5.73,
+     "median": 3.595,
+     "min": 3.24,
+     "max": 3.63,
      "n": 3
     },
     "t.allWork": {
-     "median": 21.575,
-     "min": 18.675,
-     "max": 21.59,
+     "median": 18.845,
+     "min": 17.725,
+     "max": 19.515,
      "n": 3
     },
     "c.afterStart.listeners.element": {
@@ -6342,21 +6342,21 @@
   "files": [
    {
     "file": "xon/xon.min.js",
-    "raw": 85119,
-    "gzip": 30700
+    "raw": 84047,
+    "gzip": 30692
    }
   ],
   "requests": 1,
-  "raw": 85119,
-  "gzip": 30700
+  "raw": 84047,
+  "gzip": 30692
  },
  "downloadNav": {
   "page": "nav",
   "files": [
    {
     "file": "xon/xon.min.js",
-    "raw": 85119,
-    "gzip": 30700
+    "raw": 84047,
+    "gzip": 30692
    },
    {
     "file": "xon/parts/xon.router.min.js",
@@ -6365,15 +6365,15 @@
    },
    {
     "file": "xon/parts/xon.request.min.js",
-    "raw": 7632,
-    "gzip": 3060
+    "raw": 8289,
+    "gzip": 3347
    }
   ],
   "requests": 3,
-  "raw": 103204,
-  "gzip": 37915
+  "raw": 102789,
+  "gzip": 38194
  },
- "xonSha256": "7b26e68008f9d31642efcab39046ed54b1f147a32db2147f4f20033e03187e82",
- "xonBytes": 85119,
- "xonSha256End": "7b26e68008f9d31642efcab39046ed54b1f147a32db2147f4f20033e03187e82"
+ "xonSha256": "a3b5c7cec8ec58ab4fb001b0bd66df68d74b7fb74e314304a1de6943a3ece751",
+ "xonBytes": 84047,
+ "xonSha256End": "a3b5c7cec8ec58ab4fb001b0bd66df68d74b7fb74e314304a1de6943a3ece751"
 }

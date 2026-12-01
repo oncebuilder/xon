@@ -1,4 +1,4 @@
-// The examples of README.md and docs/*.md are tests. An example is a set of fenced blocks sharing a name:
+// The examples of README.md, AGENTS.md and docs/*.md are tests. An example is a set of fenced blocks sharing a name:
 //   ```html xon-example=NAME      the page body               (required)
 //   ```js xon-example=NAME        the page script             (optional; served as a file: CSP script-src 'self')
 //   ```html xon-server=NAME /path [status=200] [type=text/html] [plain]
@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, run, assert, eq } = require('../lib/harness');
 const B = require('../lib/browser');
-const files = ['README.md'].concat(fs.existsSync(path.join(B.ROOT, 'docs')) ? fs.readdirSync(path.join(B.ROOT, 'docs')).filter(f => /\.md$/.test(f)).sort().map(f => 'docs/' + f) : []).filter(f => fs.existsSync(path.join(B.ROOT, f)));
+const files = ['README.md', 'AGENTS.md'].concat(fs.existsSync(path.join(B.ROOT, 'docs')) ? fs.readdirSync(path.join(B.ROOT, 'docs')).filter(f => /\.md$/.test(f)).sort().map(f => 'docs/' + f) : []).filter(f => fs.existsSync(path.join(B.ROOT, f)));
 const examples = [];
 for (const file of files) {
   const md = fs.readFileSync(path.join(B.ROOT, file), 'utf8').replace(/\r\n/g, '\n'), blocks = {};

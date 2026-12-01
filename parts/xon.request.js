@@ -1,4 +1,4 @@
-/*! XON 2.1.0 part: request | MIT */
+/*! XON 2.1.1 part: request | MIT */
 // THE request layer: xon.http.request (includes, navigation, forms, data-load) and xon.include.load. The core
 // keeps the rules that must hold from the first moment - xon.http.allowWrites / writeAllowed, the gesture check of
 // a write, xon.include.trust / isTrusted - and loads this part the first time something asks the server.
@@ -269,6 +269,25 @@
 					return failed(info, fmt(174, 'failed: {0}', (error && error.message ? error.message : error)));
 				});
 			};
+		/**
+		 * data-load="/url" (xon.triggers: the first one loads this part, which binds it): @load#get:/url~>(this);
+		 * + data-when-visible: @visible.once; + data-every="30s": also @every(30s); + data-swap: the swap
+		 */
+		R.bind = function (el) {
+			var v = (el.getAttribute('data-load') || '').trim(), swap = (el.getAttribute('data-swap') || '').trim(), every = el.getAttribute('data-every');
+			var bad = function (attr, value, fix) { report('parse', fmt(236, '{0}="{1}" - {2}', attr, value, fix), { element: el, token: attr + '="' + value + '"' }); };
+			swap = swap && xon.parser.SWAPS.indexOf(swap) > -1 ? '|' + swap : '';
+			if (!/^[\w\/.-]+(?:\?[\w\-.%=&+,;:@\/]*)?$/.test(v)) return bad('data-load', v, fmt(244, 'write an address on this site, like data-load="/latest-news"'));
+			if (!el.hasAttribute('aria-live')) el.setAttribute('aria-live', 'polite');
+			var tokens = (el.hasAttribute('data-when-visible') ? '@visible.once' : '@load') + '#get:' + v + '~>(this)' + swap;
+			if (every !== null) {
+				// the value goes into a token: only a time ("30s", "500ms", "2m") is accepted
+				every = every.trim();
+				if (!/^\d+(\.\d+)?(ms|s|m)?$/.test(every)) bad('data-every', every, fmt(250, 'write a time, like data-every="30s", "500ms" or "2m"'));
+				else tokens += ' @every(' + every + ')#get:' + v + '~>(this)' + swap;
+			}
+			xon.binder.bindTokens(el, tokens, 'data-load');
+		};
 		// from now on the calls are direct (the core's stubs only waited for this part)
 		H.request = R.request;
 		H.abort = R.abort;

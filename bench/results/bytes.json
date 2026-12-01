@@ -130,22 +130,166 @@
     "readableBuildBytes": null
    },
    {
-    "file": "lib/lit/lit-html/directive-helpers.js",
-    "bytes": 1272,
-    "gzip9": 717,
-    "brotli11": 630,
-    "gzipSentByServer": 717,
-    "readableBuildBytes": null
-   },
-   {
     "file": "lib/lit/lit-html/directive.js",
     "bytes": 481,
     "gzip9": 344,
     "brotli11": 283,
     "gzipSentByServer": 344,
     "readableBuildBytes": null
+   },
+   {
+    "file": "lib/lit/lit-html/directive-helpers.js",
+    "bytes": 1272,
+    "gzip9": 717,
+    "brotli11": 630,
+    "gzipSentByServer": 717,
+    "readableBuildBytes": null
    }
   ]
+ },
+ "nextjs:list": {
+  "lib": "nextjs",
+  "page": "list",
+  "requests": 7,
+  "bytes": 459353,
+  "gzip9": 135949,
+  "brotli11": 116546,
+  "readableBuildBytes": null,
+  "files": [
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/2urr6-fm2smyv.js",
+    "gzipSentByServer": 8668,
+    "readableBuildBytes": null,
+    "bytes": 32999,
+    "gzip9": 8668,
+    "brotli11": 7643
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/39_j1bdzreq0m.js",
+    "gzipSentByServer": 71586,
+    "readableBuildBytes": null,
+    "bytes": 229288,
+    "gzip9": 71586,
+    "brotli11": 61310
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/3qsw1t9r5au36.js",
+    "gzipSentByServer": 45595,
+    "readableBuildBytes": null,
+    "bytes": 166032,
+    "gzip9": 45595,
+    "brotli11": 38665
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+    "gzipSentByServer": 3905,
+    "readableBuildBytes": null,
+    "bytes": 9974,
+    "gzip9": 3905,
+    "brotli11": 3484
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/3qfy96eoyh-ek.js",
+    "gzipSentByServer": 3513,
+    "readableBuildBytes": null,
+    "bytes": 13994,
+    "gzip9": 3513,
+    "brotli11": 3144
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/3o35uu-v-y2xj.js",
+    "gzipSentByServer": 713,
+    "readableBuildBytes": null,
+    "bytes": 1702,
+    "gzip9": 713,
+    "brotli11": 635
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/310vm2bl3xxpt.js",
+    "gzipSentByServer": 1969,
+    "readableBuildBytes": null,
+    "bytes": 5364,
+    "gzip9": 1969,
+    "brotli11": 1665
+   }
+  ],
+  "otherRequests": []
+ },
+ "nextjs:nav": {
+  "lib": "nextjs",
+  "page": "nav",
+  "requests": 8,
+  "bytes": 467215,
+  "gzip9": 139249,
+  "brotli11": 119424,
+  "readableBuildBytes": null,
+  "files": [
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/2urr6-fm2smyv.js",
+    "gzipSentByServer": 8668,
+    "readableBuildBytes": null,
+    "bytes": 32999,
+    "gzip9": 8668,
+    "brotli11": 7643
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/39_j1bdzreq0m.js",
+    "gzipSentByServer": 71586,
+    "readableBuildBytes": null,
+    "bytes": 229288,
+    "gzip9": 71586,
+    "brotli11": 61310
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/3qsw1t9r5au36.js",
+    "gzipSentByServer": 45595,
+    "readableBuildBytes": null,
+    "bytes": 166032,
+    "gzip9": 45595,
+    "brotli11": 38665
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+    "gzipSentByServer": 3905,
+    "readableBuildBytes": null,
+    "bytes": 9974,
+    "gzip9": 3905,
+    "brotli11": 3484
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/3qfy96eoyh-ek.js",
+    "gzipSentByServer": 3513,
+    "readableBuildBytes": null,
+    "bytes": 13994,
+    "gzip9": 3513,
+    "brotli11": 3144
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/3zt_16xndew4w.js",
+    "gzipSentByServer": 3300,
+    "readableBuildBytes": null,
+    "bytes": 7862,
+    "gzip9": 3300,
+    "brotli11": 2878
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/3o35uu-v-y2xj.js",
+    "gzipSentByServer": 713,
+    "readableBuildBytes": null,
+    "bytes": 1702,
+    "gzip9": 713,
+    "brotli11": 635
+   },
+   {
+    "file": "scenarios/nextjs/out/_next/static/chunks/310vm2bl3xxpt.js",
+    "gzipSentByServer": 1969,
+    "readableBuildBytes": null,
+    "bytes": 5364,
+    "gzip9": 1969,
+    "brotli11": 1665
+   }
+  ],
+  "otherRequests": []
  },
  "petite-vue:list": {
   "lib": "petite-vue",
@@ -304,25 +448,25 @@
   "lib": "xon-boot-cold",
   "page": "list",
   "requests": 2,
-  "bytes": 98941,
-  "gzip9": 36548,
-  "brotli11": 32590,
+  "bytes": 98982,
+  "gzip9": 36940,
+  "brotli11": 32896,
   "readableBuildBytes": null,
   "files": [
    {
     "file": "xon/xon.boot.min.js",
-    "bytes": 13167,
-    "gzip9": 5573,
-    "brotli11": 4954,
-    "gzipSentByServer": 5573,
+    "bytes": 13675,
+    "gzip9": 5753,
+    "brotli11": 5121,
+    "gzipSentByServer": 5753,
     "readableBuildBytes": null
    },
    {
     "file": "xon/parts/xon.engine.min.js",
-    "bytes": 85774,
-    "gzip9": 30975,
-    "brotli11": 27636,
-    "gzipSentByServer": 30975,
+    "bytes": 85307,
+    "gzip9": 31187,
+    "brotli11": 27775,
+    "gzipSentByServer": 31187,
     "readableBuildBytes": null
    }
   ]
@@ -331,25 +475,25 @@
   "lib": "xon-boot-cold",
   "page": "nav",
   "requests": 4,
-  "bytes": 117026,
-  "gzip9": 43763,
-  "brotli11": 39061,
+  "bytes": 117724,
+  "gzip9": 44442,
+  "brotli11": 39634,
   "readableBuildBytes": null,
   "files": [
    {
     "file": "xon/xon.boot.min.js",
-    "bytes": 13167,
-    "gzip9": 5573,
-    "brotli11": 4954,
-    "gzipSentByServer": 5573,
+    "bytes": 13675,
+    "gzip9": 5753,
+    "brotli11": 5121,
+    "gzipSentByServer": 5753,
     "readableBuildBytes": null
    },
    {
     "file": "xon/parts/xon.engine.min.js",
-    "bytes": 85774,
-    "gzip9": 30975,
-    "brotli11": 27636,
-    "gzipSentByServer": 30975,
+    "bytes": 85307,
+    "gzip9": 31187,
+    "brotli11": 27775,
+    "gzipSentByServer": 31187,
     "readableBuildBytes": null
    },
    {
@@ -362,10 +506,10 @@
    },
    {
     "file": "xon/parts/xon.request.min.js",
-    "bytes": 7632,
-    "gzip9": 3060,
-    "brotli11": 2778,
-    "gzipSentByServer": 3060,
+    "bytes": 8289,
+    "gzip9": 3347,
+    "brotli11": 3045,
+    "gzipSentByServer": 3347,
     "readableBuildBytes": null
    }
   ]
@@ -374,25 +518,25 @@
   "lib": "xon-boot",
   "page": "list",
   "requests": 2,
-  "bytes": 98941,
-  "gzip9": 36548,
-  "brotli11": 32590,
+  "bytes": 98982,
+  "gzip9": 36940,
+  "brotli11": 32896,
   "readableBuildBytes": null,
   "files": [
    {
     "file": "xon/xon.boot.min.js",
-    "bytes": 13167,
-    "gzip9": 5573,
-    "brotli11": 4954,
-    "gzipSentByServer": 5573,
+    "bytes": 13675,
+    "gzip9": 5753,
+    "brotli11": 5121,
+    "gzipSentByServer": 5753,
     "readableBuildBytes": null
    },
    {
     "file": "xon/parts/xon.engine.min.js",
-    "bytes": 85774,
-    "gzip9": 30975,
-    "brotli11": 27636,
-    "gzipSentByServer": 30975,
+    "bytes": 85307,
+    "gzip9": 31187,
+    "brotli11": 27775,
+    "gzipSentByServer": 31187,
     "readableBuildBytes": null
    }
   ]
@@ -401,25 +545,25 @@
   "lib": "xon-boot",
   "page": "nav",
   "requests": 4,
-  "bytes": 117026,
-  "gzip9": 43763,
-  "brotli11": 39061,
+  "bytes": 117724,
+  "gzip9": 44442,
+  "brotli11": 39634,
   "readableBuildBytes": null,
   "files": [
    {
     "file": "xon/xon.boot.min.js",
-    "bytes": 13167,
-    "gzip9": 5573,
-    "brotli11": 4954,
-    "gzipSentByServer": 5573,
+    "bytes": 13675,
+    "gzip9": 5753,
+    "brotli11": 5121,
+    "gzipSentByServer": 5753,
     "readableBuildBytes": null
    },
    {
     "file": "xon/parts/xon.engine.min.js",
-    "bytes": 85774,
-    "gzip9": 30975,
-    "brotli11": 27636,
-    "gzipSentByServer": 30975,
+    "bytes": 85307,
+    "gzip9": 31187,
+    "brotli11": 27775,
+    "gzipSentByServer": 31187,
     "readableBuildBytes": null
    },
    {
@@ -432,10 +576,10 @@
    },
    {
     "file": "xon/parts/xon.request.min.js",
-    "bytes": 7632,
-    "gzip9": 3060,
-    "brotli11": 2778,
-    "gzipSentByServer": 3060,
+    "bytes": 8289,
+    "gzip9": 3347,
+    "brotli11": 3045,
+    "gzipSentByServer": 3347,
     "readableBuildBytes": null
    }
   ]
@@ -498,18 +642,18 @@
   "lib": "xon",
   "page": "list",
   "requests": 1,
-  "bytes": 85119,
-  "gzip9": 30700,
-  "brotli11": 27373,
-  "readableBuildBytes": 276777,
+  "bytes": 84047,
+  "gzip9": 30692,
+  "brotli11": 27359,
+  "readableBuildBytes": 279028,
   "files": [
    {
     "file": "xon/xon.min.js",
-    "bytes": 85119,
-    "gzip9": 30700,
-    "brotli11": 27373,
-    "gzipSentByServer": 30700,
-    "readableBuildBytes": 276777
+    "bytes": 84047,
+    "gzip9": 30692,
+    "brotli11": 27359,
+    "gzipSentByServer": 30692,
+    "readableBuildBytes": 279028
    }
   ]
  },
@@ -517,18 +661,18 @@
   "lib": "xon",
   "page": "nav",
   "requests": 3,
-  "bytes": 103204,
-  "gzip9": 37915,
-  "brotli11": 33844,
+  "bytes": 102789,
+  "gzip9": 38194,
+  "brotli11": 34097,
   "readableBuildBytes": null,
   "files": [
    {
     "file": "xon/xon.min.js",
-    "bytes": 85119,
-    "gzip9": 30700,
-    "brotli11": 27373,
-    "gzipSentByServer": 30700,
-    "readableBuildBytes": 276777
+    "bytes": 84047,
+    "gzip9": 30692,
+    "brotli11": 27359,
+    "gzipSentByServer": 30692,
+    "readableBuildBytes": 279028
    },
    {
     "file": "xon/parts/xon.router.min.js",
@@ -540,157 +684,13 @@
    },
    {
     "file": "xon/parts/xon.request.min.js",
-    "bytes": 7632,
-    "gzip9": 3060,
-    "brotli11": 2778,
-    "gzipSentByServer": 3060,
+    "bytes": 8289,
+    "gzip9": 3347,
+    "brotli11": 3045,
+    "gzipSentByServer": 3347,
     "readableBuildBytes": null
    }
   ]
- },
- "nextjs:list": {
-  "lib": "nextjs",
-  "page": "list",
-  "requests": 7,
-  "bytes": 459353,
-  "gzip9": 135949,
-  "brotli11": 116546,
-  "readableBuildBytes": null,
-  "files": [
-   {
-    "file": "scenarios/nextjs/out/_next/static/chunks/2urr6-fm2smyv.js",
-    "gzipSentByServer": 8668,
-    "readableBuildBytes": null,
-    "bytes": 32999,
-    "gzip9": 8668,
-    "brotli11": 7643
-   },
-   {
-    "file": "scenarios/nextjs/out/_next/static/chunks/39_j1bdzreq0m.js",
-    "gzipSentByServer": 71586,
-    "readableBuildBytes": null,
-    "bytes": 229288,
-    "gzip9": 71586,
-    "brotli11": 61310
-   },
-   {
-    "file": "scenarios/nextjs/out/_next/static/chunks/3qsw1t9r5au36.js",
-    "gzipSentByServer": 45595,
-    "readableBuildBytes": null,
-    "bytes": 166032,
-    "gzip9": 45595,
-    "brotli11": 38665
-   },
-   {
-    "file": "scenarios/nextjs/out/_next/static/chunks/turbopack-2u1d16houkiyo.js",
-    "gzipSentByServer": 3905,
-    "readableBuildBytes": null,
-    "bytes": 9974,
-    "gzip9": 3905,
-    "brotli11": 3484
-   },
-   {
-    "file": "scenarios/nextjs/out/_next/static/chunks/3qfy96eoyh-ek.js",
-    "gzipSentByServer": 3513,
-    "readableBuildBytes": null,
-    "bytes": 13994,
-    "gzip9": 3513,
-    "brotli11": 3144
-   },
-   {
-    "file": "scenarios/nextjs/out/_next/static/chunks/3o35uu-v-y2xj.js",
-    "gzipSentByServer": 713,
-    "readableBuildBytes": null,
-    "bytes": 1702,
-    "gzip9": 713,
-    "brotli11": 635
-   },
-   {
-    "file": "scenarios/nextjs/out/_next/static/chunks/310vm2bl3xxpt.js",
-    "gzipSentByServer": 1969,
-    "readableBuildBytes": null,
-    "bytes": 5364,
-    "gzip9": 1969,
-    "brotli11": 1665
-   }
-  ],
-  "otherRequests": []
- },
- "nextjs:nav": {
-  "lib": "nextjs",
-  "page": "nav",
-  "requests": 8,
-  "bytes": 467215,
-  "gzip9": 139249,
-  "brotli11": 119424,
-  "readableBuildBytes": null,
-  "files": [
-   {
-    "file": "scenarios/nextjs/out/_next/static/chunks/2urr6-fm2smyv.js",
-    "gzipSentByServer": 8668,
-    "readableBuildBytes": null,
-    "bytes": 32999,
-    "gzip9": 8668,
-    "brotli11": 7643
-   },
-   {
-    "file": "scenarios/nextjs/out/_next/static/chunks/39_j1bdzreq0m.js",
-    "gzipSentByServer": 71586,
-    "readableBuildBytes": null,
-    "bytes": 229288,
-    "gzip9": 71586,
-    "brotli11": 61310
-   },
-   {
-    "file": "scenarios/nextjs/out/_next/static/chunks/3qsw1t9r5au36.js",
-    "gzipSentByServer": 45595,
-    "readableBuildBytes": null,
-    "bytes": 166032,
-    "gzip9": 45595,
-    "brotli11": 38665
-   },
-   {
-    "file": "scenarios/nextjs/out/_next/static/chunks/turbopack-2u1d16houkiyo.js",
-    "gzipSentByServer": 3905,
-    "readableBuildBytes": null,
-    "bytes": 9974,
-    "gzip9": 3905,
-    "brotli11": 3484
-   },
-   {
-    "file": "scenarios/nextjs/out/_next/static/chunks/3qfy96eoyh-ek.js",
-    "gzipSentByServer": 3513,
-    "readableBuildBytes": null,
-    "bytes": 13994,
-    "gzip9": 3513,
-    "brotli11": 3144
-   },
-   {
-    "file": "scenarios/nextjs/out/_next/static/chunks/3zt_16xndew4w.js",
-    "gzipSentByServer": 3300,
-    "readableBuildBytes": null,
-    "bytes": 7862,
-    "gzip9": 3300,
-    "brotli11": 2878
-   },
-   {
-    "file": "scenarios/nextjs/out/_next/static/chunks/3o35uu-v-y2xj.js",
-    "gzipSentByServer": 713,
-    "readableBuildBytes": null,
-    "bytes": 1702,
-    "gzip9": 713,
-    "brotli11": 635
-   },
-   {
-    "file": "scenarios/nextjs/out/_next/static/chunks/310vm2bl3xxpt.js",
-    "gzipSentByServer": 1969,
-    "readableBuildBytes": null,
-    "bytes": 5364,
-    "gzip9": 1969,
-    "brotli11": 1665
-   }
-  ],
-  "otherRequests": []
  },
  "nextjs:documents": {
   "lib": "nextjs",

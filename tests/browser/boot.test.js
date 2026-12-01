@@ -252,6 +252,23 @@ test('C21-08 a person\'s form held while the engine takes longer than 10 s is se
   eq(t.hitsFor(/\/api\/late/).map(h => h.method), ['POST'], 'one POST, by the browser');
 });
 
+test('BOOT a browser with no idle scheduling (Safari): the engine searches the page in slices and wires everything', async t => {
+  fresh(t);
+  // (no requestIdleCallback, no scheduler.postTask: the boot loads after a frame, the engine's search goes in slices)
+  const head = '<script>window.requestIdleCallback = undefined; window.scheduler = undefined;</script>';
+  let many = ''; for (let i = 0; i < 3000; i++) many += '<i data-on-click="hit" title="a &amp; &quot;b&quot;">x</i>';
+  const page = await t.page('<div id="big">' + many + '</div><b id="n" data-text="s.n"></b><p id="c" data-class-on="s.on" data-attr-title="s.t">c</p><ul id="l" data-each="s.items"><li>{$name}</li></ul><span id="w" data-on-chosen="hit">w</span>', {
+    csp: INLINE, head, noWait: true,
+    script: "window.hits = 0; var s = xon.data('s', { n: 1, on: true, t: 'tt', items: [{ name: 'a' }] }); xon.use(function hit() { window.hits++; });"
+  });
+  await t.until(page, () => xon.initialized && !xon.boot, null, 5000);
+  await t.until(page, () => document.getElementById('n').textContent === '1' && document.getElementById('c').classList.contains('on'), null, 3000);
+  eq(await page.evaluate(() => [document.getElementById('c').title, document.querySelectorAll('#l li').length, document.querySelector('#l li').textContent]), ['tt', 1, 'a']);
+  await page.evaluate(() => { document.getElementById('w').dispatchEvent(new CustomEvent('chosen', { bubbles: true })); document.querySelectorAll('#big i')[2999].click(); });
+  eq(await page.evaluate(() => window.hits), 2);
+  eq(t.pageErrors, []);
+});
+
 test('C21-09 / C21-13 before the engine: data-if content and row markup are not shown, a toggle says aria-expanded', async t => {
   t.slowPart('engine', 1200);
   const page = await t.page('<p id="if" data-if="w.show">secret</p><ul id="l" data-each="w.items"><li>{v}</li></ul><button id="tog" data-toggle="menu">m</button><nav id="menu" hidden>menu</nav>', { noWait: true, script: "xon.data('w', { show: true, items: [{ v: 'one' }] });" });

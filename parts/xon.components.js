@@ -1,4 +1,4 @@
-/*! XON 2.1.0 part: components | MIT */
+/*! XON 2.1.1 part: components | MIT */
 /**
  * A component is a file with blanks. components/price-box.html:
  *

@@ -1,0 +1,19 @@
+{
+  "part": "tabs",
+  "description": "Tabs in plain words (parts/xon.tabs.js): roles, aria-selected, roving tabindex, arrow keys. Loaded by the first data-tabs group or the first $xon.ui.tab / $xon.ui.tabKey call; the word data-tab stays in the core.",
+  "attributes": [
+    {
+      "name": "data-tabs",
+      "does": "Marks the group that holds tab buttons (data-tab) and their panels. Loads the part tabs.",
+      "value": "no value",
+      "kind": "none",
+      "elements": [
+        "any"
+      ],
+      "symbol": null,
+      "a11y": "XON sets role=\"tablist\" on the parent of the tabs (wrapping them when panels are their siblings), role=\"tab\", aria-selected, aria-controls and a roving tabindex on the tabs, role=\"tabpanel\", aria-labelledby and tabindex=\"0\" on the panels.",
+      "example": "<div data-tabs><button data-tab=\"one\">One</button><button data-tab=\"two\">Two</button><section id=\"one\">1</section><section id=\"two\" hidden>2</section></div>",
+      "security": null
+    }
+  ]
+}

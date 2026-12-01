@@ -471,7 +471,7 @@ test('OFFLINE S2-03 data-offline in inserted content never starts a worker; mark
 });
 
 test('OFFLINE S2-16 the worker is registered through a Trusted Types policy (require-trusted-types-for)', async t => {
-  // the core's policy is used when the core exposes it (xon._.scriptURL); otherwise the part's own "xon-offline" policy
+  // the core's policy is used when the core exposes it (xon._.policy); otherwise the part's own "xon-offline" policy
   const tt = "script-src 'self'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'; trusted-types xon xon-offline";
   t.fragment('/tt1', doc('<p>tt</p>', 'data-offline'), { headers: { 'cache-control': 'no-store', 'content-security-policy': tt } });
   const page = await t.page('<p>start</p>');
@@ -481,7 +481,7 @@ test('OFFLINE S2-16 the worker is registered through a Trusted Types policy (req
   eq(await offlineErrors(page), []);
   eq(t.pageErrors, []);
   // the core's own policy alone ("trusted-types xon") is enough when the core hands it to the parts
-  if (await page.evaluate(() => typeof (xon._ && xon._.scriptURL) === 'function')) {
+  if (await page.evaluate(() => !!(xon._ && xon._.policy))) {
     t.fragment('/tt2', doc('<p>tt</p>', 'data-offline'), { headers: { 'cache-control': 'no-store', 'content-security-policy': tt.replace(' xon-offline', '') } });
     const p2 = await t.page('<p>start</p>');
     await p2.goto(B.BASE + '/tt2');

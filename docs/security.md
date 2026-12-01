@@ -148,6 +148,16 @@ With Trusted Types, allow the one policy XON creates. Its name is `xon`. Only XO
 Content-Security-Policy: script-src 'self'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'; trusted-types xon
 ```
 
+**The policy `xon` is narrow** (2.1.1). With Trusted Types on, the browser lets a string become HTML or a script only through a policy. XON's policy does not turn just any string into one:
+
+| The policy makes | Only for | Anything else |
+| --- | --- | --- |
+| HTML (`createHTML`) | the string XON's own code is handing over at that moment: its one sink, which in the core parses only into containers where nothing runs (the sanitizer's `<template>`, a `DOMParser` document for a navigation, a `<textarea>` for entities); the nodes reach the page after the sanitizer cleaned them for their level, as the rows of a list made from your own markup with every value written as text, or - level `trusted` - as your script asked | refused: `XON255` |
+| script text (`createScript`) | the inline `<script>` of content your script trusts with its scripts (`xon.include.trust('layers/')`, `data-trust`, `setHTML(…, { level: 'trusted', scripts: true })`) - nothing else uses it | refused: `XON255` |
+| a script address (`createScriptURL`) | an `http:` / `https:` address of this page's site or of the site the XON script came from - the same rule as the parts folder | refused: `XON256` |
+
+So even code that gets hold of the policy (`xon._.policy`; in the boot build the engine's) can not make HTML or a script out of its own string. Under Trusted Types a `<script src>` in trusted content must be on your site (or the XON script's site): a script of another site is left out and reported (`XON256`); `xon.config({ allowOrigins })` lets includes read from another site, but never makes a script of it. The part "offline" registers its worker through this policy too.
+
 A strict policy means your own page cannot use inline `<script>` blocks either. Put your code in a file (`app.js`) and load it with `<script src>`.
 
 ### What XON cannot protect you from
@@ -222,7 +232,7 @@ Trying to offer one of them reports `XON113: registry: refused to register <name
 There are two ways content gets into the page.
 
 - `xon.dom.setContent(target, value)` writes **text**.
-- `xon.dom.setHTML(target, html, { level })` parses HTML without running it, cleans it for the level, and moves the nodes in. All HTML passes this one function and one Trusted Types policy.
+- `xon.dom.setHTML(target, html, { level })` parses HTML without running it, cleans it for the level, and moves the nodes in. All HTML passes this one function and one Trusted Types policy, which accepts only what XON's sink hands it (see [section 7](#7-content-security-policy-and-trusted-types)).
 
 | Level | Used for | What is removed | What stays |
 | --- | --- | --- | --- |

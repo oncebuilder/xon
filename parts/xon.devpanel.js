@@ -1,4 +1,4 @@
-/*! XON 2.1.0 part: devpanel | MIT */
+/*! XON 2.1.1 part: devpanel | MIT */
 // The small on-page panel of debug mode. Loaded only when the page is in debug mode
 // (<script src="xon.js" data-debug>), or included by hand with a plain <script> tag while
 // you develop. It is never part of a production page.

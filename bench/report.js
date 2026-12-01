@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Writes bench/RESULTS.md from results/*.json (run.js), results/bytes.json (bytes.js),
-// results/budget-test.txt (output of tests/browser/budget.test.js) and notes/summary.txt (the hand-written summary).
+// results/budget-test.txt (output of tests/browser/budget.test.js), notes/summary.txt (the hand-written summary) and
+// notes/total-time.md + notes/krausest.md (hand-written sections 8 and 9: total time incl. paint, a local js-framework-benchmark run).
 //   node bench/report.js
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -172,6 +173,9 @@ function write() {
     return [libs[lib].label, g('afterClick.listeners.element'), g('afterClick.listeners.document') + g('afterClick.listeners.window'), g('idle.intervalsActive'), g('idle.intervalTicks') + g('idle.timeoutsFired') + g('idle.rafFired') - idleFloor];
   }));
 
+  // ---- hand-written sections of other measurements (each starts with its own "## 8. ..." heading)
+  for (const f of ['total-time.md', 'krausest.md']) { const n = path.join(ROOT, 'notes', f); if (fs.existsSync(n)) { p(fs.readFileSync(n, 'utf8').trim()); p(); } }
+
   // ---- budget
   const bf = path.join(RES, 'budget-test.txt');
   const budget = JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'tests', 'budget.json'), 'utf8'));
@@ -218,7 +222,54 @@ function write() {
   p('```');
   p();
   p('Library files are in `bench/lib/` (byte-identical to the npm tarballs of the versions above; licenses in `bench/lib/licenses/`). Last full command: `' + env.command + '` (' + Math.round((env.durationSeconds || 0) / 60) + ' min).' + (env.partialReruns ? ' Partial re-runs merged into the results: ' + env.partialReruns.map(r => '`' + r.command + '`').join(', ') + '.' : ''));
-  fs.writeFileSync(path.join(ROOT, 'RESULTS.md'), L.join('\n'));
+  fs.writeFileSync(path.join(ROOT, 'RESULTS.md'), finish(L.join('\n'), { env, libs, cfg, cell, fmt, thrs, xonVer }));
+}
+
+/**
+ * What the generic tables can not say on their own: Next.js (its version in the label, "n/a" script time, the
+ * prefetch notes and the prefetch={false} rows), when the boot build's engine arrives, which XON builds were measured,
+ * and how the extra pieces were made. Every number here is read from results/*.json, like the rest.
+ */
+function finish(md, X) {
+  const { env, libs, cfg, cell, thrs, xonVer } = X;
+  const rep = (from, to) => { if (md.indexOf(from) < 0) throw new Error('report: text not found: ' + from.slice(0, 80)); md = md.split(from).join(to); };
+  const next = libs.nextjs;
+  if (next) {
+    const ver = (next.configs.find(c => c.runs && c.runs[0] && c.runs[0].info && c.runs[0].info.version) || { runs: [{ info: {} }] }).runs[0].info;
+    const name = 'Next.js ' + ver.version + ' (static export)';
+    md = md.replace(/^\| Next\.js 16 \(static export\) \| [^|]+ \| [^\n]*$/m, '| ' + name + ' | ' + ver.version + ' (React ' + (ver.react || '').replace(/-[0-9a-f]{8}-\d{8}$/, '') + ', bundled by Next) | ' + ((next.download && next.download.files.length) || '') + ' chunks from `_next/static/chunks/` (see `results/bytes.json`) |');
+    md = md.replace(/^(\| Next\.js 16 \(static export\) \| )`scenarios\/nextjs[^|]*\|/m, '$1' + ((next.downloadNav && next.downloadNav.files.length) || '') + ' chunks from `_next/static/chunks/` (the router is in the main bundle; one more chunk for the nav layout) |');
+    // script time: Next's async scripts run after the s1 mark (note ²)
+    md = md.replace(/^(\| Next\.js 16 \(static export\) \| )[^|]*<sub>[^|]*\|( [^|]*<sub>[^|]*\|)[^|]*<sub>[^|]*\|( [^|]*<sub>[^|]*\|)$/m, (m, a, st1, st4) => a + 'n/a ² |' + st1 + ' n/a ² |' + st4);
+    // navigation: prefetch at page load (³), router cache (⁴), and the prefetch={false} rows
+    md = md.replace(/^(\| Next\.js 16 \(static export\) @\dx \| [^|]+\| [^|]+\| )([\d.]+)( \| [^|]+\| )not prefetched: ([\d.]+)( \|.*)$/mg, '$1$2 ⁴$3$4 (prefetched at page load) ³$5');
+    const np = [];
+    for (const t of thrs) {
+      const n = cfg('nextjs', 'nav-noprefetch', t), w = cfg('nextjs', 'warm-noprefetch', t);
+      if (!n || !w) continue;
+      const g = (c, k) => c.agg[k] ? X.fmt(c.agg[k].median) : '-';
+      np.push('| Next.js ' + ver.version + ', `prefetch={false}` @' + t + 'x | ' + g(n, 't.navMedian') + ' | ' + g(n, 't.navP95') + ' | ' + g(n, 'nav.requestsPerNav') + ' ⁴ | ' + g(w, 't.coldClick') + ' | not prefetched: ' + g(w, 't.unprefetchedClick') + ' | 0 |');
+    }
+    md = md.replace(/((?:^\| Next\.js 16 \(static export\) @\dx \|.*\n)+)/m, '$1' + np.map(r => r + '\n').join(''));
+    rep('a router would be another package). The fragment', 'a router would be another package). Next.js has it through `next/link` (client-side navigation between two exported pages; the layout with `<nav>` and `<main>` stays); see notes ³ ⁴ in the summary. The fragment');
+    md = md.split('Next.js 16 (static export)').join(name);
+  }
+  // the boot build: when its engine arrives
+  if (libs['xon-boot'] && libs['xon-boot-cold']) {
+    const rows = [1000, 10000].map(n => ['' + n.toLocaleString('en') + ' buttons'].concat(thrs.flatMap(t => [cell('xon-boot', 'startup-' + n, t, 't.engineWait', true), cell('xon-boot-cold', 'startup-' + n, t, 't.firstClick', true)])));
+    const head = ['Page'].concat(thrs.flatMap(t => ['engine wait, idle @' + t + 'x', '1st click, on use @' + t + 'x']));
+    const tbl = ['| ' + head.join(' | ') + ' |', '|' + head.map((h, i) => i ? '---:' : '---').join('|') + '|'].concat(rows.map(r => '| ' + r.join(' | ') + ' |')).join('\n');
+    rep('\n## 4. List operations', '\n**XON ' + xonVer + ' boot build: when the engine arrives.** "ready" above is the boot file running with the page\'s calls queued. For the idle engine, the harness waits for the engine before the first click ("engine wait", wall-clock from ready until the engine ran and started); for the engine on use, nothing loads until the click, so "1st click" includes fetching, running and starting the engine and the queued click. Milliseconds, median <sub>min–max</sub>.\n\n' + tbl + '\n\nOn the start-up pages the boot build with the engine on use downloads only the boot file until the first click; the list, writes and navigation pages need the engine at once, so section 1 counts boot + engine for both boot rows.\n\n## 4. List operations');
+  }
+  // the XON builds measured
+  const x = libs.xon, pv = libs['xon-prev'], b = env.xonBoot;
+  if (x && x.xonSha256) md = md.replace(/^XON build measured: .*$/m, 'XON builds measured: `dist/xon.min.js` of XON ' + xonVer + ', ' + x.xonBytes + ' bytes, SHA-256 `' + x.xonSha256 + '`' + (x.xonSha256End === x.xonSha256 ? ' (unchanged from the start to the end of its run)' : ' (**the file changed during the run**)') +
+    (b ? '; the boot build `dist/xon.boot.min.js` ' + b.bytes + ' bytes, SHA-256 `' + b.sha256 + '`, with its engine `dist/parts/xon.engine.min.js` SHA-256 `' + b.engineSha256 + '`' : '') +
+    (pv && pv.xonSha256 ? '; and the reference `dist/xon.min.js` of XON 2.0.1, ' + pv.xonBytes + ' bytes, SHA-256 `' + pv.xonSha256 + '`' : '') +
+    '. Each build was copied aside with its parts folder before the run and measured from the copy (`run.js --xon`), so it could not change during the run. XON 2.0.1 was run as `xon` from its own copy just before the full run and stored as `results/xon-prev.json`; the ' + xonVer + ' builds and every other library, Next.js included, come from one full run on the same machine and Chrome (see "Re-running").');
+  md += '\n\nBytes: `node bench/bytes.js --pkgs <tarballs> --xondir <copy>` once per build (the XON 2.0.1 entries of `results/bytes.json` are from its own copy). Budget: `budget-test.txt` holds the min-build budget test and the budget lines of `XON_BUILD=boot node tests/browser/boot.test.js`. Sections 8 and 9 are hand-written from other measurements (`notes/total-time.md`, `notes/krausest.md`); everything else is written by `bench/report.js` from `results/`.' +
+    (next ? '\n\nNext.js (needs Node and npm only to rebuild; the built `out/` is in the folder): `cd bench/scenarios/nextjs/app-src && npm ci && npx next build && rm -rf ../out && cp -r out ../out`, then `node bench/run.js --libs nextjs --runs 7 --throttle 1,4 --no-report` (part of the full run above), `node bench/run.js --libs nextjs-noprefetch --only nav,warm,download --runs 7 --throttle 1,4 --no-report` (its nav/warm configs are merged into `results/nextjs.json` as `*-noprefetch`), and `node bench/scenarios/nextjs/bytes-next.js` (adds the `nextjs:*` entries to `results/bytes.json`). The Next.js notes in the summary are hand-written.' : '');
+  return md;
 }
 module.exports = { write };
 if (require.main === module) { write(); console.log('wrote ' + path.join(ROOT, 'RESULTS.md')); }

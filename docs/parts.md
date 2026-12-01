@@ -28,7 +28,8 @@ xon.js                           the source (core + dashboard)  -> loads parts/x
 | `data-virtual` | virtual | |
 | `data-instant`, `data-load-into`, `data-xon-boost`, a `~/route` | router | [words.md](words.md#navigation) |
 | a request: `data-load`, `data-show-result-in`, `#get:` / `#post:` …, `#component` (also prepared while the page is idle) | request | [guide.md](guide.md) |
-| `data-swap="morph"`, `|morph` | morph | [morph.md](morph.md) |
+| `data-swap="morph"`, `|morph`; a `data-each` list whose rows are rendered as markup (raw HTML `{!name}`, a blank in `style` or in a `data-xon` attribute): a changed row is patched in place with it | morph | [morph.md](morph.md) |
+| `data-tabs`, or the first `$xon.ui.tab(...)` / `$xon.ui.tabKey(...)` (prepared while the page is idle) | tabs | [words.md](words.md) |
 | a `%template` token | templates | [guide.md](guide.md) |
 | `<script type="application/json" data-xon-resume>` | resume | [resume.md](resume.md) |
 | `xon.validate(markup)` | lint | [the checks](#checking-your-markup) below |
@@ -120,7 +121,7 @@ To be loaded by itself, the file is called `xon.<name>.js` and sits in the parts
 <script src="/js/app.js" defer></script>
 ```
 
-The boot file is about 5.4 KB (gzip). It does only four things:
+The boot file is about 5.6 KB (gzip). It does only four things:
 
 - It listens to the document for clicks, key presses, input and form submits.
 - It checks whether an event reached XON markup: a plain word such as `data-on-click`, a `data-xon` token, or a custom tag.
@@ -152,7 +153,7 @@ You can also set it in `window.xonConfig = { engine: 'use' }` before the script.
 ### What you give up
 
 - **A click before the engine arrives waits for it.** With the default idle loading the engine is usually there before the first click. With `data-engine="use"`, the first click on such a page waits for the engine to download, run and start, and only then runs: about 20–35 ms from a server on the same machine, longer on a real network. The default core has no such wait.
-- **More bytes in total.** The boot file and the engine together are about 5.8 KB more than `xon.min.js` alone. What shrinks is what the page needs before it can start.
+- **More bytes in total.** The boot file and the engine together are about 6 KB more than `xon.min.js` alone. What shrinks is what the page needs before it can start.
 - **The page before the engine is the page as written.** Until the engine runs, nothing is bound: `data-text` shows what is written in the element, `data-show` / `data-tab` panels are as the markup has them, and roles of tabs come with the engine. The boot file hides what would be wrong to show - an element with `data-if` and the row markup of `data-each` (with its `{blanks}`) are not visible until the engine starts (or until it could not be loaded) - and gives a `data-toggle` button its `aria-expanded` / `aria-controls` when the page is idle. Write the markup so that its first state is a good one (a `hidden` menu, a placeholder text in `data-text`).
 - **Hover and focus before the engine are not queued.** Prefetching links on hover in a `data-instant` area starts once the engine is there. The same goes for handlers with `.outside` or `.window`, and for your own events (`data-on-chosen`) sent before then.
 - **A form or link held back by the boot file runs its own event listeners twice.** Your page's listeners for that `submit` or `click` see the original event and then the repeated one. XON's own listeners see only the repeated one.
@@ -168,7 +169,7 @@ Where the browser has a feature, XON uses it instead of doing the work itself. W
 | `popover` (`popover`) | `data-open` on an element with the `popover` attribute | the element is simply shown |
 | View Transitions (`viewTransitions`) | animated swaps (`data-transition` on a navigation area, `data-move="transition"`) | the content is swapped without the animation |
 | `IntersectionObserver` (`intersectionObserver`) | `data-when-visible` and `@visible` | the content is loaded at once |
-| `scheduler.postTask` (`postTask`) | wiring the page in small steps after it opened | a short timer |
+| `scheduler.postTask` (`postTask`) | wiring the page in small steps after it opened, at background priority (never between a click and the frame that shows it) | `requestIdleCallback` (a long enough idle moment), else a short timer; the boot build loads its engine after the first frame is drawn |
 | Trusted Types (`trustedTypes`) | the one policy, `xon`, that every HTML insert goes through | normal inserts, through the same cleaner |
 | `EventSource` (`eventSource`) | `data-live` streams (Server-Sent Events) | use `data-live-ws` (a WebSocket) instead |
 | `BroadcastChannel` (`broadcastChannel`) | keeping data the same in every tab | the `storage` event |

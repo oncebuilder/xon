@@ -151,4 +151,30 @@ test('WORDS {name} is the blank of data-each rows ({$name} still works, {{name}}
   eq(await page.evaluate(() => l.querySelector('b')), null);
 });
 
+test('WORDS a row word with blanks (data-class-on="{id} == app.sel", data-attr-*, data-text, data-if): compiled once, a change of the store visits the rows it concerns, the row\'s own changes follow', async t => {
+  const page = await t.page(`<ul id="k" data-each="app.rows" data-each-key="id"><li data-class-on="{id} == app.sel" data-class-off="{id} != app.sel" data-attr-aria-current="{id} == app.sel" data-attr-title="{label}" data-text="'{label}'" data-if="{n} > app.min" class="x">?</li></ul>
+    <ul id="u" data-each="app.rows"><li data-class-on="{id} == app.sel && app.on" data-class-big="{n} >= app.min">{label}</li></ul>
+    <ul id="d" data-each="app.dup" data-each-key="id"><li data-class-on="{id} == app.sel">{id}</li></ul>
+    <ul id="h" data-each="app.rows" data-each-key="id"><li data-class-x="{label} == 'b'" data-text="{label}"></li></ul>`, {
+    script: `xon.data('app', { sel: 2, min: 1, on: true, rows: [{ id: 1, label: 'a', n: 1 }, { id: 2, label: 'b', n: 2 }, { id: 3, label: "c') @click$x('", n: 3 }], dup: [{ id: 1 }, { id: 2 }, { id: 2 }] });`
+  });
+  const snap = () => page.evaluate(() => { xon.flush(); const row = id => [...document.getElementById(id).children];
+    return { k: row('k').map(li => [li.className, li.getAttribute('aria-current'), li.title, li.textContent, li.style.display, li.hasAttribute('data-class-on')].join(' ')),
+      u: row('u').map(li => li.className), d: row('d').map(li => li.className), h: row('h').map(li => li.className + ':' + li.textContent), err: window.__errors.length }; });
+  let s = await snap();
+  eq(s.k, ['x off false a a none false', 'x on true b b  false', "x off false c') @click$x(' c') @click$x('  false"]);
+  eq(s.u, ['big', 'big on', 'big']); eq(s.d, ['', 'on', 'on'], 'duplicate keys: both rows'); eq(s.h, [':a', 'x:b', ":c') @click$x('"]); eq(s.err, 0);
+  await page.evaluate(() => { const a = xon.data('app'); a.sel = 3; a.min = 2; a.on = false; a.dup.push({ id: 3 }); });
+  s = await snap();
+  eq(s.k, ['x off false a a none false', 'x off false b b none false', "x on true c') @click$x(' c') @click$x('  false"]);
+  eq(s.u, ['', 'big', 'big']); eq(s.d, ['', '', '', 'on']);
+  await page.evaluate(() => { const a = xon.data('app'); a.rows[0].label = 'b'; a.rows[0].n = 5; a.rows.reverse(); a.sel = 1; a.on = true; });
+  s = await snap();
+  eq(s.k, ["x off false c') @click$x(' c') @click$x('  false", 'x off false b b none false', 'x on true b b  false']);
+  eq(s.u, ['big', 'big', 'big on'], 'unkeyed: by position'); eq(s.h, [":c') @click$x('", 'x:b', 'x:b']);
+  // the list's effects: one per word and list, not one per row; they stop with the list
+  eq(await page.evaluate(() => { const before = xon.binder.stats.effects; xon.data('app').rows = Array.from({ length: 50 }, (x, i) => ({ id: i + 10, label: 'r', n: i })); xon.flush(); return xon.binder.stats.effects - before; }), 0);
+  eq(await page.evaluate(() => { xon.data('app').sel = 12; xon.flush(); return [...document.querySelectorAll('#k .on')].map(li => li.title + li.textContent).concat(document.querySelectorAll('#k li').length); }), ['rr', 50]);
+});
+
 B.start().then(() => run({ label: 'browser/words (' + B.BUILD + ')', context: B.context, after: B.stop }));

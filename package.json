@@ -1,6 +1,6 @@
 {
   "name": "xon",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "HTML that does things: plain-word attributes, server-first, secure by default, no build step.",
   "license": "MIT",
   "author": "Adam Wysocki",
@@ -26,7 +26,8 @@
   },
   "bin": {
     "xon-lint": "tools/lint.js",
-    "xon-add-component": "tools/add-component.js"
+    "xon-add-component": "tools/add-component.js",
+    "xon-schema": "tools/schema-build.js"
   },
   "files": [
     "xon.js",
@@ -39,6 +40,11 @@
     "tools/vocab-build.js",
     "docs/*.md",
     "docs/vocabulary/",
+    "tools/schema-build.js",
+    "tools/llms-build.js",
+    "AGENTS.md",
+    "llms.txt",
+    "llms-full.txt",
     "LICENSE",
     "CHANGELOG.md",
     "README.md"

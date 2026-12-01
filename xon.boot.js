@@ -1,4 +1,4 @@
-/*! XON 2.1.0 boot | (c) 2026 Adam Wysocki | MIT License | docs: docs/parts.md (Boot build) */
+/*! XON 2.1.1 boot | (c) 2026 Adam Wysocki | MIT License | docs: docs/parts.md (Boot build) */
 /*
  * THE BOOT BUILD - dist/xon.boot.min.js, an alternative to dist/xon.min.js (which stays the default).
  *
@@ -41,19 +41,21 @@
 	var ours = function (h) { var u = null; try { u = new URL(h, global.location.href); } catch (e) { } return u && /^https?:$/.test(u.protocol) && (u.origin === global.location.origin || u.origin === own) ? u : null; };
 
 	// ---- Trusted Types: the one policy "xon" is made here (the engine's script address needs it) and handed over -
-	// to the engine only (see __boot). HTML: what XON's one sink passes (escaped / sanitized by the engine); script
-	// addresses: only this site's or the boot's own; createScript: the inline scripts of an include location the
-	// page trusts (xon.include.trust ... { scripts: true }) - nothing else of the page uses it
-	var policy = null, same = function (s) { return s; };
+	// to the engine only (see __boot). HTML and script text: refused (XON255) until the engine gives its rule (gate):
+	// only what its sanitizer / sink hands over at that moment, and the inline scripts of an include the page trusts
+	// with { scripts: true }; script addresses: only this site's or the boot's own (XON256) - docs/security.md
+	var policy = null, gate = null, by = function (s) { if (gate) return gate(s); throw new TypeError('XON255: Trusted Types: the policy "xon" takes only markup and script text that XON itself hands over - refused'); };
 	if (global.trustedTypes && typeof global.trustedTypes.createPolicy === 'function') {
-		try { policy = global.trustedTypes.createPolicy('xon', { createHTML: same, createScript: same, createScriptURL: function (s) { if (ours(s)) return s; throw new TypeError('XON231: not a script address of this site: ' + s); } }); }
+		try { policy = global.trustedTypes.createPolicy('xon', { createHTML: by, createScript: by, createScriptURL: function (s) { if (ours(s)) return s; throw new TypeError('XON256: Trusted Types: not a script address of this site (or of the site of the xon script): ' + s); } }); }
 		catch (e) { error('Trusted Types policy "xon" could not be created (allow it in the trusted-types directive)', e); }
 	}
 	// ---- until the engine runs: what it would hide (data-if, the row markup of data-each) is not shown with its
 	// {blanks}; removed when the engine started - or could not be loaded (then the page is plain HTML)
-	var veil = null;
-	if (document.readyState === 'loading' || document.querySelector('[data-if],[data-each]')) try { veil = new global.CSSStyleSheet(); veil.replaceSync('[data-if],[data-each]>*{visibility:hidden}'); document.adoptedStyleSheets = document.adoptedStyleSheets.concat(veil); } catch (e) { veil = null; }
-	var unveil = function () { if (veil) document.adoptedStyleSheets = document.adoptedStyleSheets.filter(function (s) { return s !== veil; }); veil = null; };
+	var veil = null, html = document.documentElement, had = html.hasAttribute('class');
+	if (document.readyState === 'loading' || document.querySelector('[data-if],[data-each]')) try { veil = new global.CSSStyleSheet(); veil.replaceSync('.xon-veil [data-if],.xon-veil [data-each]>*{visibility:hidden}'); html.classList.add('xon-veil'); document.adoptedStyleSheets = document.adoptedStyleSheets.concat(veil); } catch (e) { veil = null; }
+	// (the class goes, the sheet stays: a sheet taken away restyles and repaints the whole page - WebKit, Firefox -
+	// a class of <html> only the elements its rule names)
+	var unveil = function () { if (veil) { html.classList.remove('xon-veil'); if (!had && !html.classList.length) html.removeAttribute('class'); } veil = null; };
 
 	// ---- the person's last own press (what a write must start from): noted from the first moment, kept by the engine
 	var press = { target: null, key: false, at: 0 };
@@ -214,7 +216,7 @@
 	function need() { if (!E) load(); }
 	var nat = null, motion = null;
 	var x = {
-		version: '2.1.0', initialized: false, parts: {}, triggers: {}, boot: true,
+		version: '2.1.1', initialized: false, parts: {}, triggers: {}, boot: true,
 		/** xon.ready(fn) -> Promise of the engine's xon, once it started and ran what was queued (loads it now) */
 		ready: function (fn) { var p = new Promise(function (resolve) { if (started) resolve(E); else waits.push(resolve); }); need(); return fn ? p.then(fn) : p; },
 		data: store('data'), store: store('store'),
@@ -284,7 +286,7 @@
 		if (H || !eng || current() !== eng) return null;
 		var own = {};
 		for (var k in x) if (API.indexOf(k) < 0) own[k] = x[k];
-		return (H = { script: script, policy: policy, press: press, own: own, arrive: arrive, started: start });
+		return (H = { script: script, policy: policy, gate: function (g) { gate = gate || g; }, press: press, own: own, arrive: arrive, started: start });
 	} });
 	// namespaces a page defined before (xon = { modals: ... }) are kept, as the core keeps them
 	var slot = function (k) { return Object.getOwnPropertyDescriptor(x, k).value; }; // (no getter is run: xon.native stays lazy)
@@ -344,6 +346,8 @@
 	// ---- when the engine loads by itself
 	var NOW = '[data-text],[data-model],[data-each],[data-if],[data-load],[data-tabs],[data-tab],[data-toggle],[data-show],[data-hide],[data-open],[data-show-result-in],[data-swap],[data-virtual],[data-live],[data-live-ws],[data-offline],[data-table],[data-enter],[data-leave],[data-move],[data-rule],[data-step],[data-error-in],[data-errors-in],[data-optimistic],[data-instant],[data-load-into],[data-xon-boost],[data-xon-resume],[data-every],[data-when-visible],:not(:defined)';
 	function soon() {
+		// the page is parsed: nothing for the veil to hide - it goes now, not in the frame of the first click
+		if (!document.querySelector('[data-if],[data-each]')) unveil();
 		// (both modes wait for an idle moment: "idle" to load, "use" to look - a search of a large page is not start-up work)
 		var go = function () {
 			// a button that shows / hides a part of the page says so before the engine (the engine does the same)
@@ -354,7 +358,11 @@
 			});
 			if (lazy) look(); else load();
 		};
-		if (typeof global.requestIdleCallback === 'function') global.requestIdleCallback(go, { timeout: 1000 }); else global.setTimeout(go, 1);
+		// (no requestIdleCallback - Safari: a background task, else after the first frame is drawn - a frame, then a
+		// task - so the engine never runs before the first paint)
+		if (typeof global.requestIdleCallback === 'function') global.requestIdleCallback(go, { timeout: 1000 });
+		else if (global.scheduler && typeof global.scheduler.postTask === 'function') global.scheduler.postTask(go, { priority: 'background' });
+		else global.requestAnimationFrame(function () { global.setTimeout(go, 0); });
 	}
 	// "use": markup that works without an event (a binding, a list, @load, a part's attribute) needs the engine now
 	function look() {

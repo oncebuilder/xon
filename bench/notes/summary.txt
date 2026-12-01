@@ -1,78 +1,115 @@
 ## Summary
 
-Three ways to load XON 2.1.0 are measured, next to XON 2.0.1 for reference:
-- **XON 2.1** (default): `xon.min.js`, the whole core in one file.
-- **XON 2.1 boot, engine idle**: `xon.boot.min.js`, with the engine arriving in idle time.
-- **XON 2.1 boot, engine on use**: the same boot file with `data-engine="use"`, so the engine loads only when something needs it.
+**What holds across measurements.** Three kinds of measurement are on this page. Sections 1–7 are this harness's **script time** in Chrome 143: from the action until the library has changed the DOM, without layout or paint. Section 8 is **total time including paint** in Chrome, Firefox and WebKit (Safari's engine). Section 9 is a **local run of js-framework-benchmark's own runner** (not its published table). What all three agree on:
+- **Lists:** XON 2.1.1 is the fastest library or tied with the fastest at list work, in script time and in total time, in all three browsers. In the local js-framework-benchmark run it is **2nd of 8** by total time (weighted geometric mean 1.06), after vanillajs (1.00) and just ahead of Solid (1.08). By script time alone it is 3rd, close behind Solid (1.88 against 1.80).
+- **Start-up of a page with 10,000 server-rendered elements:** XON's default core is fastest in script time in Chrome, 3.1x faster than Solid. Until the page is painted it is also fastest in Chrome, Firefox and WebKit, 2.1–7.0x faster than petite-vue.
+- **How big the leads are depends on what is timed.** In script time the list leads are 1.5–1.9x. Once paint is included, every list row is within 1.4x of the fastest other library: create 1,000 rows is 1.19x faster than Solid in Chrome, 1.38x in Firefox, and 1.11x faster than Lit in WebKit. Read "N× faster" on this page as script time unless it says total.
 
-Every library and every XON build was measured in **one session** (2026-11-30) with the same harness, machine and Chrome; XON 2.0.1 was measured from a copy of its build just before the rest. CPU 1x unless a throttle is named. "Tie" = within 1.5x. "Fastest other" excludes the plain-DOM page (the floor, not a competitor).
+Three ways to load XON 2.1.1 are measured, next to XON 2.0.1 for reference:
+- **XON 2.1.1** (default): `xon.min.js`, the whole core in one file.
+- **XON 2.1.1 boot, engine idle**: `xon.boot.min.js`, with the engine arriving in idle time.
+- **XON 2.1.1 boot, engine on use**: the same boot file with `data-engine="use"`, so the engine loads only when something needs it.
 
-| Scenario | XON 2.1 | XON 2.1 boot (idle / on use) | XON 2.0.1 | Fastest other library | XON vs that |
+Sections 1–7 come from **one session** on 2026-12-01: every library, Next.js, every XON build, and XON 2.0.1 just before the rest, all with the same harness, machine and Chrome 143. CPU 1x unless a throttle is named. "Tie" means within 1.5x. "Fastest other" leaves out the plain-DOM page, which is the floor, not a competitor.
+
+**Script time, Chrome 143** (layout and paint not included; total time is in section 8):
+
+| Scenario | XON 2.1.1 | XON 2.1.1 boot (idle / on use) | XON 2.0.1 | Fastest other library | XON vs that (script time) |
 |---|---:|---:|---:|---|---|
-| Download, list page (gzip) | 30.0 KB | 5.4 KB boot file; 35.7 KB with the engine | 27.0 KB | petite-vue 6.9 KB (Preact 7.0, Lit 9.2, htmx 16.5, Alpine 19.4) | **behind** (4.3x petite-vue); ties Solid 29.9; ahead of React 46.2, Vue 62.0 |
-| Empty page, eval + start @1x | 15.8 ms | 2.83 / 4.39 ms | 13.1 ms | Preact 3.79 ms (Solid 6.17) | default **behind** 4.2x; boot **fastest** (tie band, 1.34x) |
-| Empty page, eval + start @4x | 16.7 ms | 6.35 / 6.48 ms | 16.1 ms | Preact 6.70 ms | default **behind** 2.5x; boot **tied fastest** |
-| 1,000 elements, ready @1x | 15.4 ms | 5.83 / 5.56 ms ¹ | 17.9 ms | Solid 30.9 ms | **fastest**, 2.0x |
-| 1,000 elements, 1st click @1x | 0.29 ms | 0.22 / **35.8** ms | 5.60 ms | Lit 0.19 ms | default and boot-idle **tied**; boot on use **behind** (cold engine) |
-| 1,000 elements, all work @1x | 21.5 ms | 9.55 (+33.4 engine wait) / 46.1 ms | 41.0 ms | Solid 31.3 ms | **fastest** (tie band, 1.46x) |
-| 10,000 elements, ready @1x | 21.3 ms | 5.53 / 5.64 ms ¹ | 67.1 ms | Solid 58.5 ms | **fastest**, 2.7x |
-| 10,000 elements, 1st click @1x | 0.22 ms | 0.09 / **25.0** ms | 2.42 ms | Lit 0.14 ms | default **tied**; boot-idle **fastest** (1.6x); boot on use **behind** |
-| 10,000 elements, all work @1x | 37.6 ms | 15.3 (+22.5 engine wait) / 40.4 ms | 107 ms | Solid 58.8 ms | **fastest**, 1.56x |
-| 10,000 elements, all work @4x | 62.6 ms | 52.4 (+61.0 engine wait) / 109 ms | 325 ms | Solid 100 ms | **fastest**, 1.6x |
-| List: create 1,000 | 16.9 ms | 15.1 / 15.8 ms | 28.7 ms | Vue 32.1 ms | **fastest**, 1.9x (boot 2.1x) |
-| List: replace all 1,000 | 19.3 ms | 18.6 / 18.2 ms | 25.9 ms | Solid 30.1 ms | **fastest**, 1.56x |
-| List: update every 10th | 1.35 ms | 1.38 / 1.29 ms | 8.05 ms | petite-vue 1.29 ms (Solid 1.61) | **tied** |
-| List: swap 2 rows | 1.08 ms | 1.24 / 1.13 ms | 4.84 ms | htmx 1.54 ms (Lit 2.76) | **fastest** (tie band, 1.4x) |
-| List: remove 1 | 0.54 ms | 0.54 / 0.64 ms | 3.42 ms | htmx 0.69 ms (React 1.08) | **fastest** (tie band, 1.3x) |
-| List: append 1,000 | 10.0 ms | 10.1 / 10.0 ms | 19.1 ms | Solid 15.0 ms | **fastest**, 1.5x |
-| List: clear | 14.2 ms | 14.2 / 14.3 ms | 15.9 ms | Solid 14.8 ms | **tied** (fastest by 4%) |
-| 10,000 writes → 100 bindings @1x | 4.54 ms | 7.43 / 6.74 ms | 12.1 ms | React 7.24 ms (Lit 7.46) | **fastest**, 1.6x; boot **tied** |
-| 10,000 writes → 100 bindings @4x | 7.87 ms | 14.1 / 14.9 ms | 26.0 ms | Lit 6.63 ms (Preact 10.4) | default **tied** (Lit 1.19x faster); boot **behind** Lit 2.1x |
-| Navigation, repeated @1x | 5.09 ms | 5.13 / 5.08 ms | 5.41 ms | htmx 5.38 ms | **tied** |
-| Navigation, warm (pointer rested) @1x | 5.13 ms | 4.87 / 4.85 ms | 6.33 ms | htmx + preload ext 12.1 ms | **fastest**, 2.4x |
-| Navigation, cold click @1x | 9.74 ms | 10.5 / 9.82 ms | 12.1 ms | htmx 10.3 ms | **tied** |
-| JS heap after 200 create+clear cycles | 1.58 MB | 1.62 / 1.62 MB | 2.05 MB | Preact 1.35 MB (htmx 1.46, Solid 1.59) | **tied** (Preact 1.17x lower) |
-| Heap growth, cycle 2 → 200 | 42.8 KB | 38.3 / 38.0 KB | 549 KB | Preact 43.5 KB (htmx 44.3) | **tied lowest** |
+| Download, list page (gzip) | 30.0 KB | 5.6 KB boot file; 36.1 KB with the engine | 27.0 KB | petite-vue 6.9 KB (Preact 7.0, Lit 9.2, htmx 16.5, Alpine 19.4) | **behind** (4.3x petite-vue); ties Solid 29.9; ahead of React 46.2, Vue 62.0, Next.js 132.8 |
+| Empty page, eval + start @1x | 15.8 ms | 5.81 / 5.89 ms | 14.1 ms | Preact 5.15 ms (Solid 6.46) | default **behind** 3.1x; boot **tied** with the fastest (Preact 1.13x faster) |
+| Empty page, eval + start @4x | 16.9 ms | 6.92 / 6.84 ms | 15.2 ms | Preact 6.00 ms | default **behind** 2.8x; boot **tied** with the fastest |
+| 1,000 elements, ready @1x | 15.5 ms | 6.06 / 5.97 ms ¹ | 29.9 ms | Solid 30.7 ms | **fastest**, 2.0x |
+| 1,000 elements, 1st click @1x | 0.28 ms | 0.19 / **28.9** ms | 5.96 ms | Lit 0.17 ms | default **behind** 1.6x (both under 0.3 ms); boot-idle **tied**; boot on use **behind** (cold engine) |
+| 1,000 elements, all work @1x | 19.4 ms | 8.20 (+32.7 engine wait) / 37.0 ms | 46.9 ms | Solid 31.1 ms | **fastest**, 1.6x |
+| 10,000 elements, ready @1x | 18.6 ms | 7.50 / 7.54 ms ¹ | 68.3 ms | Solid 56.9 ms | **fastest**, 3.1x |
+| 10,000 elements, 1st click @1x | 0.21 ms | 0.08 / **23.1** ms | 2.39 ms | petite-vue 0.14 ms (Lit 0.15) | default **tied**; boot-idle **fastest**; boot on use **behind** |
+| 10,000 elements, all work @1x | 28.3 ms | 12.4 (+22.5 engine wait) / 36.0 ms | 108 ms | Solid 57.2 ms | **fastest**, 2.0x |
+| 10,000 elements, all work @4x | 39.8 ms | 28.2 (+59.1 engine wait) / 95.9 ms | 318 ms | Solid 97.6 ms | **fastest**, 2.5x |
+| List: create 1,000 | 18.5 ms | 18.2 / 16.8 ms | 27.9 ms | Vue 30.1 ms | **fastest**, 1.6x |
+| List: replace all 1,000 | 17.9 ms | 17.1 / 17.5 ms | 24.8 ms | Solid 30.3 ms | **fastest**, 1.7x |
+| List: update every 10th | 1.28 ms | 1.19 / 1.27 ms | 8.11 ms | petite-vue 1.25 ms (Solid 1.70) | **tied** |
+| List: swap 2 rows | 1.03 ms | 1.21 / 1.03 ms | 5.22 ms | htmx 1.36 ms (Lit 2.40) | **fastest** (tie band, 1.3x) |
+| List: remove 1 | 0.64 ms | 0.56 / 0.54 ms | 3.42 ms | htmx 0.68 ms (Lit 1.11) | **tied** |
+| List: append 1,000 | 9.66 ms | 9.55 / 10.1 ms | 18.0 ms | Solid 14.8 ms | **fastest**, 1.5x |
+| List: clear | 14.5 ms | 14.4 / 14.6 ms | 16.1 ms | Solid 14.8 ms | **tied** |
+| 10,000 writes → 100 bindings @1x | 3.79 ms | 6.33 / 5.96 ms | 14.1 ms | Lit 7.19 ms (React 7.96) | **fastest**, 1.9x; boot **tied** |
+| 10,000 writes → 100 bindings @4x | 6.07 ms | 11.9 / 12.7 ms | 23.4 ms | Lit 6.76 ms (Preact 9.35) | default **tied** (1.1x ahead); boot **behind** Lit 1.8x |
+| Navigation, repeated @1x | 5.00 ms | 4.88 / 4.92 ms | 5.13 ms | htmx 5.28 ms | **tied** |
+| Navigation, warm (pointer rested) @1x | 4.68 ms | 4.75 / 4.67 ms | 5.58 ms | htmx + preload ext 11.6 ms | **fastest**, 2.5x |
+| Navigation, cold click @1x | 10.7 ms | 10.4 / 9.65 ms | 12.1 ms | htmx 9.88 ms | **tied** |
+| JS heap after 200 create+clear cycles | 1.59 MB | 1.63 / 1.63 MB | 2.05 MB | Preact 1.35 MB (htmx 1.46, Solid 1.59) | **tied** (Preact 1.18x lower) |
+| Heap growth, cycle 2 → 200 | 42.6 KB | 37.8 / 37.4 KB | 549 KB | Preact 43.4 KB (htmx 44.7) | **tied lowest** |
 
-¹ Boot "ready" = the boot file is running and the page's calls are queued; the engine is not there yet. With the engine idle it arrives 22–34 ms later at 1x (29–61 ms at 4x). This is wall-clock time, mostly the browser's idle wait plus the fetch, not blocking work. With the engine on use, the first click pays for fetching and starting the engine.
+¹ Boot "ready" means the boot file is running and the page's calls are queued; the engine is not there yet. With the engine idle, it arrives 22–33 ms later at 1x (28–59 ms at 4x). That is wall-clock time, mostly the browser's idle wait plus the fetch, not blocking work. With the engine on use, the first click pays for fetching and starting the engine.
 
-At CPU 4x the list picture holds or widens:
-- **Create:** 47.4 ms, 2.0x faster than Solid (95.3 ms).
-- **Swap:** 2.85 ms, 1.9x faster than htmx.
-- **Append:** 39.5 ms, 1.6x faster than Solid.
-- **Replace:** 86.1 ms (boot 70.6 ms), against Solid's 117 ms.
-- **Ties:** update every 10th (3.40 against Solid's 4.56 ms), remove (2.17 against htmx's 2.67 ms) and clear (59.3 against 60.7 ms).
-- **Start-up, 10,000 elements:** ready in 19.4 ms (Solid 93.9 ms); the first click takes 0.46 ms (Lit 0.56 ms).
+At CPU 4x the list picture holds (script time):
+- **Create:** 48.8 ms, 1.8x faster than Solid (89.8 ms).
+- **Swap:** 3.17 ms, 1.7x faster than htmx (5.32 ms).
+- **Append:** 38.9 ms, 1.6x faster than Solid (62.9 ms).
+- **Replace:** 68.1 ms, against Solid's 112 ms.
+- **Ties:** update every 10th (3.47 against Solid's 4.51 ms), remove (2.12 against htmx's 2.37 ms) and clear (58.0 against 59.8 ms).
+- **Start-up, 10,000 elements:** ready in 19.3 ms (Solid 96.2 ms). The first click takes 0.43 ms, behind petite-vue (0.16 ms); both are under half a millisecond.
 
-**2.1 against 2.0.1** (same session, 1x):
-- **Lists:** update every 10th is 6x faster (8.05 → 1.35 ms), swap 4.5x (4.84 → 1.08 ms) and remove 6.4x (3.42 → 0.54 ms). Create is 1.7x faster, append 1.9x and replace 1.3x.
-- **Start-up, 10,000 elements:** ready 3.1x sooner (67.1 → 21.3 ms) and all work 2.8x less (107 → 37.6 ms).
-- **First click:** on the last of 1,000 elements it went from 5.60 to 0.29 ms. This was 2.0's worst row.
-- **Writes:** 2.7x faster (12.1 → 4.54 ms).
+**2.1.1 against 2.0.1** (same session, 1x, script time):
+- **Lists:** update every 10th takes 6.3x less script time (8.11 → 1.28 ms), swap 5.1x less (5.22 → 1.03 ms) and remove 5.3x less (3.42 → 0.64 ms). Create takes 1.5x less, append 1.9x and replace 1.4x. With paint included, a user sees far less of this: updating every 10th row takes about 36 ms to paint in Chrome for every library (section 8).
+- **Start-up, 10,000 elements:** ready 3.7x sooner (68.3 → 18.6 ms), all work 3.8x less (108 → 28.3 ms).
+- **First click** on the last of 1,000 elements: 5.96 → 0.28 ms.
+- **Writes:** 3.7x less script time (14.1 → 3.79 ms).
 - **Memory:** heap growth over 200 list cycles fell from 549 KB to 43 KB.
-- **Worse:** the core grew by 3.0 KB gzip (27.0 → 30.0 KB). Empty-page start is unchanged within noise (13.1 → 15.8 ms at 1x, 16.1 → 16.7 ms at 4x).
+- **Worse:** the core grew by 3.0 KB gzip (27.0 → 30.0 KB). Empty-page start is unchanged within noise (14.1 → 15.8 ms at 1x, 15.2 → 16.9 ms at 4x).
 
-**Where XON 2.1 loses.**
-- **Download size:** the default core is the fourth-largest download measured. It is 30.0 KB gzip, or 37.0 KB with the router and request parts. That is about 4.3x petite-vue or Preact, and 1.8x htmx. The boot file is only 5.4 KB, but a page that uses state or lists then also fetches the 30.2 KB engine (35.7 KB in total).
-- **Empty-page start of the default core:** 15.8 ms, against 3.8 ms for Preact and 6.2 ms for Solid. The boot build closes this gap (2.8 ms).
-- **Boot build, engine on use, first click:** 25–36 ms at 1x and 32–64 ms at 4x, against 0.1–1.6 ms for every other library. That click fetches, compiles and starts the engine; it is the price of the 5.4 KB start. Use the idle engine (the boot default) when the first interaction must be instant.
-- **Boot build, 10,000 writes at 4x:** 14–15 ms, against 7.9 ms for the default core and 6.6 ms for Lit. The boot build's hand-over layer costs something on hot write paths.
+**Where XON 2.1.1 is behind.**
+- **Download size:** the default core is the third-largest download of the nine libraries, after Vue and React; Next.js ships 132.8 KB. It is 30.0 KB gzip, or 37.3 KB with the router and request parts, about 4.3x petite-vue or Preact and 1.8x htmx. The boot file is only 5.6 KB, but a page that uses state or lists then also fetches the 30.5 KB engine (36.1 KB in total). In the local js-framework-benchmark run, XON is 7th of 8 on size and first paint (section 9).
+- **Empty-page start of the default core:** 15.8 ms in script time, against 5.2 ms for Preact and 6.5 ms for Solid (3.1x behind). With paint it is behind in Firefox (2.2x) and WebKit (1.19x), and tied in Chrome this session (section 8). The boot build is tied with the fastest (5.8 ms). Start-up numbers of a few milliseconds drift between sessions by up to 3x, for every library.
+- **Memory:** in this harness XON is tied (1.59 MB against Preact's 1.35 MB after 200 cycles). In the local js-framework-benchmark run it is **5th of 8** by memory: vanillajs, Solid, Preact and Lit use less (section 9).
+- **First click on the last of 1,000 elements:** 0.28 ms against Lit's 0.17 ms (1.6x), and 0.82 against 0.49 ms with paint in Chrome. All are under 1 ms.
+- **With paint, in other browsers:** WebKit's "10,000 writes" row is behind Lit 3.7x (27.6 against 7.5 ms; a tie in script time; a noisy row). Firefox's "update every 10th" is 1.11x behind Solid. The boot build's first click at 10,000 elements in WebKit is 11.2 ms, against 7.5–10.5 ms for the others (section 8).
+- **Boot build, engine on use, first click:** 23–29 ms at 1x and 31–65 ms at 4x, against 0.1–1.7 ms at 1x for every other library. That click fetches, compiles and starts the engine; it is the price of the 5.6 KB start. Use the idle engine (the boot default) when the first interaction must be instant.
+- **Boot build, 10,000 writes at 4x:** 12–13 ms, against 6.1 ms for the default core and 6.8 ms for Lit. The boot build's hand-over layer costs something on hot write paths.
+
+**Next.js 16 (measured in the same session).** Measured with the same harness, machine and Chrome as everything else. Next.js 16.4.6 uses the App Router, built with `next build` for production (Turbopack, the default) with `output: 'export'` and no other settings. Its React is 19.3.0-canary, the copy Next bundles. The source is in `bench/scenarios/nextjs/app-src/`. Its `'use client'` components mirror `scenarios/react/adapter.js`: the same markup, data and operations, with every write wrapped in `flushSync`. The exported `out/` is served by `scenarios/nextjs/serve-next.js` with the same held-tail loading as the other libraries, so "start" is compile + run + hydration, not network. Raw runs: `results/nextjs.json`. Against XON 2.1.1 (default core) and the React 18 row, CPU 1x unless noted:
+- **Download:** 132.8 KB gzip of JS in 7 requests on the list page (113.8 KB brotli). That is 4.4x XON (30.0 KB) and 2.9x React 18 (46.2 KB). The HTML itself is small gzipped: 1.7 KB for the list page. The 10,000-button page is 280 KB raw but 2.9 KB gzipped.
+- **Empty page:** 85.7 ms to hydrated at 1x (269 ms at 4x), against 15.8 / 16.9 ms for XON and 29.4 / 31.4 ms for React 18. A separate probe with Long Animation Frames (2.1.0 session) showed this is one main-thread task of about 80 ms that runs Next's chunks and hydrates. It is not idle waiting.
+- **10,000 server-rendered buttons:** hydrated in 152 ms at 1x and 562 ms at 4x, against 18.6 / 19.3 ms for XON and 73.1 / 143 ms for React 18, which renders on the client. The first click after hydration takes 0.52 ms (XON 0.21 ms).
+- **Lists:** about the same as React 18. Create takes 40.5 ms of script time, against 18.5 ms for XON. A swap takes 80.0 ms, with React's 997 row moves, against 1.03 ms for XON. Next keeps focus on swap, as React does.
+- **10,000 writes:** 12.5 ms at 1x and 45.1 ms at 4x, against 3.79 / 6.07 ms for XON and 7.96 / 16.6 ms for React 18.
+- **Navigation (`next/link`):**
+  - Repeated: 1.81 ms, against 5.00 ms for XON. This is not the same work. After the first visit, Next serves both pages from its client router cache (about 0.01 requests per navigation). XON and htmx fetch a `no-store` fragment on every click.
+  - Warm click: 6.64 ms, against 4.68 ms for XON (³).
+  - Cold click: 16.6 ms, against 10.7 ms for XON.
+  - With `prefetch={false}`, the first visit of a page takes 13.8–14.3 ms and 1 request; later visits come from the cache at 4.76 ms.
+- **Memory:**
+  - List page: the heap at start is already 2.41 MB. After 200 create+clear cycles it is 2.96 MB, against 1.59 MB for XON and 2.15 MB for React 18. It does not grow from cycle 2 to 200 (−36 KB).
+  - Navigation: the heap grows by about 2.6 KB per navigation over 200 navigations, against 199 bytes for XON. This was not investigated. Next's router cache and history state are likely candidates.
+
+**Next.js caveats.**
+- **Hydration, not client rendering:** Next.js is the only row whose pages arrive as server-rendered HTML that React hydrates. Here that HTML was rendered at build time (static export). "Ready" is the layout effect of a component rendered last in the hydrated tree.
+- **Static export, not a Node server:** server-side rendering per request (`next start`, server components fetched per request) would add server time, which is not measured here.
+- **React versions:** Next uses React 19 (canary, bundled), while the "React 18" row is React 18.3.1 UMD. Differences between the two rows mix the React version with Next's runtime: its router and decoding of the RSC payload.
+- **² Script time:** "script" is n/a for Next.js. Its `<script async>` tags stay async, as Next emits them, and run after the harness's s1 mark. "Start" covers everything up to the hydration commit.
+- **³ Prefetch at page load:** Next prefetches every `<Link>` in the viewport when the page loads, with 3 requests per link: a HEAD of the page, the route tree and the page segment. So the 400 ms hover adds nothing, and the "warm" click is a click on a link prefetched at load. The "cold" click comes right after "ready", while that prefetch is still in flight.
+- **⁴ Router cache:** after the first visit, Next's client router cache serves each page (5 minutes by default for static pages). That is about 2–3 requests in 200 navigations.
+- **Attribute writes on update:** "update every 10th" makes 200 attribute writes. A MutationObserver shows that React 19 sets and removes the `name` attribute of the unchanged `<input>` in each re-rendered row. React 18 does not.
+- **Listeners:** 162 on document/window. React attaches its delegated listeners to the root, which for Next is the whole document.
+- **Insert scenario:** n/a, as for React. React cannot adopt HTML that other code inserted.
+- **One machine:** a different machine may give different numbers.
 
 **Caveats.**
-- **One machine, one browser:** desktop Chrome 143, headless, on Linux x64 with 8 cores. Mobile CPUs are slower: see the 4x columns. Another machine will give other numbers, and may order libraries differently within the tie band.
+- **One machine:** sections 1–7 use one browser, desktop Chrome 143 headless, on Linux x64 with 8 cores. Mobile CPUs are slower: see the 4x columns. Another machine will give other numbers, and may order libraries differently within the tie band. Section 8 adds Firefox 132 and WebKit 18.2 on the same machine.
 - **Local server:** there is no network latency. On a real network, the boot build's "engine on use" first click and every navigation also pay a round trip.
-- **Different start-up work:** the "server HTML" libraries (XON, Alpine, petite-vue, htmx) attach to HTML that is already on the page. The "client rendering" libraries (React, Preact, Solid, Lit) create it, and Vue compiles and re-renders it. Neither side gets server-side rendering or hydration here.
-- **What is timed:** script time until the library has updated the DOM. Layout and paint are not included.
-- **Faster than plain DOM:** XON's create, replace and append beat the "no library" page. That page builds rows from an HTML string (`innerHTML`), while XON clones a parsed `<template>`, so the plain-DOM page is a reference here, not a hard floor.
+- **Different start-up work:** the "server HTML" libraries (XON, Alpine, petite-vue, htmx) attach to HTML that is already on the page; the browser may have laid it out before the timed window. The "client rendering" libraries (React, Preact, Solid, Lit) create it, and Vue compiles and re-renders it. Apart from the Next.js row, neither side gets server-side rendering or hydration here.
+- **What is timed:** sections 1–7 time script until the library has updated the DOM. Layout and paint are not included; they are in section 8.
+- **"Faster than plain DOM":** XON's create, replace and append beat this page's "no library" page. That page builds rows from an HTML string (`innerHTML`), while XON clones a parsed `<template>`. So the plain-DOM page here is a reference, not a hard floor. js-framework-benchmark's own vanillajs, which clones a template, is faster than XON on every row (section 9).
+- **Start-up drift:** single-digit start-up numbers (the empty page, the boot build) changed by up to 3x between browser sessions with the same build and harness, for several libraries. Do not read start-up differences under about 3x as a ranking.
 - **Boot timing:** see note ¹. For the idle engine, the harness waits for the engine before it clicks, so that first click is a click with the engine present; the engine wait is reported separately.
 - **Versions:** React is 18.3.1 and Solid is 1.9.20, the newest versions that run without a build step. Svelte was not measured because it needs a compiler.
 - **Sizes:** shipped sizes are of the files as published. Solid ships its ES modules unminified, so Solid's size is overstated.
 - **Lit:** Lit's "clear" (599 ms) and its 30-cycle memory run come from a Chrome 143 + lit-html 3.3.3 behaviour seen here: each clear of a `repeat()` list gets about 130 ms slower for every list rendered before on the page. The time is spent inside the browser's own `Node.remove`, and it reproduces on a bare lit-html page without this harness. Treat Lit's clear and memory numbers as this setup's, not as Lit's in general.
-- **Why everything was re-run:** the harness gained an optional `A.times()` hook (used only by the boot adapters) after the other libraries were last measured. Solid was re-run on three scenarios to check. Start-up and list operations matched within 10%, but empty-page eval differed by up to 49% (start 4.5 → 5.0–6.8 ms, noise at a few milliseconds). So every library was re-run in this session rather than mixing sessions. Some other-library numbers moved by more than 10% from the previous page: Alpine create went from 346 to 269 ms, and Vue's empty-page start from 16.4 to 31.7 ms (range 8–43 ms). Read small differences, especially in sections 2 and 3, as noise.
 - **Idle timers:** this session's floor of timer callbacks on the plain-DOM page was 18. Every library, XON 2.0.1 included, shows +1 above it. That is harness jitter, not a timer; no library runs an interval.
-- **XON's own budget tests:** `tests/browser/budget.test.js` (min build) passes 9/9, and `tests/browser/boot.test.js` (`XON_BUILD=boot`) passes 22/22. These budgets are above target but under their limits:
-  - `coreGzipBytes`: 30,700 bytes against a 30,720-byte limit (20 bytes of headroom).
-  - `evalEmptyMs`: 3.8 ms against a 4 ms limit.
-  - `bootGzipBytes`: 5,573 bytes against 6,144.
-  - `engineGzipBytes`: 30,975 bytes against 31,232.
-  - `bootEvalEmptyMs`: 0.7 ms against 1.5.
+- **XON's own budget tests:** `tests/browser/budget.test.js` (min build) passes 9/9, and `tests/browser/boot.test.js` (`XON_BUILD=boot`) passes 23/23. These budgets are above target but under their limits:
+  - `coreGzipBytes`: 30,692 bytes against a 30,720-byte limit (28 bytes of headroom).
+  - `evalEmptyMs`: 3.7 ms against a 4 ms limit.
+  - `bootGzipBytes`: 5,753 bytes against 6,144.
+  - `engineGzipBytes`: 31,187 bytes against 31,232.
+  - `bootEvalEmptyMs`: 1.1 ms against 1.5.

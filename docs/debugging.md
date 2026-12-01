@@ -163,6 +163,32 @@ A Markdown file is checked example by example (its ```` ```html ```` blocks).
 
 Each finding says its rule (`rule: a11y/img-alt`), so you know what to write.
 
+### Findings for programs: `--json`
+
+Editors, CI jobs and AI assistants read the findings as JSON:
+
+```text
+node tools/lint.js --json page.html
+cat page.html | node tools/lint.js --json --stdin             (markup from a pipe)
+cat guide.md | node tools/lint.js --json --stdin --name guide.md   (a name ending in .md: the html examples are checked)
+```
+
+The answer is one list (empty when nothing was found). Each finding:
+
+| Field | What it is |
+| --- | --- |
+| `file`, `line`, `col` | where: the file (or `(stdin)`, or the `--name`), line and column, counted from 1 |
+| `code` | `XON…` for a XON rule (the number of [errors.md](errors.md)), else the rule: `a11y/img-alt`, `html/parent` |
+| `severity` | `error` or `warning` |
+| `message` | what is wrong, in plain words |
+| `fix.description` | what to write instead |
+| `fix.replacement` | only when the fix is one exact text: what replaces the attribute (or the attribute name) at `line`:`col`, like `data-on-click="save"` |
+| `rule` | the rule, also for XON rules (`xon/handler-name`) |
+
+The exit code is the same with and without `--json`: `0` no errors (warnings are allowed), `1` at least one error,
+`2` the command was wrong (an unknown option, no file, a file that can not be read). `--errors` leaves the warnings
+out; `--fragment` checks a piece of a page (no "the page has no `<h1>`").
+
 ## What the server must send
 
 Nothing. The panel only needs the file `parts/xon.devpanel.js` next to `xon.js` on your own site. The Accessibility tab

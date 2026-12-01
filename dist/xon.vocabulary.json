@@ -1,7 +1,7 @@
 {
 	"name": "xon",
-	"version": "2.1.0",
-	"description": "Every attribute, symbol and API of XON 2.1.0, machine-readable: for editors, visual builders, linters and AI authoring. Built from docs/vocabulary/*.json by tools/vocab-build.js.",
+	"version": "2.1.1",
+	"description": "Every attribute, symbol and API of XON 2.1.1, machine-readable: for editors, visual builders, linters and AI authoring. Built from docs/vocabulary/*.json by tools/vocab-build.js.",
 	"parts": {
 		"core": {
 			"file": "docs/vocabulary/core.json",
@@ -63,6 +63,10 @@
 		},
 		"table": {
 			"file": "docs/vocabulary/table.json"
+		},
+		"tabs": {
+			"file": "docs/vocabulary/tabs.json",
+			"description": "Tabs in plain words (parts/xon.tabs.js): roles, aria-selected, roving tabindex, arrow keys. Loaded by the first data-tabs group or the first $xon.ui.tab / $xon.ui.tabKey call; the word data-tab stays in the core."
 		},
 		"templates": {
 			"file": "docs/vocabulary/templates.json",
@@ -165,20 +169,6 @@
 			"symbol": "@click$xon.ui.close($this)",
 			"a11y": "Closing a native <dialog> returns focus to the button that opened it.",
 			"example": "<dialog id=\"signup\"><button data-close>Cancel</button></dialog>",
-			"security": null
-		},
-		{
-			"part": "core",
-			"name": "data-tabs",
-			"does": "Marks the group that holds tab buttons (data-tab) and their panels.",
-			"value": "no value",
-			"kind": "none",
-			"elements": [
-				"any"
-			],
-			"symbol": null,
-			"a11y": "XON sets role=\"tablist\" on the parent of the tabs (wrapping them when panels are their siblings), role=\"tab\", aria-selected, aria-controls and a roving tabindex on the tabs, role=\"tabpanel\", aria-labelledby and tabindex=\"0\" on the panels.",
-			"example": "<div data-tabs><button data-tab=\"one\">One</button><button data-tab=\"two\">Two</button><section id=\"one\">1</section><section id=\"two\" hidden>2</section></div>",
 			"security": null
 		},
 		{
@@ -1418,6 +1408,20 @@
 			"symbol": null,
 			"a11y": "Becomes role=\"status\": \"Page 2 of 7, 137 rows\" is announced politely.",
 			"example": "<p data-table-status=\"orders\"></p>"
+		},
+		{
+			"part": "tabs",
+			"name": "data-tabs",
+			"does": "Marks the group that holds tab buttons (data-tab) and their panels. Loads the part tabs.",
+			"value": "no value",
+			"kind": "none",
+			"elements": [
+				"any"
+			],
+			"symbol": null,
+			"a11y": "XON sets role=\"tablist\" on the parent of the tabs (wrapping them when panels are their siblings), role=\"tab\", aria-selected, aria-controls and a roving tabindex on the tabs, role=\"tabpanel\", aria-labelledby and tabindex=\"0\" on the panels.",
+			"example": "<div data-tabs><button data-tab=\"one\">One</button><button data-tab=\"two\">Two</button><section id=\"one\">1</section><section id=\"two\" hidden>2</section></div>",
+			"security": null
 		},
 		{
 			"part": "validate",
@@ -2678,6 +2682,99 @@
 				"xon-table.js"
 			],
 			"example": "<xon-table filter=\"Filter orders\"><table data-table=\"orders\">...</table></xon-table>"
+		}
+	],
+	"config": [
+		{
+			"part": "core",
+			"name": "debug",
+			"type": "boolean",
+			"does": "Debug mode: XON explains what it does in the console (log / info / warn); errors are always shown. Script tag: data-debug.",
+			"example": "xon.config({ debug: true })"
+		},
+		{
+			"part": "core",
+			"name": "path",
+			"type": "string",
+			"does": "The URL prefix of the application ('' = the site root): includes may not leave it. Script tag: data-path.",
+			"example": "xon.config({ path: '/app' })"
+		},
+		{
+			"part": "core",
+			"name": "api",
+			"type": "string|function",
+			"does": "Where #file includes are fetched: '' (files under path), an address with {file}, or a function that returns the address.",
+			"example": "xon.config({ api: '/include?file={file}' })"
+		},
+		{
+			"part": "core",
+			"name": "parts",
+			"type": "string",
+			"does": "The folder of the optional parts (default: parts/ next to the xon script). Must be on this site or on the site of the xon script, else ignored and reported (XON225). Script tag: data-parts.",
+			"security": "Parts are scripts: the same rule as the Trusted Types policy - this site or the xon script's site only.",
+			"example": "xon.config({ parts: '/js/xon/parts/' })"
+		},
+		{
+			"part": "core",
+			"name": "autoInit",
+			"type": "boolean",
+			"does": "false: XON does not start by itself when the page is ready; call xon.init(). Script tag: data-autoinit=\"false\".",
+			"example": "window.xonConfig = { autoInit: false }"
+		},
+		{
+			"part": "core",
+			"name": "allow",
+			"type": "string|string[]",
+			"does": "Object names whose functions markup may call (as xon.registry.allow). Prefer xon.use(fn). Script tag: data-allow.",
+			"security": "Everything inside an allowed object becomes callable from markup.",
+			"example": "xon.config({ allow: ['app'] })"
+		},
+		{
+			"part": "core",
+			"name": "trust",
+			"type": "string|string[]",
+			"does": "Folders whose loaded HTML is inserted as it is and whose scripts run (as xon.include.trust). Script tag: data-trust.",
+			"security": "Only folders visitors can not write to.",
+			"example": "xon.config({ trust: ['layers/'] })"
+		},
+		{
+			"part": "core",
+			"name": "allowOrigins",
+			"type": "string|string[]",
+			"does": "Other sites (origins) includes and data-require may load from. Empty = this site only.",
+			"security": "Under Trusted Types a script is still loaded only from this site or the xon script's site (XON256).",
+			"example": "xon.config({ allowOrigins: ['https://cdn.example.com'] })"
+		},
+		{
+			"part": "core",
+			"name": "offline",
+			"type": "object",
+			"does": "The settings of the part \"offline\" (docs/offline.md): the worker address and its options - never read from markup.",
+			"example": "xon.config({ offline: { worker: '/xon.sw.js' } })"
+		},
+		{
+			"part": "core",
+			"name": "engine",
+			"type": "string",
+			"does": "Boot build only: \"idle\" (default) loads the engine when the page is idle, \"use\" only when something needs it. Script tag: data-engine. Read from window.xonConfig.",
+			"example": "window.xonConfig = { engine: 'use' }",
+			"build": "boot"
+		},
+		{
+			"part": "core",
+			"name": "assetVersion",
+			"type": "string|number",
+			"does": "Dashboard build only: one cache key added to the assets XON loads (?v=).",
+			"example": "xon.config({ assetVersion: 42 })",
+			"build": "dashboard"
+		},
+		{
+			"part": "core",
+			"name": "assetVersions",
+			"type": "object",
+			"does": "Dashboard build only: a cache key per asset file.",
+			"example": "xon.config({ assetVersions: { 'js/xon.modals.js': 1700000000 } })",
+			"build": "dashboard"
 		}
 	]
 }

@@ -15,6 +15,10 @@
 #                                   a worker controls only its own folder and below (serve it from the site root)
 #   dist/xon.vocabulary.json        every attribute, symbol and API, machine-readable (tools/build-vocabulary.js,
 #                                   else docs/vocabulary/*.json merged as they are)
+#   dist/xon.schema.json            the JSON Schema of the vocabulary, the attributes of an element and the settings
+#                                   (tools/schema-build.js, from the same vocabulary)
+#   AGENTS.md, llms.txt, llms-full.txt   (at the root) the files for AI assistants: the generated sections of AGENTS.md,
+#                                   the llmstxt.org index and all docs in one file (tools/llms-build.js)
 #
 #   ./build.sh            write dist/
 #   ./build.sh --check    exit 1 when any dist file is not exactly what this script builds (CI)
@@ -114,16 +118,29 @@ elif ls "$DIR"/docs/vocabulary/*.json >/dev/null 2>&1; then
 		fs.writeFileSync(out, JSON.stringify(merged, null, 1) + "\n");
 	' "$DIR/docs/vocabulary" "$TMPD/out-xon.vocabulary.json" "$VERSION" && FILES="$FILES xon.vocabulary.json"
 fi
+# the JSON Schema (from the same vocabulary) and the files for AI assistants (from docs/ and the vocabulary)
+if [ -f "$DIR/tools/schema-build.js" ]; then
+	node "$DIR/tools/schema-build.js" "$TMPD/out-xon.schema.json" && FILES="$FILES xon.schema.json"
+fi
+ROOTFILES=""
+if [ -f "$DIR/tools/llms-build.js" ] && [ -f "$DIR/AGENTS.md" ]; then
+	mkdir -p "$TMPD/root"
+	node "$DIR/tools/llms-build.js" --out "$TMPD/root" >/dev/null && ROOTFILES="AGENTS.md llms.txt llms-full.txt"
+fi
 if [ "${1:-}" = "--check" ]; then
 	BAD=0
+	for f in $ROOTFILES; do
+		if [ -f "$DIR/$f" ] && cmp -s "$TMPD/root/$f" "$DIR/$f"; then :; else echo "build: $f is NOT what tools/llms-build.js writes from docs/ - run ./build.sh" >&2; BAD=1; fi
+	done
 	for f in $FILES; do
 		d=$(echo "$f" | sed 's|__|/|')
 		if [ -f "$DIR/dist/$d" ] && cmp -s "$TMPD/out-$f" "$DIR/dist/$d"; then :; else echo "build: dist/$d is NOT the build of the source - run ./build.sh" >&2; BAD=1; fi
 	done
-	[ "$BAD" = 0 ] && echo "build: dist/ is up to date (XON $VERSION, $(echo $FILES | wc -w | tr -d ' ') files)"
+	[ "$BAD" = 0 ] && echo "build: dist/ is up to date (XON $VERSION, $(echo $FILES | wc -w | tr -d ' ') files$( [ -n "$ROOTFILES" ] && echo ", AGENTS.md / llms.txt / llms-full.txt"))"
 	exit $BAD
 fi
 mkdir -p "$DIR/dist/parts"
+for f in $ROOTFILES; do cp "$TMPD/root/$f" "$DIR/$f"; chmod 644 "$DIR/$f"; echo "build: XON $VERSION  $f  $(wc -c < "$DIR/$f" | tr -d ' ') bytes"; done
 for f in $FILES; do
 	d=$(echo "$f" | sed 's|__|/|')
 	cp "$TMPD/out-$f" "$DIR/dist/$d"; chmod 644 "$DIR/dist/$d"

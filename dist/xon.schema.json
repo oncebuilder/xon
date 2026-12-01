@@ -1,0 +1,2627 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://xonjs.com/schema/xon.schema.json",
+	"title": "XON 2.1.1",
+	"description": "XON 2.1.1, machine-readable: every attribute (plain word), symbol, setting and API name, built from docs/vocabulary/*.json by tools/schema-build.js. The root describes dist/xon.vocabulary.json; #/$defs/attributes checks the XON attributes of one element, #/$defs/config the settings of xon.config.",
+	"type": "object",
+	"required": [
+		"name",
+		"version",
+		"parts",
+		"attributes",
+		"symbols",
+		"api"
+	],
+	"properties": {
+		"name": {
+			"const": "xon"
+		},
+		"version": {
+			"const": "2.1.1"
+		},
+		"description": {
+			"type": "string"
+		},
+		"parts": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "object",
+				"required": [
+					"file"
+				],
+				"properties": {
+					"file": {
+						"type": "string",
+						"pattern": "^docs/vocabulary/[a-z0-9-]+\\.json$"
+					},
+					"description": {
+						"type": "string"
+					}
+				}
+			}
+		},
+		"attributes": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"required": [
+					"part",
+					"name",
+					"does"
+				],
+				"properties": {
+					"part": {
+						"type": "string",
+						"enum": [
+							"core",
+							"animate",
+							"components",
+							"devpanel",
+							"live",
+							"morph",
+							"offline",
+							"optimistic",
+							"resume",
+							"router",
+							"table",
+							"tabs",
+							"templates",
+							"ui",
+							"validate",
+							"virtual"
+						]
+					},
+					"name": {
+						"$ref": "#/$defs/word"
+					},
+					"does": {
+						"type": "string"
+					},
+					"value": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"kind": {
+						"type": "string",
+						"enum": [
+							"id",
+							"time",
+							"number",
+							"url",
+							"store-path",
+							"name",
+							"function",
+							"none",
+							"condition",
+							"text",
+							"selector",
+							"other"
+						]
+					},
+					"elements": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"best": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"symbol": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"a11y": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"security": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"example": {
+						"type": [
+							"string",
+							"null"
+						]
+					}
+				}
+			}
+		},
+		"symbols": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"required": [
+					"part",
+					"form",
+					"does"
+				],
+				"properties": {
+					"part": {
+						"type": "string",
+						"enum": [
+							"core",
+							"animate",
+							"components",
+							"devpanel",
+							"live",
+							"morph",
+							"offline",
+							"optimistic",
+							"resume",
+							"router",
+							"table",
+							"tabs",
+							"templates",
+							"ui",
+							"validate",
+							"virtual"
+						]
+					},
+					"form": {
+						"$ref": "#/$defs/symbol"
+					},
+					"does": {
+						"type": "string"
+					},
+					"word": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"example": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"syntax": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"group": {
+						"type": [
+							"string",
+							"null"
+						]
+					}
+				}
+			}
+		},
+		"api": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"required": [
+					"part",
+					"name",
+					"does"
+				],
+				"properties": {
+					"part": {
+						"type": "string",
+						"enum": [
+							"core",
+							"animate",
+							"components",
+							"devpanel",
+							"live",
+							"morph",
+							"offline",
+							"optimistic",
+							"resume",
+							"router",
+							"table",
+							"tabs",
+							"templates",
+							"ui",
+							"validate",
+							"virtual"
+						]
+					},
+					"name": {
+						"$ref": "#/$defs/api"
+					},
+					"does": {
+						"type": "string"
+					},
+					"args": {
+						"type": [
+							"string",
+							"null"
+						]
+					}
+				}
+			}
+		},
+		"events": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"required": [
+					"part",
+					"name"
+				],
+				"properties": {
+					"part": {
+						"type": "string",
+						"enum": [
+							"core",
+							"animate",
+							"components",
+							"devpanel",
+							"live",
+							"morph",
+							"offline",
+							"optimistic",
+							"resume",
+							"router",
+							"table",
+							"tabs",
+							"templates",
+							"ui",
+							"validate",
+							"virtual"
+						]
+					},
+					"name": {
+						"type": "string"
+					}
+				}
+			}
+		},
+		"elements": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"required": [
+					"part",
+					"name"
+				],
+				"properties": {
+					"part": {
+						"type": "string",
+						"enum": [
+							"core",
+							"animate",
+							"components",
+							"devpanel",
+							"live",
+							"morph",
+							"offline",
+							"optimistic",
+							"resume",
+							"router",
+							"table",
+							"tabs",
+							"templates",
+							"ui",
+							"validate",
+							"virtual"
+						]
+					},
+					"name": {
+						"$ref": "#/$defs/element"
+					}
+				}
+			}
+		},
+		"config": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"required": [
+					"part",
+					"name",
+					"type",
+					"does"
+				],
+				"properties": {
+					"part": {
+						"type": "string",
+						"enum": [
+							"core",
+							"animate",
+							"components",
+							"devpanel",
+							"live",
+							"morph",
+							"offline",
+							"optimistic",
+							"resume",
+							"router",
+							"table",
+							"tabs",
+							"templates",
+							"ui",
+							"validate",
+							"virtual"
+						]
+					},
+					"name": {
+						"enum": [
+							"debug",
+							"path",
+							"api",
+							"parts",
+							"autoInit",
+							"allow",
+							"trust",
+							"allowOrigins",
+							"offline",
+							"engine",
+							"assetVersion",
+							"assetVersions"
+						]
+					},
+					"type": {
+						"type": "string"
+					},
+					"does": {
+						"type": "string"
+					}
+				}
+			}
+		}
+	},
+	"$defs": {
+		"attributes": {
+			"description": "The XON attributes of one element: { \"data-every\": \"30s\", \"data-load\": \"/news\" }. Attributes that are not XON's (class, id, your own data-*) are allowed.",
+			"type": "object",
+			"properties": {
+				"data-toggle": {
+					"type": "string",
+					"description": "A click shows the element with this id when it is hidden and hides it when it is shown. Value: id of the element to show or hide.",
+					"pattern": "^[^\\s#]*$",
+					"x-xon-kind": "id",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-best": [
+						"button"
+					],
+					"x-xon-symbol": "@click$xon.ui.toggle('menu', $this)",
+					"examples": [
+						"<button data-toggle=\"menu\">Menu</button> <nav id=\"menu\" hidden>…</nav>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "XON sets aria-controls and aria-expanded on the element and keeps aria-expanded in step. Put it on a <button> so that the keyboard and screen readers get it too."
+				},
+				"data-show": {
+					"type": "string",
+					"description": "A click shows the element with this id. Value: id of the element to show.",
+					"pattern": "^[^\\s#]*$",
+					"x-xon-kind": "id",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-best": [
+						"button"
+					],
+					"x-xon-symbol": "@click$xon.ui.show('help', $this)",
+					"examples": [
+						"<button data-show=\"help\">Help</button> <p id=\"help\" hidden>…</p>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "Sets aria-controls and aria-expanded, like data-toggle."
+				},
+				"data-hide": {
+					"type": "string",
+					"description": "A click hides the element with this id. Value: id of the element to hide.",
+					"pattern": "^[^\\s#]*$",
+					"x-xon-kind": "id",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-best": [
+						"button"
+					],
+					"x-xon-symbol": "@click$xon.ui.hide('help', $this)",
+					"examples": [
+						"<button data-hide=\"help\">Close help</button> <p id=\"help\">…</p>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "Sets aria-controls and aria-expanded, like data-toggle."
+				},
+				"data-open": {
+					"type": "string",
+					"description": "A click opens the <dialog> with this id as a modal dialog (an element with the popover attribute opens as a popover; anything else is simply shown). Value: id of the <dialog> to open.",
+					"pattern": "^[^\\s#]*$",
+					"x-xon-kind": "id",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-best": [
+						"button"
+					],
+					"x-xon-symbol": "@click$xon.ui.open('signup', $this)",
+					"examples": [
+						"<button data-open=\"signup\">Sign up</button> <dialog id=\"signup\"><button data-close>Cancel</button></dialog>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "Sets aria-controls and aria-haspopup=\"dialog\". The native <dialog> does the rest: focus moves in, Esc closes, focus returns to the button."
+				},
+				"data-close": {
+					"type": "string",
+					"description": "A click closes the <dialog> or popover the element is in (empty value), or the one with the given id. Value: empty inside the dialog, or the id of the dialog to close.",
+					"pattern": "^[^\\s#]*$",
+					"x-xon-kind": "id",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-best": [
+						"button"
+					],
+					"x-xon-symbol": "@click$xon.ui.close($this)",
+					"examples": [
+						"<dialog id=\"signup\"><button data-close>Cancel</button></dialog>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "Closing a native <dialog> returns focus to the button that opened it."
+				},
+				"data-tab": {
+					"type": "string",
+					"description": "A tab button: a click shows the panel with this id and hides the other panels of the data-tabs group. Value: id of the panel this tab shows.",
+					"pattern": "^[^\\s#]*$",
+					"x-xon-kind": "id",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-best": [
+						"button"
+					],
+					"x-xon-symbol": "@click$xon.ui.tab('one', $this) @keydown$xon.ui.tabKey($event, $this)",
+					"x-xon-needs": "data-tabs",
+					"examples": [
+						"<div data-tabs><button data-tab=\"one\">One</button><button data-tab=\"two\">Two</button><section id=\"one\">1</section><section id=\"two\" hidden>2</section></div>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "Arrow keys, Home and End move between the tabs (WAI-ARIA tabs pattern); only the selected tab is in the Tab order."
+				},
+				"data-load": {
+					"type": "string",
+					"description": "Fills the element with what the address answers, when the page opens. Value: address on this site.",
+					"pattern": "^(?![\\s\\u0000-\\u001f]*(?:javascript|vbscript|data|blob|file)\\s*:)\\S*$",
+					"x-xon-kind": "url",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-symbol": "@load#get:/latest-news~>(this)",
+					"examples": [
+						"<section data-load=\"/latest-news\">Loading…</section>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "XON sets aria-live=\"polite\" on the element (unless it has one) so the new content is announced, and aria-busy while the request runs.",
+					"x-xon-security": "Only reads: a GET to an address on this site. The answer becomes HTML only when the server marks it (text/html + X-Xon-Fragment: 1); any other answer is shown as text. Scripts in it never run."
+				},
+				"data-every": {
+					"type": "string",
+					"description": "With data-load: loads again after every period, while the tab is visible. Value: a time of at least 250ms: 30s, 500ms, 2m.",
+					"pattern": "^\\d+(\\.\\d+)?\\s*(ms|s|m)$",
+					"x-xon-kind": "time",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-symbol": "@every(30s)#get:/latest-news~>(this)",
+					"x-xon-needs": "data-load",
+					"examples": [
+						"<section data-load=\"/latest-news\" data-every=\"30s\">Loading…</section>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "The element is aria-live=\"polite\": changes are announced without moving focus. Keep the period long enough to read.",
+					"x-xon-security": "Only reads: a GET to an address on this site. The answer becomes HTML only when the server marks it (text/html + X-Xon-Fragment: 1); any other answer is shown as text. Scripts in it never run. At most one request per 250ms."
+				},
+				"data-when-visible": {
+					"type": "string",
+					"description": "With data-load: loads only when the element scrolls into view, once. Value: no value.",
+					"x-xon-kind": "none",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-symbol": "@visible.once#get:/comments~>(this)",
+					"x-xon-needs": "data-load",
+					"examples": [
+						"<section data-load=\"/comments\" data-when-visible>Loading…</section>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "Same as data-load.",
+					"x-xon-security": "Only reads: a GET to an address on this site. The answer becomes HTML only when the server marks it (text/html + X-Xon-Fragment: 1); any other answer is shown as text. Scripts in it never run."
+				},
+				"data-show-result-in": {
+					"type": "string",
+					"description": "Sends the form in the background (method and action of the form) and shows the answer in the element with this id. Value: id of the element that shows the answer.",
+					"pattern": "^[^\\s#]*$",
+					"x-xon-kind": "id",
+					"x-xon-elements": [
+						"form"
+					],
+					"x-xon-symbol": "@submit#post:/subscribe~>#result",
+					"examples": [
+						"<form action=\"/subscribe\" method=\"post\" data-show-result-in=\"result\"><label>Email <input name=\"email\" type=\"email\" required></label><button>Subscribe</button></form> <p id=\"result\"></p>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "XON gives the result element role=\"status\" (unless it has a role or aria-live) so the answer is announced. The form is checked by the browser first and its submit buttons are disabled while it is sent. Without JavaScript the form still works the normal way.",
+					"x-xon-security": "A form that writes (post, put, patch, delete) is sent only when a person submits it, and only to an address the script allowed with xon.http.allowWrites(). Otherwise the browser sends it the normal way. The answer is HTML only when the server marks it."
+				},
+				"data-text": {
+					"type": "string",
+					"description": "Shows a value of your data as text and keeps it up to date. Text is never read as HTML. Value: store path or condition: user.name.",
+					"x-xon-kind": "condition",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-symbol": ":text(user.name)",
+					"examples": [
+						"<p>Hello <span data-text=\"user.name\"></span></p>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "Add aria-live=\"polite\" yourself when a change should be announced.",
+					"x-xon-security": "Always written as text: a value never becomes HTML."
+				},
+				"data-model": {
+					"type": "string",
+					"description": "Two-way: the field shows the value and typing changes it. Value: store path with a dot: user.name.",
+					"pattern": "^[A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*|\\[\\d+\\])*$",
+					"x-xon-kind": "store-path",
+					"x-xon-elements": [
+						"input",
+						"select",
+						"textarea"
+					],
+					"x-xon-symbol": ":model(user.name)",
+					"examples": [
+						"<label>Name <input data-model=\"user.name\"></label>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "None added: the field still needs its <label>.",
+					"x-xon-security": "Changes only the named data in the page; nothing is sent anywhere."
+				},
+				"data-each": {
+					"type": "string",
+					"description": "Repeats the one element inside it for every item of a list. {field} in the row is the item's field, {$index} its position. Value: store path of a list: todos.",
+					"pattern": "^[A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*|\\[\\d+\\])*$",
+					"x-xon-kind": "store-path",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-symbol": ":each(todos)",
+					"examples": [
+						"<ul data-each=\"todos\"><li>{title}</li></ul>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "Use real list or table elements (<ul><li>, <tbody><tr>) so that the count is announced.",
+					"x-xon-security": "The {name} blanks of a row are filled with text, never HTML."
+				},
+				"data-each-key": {
+					"type": "string",
+					"description": "With data-each: the field that identifies an item, so that rows are moved instead of rebuilt. Value: name of a field: id.",
+					"pattern": "^[\\w$.-]+(?:[\\s,]+[\\w$.-]+)*$",
+					"x-xon-kind": "name",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-symbol": ":each(todos, id)",
+					"x-xon-needs": "data-each",
+					"examples": [
+						"<ul data-each=\"todos\" data-each-key=\"id\"><li>{title}</li></ul>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "Keeps focus and typed text in a row when the list changes."
+				},
+				"data-if": {
+					"type": "string",
+					"description": "Shows the element while the condition is true (and lifts the hidden attribute). Value: condition: cart.count > 0.",
+					"x-xon-kind": "condition",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-symbol": ":show(cart.count > 0)",
+					"examples": [
+						"<p data-if=\"cart.count > 0\" hidden>You have items in your cart.</p>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "A hidden element is hidden from everyone (display: none). Write hidden in the HTML when it should start hidden before the script runs.",
+					"x-xon-security": "The condition is read by XON's own small expression reader: it can compare and combine values, it cannot call anything."
+				},
+				"data-wait": {
+					"type": "string",
+					"description": "With data-on-<event>: waits until the events stop for this many milliseconds (300 when empty). Value: milliseconds: 300.",
+					"pattern": "^\\d+$",
+					"x-xon-kind": "number",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-symbol": "@input.debounce(300)$search($event, $this)",
+					"x-xon-needs": "data-on-<event>",
+					"examples": [
+						"<label>Search <input type=\"search\" data-on-input=\"search\" data-wait=\"300\"></label>"
+					],
+					"x-xon-part": "core"
+				},
+				"data-once": {
+					"type": "string",
+					"description": "With data-on-<event>: the function runs only the first time. Value: no value.",
+					"x-xon-kind": "none",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-symbol": "@click.once$welcome($event, $this)",
+					"x-xon-needs": "data-on-<event>",
+					"examples": [
+						"<button data-on-click=\"welcome\" data-once>Start</button>"
+					],
+					"x-xon-part": "core"
+				},
+				"data-key": {
+					"type": "string",
+					"description": "With data-on-keydown / data-on-keyup: only for this key (Enter, Escape, ArrowUp, a letter …). Value: name of a key: Enter.",
+					"x-xon-kind": "text",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-symbol": "@keydown.enter$add($event, $this)",
+					"x-xon-needs": "data-on-keydown",
+					"examples": [
+						"<label>New item <input data-on-keydown=\"add\" data-key=\"Enter\"></label>"
+					],
+					"x-xon-part": "core"
+				},
+				"data-confirm": {
+					"type": "string",
+					"description": "With data-on-<event> (or the .confirm modifier): asks this question first; the function runs only after OK. Value: the question to ask.",
+					"x-xon-kind": "text",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-symbol": "@click.confirm$removeItem($event, $this)",
+					"x-xon-needs": "data-on-<event>",
+					"examples": [
+						"<button data-on-click=\"removeItem\" data-confirm=\"Delete this item?\">Delete</button>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "Uses the browser's own confirm dialog, which is keyboard and screen reader accessible.",
+					"x-xon-security": "The question is shown as text by the browser's own confirm box."
+				},
+				"data-xon": {
+					"type": "string",
+					"description": "The symbol syntax (level 3): one or more tokens separated by spaces. See \"symbols\". Value: symbol tokens.",
+					"x-xon-kind": "other",
+					"x-xon-elements": [
+						"any"
+					],
+					"examples": [
+						"<button data-xon=\"@click$showMenu()\">Menu</button>"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Tokens are read by XON's parser, never run as JavaScript. The same rules hold as for the plain words: only offered functions, writes only on a real click or submit to allowed addresses, HTML only from marked answers."
+				},
+				"data-xon-boost": {
+					"type": "string",
+					"description": "Links and forms inside go through the router: the answer is put into the element the selector names, without a full page load (when the server marks the answer as a fragment). Value: CSS selector of the element the pages load into: #content.",
+					"x-xon-kind": "selector",
+					"x-xon-elements": [
+						"any"
+					],
+					"examples": [
+						"<nav data-xon-boost=\"#content\"><a href=\"/about\">About</a></nav> <main id=\"content\">…</main>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "After a swap the router moves focus to the new content, announces the page title in a live region and sets aria-current=\"page\" on the active link.",
+					"x-xon-security": "Only links and forms to this site are taken over; the answer must be a marked fragment, otherwise the browser loads the page normally."
+				},
+				"data-xon-route": {
+					"type": "string",
+					"description": "On a link outside a data-xon-boost area: XON marks it as the link of the current page (class xon-active and aria-current=\"page\") when its address is the page shown. Value: no value.",
+					"x-xon-kind": "none",
+					"x-xon-elements": [
+						"a"
+					],
+					"examples": [
+						"<a href=\"/about\" data-xon-route>About</a>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "aria-current=\"page\" tells screen readers which link is the page they are on."
+				},
+				"data-xon-key": {
+					"type": "string",
+					"description": "Older spelling of data-each-key (also read by % templates). Value: name of a field: id.",
+					"pattern": "^[\\w$.-]+(?:[\\s,]+[\\w$.-]+)*$",
+					"x-xon-kind": "name",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-symbol": ":each(todos, id)",
+					"examples": [
+						"<ul data-each=\"todos\" data-xon-key=\"id\"><li>{title}</li></ul>"
+					],
+					"x-xon-part": "core"
+				},
+				"data-path": {
+					"type": "string",
+					"description": "On the XON script tag: the folder of the application on this site. #file includes and the addresses of xon.http.allowWrites() are below it. Value: a path: /app.",
+					"pattern": "^(?![\\s\\u0000-\\u001f]*(?:javascript|vbscript|data|blob|file)\\s*:)\\S*$",
+					"x-xon-kind": "url",
+					"x-xon-elements": [
+						"script"
+					],
+					"examples": [
+						"<script src=\"/xon.min.js\" data-path=\"/app\" defer></script>"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Includes are only loaded from inside this folder."
+				},
+				"data-allow": {
+					"type": "string",
+					"description": "On the XON script tag: names of objects whose functions the page may call (like xon.allow('app')). Prefer offering single functions with xon.use(). Value: object names, separated by spaces or commas: app.",
+					"pattern": "^[\\w$.-]+(?:[\\s,]+[\\w$.-]+)*$",
+					"x-xon-kind": "name",
+					"x-xon-elements": [
+						"script"
+					],
+					"examples": [
+						"<script src=\"/xon.min.js\" data-allow=\"app\" defer></script>"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Offers every function of the object to the markup. Offer single functions when you can."
+				},
+				"data-trust": {
+					"type": "string",
+					"description": "On the XON script tag: folders on this site whose loaded HTML is inserted as it is, scripts included (like xon.include.trust()). Value: folders, separated by spaces or commas: layers/.",
+					"x-xon-kind": "text",
+					"x-xon-elements": [
+						"script"
+					],
+					"examples": [
+						"<script src=\"/xon.min.js\" data-trust=\"layers/\" defer></script>"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Only your own script tag or script can trust a folder. Trust a folder only when nothing a visitor writes can ever be served from it."
+				},
+				"data-autoinit": {
+					"type": "string",
+					"description": "On the XON script tag: \"false\" stops XON from starting by itself; call xon.init() when you are ready. Value: false.",
+					"x-xon-kind": "text",
+					"x-xon-elements": [
+						"script"
+					],
+					"examples": [
+						"<script src=\"/xon.min.js\" data-autoinit=\"false\" defer></script>"
+					],
+					"x-xon-part": "core"
+				},
+				"data-parts": {
+					"type": "string",
+					"description": "On the XON script tag: the folder the optional parts are loaded from, when it is not parts/ next to the core. Value: a folder on this site: /static/xon-parts/.",
+					"pattern": "^(?![\\s\\u0000-\\u001f]*(?:javascript|vbscript|data|blob|file)\\s*:)\\S*$",
+					"x-xon-kind": "url",
+					"x-xon-elements": [
+						"script"
+					],
+					"examples": [
+						"<script src=\"/xon.min.js\" data-parts=\"/static/xon-parts/\" defer></script>"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Parts are only loaded from this one folder, which the page itself sets."
+				},
+				"data-xon-state": {
+					"type": "string",
+					"description": "Written by XON, not by you: \"error\" on an element whose request failed. Style it with [data-xon-state=\"error\"]. Value: error.",
+					"x-xon-kind": "text",
+					"x-xon-elements": [
+						"any"
+					],
+					"examples": [
+						"<div data-load=\"/news\" data-xon-state=\"error\" data-xon-status=\"404\">…</div>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "The message itself is announced; the attribute is for the looks only."
+				},
+				"data-xon-status": {
+					"type": "string",
+					"description": "Written by XON, not by you: the HTTP status of the failed request (\"0\" when there was no answer). XON also adds the classes xon-error, xon-error-<status> or xon-offline. Value: a number: 404.",
+					"x-xon-kind": "text",
+					"x-xon-elements": [
+						"any"
+					],
+					"examples": [
+						"<div data-load=\"/news\" data-xon-state=\"error\" data-xon-status=\"0\">…</div>"
+					],
+					"x-xon-part": "core"
+				},
+				"data-enter": {
+					"type": "string",
+					"description": "Animates the element when it is shown (hidden removed, data-if true, a row added); loads the part animate. Value: fade (default for an empty value) | slide | scale.",
+					"x-xon-elements": [
+						"any"
+					],
+					"examples": [
+						"<nav id=\"menu\" hidden data-enter=\"slide\">…</nav>"
+					],
+					"x-xon-part": "animate",
+					"x-xon-a11y": "The element is shown at once; only its look is animated. No motion with prefers-reduced-motion."
+				},
+				"data-leave": {
+					"type": "string",
+					"description": "Animates the element before it is hidden or removed; loads the part animate. Value: fade | slide | scale.",
+					"x-xon-elements": [
+						"any"
+					],
+					"examples": [
+						"<p id=\"note\" data-leave=\"fade\">…</p>"
+					],
+					"x-xon-part": "animate",
+					"x-xon-a11y": "The real element is hidden at once (focus and screen readers see the new state); an inert, aria-hidden copy fades in its place."
+				},
+				"data-move": {
+					"type": "string",
+					"description": "Rows of a keyed data-each list glide to their new place when the list is reordered; loads the part animate. Value: empty (rows glide with FLIP) | transition (flip() uses View Transitions when the browser has them).",
+					"x-xon-elements": [
+						"any list, usually with data-each"
+					],
+					"examples": [
+						"<ul data-each=\"todos\" data-each-key=\"id\" data-move><li>{$title}</li></ul>"
+					],
+					"x-xon-part": "animate",
+					"x-xon-a11y": "Rows keep their DOM order and focus; no motion with prefers-reduced-motion."
+				},
+				"data-duration": {
+					"type": "string",
+					"description": "How long the animations of this element take, in milliseconds. Value: milliseconds, 0-2000 (default 200).",
+					"x-xon-elements": [
+						"any element with data-enter, data-leave or data-move"
+					],
+					"examples": [
+						"<nav data-enter=\"fade\" data-duration=\"300\">…</nav>"
+					],
+					"x-xon-part": "animate",
+					"x-xon-a11y": "Keep motion short: 200-300 ms."
+				},
+				"data-components": {
+					"type": "string",
+					"description": "Names the folder file components (<price-box> -> price-box.html) are loaded from. Value: a folder on this site, like /components/.",
+					"x-xon-elements": [
+						"script (the xon.js tag)"
+					],
+					"examples": [
+						"<script src=\"/xon/xon.min.js\" data-components=\"/components/\" defer></script>"
+					],
+					"x-xon-part": "components",
+					"x-xon-security": "Only a folder on this site is accepted (XON401); a file that redirects elsewhere or is not text/html is refused (XON403)."
+				},
+				"data-style-nonce": {
+					"type": "string",
+					"description": "Given to the scoped <style> of every component, for a Content Security Policy that limits styles. Value: the nonce of your style-src policy.",
+					"x-xon-elements": [
+						"script (the xon.js tag)"
+					],
+					"examples": [
+						"<script src=\"/xon/xon.min.js\" data-style-nonce=\"r4nd0m\" defer></script>"
+					],
+					"x-xon-part": "components"
+				},
+				"data-xon-rendered": {
+					"type": "string",
+					"description": "The server already rendered this component: its nodes are kept and only the behaviour is wired (through data-c-* attributes). Value: nothing.",
+					"x-xon-elements": [
+						"a component tag"
+					],
+					"examples": [
+						"<like-button data-xon-rendered><button data-c-on-click=\"like\">Like</button></like-button>"
+					],
+					"x-xon-part": "components",
+					"x-xon-a11y": "The server-rendered nodes stay as they are (no layout shift, the same focus targets)."
+				},
+				"data-c-text": {
+					"type": "string",
+					"description": "Inside a file component: shows a value of the component (or a page path) as text. Value: a key of the component's data, or a page path.",
+					"x-xon-elements": [
+						"any element inside a data-xon-rendered component"
+					],
+					"x-xon-symbol": ":text(...)",
+					"examples": [
+						"<span data-c-text=\"count\">0</span>"
+					],
+					"x-xon-part": "components"
+				},
+				"data-c-if": {
+					"type": "string",
+					"description": "Inside a file component: shows the element only while the condition is true. Value: a condition.",
+					"x-xon-elements": [
+						"any element inside a data-xon-rendered component"
+					],
+					"x-xon-symbol": ":show(...)",
+					"examples": [
+						"<p data-c-if=\"open\" hidden>More</p>"
+					],
+					"x-xon-part": "components"
+				},
+				"data-c-model": {
+					"type": "string",
+					"description": "Inside a file component: keeps a field and a value of the component in step, both ways. Value: a key of the component's data.",
+					"x-xon-elements": [
+						"input",
+						"select",
+						"textarea"
+					],
+					"x-xon-symbol": ":model(...)",
+					"examples": [
+						"<input data-c-model=\"note\">"
+					],
+					"x-xon-part": "components"
+				},
+				"data-debug": {
+					"type": "string",
+					"description": "Turns on debug mode: full messages in the console and the developer panel (the part devpanel). Value: nothing (or \"false\" to turn it off).",
+					"x-xon-elements": [
+						"script (the xon.js tag)"
+					],
+					"examples": [
+						"<script src=\"xon.js\" data-debug></script>"
+					],
+					"x-xon-part": "devpanel",
+					"x-xon-a11y": "The panel is an overlay with a real <button>, the WAI-ARIA tabs pattern, Esc to close and focus return; its lists are aria-live=\"off\". It is not part of the page's own accessibility checks."
+				},
+				"data-live": {
+					"type": "string",
+					"description": "Keeps this element current from a stream on this site (Server-Sent Events): event: fragment messages put sanitized HTML into it (bound only where a person acts, unless data-live-bind). Value: address on this site that answers with a stream (Server-Sent Events), like /events/news.",
+					"x-xon-elements": [
+						"any"
+					],
+					"examples": [
+						"<section data-live=\"/events/news\"></section>"
+					],
+					"x-xon-part": "live",
+					"x-xon-a11y": "The element gets aria-live=\"polite\" (unless the author set aria-live, or it has data-live-into), aria-busy=\"true\" while first connecting, and data-live-state=\"connecting|open|closed\"."
+				},
+				"data-live-into": {
+					"type": "string",
+					"description": "Sends the data messages of the stream into this xon.data store (set / merge / push / remove), instead of HTML into the element. Value: name of a xon.data store that the stream keeps current.",
+					"x-xon-elements": [
+						"any element with data-live"
+					],
+					"examples": [
+						"<div data-live=\"/events/cart\" data-live-into=\"cart\"></div>"
+					],
+					"x-xon-part": "live",
+					"x-xon-a11y": "The element itself is not changed and is not made a live region; what shows the store is announced by its own markup."
+				},
+				"data-live-ws": {
+					"type": "string",
+					"description": "Uses a WebSocket instead of Server-Sent Events for the address in data-live. Value: empty (use a WebSocket for the address in data-live); or the address itself when the part is already on the page.",
+					"x-xon-elements": [
+						"any element with data-live"
+					],
+					"examples": [
+						"<div data-live=\"/socket\" data-live-ws data-live-into=\"cart\"></div>"
+					],
+					"x-xon-part": "live",
+					"x-xon-a11y": "Same as data-live."
+				},
+				"data-live-swap": {
+					"type": "string",
+					"description": "How a fragment goes into the element: inner (default), append, prepend or morph. Value: inner (default) | append | prepend | morph.",
+					"x-xon-elements": [
+						"any element with data-live"
+					],
+					"examples": [
+						"<ul data-live=\"/events/feed\" data-live-swap=\"append\"></ul>"
+					],
+					"x-xon-part": "live",
+					"x-xon-a11y": "inner replaces the content, so focus inside is lost: use append or morph for regions people type in."
+				},
+				"data-live-max": {
+					"type": "string",
+					"description": "With append / prepend: keeps only the newest N children (a feed). Value: whole number above 0: how many of the newest children (or pushed list items) to keep.",
+					"x-xon-elements": [
+						"any element with data-live"
+					],
+					"examples": [
+						"<ul data-live=\"/events/feed\" data-live-swap=\"append\" data-live-max=\"50\"></ul>"
+					],
+					"x-xon-part": "live",
+					"x-xon-a11y": "Old items are removed from the far end of the feed; do not put the only copy of important information in a feed that drops items."
+				},
+				"data-live-status": {
+					"type": "string",
+					"description": "The id of an element that shows the state of the stream (Reconnecting..., Stopped). Value: id of the element that says \"Reconnecting…\" while the connection is being restored.",
+					"x-xon-elements": [
+						"any element with data-live"
+					],
+					"examples": [
+						"<div data-live=\"/events/news\" data-live-status=\"news-status\"></div><p id=\"news-status\"></p>"
+					],
+					"x-xon-part": "live",
+					"x-xon-a11y": "The status element gets role=\"status\" (polite) unless it already has a role or aria-live; the text is plain text and is emptied when the stream is open again."
+				},
+				"data-live-reconnecting": {
+					"type": "string",
+					"description": "The text shown in the data-live-status element while the stream reconnects. Value: the words shown in the status element instead of \"Reconnecting…\".",
+					"x-xon-elements": [
+						"any element with data-live-status"
+					],
+					"examples": [
+						"<div data-live=\"/events/news\" data-live-status=\"news-status\" data-live-reconnecting=\"Trying again…\"></div>"
+					],
+					"x-xon-part": "live",
+					"x-xon-a11y": "Write it in the language of the page."
+				},
+				"data-live-stopped": {
+					"type": "string",
+					"description": "The text shown in the data-live-status element when the stream gave up. Value: your own words for the status element when the part stopped trying.",
+					"x-xon-elements": [
+						"any element with data-live"
+					],
+					"examples": [
+						"<div data-live=\"/events/news\" data-live-status=\"s\" data-live-stopped=\"No live news right now.\"></div><p id=\"s\"></p>"
+					],
+					"x-xon-part": "live",
+					"x-xon-a11y": "Shown as plain text in the status element (role=\"status\"), so it is announced politely."
+				},
+				"data-live-credentials": {
+					"type": "string",
+					"description": "Sends cookies to a stream on another listed site (withCredentials). Value: empty: send cookies to another site the page listed (EventSource withCredentials).",
+					"x-xon-elements": [
+						"any element with data-live"
+					],
+					"examples": [
+						"<div data-live=\"https://live.example/events/me\" data-live-credentials data-live-into=\"me\"></div>"
+					],
+					"x-xon-part": "live",
+					"x-xon-a11y": "None."
+				},
+				"data-live-state": {
+					"type": "string",
+					"description": "Set by XON: connecting, open or closed - for your CSS. Value: written by XON: connecting | open | closed.",
+					"x-xon-elements": [
+						"any element with data-live"
+					],
+					"examples": [
+						"[data-live-state=\"closed\"] { opacity: .6 }"
+					],
+					"x-xon-part": "live",
+					"x-xon-a11y": "A hook for CSS only; do not show the state by colour alone - use data-live-status for words."
+				},
+				"data-live-bind": {
+					"type": "string",
+					"description": "Opt-in: fragments of the stream are bound like a marked fragment (they may also load, poll and submit). Without it, XON that would run or ask the server by itself is taken out. Value: empty.",
+					"x-xon-kind": "none",
+					"x-xon-elements": [
+						"any"
+					],
+					"examples": [
+						"<section data-live=\"/events/board\" data-live-bind></section>"
+					],
+					"x-xon-part": "live",
+					"x-xon-security": "Use it only for a stream whose HTML your own server writes completely."
+				},
+				"data-swap": {
+					"type": "string",
+					"description": "How an answer goes into this element: morph keeps every node that did not change (focus, typed text and scroll survive); inner, append, prepend, before, after and replace as in the | symbol. Value: morph | inner | append | prepend | before | after | replace.",
+					"x-xon-kind": "text",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-best": [
+						"main",
+						"section",
+						"div"
+					],
+					"x-xon-symbol": "|morph",
+					"examples": [
+						"<div data-load=\"/cart\" data-every=\"10s\" data-swap=\"morph\"></div>"
+					],
+					"x-xon-part": "morph",
+					"x-xon-a11y": "With morph the element that has focus keeps it, and what the reader typed is not overwritten.",
+					"x-xon-security": "The answer passes the same sanitizer as any other swap; morphing only changes how the nodes are placed.",
+					"enum": [
+						"morph",
+						"inner",
+						"append",
+						"prepend",
+						"before",
+						"after",
+						"replace"
+					]
+				},
+				"data-morph": {
+					"type": "string",
+					"description": "keep: a morph leaves this element and everything inside it as it is. Value: keep.",
+					"x-xon-kind": "text",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-best": [
+						"video",
+						"iframe"
+					],
+					"examples": [
+						"<video data-morph=\"keep\" src=\"/intro.mp4\"></video>"
+					],
+					"x-xon-part": "morph"
+				},
+				"data-offline": {
+					"type": "string",
+					"description": "Starts the offline part and its service worker (xon.sw.js next to the core, or xon.config({ offline: { worker } })). Read only on <html> or <body>. Value: empty (a value is ignored: the worker file is named from the script, xon.config({ offline: { worker, scope } })).",
+					"x-xon-elements": [
+						"html",
+						"body"
+					],
+					"examples": [
+						"<html lang=\"en\" data-offline>"
+					],
+					"x-xon-part": "offline",
+					"x-xon-a11y": "None by itself; see data-offline-status.",
+					"x-xon-security": "Read only on <html> / <body> of the page (never from inserted content, XON665). The worker address and scope come from the script, never from markup (XON666). Same-origin worker only; its scope is its own folder unless the server sends Service-Worker-Allowed. Under Trusted Types the address is a TrustedScriptURL (policies xon / xon-offline)."
+				},
+				"data-offline-pages": {
+					"type": "string",
+					"description": "Saves these addresses when the worker starts; by default they are the only pages, fragments and data answers saved. Value: comma-separated addresses on this site, saved when the worker starts.",
+					"x-xon-elements": [
+						"html",
+						"body"
+					],
+					"examples": [
+						"<html data-offline data-offline-pages=\"/, /pricing\">"
+					],
+					"x-xon-part": "offline",
+					"x-xon-a11y": "None.",
+					"x-xon-security": "Listed addresses are saved even when the answer looks personal: list only what may stay on a shared device. Removed on sign-out (xon:signout / clear('all'))."
+				},
+				"data-offline-save": {
+					"type": "string",
+					"description": "Also saves pages, fragments and data the page did not list, when the server marks them Cache-Control: public. Value: all (default: only listed addresses and files are saved).",
+					"x-xon-elements": [
+						"html",
+						"body"
+					],
+					"examples": [
+						"<html data-offline data-offline-save=\"all\">"
+					],
+					"x-xon-part": "offline",
+					"x-xon-a11y": "None.",
+					"x-xon-security": "Only answers with Cache-Control: public (or fetched with credentials: omit) are saved; personal markers (private, Vary: Cookie, Authorization) still refuse."
+				},
+				"data-offline-fallback": {
+					"type": "string",
+					"description": "Shows this page (saved when the worker starts) when a page was never saved and there is no network. Value: address of the page shown (at the asked address) when a page was never saved and there is no network.",
+					"x-xon-elements": [
+						"html",
+						"body"
+					],
+					"examples": [
+						"<html data-offline data-offline-fallback=\"/offline.html\">"
+					],
+					"x-xon-part": "offline",
+					"x-xon-a11y": "Make the fallback a complete page with a <title> and a heading that says the visitor is offline."
+				},
+				"data-offline-version": {
+					"type": "string",
+					"description": "Names the version of the saved copies; a new value throws the old copies away. Value: letters, digits, dots or dashes; change it to throw the saved copies of the old version away.",
+					"x-xon-elements": [
+						"html",
+						"body"
+					],
+					"examples": [
+						"<html data-offline data-offline-version=\"3\">"
+					],
+					"x-xon-part": "offline",
+					"x-xon-a11y": "None."
+				},
+				"data-offline-max": {
+					"type": "string",
+					"description": "Limits how many entries of each kind (pages, fragments, data, files) are kept. Value: whole number 5-500 (default 80): entries kept per kind, the oldest go first.",
+					"x-xon-elements": [
+						"html",
+						"body"
+					],
+					"examples": [
+						"<html data-offline data-offline-max=\"40\">"
+					],
+					"x-xon-part": "offline",
+					"x-xon-a11y": "None."
+				},
+				"data-offline-assets": {
+					"type": "string",
+					"description": "Makes scripts, styles, images and fonts come from the network first. Value: network-first (default: saved copy first, refreshed in the background).",
+					"x-xon-elements": [
+						"html",
+						"body"
+					],
+					"examples": [
+						"<html data-offline data-offline-assets=\"network-first\">"
+					],
+					"x-xon-part": "offline",
+					"x-xon-a11y": "None."
+				},
+				"data-offline-status": {
+					"type": "string",
+					"description": "Shows the network and queue state as text and data-state, announced as a status. Value: empty: the element says whether the page is offline and how many changes are waiting.",
+					"x-xon-elements": [
+						"any"
+					],
+					"examples": [
+						"<p data-offline-status></p>"
+					],
+					"x-xon-part": "offline",
+					"x-xon-a11y": "Gets role=\"status\" (unless it has a role or aria-live), data-state=\"online|offline|pending\" and data-offline-count; the text is written only when it changes."
+				},
+				"data-offline-queued": {
+					"type": "string",
+					"description": "Set by the part on a form while submissions of it wait in the offline queue. Value: written by the part on a form whose submission is stored for later.",
+					"x-xon-elements": [
+						"form"
+					],
+					"examples": [
+						"form[data-offline-queued] button::after { content: ' (waiting)'; }"
+					],
+					"x-xon-part": "offline",
+					"x-xon-a11y": "Style it so the waiting state is visible not only by colour."
+				},
+				"data-offline-state": {
+					"type": "string",
+					"description": "Set by the part on the data-offline element: online, offline or pending, for CSS. Value: written by the part on the element with data-offline: online | offline | pending.",
+					"x-xon-elements": [
+						"html",
+						"body"
+					],
+					"examples": [
+						"[data-offline-state=\"offline\"] .needs-network { display: none; }"
+					],
+					"x-xon-part": "offline",
+					"x-xon-a11y": "For CSS only; the status text is what is announced."
+				},
+				"data-optimistic": {
+					"type": "string",
+					"description": "Shows the change at once, before the server answers (a waiting row from the <template>); takes it back if the server refuses. Loads the part optimistic. Value: the id of the <template> the waiting row is made from (empty: no row, for data-optimistic-class).",
+					"x-xon-elements": [
+						"form"
+					],
+					"examples": [
+						"<form action=\"/todos\" method=\"post\" data-show-result-in=\"todos\" data-optimistic=\"todo-row\">"
+					],
+					"x-xon-part": "optimistic",
+					"x-xon-a11y": "The row has data-pending and aria-busy=\"true\"; a refusal is announced with role=\"alert\" and the fields come back.",
+					"x-xon-security": "Values are put in as text, never as HTML. Only for a trusted gesture with user activation, to an address in xon.http.allowWrites."
+				},
+				"data-optimistic-add": {
+					"type": "string",
+					"description": "Where the waiting row is put. Value: selector of the element the waiting row joins (default: the element of data-show-result-in).",
+					"x-xon-elements": [
+						"form"
+					],
+					"examples": [
+						"<form data-optimistic=\"row\" data-optimistic-add=\"#list\">"
+					],
+					"x-xon-part": "optimistic",
+					"x-xon-a11y": "None."
+				},
+				"data-optimistic-first": {
+					"type": "string",
+					"description": "Puts the waiting row first instead of last. Value: empty: the waiting row goes on top.",
+					"x-xon-elements": [
+						"form"
+					],
+					"examples": [
+						"<form data-optimistic=\"row\" data-optimistic-first>"
+					],
+					"x-xon-part": "optimistic",
+					"x-xon-a11y": "None."
+				},
+				"data-optimistic-keep": {
+					"type": "string",
+					"description": "Keeps what was typed in the form after the row appears. Value: empty: the form is not emptied when the row appears.",
+					"x-xon-elements": [
+						"form"
+					],
+					"examples": [
+						"<form data-optimistic=\"row\" data-optimistic-keep>"
+					],
+					"x-xon-part": "optimistic",
+					"x-xon-a11y": "None."
+				},
+				"data-optimistic-error": {
+					"type": "string",
+					"description": "The words of the alert when the server refuses the change. Value: your own words for the alert when the server refuses.",
+					"x-xon-elements": [
+						"form",
+						"button"
+					],
+					"examples": [
+						"<form data-optimistic=\"row\" data-optimistic-error=\"Not saved - try again.\">"
+					],
+					"x-xon-part": "optimistic",
+					"x-xon-a11y": "Shown with role=\"alert\"."
+				},
+				"data-optimistic-class": {
+					"type": "string",
+					"description": "Flips a class (and aria-pressed) at once on click, and back if the server refuses. Loads the part optimistic. Value: one class name that flips at once (with aria-pressed) and flips back on a refusal.",
+					"x-xon-elements": [
+						"button (a submit button of a form with data-optimistic)"
+					],
+					"examples": [
+						"<button data-optimistic-class=\"liked\" aria-pressed=\"false\">Like</button>"
+					],
+					"x-xon-part": "optimistic",
+					"x-xon-a11y": "aria-pressed follows the class, so the state is not shown by colour alone."
+				},
+				"data-xon-resume": {
+					"type": "string",
+					"description": "On <script type=\"application/json\">: the server's record of what needs wiring ({\"v\":1,\"wire\":[selectors],\"events\":[...],\"data\":{...},\"when\":\"interaction\"}). The page does no work at start-up; the listed elements are wired on the first interaction. Value: empty (the JSON is the content of the script element).",
+					"x-xon-kind": "none",
+					"x-xon-elements": [
+						"script"
+					],
+					"x-xon-best": [
+						"script"
+					],
+					"examples": [
+						"<script type=\"application/json\" data-xon-resume>{\"v\":1,\"wire\":[\"#cart\"]}</script>"
+					],
+					"x-xon-part": "resume",
+					"x-xon-security": "Data only: parsed as JSON, never run. A malformed note is reported and the page is wired the usual way."
+				},
+				"data-load-into": {
+					"type": "string",
+					"description": "A click on this link loads its address into the element with this id, without a full page load, and puts the address in the address bar (part \"router\"). Without JavaScript it is a normal link. Value: id of the element the page loads into (\"false\" switches it off).",
+					"pattern": "^[^\\s#]*$",
+					"x-xon-kind": "id",
+					"x-xon-elements": [
+						"a"
+					],
+					"x-xon-best": [
+						"a"
+					],
+					"x-xon-symbol": "@click#get:/pricing~>#main",
+					"examples": [
+						"<a href=\"/pricing\" data-load-into=\"main\">Pricing</a> <main id=\"main\">…</main>"
+					],
+					"x-xon-part": "router",
+					"x-xon-a11y": "After the swap XON moves focus to the new content, announces the new page title and sets aria-current=\"page\" on the link of the current page.",
+					"x-xon-security": "Only reads: a GET to an address on this site. The answer becomes HTML only when the server marks it (text/html + X-Xon-Fragment: 1); any other answer is shown as text. Scripts in it never run. Only links to this site; a link to another site opens normally."
+				},
+				"data-instant": {
+					"type": "string",
+					"description": "Every link to this site inside the element loads into the element with this id (empty: the <main> element), without a full page load (part \"router\"). The answer is asked for early when the pointer rests on a link, unless the visitor asked to save data. Value: id of the element the pages load into, or empty for <main> (\"false\" switches a part of the page off).",
+					"x-xon-kind": "none",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-best": [
+						"body"
+					],
+					"examples": [
+						"<body data-instant=\"main\"> <nav><a href=\"/about\">About</a></nav> <main id=\"main\">…</main> </body>"
+					],
+					"x-xon-part": "router",
+					"x-xon-a11y": "After the swap XON moves focus to the new content, announces the new page title and sets aria-current=\"page\" on the link of the current page.",
+					"x-xon-security": "Only reads: a GET to an address on this site. The answer becomes HTML only when the server marks it (text/html + X-Xon-Fragment: 1); any other answer is shown as text. Scripts in it never run."
+				},
+				"data-xon-layout": {
+					"type": "string",
+					"description": "On <html>: the name of the page layout. An answer with the header X-Xon-Layout is put into the page only when the names match (also <meta name=\"xon-layout\" content=\"...\">). Value: a name: shop.",
+					"pattern": "^[\\w$.-]+(?:[\\s,]+[\\w$.-]+)*$",
+					"x-xon-kind": "name",
+					"x-xon-elements": [
+						"html"
+					],
+					"examples": [
+						"<html lang=\"en\" data-xon-layout=\"shop\">"
+					],
+					"x-xon-part": "router",
+					"x-xon-security": "A fragment made for another layout is never inserted."
+				},
+				"data-transition": {
+					"type": "string",
+					"description": "Navigation inside this container is animated with the View Transitions API, when the browser has it and the visitor did not ask for reduced motion. Value: empty.",
+					"x-xon-kind": "none",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-best": [
+						"body"
+					],
+					"examples": [
+						"<body data-instant=\"main\" data-transition>"
+					],
+					"x-xon-part": "router",
+					"x-xon-a11y": "Skipped when prefers-reduced-motion is set.",
+					"x-xon-security": "Changes nothing about what is loaded."
+				},
+				"data-no-prefetch": {
+					"type": "string",
+					"description": "data-instant does not ask for the links of this element (or this link) early, on hover or focus. Links with rel=\"nofollow\", downloads and addresses like logout / sign-out / delete are never asked for early anyway. Value: empty.",
+					"x-xon-kind": "none",
+					"x-xon-elements": [
+						"a",
+						"any"
+					],
+					"examples": [
+						"<a href=\"/account/logout\" data-no-prefetch>Sign out</a>"
+					],
+					"x-xon-part": "router",
+					"x-xon-security": "A GET must never change anything on the server; this is an extra guard for sites where one does."
+				},
+				"data-table": {
+					"type": "string",
+					"description": "Makes the table sortable, filterable and paged, with the state announced to screen readers. Loads the part table. Value: name of the table; with a row that has blanks also the name of an xon.data list (orders, shop.orders).",
+					"x-xon-elements": [
+						"table"
+					],
+					"examples": [
+						"<table data-table=\"orders\"><caption>Orders</caption><thead><tr><th data-sort=\"total\">Total</th></tr></thead><tbody><tr><td>{total}</td></tr></tbody></table>"
+					],
+					"x-xon-part": "table",
+					"x-xon-a11y": "Needs a <caption> (XON810 when missing). Headers get scope=\"col\". Stays a table: no grid role."
+				},
+				"data-table-src": {
+					"type": "string",
+					"description": "Asks the server for each page, sort and filter instead of working on the rows in the page. Value: address on this site that answers { \"rows\": [...], \"total\": n }.",
+					"x-xon-elements": [
+						"table"
+					],
+					"examples": [
+						"<table data-table=\"orders\" data-table-src=\"/orders.json\">...</table>"
+					],
+					"x-xon-part": "table",
+					"x-xon-a11y": "aria-busy=\"true\" on the table while a page is loading; errors are written as text into the status element."
+				},
+				"data-page-size": {
+					"type": "string",
+					"description": "How many rows one page shows. Value: whole number from 1 to 1000: rows per page.",
+					"x-xon-elements": [
+						"table"
+					],
+					"examples": [
+						"<table data-table=\"orders\" data-page-size=\"20\">...</table>"
+					],
+					"x-xon-part": "table"
+				},
+				"data-row-key": {
+					"type": "string",
+					"description": "The field that tells rows apart, so a row keeps its element (and its focus) when the data changes. Value: name of the field that is different in every row.",
+					"x-xon-elements": [
+						"table",
+						"tbody"
+					],
+					"examples": [
+						"<table data-table=\"orders\" data-row-key=\"id\">...</table>"
+					],
+					"x-xon-part": "table",
+					"x-xon-a11y": "Keyed rows keep their element, so focus inside a row survives a re-sort."
+				},
+				"data-filter-fields": {
+					"type": "string",
+					"description": "The fields the filter searches (default: every field). Value: field names with commas between them.",
+					"x-xon-elements": [
+						"table",
+						"input"
+					],
+					"examples": [
+						"<table data-table=\"orders\" data-filter-fields=\"customer,note\">...</table>"
+					],
+					"x-xon-part": "table"
+				},
+				"data-table-virtual": {
+					"type": "string",
+					"description": "Keeps only the rows on screen in the page (the part virtual), for very long tables. Value: no value.",
+					"x-xon-elements": [
+						"table"
+					],
+					"examples": [
+						"<table data-table=\"orders\" data-table-virtual>...</table>"
+					],
+					"x-xon-part": "table",
+					"x-xon-a11y": "Uses the virtual part; falls back to pages when that part is missing."
+				},
+				"data-total": {
+					"type": "string",
+					"description": "The number of all rows the server has, for the pager and the status line. Value: number of all rows (only with data-table-src and server-rendered rows).",
+					"x-xon-elements": [
+						"table"
+					],
+					"examples": [
+						"<table data-table=\"orders\" data-table-src=\"/orders.json\" data-total=\"137\">...</table>"
+					],
+					"x-xon-part": "table"
+				},
+				"data-sort": {
+					"type": "string",
+					"description": "Makes the column header a sort button for this field (aria-sort kept current). Value: name of one field of a row.",
+					"x-xon-elements": [
+						"th"
+					],
+					"x-xon-symbol": "@click$xon.table.sort('orders', 'total')",
+					"examples": [
+						"<th data-sort=\"total\" data-type=\"number\">Total</th>"
+					],
+					"x-xon-part": "table",
+					"x-xon-a11y": "A real <button> is placed inside the <th>; aria-sort=\"ascending|descending|none\" on the <th>; the button is named \"Total, sort ascending\"."
+				},
+				"data-type": {
+					"type": "string",
+					"description": "How the column is compared when sorted: as numbers, dates or text. Value: number | date | text (default).",
+					"x-xon-elements": [
+						"th"
+					],
+					"examples": [
+						"<th data-sort=\"day\" data-type=\"date\">Day</th>"
+					],
+					"x-xon-part": "table"
+				},
+				"data-value": {
+					"type": "string",
+					"description": "The value the cell is sorted and filtered by, when what it shows is different. Value: the value to sort and filter by, when the cell shows something else (plain rows only).",
+					"x-xon-elements": [
+						"td"
+					],
+					"examples": [
+						"<td data-value=\"2024-03-01\">1 March 2024</td>"
+					],
+					"x-xon-part": "table"
+				},
+				"data-table-filter": {
+					"type": "string",
+					"description": "Makes this search field filter the named table. Value: name of the table.",
+					"x-xon-elements": [
+						"input"
+					],
+					"x-xon-symbol": "@input.debounce(250)$xon.table.filter('orders', $this.value)",
+					"examples": [
+						"<input type=\"search\" data-table-filter=\"orders\" aria-label=\"Filter orders\">"
+					],
+					"x-xon-part": "table",
+					"x-xon-a11y": "Give the field a <label> or aria-label. aria-controls is set when the table has an id."
+				},
+				"data-table-pager": {
+					"type": "string",
+					"description": "Fills this element with the page links of the named table. Value: name of the table.",
+					"x-xon-elements": [
+						"nav"
+					],
+					"x-xon-symbol": "@click$xon.table.page('orders', 2)",
+					"examples": [
+						"<nav data-table-pager=\"orders\" aria-label=\"Orders pages\"></nav>"
+					],
+					"x-xon-part": "table",
+					"x-xon-a11y": "Real buttons; the current page has aria-current=\"page\"; Previous / Next keep the focus (aria-disabled at the ends). Give the <nav> an aria-label."
+				},
+				"data-table-status": {
+					"type": "string",
+					"description": "Says, in this element, which rows of the named table are shown (a polite status). Value: name of the table.",
+					"x-xon-elements": [
+						"p",
+						"div",
+						"span",
+						"any"
+					],
+					"examples": [
+						"<p data-table-status=\"orders\"></p>"
+					],
+					"x-xon-part": "table",
+					"x-xon-a11y": "Becomes role=\"status\": \"Page 2 of 7, 137 rows\" is announced politely."
+				},
+				"data-tabs": {
+					"type": "string",
+					"description": "Marks the group that holds tab buttons (data-tab) and their panels. Loads the part tabs. Value: no value.",
+					"x-xon-kind": "none",
+					"x-xon-elements": [
+						"any"
+					],
+					"examples": [
+						"<div data-tabs><button data-tab=\"one\">One</button><button data-tab=\"two\">Two</button><section id=\"one\">1</section><section id=\"two\" hidden>2</section></div>"
+					],
+					"x-xon-part": "tabs",
+					"x-xon-a11y": "XON sets role=\"tablist\" on the parent of the tabs (wrapping them when panels are their siblings), role=\"tab\", aria-selected, aria-controls and a roving tabindex on the tabs, role=\"tabpanel\", aria-labelledby and tabindex=\"0\" on the panels."
+				},
+				"data-rule": {
+					"type": "string",
+					"description": "Adds checks the browser does not have (same as another field, required if, word counts, one of a list). Loads the part validate. Value: match:#id | required-if:#id[=value] | min-words:n | max-words:n | one-of:a|b (several: separate with spaces).",
+					"x-xon-elements": [
+						"input",
+						"select",
+						"textarea"
+					],
+					"examples": [
+						"<input name=\"again\" type=\"password\" data-rule=\"match:#password\">"
+					],
+					"x-xon-part": "validate",
+					"x-xon-a11y": "Sets the native validity, so :invalid, aria-invalid and the browser's checks agree.",
+					"x-xon-security": "Values are data; #id is looked up inside the same form only."
+				},
+				"data-message": {
+					"type": "string",
+					"description": "Your own message for a failed rule of this field. Value: your words for any rule of data-rule.",
+					"x-xon-elements": [
+						"input",
+						"select",
+						"textarea"
+					],
+					"examples": [
+						"<input data-rule=\"min-words:3\" data-message=\"Write a little more\">"
+					],
+					"x-xon-part": "validate"
+				},
+				"data-error-in": {
+					"type": "string",
+					"description": "Shows the message of this field in the named element and connects it with aria-describedby. Loads the part validate. Value: id of the element that shows the field's message.",
+					"x-xon-elements": [
+						"input",
+						"select",
+						"textarea"
+					],
+					"examples": [
+						"<input name=\"n\" required data-error-in=\"n-error\"><span id=\"n-error\"></span>"
+					],
+					"x-xon-part": "validate",
+					"x-xon-a11y": "aria-invalid=\"true\" on the field and aria-describedby to the message; shown on blur and after a failed submit, then live."
+				},
+				"data-errors-in": {
+					"type": "string",
+					"description": "On submit, shows a list of every problem of the form in the named element and moves the focus there. Loads the part validate. Value: id of the element that gets the summary of all problems.",
+					"x-xon-elements": [
+						"form"
+					],
+					"examples": [
+						"<form data-errors-in=\"problems\"><div id=\"problems\" hidden></div>...</form>"
+					],
+					"x-xon-part": "validate",
+					"x-xon-a11y": "role=\"alert\", tabindex=\"-1\"; the focus moves to it; one link per problem, named after the field's label."
+				},
+				"data-errors-title": {
+					"type": "string",
+					"description": "The heading of the list of problems. Value: your heading for the summary.",
+					"x-xon-elements": [
+						"form"
+					],
+					"examples": [
+						"<form data-errors-in=\"problems\" data-errors-title=\"Please check the form\">"
+					],
+					"x-xon-part": "validate"
+				},
+				"data-step": {
+					"type": "string",
+					"description": "Makes the form a set of steps: one fieldset at a time, checked before the next. Loads the part validate. Value: nothing, or the name of the step.",
+					"x-xon-elements": [
+						"fieldset",
+						"any"
+					],
+					"examples": [
+						"<fieldset data-step><legend>About you</legend>...</fieldset>"
+					],
+					"x-xon-part": "validate",
+					"x-xon-a11y": "Only the current step is shown; the focus moves to its first field; Enter never skips a step."
+				},
+				"data-step-next": {
+					"type": "string",
+					"description": "Goes to the next step after checking this one. Value: nothing.",
+					"x-xon-elements": [
+						"button"
+					],
+					"x-xon-symbol": "@click$xon.form.next($this)",
+					"examples": [
+						"<button type=\"button\" data-step-next>Next</button>"
+					],
+					"x-xon-part": "validate"
+				},
+				"data-step-back": {
+					"type": "string",
+					"description": "Goes back one step. Value: nothing.",
+					"x-xon-elements": [
+						"button"
+					],
+					"x-xon-symbol": "@click$xon.form.back($this)",
+					"examples": [
+						"<button type=\"button\" data-step-back>Back</button>"
+					],
+					"x-xon-part": "validate"
+				},
+				"data-step-list": {
+					"type": "string",
+					"description": "Shows the steps and marks the current one (aria-current=\"step\"). Value: nothing (an empty list is filled with the step names).",
+					"x-xon-elements": [
+						"ol"
+					],
+					"examples": [
+						"<ol data-step-list></ol>"
+					],
+					"x-xon-part": "validate",
+					"x-xon-a11y": "aria-current=\"step\" on the current step."
+				},
+				"data-virtual": {
+					"type": "string",
+					"description": "With data-each: only the rows on screen are in the page; scrolling swaps them. A number is the fixed height of one row in pixels; without it rows are measured. Value: empty, or the row height in px.",
+					"x-xon-kind": "text",
+					"x-xon-elements": [
+						"ul",
+						"ol",
+						"tbody",
+						"div"
+					],
+					"x-xon-best": [
+						"ul",
+						"tbody"
+					],
+					"examples": [
+						"<ul data-each=\"rows\" data-virtual=\"32\" style=\"max-height:400px;overflow:auto\"><li>{label}</li></ul>"
+					],
+					"x-xon-part": "virtual",
+					"x-xon-a11y": "aria-setsize / aria-posinset on list items, aria-rowcount / aria-rowindex on table rows; focusable rows can be walked with the arrow keys, Page Up / Down, Home and End.",
+					"x-xon-security": "Rows are filled like data-each: values are text."
+				}
+			},
+			"patternProperties": {
+				"^data-attr-[a-z][a-z0-9:._-]*$": {
+					"x-xon-word": "data-attr-<name>",
+					"type": "string",
+					"description": "Sets the attribute <name> from your data; false / null removes it. Never sets on*, style, srcdoc or data-xon, and a script address in href / src becomes \"#\". Value: store path or condition.",
+					"x-xon-kind": "condition",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-symbol": ":attr(href, user.url)",
+					"examples": [
+						"<a data-attr-href=\"user.url\" href=\"/profile\">Profile</a>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "Use it for aria-* states of your own: data-attr-aria-pressed=\"player.on\".",
+					"x-xon-security": "on… event attributes, style, srcdoc and data-xon are never set from data. An address such as javascript:… becomes #."
+				},
+				"^data-class-[a-z][a-z0-9:._-]*$": {
+					"x-xon-word": "data-class-<name>",
+					"type": "string",
+					"description": "Adds the class <name> while the condition is true. Value: condition: menu.open.",
+					"x-xon-kind": "condition",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-symbol": ":class(active, menu.open)",
+					"examples": [
+						"<li data-class-active=\"menu.open\">Menu</li>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "A class is looks only: also set the matching state (aria-pressed, aria-current …) when it carries meaning."
+				},
+				"^data-on-[a-z][a-z0-9:._-]*$": {
+					"x-xon-word": "data-on-<event>",
+					"type": "string",
+					"description": "Calls one of your functions when the event happens: yourFunction(event, element). The function must be offered with xon.use(). Value: name of your function (only the name).",
+					"pattern": "^[A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*)*$",
+					"x-xon-kind": "function",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-best": [
+						"button",
+						"a",
+						"input",
+						"select",
+						"textarea",
+						"form"
+					],
+					"x-xon-symbol": "@click$showMenu($event, $this)",
+					"examples": [
+						"<button data-on-click=\"showMenu\">Menu</button>"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "None added: use data-on-click on a <button> (or a link) - a <div> cannot be reached by keyboard.",
+					"x-xon-security": "Calls only a function the script offered with xon.use(). Events nobody makes (load, timers) only call functions offered with xon.use.auto()."
+				},
+				"^data-c-on-[a-z][a-z0-9:._-]*$": {
+					"x-xon-word": "data-c-on-<event>",
+					"type": "string",
+					"description": "Inside a file component: runs the named function of the component on the event. Value: name of a function of the component.",
+					"x-xon-elements": [
+						"any element inside a data-xon-rendered component"
+					],
+					"x-xon-symbol": "@<event>$<private name>.<function>($event, $this)",
+					"examples": [
+						"<button data-c-on-click=\"like\">Like</button>"
+					],
+					"x-xon-part": "components"
+				},
+				"^data-c-attr-[a-z][a-z0-9:._-]*$": {
+					"x-xon-word": "data-c-attr-<name>",
+					"type": "string",
+					"description": "Inside a file component: sets the attribute <name> from a value of the component (or a page path). Value: a key of the component's data, or a page path.",
+					"x-xon-elements": [
+						"any element inside a data-xon-rendered component"
+					],
+					"x-xon-symbol": ":attr(<name>, ...)",
+					"examples": [
+						"<button data-c-attr-aria-expanded=\"open\">Menu</button>"
+					],
+					"x-xon-part": "components"
+				},
+				"^data-c-class-[a-z][a-z0-9:._-]*$": {
+					"x-xon-word": "data-c-class-<name>",
+					"type": "string",
+					"description": "Inside a file component: adds the class <name> while the value is true. Value: a key of the component's data, or a page path.",
+					"x-xon-elements": [
+						"any element inside a data-xon-rendered component"
+					],
+					"x-xon-symbol": ":class(<name>, ...)",
+					"examples": [
+						"<b data-c-class-on=\"open\">s</b>"
+					],
+					"x-xon-part": "components"
+				},
+				"^data-offline-text-[a-z][a-z0-9:._-]*$": {
+					"x-xon-word": "data-offline-text-<state>",
+					"type": "string",
+					"description": "Replaces the status text of one state (offline, pending, online, queued, failed) with your own words. Value: your own words for the status in that state (offline, pending, online); {count} is the number of waiting forms.",
+					"x-xon-elements": [
+						"any element with data-offline-status",
+						"html"
+					],
+					"examples": [
+						"<p data-offline-status data-offline-text-offline=\"No network ({count} waiting)\"></p>"
+					],
+					"x-xon-part": "offline",
+					"x-xon-a11y": "Plain text."
+				},
+				"^data-message-[a-z][a-z0-9:._-]*$": {
+					"x-xon-word": "data-message-<rule>",
+					"type": "string",
+					"description": "Your own message for one failed rule (native or data-rule) of this field. Value: your words for one rule: match, required-if, min-words, max-words, one-of, required, type, min, max, pattern, minlength, maxlength, step.",
+					"x-xon-elements": [
+						"input",
+						"select",
+						"textarea"
+					],
+					"examples": [
+						"<input required data-message-required=\"Enter your name\">"
+					],
+					"x-xon-part": "validate"
+				}
+			},
+			"additionalProperties": {
+				"type": "string"
+			}
+		},
+		"word": {
+			"description": "A plain word: the name of a XON attribute (a family is written with <...>: data-on-<event>).",
+			"enum": [
+				"data-toggle",
+				"data-show",
+				"data-hide",
+				"data-open",
+				"data-close",
+				"data-tab",
+				"data-load",
+				"data-every",
+				"data-when-visible",
+				"data-show-result-in",
+				"data-text",
+				"data-model",
+				"data-each",
+				"data-each-key",
+				"data-if",
+				"data-attr-<name>",
+				"data-class-<name>",
+				"data-on-<event>",
+				"data-wait",
+				"data-once",
+				"data-key",
+				"data-confirm",
+				"data-xon",
+				"data-xon-boost",
+				"data-xon-route",
+				"data-xon-key",
+				"data-path",
+				"data-allow",
+				"data-trust",
+				"data-autoinit",
+				"data-parts",
+				"data-xon-state",
+				"data-xon-status",
+				"data-enter",
+				"data-leave",
+				"data-move",
+				"data-duration",
+				"data-components",
+				"data-style-nonce",
+				"data-xon-rendered",
+				"data-c-on-<event>",
+				"data-c-text",
+				"data-c-if",
+				"data-c-model",
+				"data-c-attr-<name>",
+				"data-c-class-<name>",
+				"data-debug",
+				"data-live",
+				"data-live-into",
+				"data-live-ws",
+				"data-live-swap",
+				"data-live-max",
+				"data-live-status",
+				"data-live-reconnecting",
+				"data-live-stopped",
+				"data-live-credentials",
+				"data-live-state",
+				"data-live-bind",
+				"data-swap",
+				"data-morph",
+				"data-offline",
+				"data-offline-pages",
+				"data-offline-save",
+				"data-offline-fallback",
+				"data-offline-version",
+				"data-offline-max",
+				"data-offline-assets",
+				"data-offline-status",
+				"data-offline-text-<state>",
+				"data-offline-queued",
+				"data-offline-state",
+				"data-optimistic",
+				"data-optimistic-add",
+				"data-optimistic-first",
+				"data-optimistic-keep",
+				"data-optimistic-error",
+				"data-optimistic-class",
+				"data-xon-resume",
+				"data-load-into",
+				"data-instant",
+				"data-xon-layout",
+				"data-transition",
+				"data-no-prefetch",
+				"data-table",
+				"data-table-src",
+				"data-page-size",
+				"data-row-key",
+				"data-filter-fields",
+				"data-table-virtual",
+				"data-total",
+				"data-sort",
+				"data-type",
+				"data-value",
+				"data-table-filter",
+				"data-table-pager",
+				"data-table-status",
+				"data-tabs",
+				"data-rule",
+				"data-message",
+				"data-message-<rule>",
+				"data-error-in",
+				"data-errors-in",
+				"data-errors-title",
+				"data-step",
+				"data-step-next",
+				"data-step-back",
+				"data-step-list",
+				"data-virtual"
+			]
+		},
+		"symbol": {
+			"description": "A symbol form of data-xon (level 3).",
+			"oneOf": [
+				{
+					"const": "@event",
+					"description": "Runs the action when the event happens on the element. Any DOM event name works (@click, @submit, @input, @keydown, @my-event).",
+					"x-xon-word": "data-on-<event>",
+					"examples": [
+						"@click$showMenu()"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "Put click actions on a <button> or a link, so that the keyboard and screen readers can use them."
+				},
+				{
+					"const": "@load",
+					"description": "Runs the action once, as soon as the element is wired (also @init). Nobody clicked: only reads and functions offered with xon.use.auto() run.",
+					"x-xon-word": "data-load",
+					"examples": [
+						"@load#get:/latest-news~>(this)"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Nobody clicked: a read (#get) runs, a write is refused, and only functions offered with xon.use.auto() run."
+				},
+				{
+					"const": "@every(time)",
+					"description": "Runs the action again and again (at least 250ms; ms, s or m) while the element is in the page and the tab is visible. Reads only.",
+					"x-xon-word": "data-every",
+					"examples": [
+						"@every(30s)#get:/latest-news~>(this)"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Like @load: reads and xon.use.auto() functions only. At least 250ms."
+				},
+				{
+					"const": "@visible",
+					"description": "Runs the action when the element scrolls into view.",
+					"x-xon-word": "data-when-visible",
+					"examples": [
+						"@visible.once#get:/comments~>(this)"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Like @load: reads and xon.use.auto() functions only."
+				},
+				{
+					"const": "@destroy",
+					"description": "Runs the action when the element leaves the page.",
+					"examples": [
+						"@destroy$cleanUp()"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": "@event~>selector",
+					"description": "One listener on the container for all descendants that match the selector; $this is the matched descendant.",
+					"examples": [
+						"@click~>.item$pick($this)"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": ".prevent",
+					"description": "Stops what the browser would do by itself (follow the link, submit the form).",
+					"examples": [
+						"@click.prevent$showMenu()"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": ".stop",
+					"description": "The event does not travel further up the page.",
+					"examples": [
+						"@click.stop$pick()"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": ".once",
+					"description": "Only the first time.",
+					"x-xon-word": "data-once",
+					"examples": [
+						"@click.once$welcome()"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": ".self",
+					"description": "Only when the event started on the element itself, not inside it.",
+					"examples": [
+						"@click.self$closePanel()"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": ".outside",
+					"description": "Only when the event happened outside the element.",
+					"examples": [
+						"@click.outside$closePanel()"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "Close things on Esc as well (@keydown.esc), not only on a click outside."
+				},
+				{
+					"const": ".window / .document",
+					"description": "Listens on the window (or the document) instead of the element.",
+					"examples": [
+						"@keydown.window.esc$closePanel()"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": ".passive / .capture",
+					"description": "Listener options of the browser: passive (never blocks scrolling) and capture.",
+					"examples": [
+						"@scroll.passive$onScroll()"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": ".debounce(ms)",
+					"description": "Waits until the events stop for that many milliseconds (250 when empty).",
+					"x-xon-word": "data-wait",
+					"examples": [
+						"@input.debounce(300)$search($value)"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": ".throttle(ms)",
+					"description": "At most once per that many milliseconds.",
+					"examples": [
+						"@scroll.throttle(500)$onScroll()"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": ".confirm",
+					"description": "Asks the question in the element's data-confirm attribute first (\"Are you sure?\" when there is none).",
+					"x-xon-word": "data-confirm",
+					"examples": [
+						"@click.confirm$removeItem()"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": ".ctrl .alt .shift .meta",
+					"description": "Only while that key is held down.",
+					"examples": [
+						"@click.shift$selectRange()"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": ".enter .esc .space .tab .up .down .left .right .delete .backspace",
+					"description": "On @keydown / @keyup: only for that key. A single letter or digit and f1-f12 work too.",
+					"x-xon-word": "data-key",
+					"examples": [
+						"@keydown.enter$add($value)"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": "$function(args)",
+					"description": "Calls a function the page offered with xon.use(). Arguments are literals, values of your data, or $this $event $value $data $index $parent - never code.",
+					"x-xon-word": "data-on-<event>",
+					"examples": [
+						"@click$addToCart($data.id, 1)"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Only a function offered with xon.use() (xon.use.auto() for events nobody makes). Arguments are values, never code."
+				},
+				{
+					"const": "$store.path=value",
+					"description": "Writes a value of your data (xon.data).",
+					"examples": [
+						"@click$cart.count++"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Changes only named data; names such as __proto__ or constructor are refused."
+				},
+				{
+					"const": "#file",
+					"description": "Loads a file component (a name without extension, from the app folder) or a file, and puts it into the element or the ~> target.",
+					"examples": [
+						"#header"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Only files on this site. Loaded HTML loses its scripts and event attributes unless it comes from a trusted folder."
+				},
+				{
+					"const": "#method:url",
+					"description": "Sends a request and puts the answer into the element or the ~> target. A form's fields are sent with it. Writes (post put patch delete) only run on a real click of a button / link or a real form submit, and only to addresses allowed with xon.http.allowWrites().",
+					"x-xon-word": "data-load, data-show-result-in",
+					"examples": [
+						"@submit#post:/subscribe~>#result"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "GET may run by itself. POST, PUT, PATCH and DELETE need a real click or submit and an address allowed with xon.http.allowWrites(). Same site only. HTML only from marked answers (X-Xon-Fragment: 1)."
+				},
+				{
+					"const": "~>selector",
+					"description": "Where the result goes: a CSS selector in the page.",
+					"x-xon-word": "data-show-result-in",
+					"examples": [
+						"@click#get:/help~>#panel"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "An element that receives answers can say so to screen readers with role=\"status\" (the plain word data-show-result-in does it for you)."
+				},
+				{
+					"const": "~>(this)",
+					"description": "A target relative to the element.",
+					"examples": [
+						"@click#get:/row~>(closest tr)"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": "~>$function",
+					"description": "Hands the result (the JSON answer of a request) to a function offered with xon.use().",
+					"examples": [
+						"@click#get:/api/stats~>$showStats"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Only a function offered with xon.use()."
+				},
+				{
+					"const": "|swap",
+					"description": "How the result is put into the target (default: inner).",
+					"examples": [
+						"@click#get:/more~>#list|append"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": "~/route",
+					"description": "Puts the path into the address bar after the action (\"~/\" alone uses the element's own href / action).",
+					"examples": [
+						"@click#get:/about~>#content~/about"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "After a route change XON moves focus to the new content and announces the page title."
+				},
+				{
+					"const": ":text(expr)",
+					"description": "Shows a value as text.",
+					"x-xon-word": "data-text",
+					"examples": [
+						":text(user.name)"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Always text, never HTML."
+				},
+				{
+					"const": ":html(expr)",
+					"description": "Shows a value as HTML, through the strict sanitizer.",
+					"examples": [
+						":html(article.body)"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "The HTML is cleaned first: scripts, event attributes, forms and styles are removed."
+				},
+				{
+					"const": ":show(expr)",
+					"description": "Shows the element while the condition is true. Conditions: paths, literals, ! && || == != > < >= <= and ( ).",
+					"x-xon-word": "data-if",
+					"examples": [
+						":show(cart.count > 0)"
+					],
+					"x-xon-part": "core",
+					"x-xon-a11y": "Hidden content is hidden from screen readers too (display: none)."
+				},
+				{
+					"const": ":model(path)",
+					"description": "Two-way binding of a form field.",
+					"x-xon-word": "data-model",
+					"examples": [
+						":model(user.name)"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": ":each(list[, key])",
+					"description": "Repeats the element's own markup for every item.",
+					"x-xon-word": "data-each, data-each-key",
+					"examples": [
+						":each(todos, id)"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": ":attr(name, expr)",
+					"description": "Sets an attribute.",
+					"x-xon-word": "data-attr-<name>",
+					"examples": [
+						":attr(href, user.url)"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "on… attributes, style, srcdoc and data-xon are never set; javascript: addresses become #."
+				},
+				{
+					"const": ":class(name, expr)",
+					"description": "Adds a class while the condition is true.",
+					"x-xon-word": "data-class-<name>",
+					"examples": [
+						":class(active, menu.open)"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": "&event",
+					"description": "Sends the event on under another name (needs a trigger).",
+					"examples": [
+						"@click&refresh"
+					],
+					"x-xon-part": "core"
+				},
+				{
+					"const": "&onclick / &on<event>",
+					"description": "Classic form (only in the dashboard build): runs the command named in data-command on the event (data-query / data-queries pick descendants).",
+					"x-xon-word": "data-on-<event>",
+					"examples": [
+						"&onclick"
+					],
+					"x-xon-part": "core",
+					"x-xon-build": "dashboard"
+				},
+				{
+					"const": "&onload",
+					"description": "Classic form (only in the dashboard build): runs the command on every render that covers the element.",
+					"examples": [
+						"&onload"
+					],
+					"x-xon-part": "core",
+					"x-xon-build": "dashboard"
+				},
+				{
+					"const": "&trigger",
+					"description": "Classic form (only in the dashboard build): a click runs the element's trigger command.",
+					"examples": [
+						"&trigger"
+					],
+					"x-xon-part": "core",
+					"x-xon-build": "dashboard"
+				},
+				{
+					"const": "&template / &pretemplate / &tpl / &bind",
+					"description": "Classic markers of template rows (only in the dashboard build); nothing is attached to them.",
+					"x-xon-word": "data-each",
+					"examples": [
+						"&template"
+					],
+					"x-xon-part": "core",
+					"x-xon-build": "dashboard"
+				},
+				{
+					"const": "%template",
+					"description": "Renders the row markup once per item of the named data, a store path or a URL that answers JSON. \"!\" renders before the other tokens.",
+					"x-xon-word": "data-each",
+					"examples": [
+						"%row(todos)~>#list"
+					],
+					"x-xon-part": "templates",
+					"x-xon-security": "Blanks are filled with text, never HTML."
+				},
+				{
+					"const": "%%form",
+					"description": "Fills the fields of a form from the named data.",
+					"examples": [
+						"%%profile"
+					],
+					"x-xon-part": "templates"
+				}
+			]
+		},
+		"config": {
+			"description": "The settings of xon.config({ ... }) and window.xonConfig (a wrong type is reported and ignored: XON224).",
+			"type": "object",
+			"properties": {
+				"debug": {
+					"type": "boolean",
+					"description": "Debug mode: XON explains what it does in the console (log / info / warn); errors are always shown. Script tag: data-debug.",
+					"examples": [
+						"xon.config({ debug: true })"
+					],
+					"x-xon-part": "core"
+				},
+				"path": {
+					"type": "string",
+					"description": "The URL prefix of the application ('' = the site root): includes may not leave it. Script tag: data-path.",
+					"examples": [
+						"xon.config({ path: '/app' })"
+					],
+					"x-xon-part": "core"
+				},
+				"api": {
+					"anyOf": [
+						{
+							"type": "string"
+						},
+						{
+							"x-xon-type": "function"
+						}
+					],
+					"description": "Where #file includes are fetched: '' (files under path), an address with {file}, or a function that returns the address.",
+					"examples": [
+						"xon.config({ api: '/include?file={file}' })"
+					],
+					"x-xon-part": "core"
+				},
+				"parts": {
+					"type": "string",
+					"description": "The folder of the optional parts (default: parts/ next to the xon script). Must be on this site or on the site of the xon script, else ignored and reported (XON225). Script tag: data-parts.",
+					"examples": [
+						"xon.config({ parts: '/js/xon/parts/' })"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Parts are scripts: the same rule as the Trusted Types policy - this site or the xon script's site only."
+				},
+				"autoInit": {
+					"type": "boolean",
+					"description": "false: XON does not start by itself when the page is ready; call xon.init(). Script tag: data-autoinit=\"false\".",
+					"examples": [
+						"window.xonConfig = { autoInit: false }"
+					],
+					"x-xon-part": "core"
+				},
+				"allow": {
+					"anyOf": [
+						{
+							"type": "string"
+						},
+						{
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
+					],
+					"description": "Object names whose functions markup may call (as xon.registry.allow). Prefer xon.use(fn). Script tag: data-allow.",
+					"examples": [
+						"xon.config({ allow: ['app'] })"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Everything inside an allowed object becomes callable from markup."
+				},
+				"trust": {
+					"anyOf": [
+						{
+							"type": "string"
+						},
+						{
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
+					],
+					"description": "Folders whose loaded HTML is inserted as it is and whose scripts run (as xon.include.trust). Script tag: data-trust.",
+					"examples": [
+						"xon.config({ trust: ['layers/'] })"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Only folders visitors can not write to."
+				},
+				"allowOrigins": {
+					"anyOf": [
+						{
+							"type": "string"
+						},
+						{
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
+					],
+					"description": "Other sites (origins) includes and data-require may load from. Empty = this site only.",
+					"examples": [
+						"xon.config({ allowOrigins: ['https://cdn.example.com'] })"
+					],
+					"x-xon-part": "core",
+					"x-xon-security": "Under Trusted Types a script is still loaded only from this site or the xon script's site (XON256)."
+				},
+				"offline": {
+					"type": "object",
+					"description": "The settings of the part \"offline\" (docs/offline.md): the worker address and its options - never read from markup.",
+					"examples": [
+						"xon.config({ offline: { worker: '/xon.sw.js' } })"
+					],
+					"x-xon-part": "core"
+				},
+				"engine": {
+					"type": "string",
+					"description": "Boot build only: \"idle\" (default) loads the engine when the page is idle, \"use\" only when something needs it. Script tag: data-engine. Read from window.xonConfig.",
+					"examples": [
+						"window.xonConfig = { engine: 'use' }"
+					],
+					"x-xon-part": "core",
+					"x-xon-build": "boot"
+				},
+				"assetVersion": {
+					"anyOf": [
+						{
+							"type": "string"
+						},
+						{
+							"type": "number"
+						}
+					],
+					"description": "Dashboard build only: one cache key added to the assets XON loads (?v=).",
+					"examples": [
+						"xon.config({ assetVersion: 42 })"
+					],
+					"x-xon-part": "core",
+					"x-xon-build": "dashboard"
+				},
+				"assetVersions": {
+					"type": "object",
+					"description": "Dashboard build only: a cache key per asset file.",
+					"examples": [
+						"xon.config({ assetVersions: { 'js/xon.modals.js': 1700000000 } })"
+					],
+					"x-xon-part": "core",
+					"x-xon-build": "dashboard"
+				}
+			},
+			"additionalProperties": false
+		},
+		"api": {
+			"description": "A function or value of the script API.",
+			"enum": [
+				"xon.use",
+				"xon.use.auto",
+				"xon.data",
+				"xon.calc",
+				"xon.watch",
+				"xon.flush",
+				"xon.http.allowWrites",
+				"xon.http.request",
+				"xon.onError",
+				"xon.validate",
+				"xon.ready",
+				"xon.render",
+				"xon.destroy",
+				"xon.part",
+				"xon.config",
+				"xon.dom.setContent",
+				"xon.dom.setHTML",
+				"xon.router.go",
+				"xon.ui.toggle / show / hide / open / close / tab",
+				"xon.native",
+				"xon.native.transition",
+				"xon.parts.animate.enter",
+				"xon.parts.animate.leave",
+				"xon.parts.animate.flip",
+				"xon.component",
+				"xon.parts.components.load",
+				"xon.parts.components.bind",
+				"xon.parts.components.has",
+				"xon.parts.components.base",
+				"xon.parts.components.scopeCSS",
+				"xon.parts.devpanel.open",
+				"xon.parts.devpanel.close",
+				"xon.parts.devpanel.toggle",
+				"xon.parts.devpanel.log",
+				"xon.parts.devpanel.watch",
+				"xon.parts.devpanel.highlight",
+				"xon.parts.live.connect",
+				"xon.parts.live.close",
+				"xon.parts.live.state",
+				"xon.parts.live.reconnect",
+				"xon.parts.live.bind",
+				"xon.parts.live.sync",
+				"xon.parts.live.unsync",
+				"xon.parts.live.options",
+				"xon.parts.morph.morph",
+				"xon.parts.offline.ready",
+				"xon.parts.offline.queue",
+				"xon.parts.offline.flush",
+				"xon.parts.offline.clear",
+				"xon.parts.offline.update",
+				"xon.parts.offline.canInstall",
+				"xon.parts.offline.installPrompt",
+				"xon.parts.offline.maxFileBytes",
+				"xon.parts.optimistic.pending",
+				"xon.router.push",
+				"xon.router.on",
+				"xon.parts.table.get",
+				"xon.parts.table.refresh",
+				"xon.parts.table.sort",
+				"xon.parts.table.page",
+				"xon.parts.table.filter",
+				"xon.parts.table.words",
+				"xon.parts.table.bind",
+				"xon.parts.validate.check",
+				"xon.parts.validate.next",
+				"xon.parts.validate.back",
+				"xon.parts.validate.go",
+				"xon.parts.virtual.mount"
+			]
+		},
+		"element": {
+			"description": "A tag XON gives meaning to.",
+			"enum": [
+				"<tag-with-hyphen>",
+				"xon-tabs",
+				"xon-accordion",
+				"xon-dialog",
+				"xon-menu",
+				"xon-toast",
+				"xon-tooltip",
+				"xon-combobox",
+				"xon-date",
+				"xon-pagination",
+				"xon-table"
+			]
+		}
+	}
+}

@@ -250,6 +250,35 @@ When items are added, removed or moved, XON changes only the rows that changed. 
 
 You can also write the blank without the dollar sign, `{title}`. Both mean the same.
 
+A row can also use its blanks in `data-class-*`, `data-attr-*`, `data-text` and `data-if`, for example to mark the selected row:
+
+```html xon-example=guide-each-selected
+<ul id="people" data-each="team.people" data-each-key="id">
+  <li data-class-selected="{id} == team.selected" data-attr-aria-current="{id} == team.selected">{name}</li>
+</ul>
+<button type="button" id="pick-grace" data-on-click="pickGrace">Select Grace</button>
+```
+
+```js xon-example=guide-each-selected
+xon.data('team', { selected: 1, people: [{ id: 1, name: 'Ada' }, { id: 2, name: 'Grace' }] });
+
+function pickGrace() {
+  xon.data('team').selected = 2;
+}
+xon.use(pickGrace);
+```
+
+```text xon-expect=guide-each-selected
+class #people li:first-child selected
+click #pick-grace
+class #people li:last-child selected
+attr #people li:last-child aria-current = true
+```
+
+In a row, a blank is the row's value itself: `{id} == team.selected` compares the id of that row with `team.selected`, and the value is never read as part of the condition. Each such attribute is prepared once for the whole list, not once per row. When the condition compares the field named in `data-each-key` with one value (`==` or `!=`), a change of that value updates only the two rows it concerns, so this costs about the same as keeping a class name in each item (`class="{cls}"`). Other conditions are checked again for every row when the data they read changes, which is still one pass over the list, not one update per row.
+
+> Performance note: a blank inside a `data-xon` attribute, raw HTML (`{!name}`), or a blank in `style` or inside a tag makes XON render that row as markup and patch it when it changes (with the part "morph", loaded with the list). That is slower for long lists; prefer the attributes above.
+
 > **Common mistakes**
 >
 > A list that stays empty: `data-each` must name a list (an array). `data-each="todos"` works when `todos` itself is the list, `data-each="todos.items"` when the list is inside.

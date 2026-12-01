@@ -1,4 +1,4 @@
-/*! XON 2.1.0 part: offline | MIT */
+/*! XON 2.1.1 part: offline | MIT */
 // <html data-offline> : the site keeps working without a network.
 //
 // Read ONLY on <html> or <body> of the page (never from inserted content - XON665):
@@ -110,7 +110,8 @@
 		/** the worker address as the browser wants it: a TrustedScriptURL when Trusted Types is there */
 		function scriptURL(url) {
 			var tt = global.trustedTypes;
-			if (xon._ && typeof xon._.scriptURL === 'function') return xon._.scriptURL(url);
+			// the core's policy "xon" (2.1.1: xon._.policy, null without Trusted Types) - it takes this site's addresses only
+			if (xon._ && 'policy' in xon._) return xon._.policy ? xon._.policy.createScriptURL(url) : url;
 			if (!tt || typeof tt.createPolicy !== 'function') return url;
 			if (ownPolicy === undefined) {
 				try {

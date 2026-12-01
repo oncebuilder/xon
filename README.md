@@ -42,7 +42,7 @@
 XON lets you build interactive pages with the HTML you already know. A button that opens a menu, a link that loads a page without a reload, a form that shows the server's answer, a list that follows your data — each one is a single attribute.
 
 - 🧩 **Plain words first.** `data-toggle`, `data-load-into`, `data-each`, `data-show-result-in` — attributes that say what they do. Valid HTML, works without JavaScript where it can.
-- ⚡ **Fast.** Among ten libraries measured, XON is the fastest or tied for fastest at building lists, and 3.5–15× faster than Alpine, htmx and petite-vue on list work. See [Speed](#-speed).
+- ⚡ **Fast.** XON is the fastest or tied for fastest at list work in Chrome, Firefox and WebKit, both in script time and with paint included. In a local run of js-framework-benchmark's runner it placed 2nd of 8 by total time, after vanillajs. Creating 1,000 rows takes 5–14× less script time than Alpine, htmx or petite-vue, and 1.8× less total time than petite-vue in Chrome. See [Speed](#-speed).
 - 🪶 **Small core, parts on demand.** The core stays small; extra features download only when a page uses them.
 - 🔒 **Secure by default.** Markup can only call what your script offered, and can only write when a person clicks or submits. Works under a strict Content Security Policy and Trusted Types.
 - ♿ **Accessible by default.** XON sets the ARIA states, manages focus and respects "reduce motion".
@@ -54,7 +54,7 @@ XON lets you build interactive pages with the HTML you already know. A button th
 ### CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/oncebuilder/xon@2.0.1/dist/xon.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/oncebuilder/xon@2.1.1/dist/xon.min.js" defer></script>
 ```
 
 Parts load from the `parts/` folder next to the core automatically, so the CDN needs nothing else.
@@ -64,8 +64,8 @@ Parts load from the `parts/` folder next to the core automatically, so the CDN n
 Download the [latest release](https://github.com/oncebuilder/xon/releases/latest) and copy the `dist/` folder to your site:
 
 ```bash
-curl -L -o xon.zip https://github.com/oncebuilder/xon/archive/refs/tags/v2.0.1.zip
-unzip xon.zip && cp -r xon-2.0.1/dist ./xon
+curl -L -o xon.zip https://github.com/oncebuilder/xon/archive/refs/tags/v2.1.1.zip
+unzip xon.zip && cp -r xon-2.1.1/dist ./xon
 ```
 
 ```html
@@ -76,7 +76,7 @@ Keep `dist/parts/` next to `xon.min.js` — that is where the core finds its par
 
 ### Boot build (optional)
 
-For the smallest download before the page starts, use `xon.boot.min.js` instead of `xon.min.js`. It is about 5.4 KB (gzip) and only listens and queues. The rest of XON, the engine, follows from `dist/parts/` once the page is idle, or with `data-engine="use"` only when the page first needs it:
+For the smallest download before the page starts, use `xon.boot.min.js` instead of `xon.min.js`. It is about 5.6 KB (gzip) and only listens and queues. The rest of XON, the engine, follows from `dist/parts/` once the page is idle, or with `data-engine="use"` only when the page first needs it:
 
 ```html
 <script src="/xon/xon.boot.min.js" defer></script>
@@ -277,27 +277,40 @@ More in [docs/parts.md](docs/parts.md).
 
 ## 📊 Speed
 
-XON 2.1.0 measured in Chrome 143 on one desktop machine: cold pages, median of 7 runs, CPU 1x unless noted. Each row compares XON with the fastest other library measured (Alpine, petite-vue, htmx, Vue, React, Preact, Solid and Lit); a difference under 1.5× counts as a tie. Full method, every scenario at 1× and 4×, and the caveats are in [bench/RESULTS.md](bench/RESULTS.md).
+What holds across every measurement we made of XON 2.1.1, on one desktop machine with a local server:
 
-| Scenario | XON 2.1 | XON 2.1 boot build | Fastest other | Result |
-| --- | ---: | ---: | --- | --- |
-| Create 1,000 rows | 16.9 ms | 15.1 ms | Vue 32.1 ms | fastest, 1.9× |
-| Replace 1,000 rows | 19.3 ms | 18.6 ms | Solid 30.1 ms | fastest, 1.6× |
-| Append 1,000 rows | 10.0 ms | 10.1 ms | Solid 15.0 ms | fastest, 1.5× |
-| Update every 10th row | 1.35 ms | 1.38 ms | petite-vue 1.29 ms | tie |
-| Swap two rows | 1.08 ms | 1.24 ms | htmx 1.54 ms | tie (fastest) |
-| Remove one row | 0.54 ms | 0.54 ms | htmx 0.69 ms | tie (fastest) |
-| Page with 10,000 elements: all work | 37.6 ms | 15.3 ms + engine in idle time | Solid 58.8 ms | fastest, 1.6× |
-| First click, last of 10,000 elements | 0.22 ms | 0.09 ms (idle engine) · 25 ms (engine on use) | Lit 0.14 ms | tie · boot on use behind |
-| 10,000 writes shown by 100 elements | 4.5 ms | 7.4 ms | React 7.2 ms | fastest, 1.6× |
-| Empty page: eval + start | 15.8 ms | 2.8 ms | Preact 3.8 ms | core behind 4.2× · boot fastest (tie) |
-| Navigation, pointer resting on link | 5.1 ms | 4.9 ms | htmx + preload 12.1 ms | fastest, 2.4× |
-| Memory after 200 list cycles | 1.58 MB | 1.62 MB | Preact 1.35 MB | tie |
-| Download, list page (gzip) | 30.0 KB | 5.4 KB boot (+30.2 KB engine when needed) | petite-vue 6.9 KB | behind 4.3× |
+- **Lists: fastest or tied for fastest.** This holds in script time (Chrome 143) and in total time including paint (Chrome 143, Firefox 132, WebKit 18.2). It also holds in a local run of [js-framework-benchmark](https://github.com/krausest/js-framework-benchmark)'s own runner, where XON placed **2nd of 8** by total time (weighted geometric mean 1.06), after vanillajs (1.00) and ahead of Solid (1.08). By script time alone it was 3rd, just behind Solid (1.88 against 1.80). That was a local run (Chrome 143, software paint), not the published table.
+- **Pages with many server-rendered elements start fast.** 10,000 interactive elements are ready in 18.6 ms of script time in Chrome, against Solid's 56.9 ms. Until painted, XON is fastest in all three browsers: 2.1–7.0× sooner than petite-vue.
+- **The leads shrink once paint is counted.** In script time the list leads are 1.5–1.9×. In total time every list row is within 1.4× of the fastest other library: creating 1,000 rows is 1.19× faster than Solid in Chrome, 1.38× in Firefox, and 1.11× faster than Lit in WebKit.
 
-Against XON 2.0.1 in the same session, 2.1 is 6× faster at updating every 10th row (8.05 to 1.35 ms) and 4.5× faster at swapping rows. It makes 10,000 elements ready 3× sooner. The first click on the last of 1,000 elements dropped from 5.6 ms to 0.29 ms.
+Script time in Chrome 143, median of 7 cold pages, CPU 1x. Each row compares XON with the fastest of Alpine, petite-vue, htmx, Vue, React, Preact, Solid, Lit and Next.js; a difference under 1.5× counts as a tie. The "With paint" column is the total time until the next frame is drawn, XON against the fastest of petite-vue, Solid, Lit and Preact, in Chrome / Firefox / WebKit. Method, every scenario at 1× and 4×, and all caveats are in [bench/RESULTS.md](bench/RESULTS.md).
 
-Where XON is still behind: the core download (30 KB gzip, against 7–17 KB for petite-vue, Preact, Lit and htmx) and the empty-page start of the default core. The boot build fixes the start, but with `data-engine="use"` the first click must fetch and start the engine (25–36 ms on this machine, more on a slow network or phone). All numbers come from one machine with a local server.
+| Scenario | XON 2.1.1 (script) | XON boot build (script) | Fastest other (script) | Result (script) | With paint: Chrome / Firefox / WebKit |
+| --- | ---: | ---: | --- | --- | --- |
+| Create 1,000 rows | 18.5 ms | 18.2 ms | Vue 30.1 ms | fastest, 1.6× | fastest (1.19×) / fastest (1.38×) / fastest (1.11×) |
+| Replace 1,000 rows | 17.9 ms | 17.1 ms | Solid 30.3 ms | fastest, 1.7× | fastest (1.12×) / fastest (1.13×) / fastest (1.13×) |
+| Append 1,000 rows | 9.66 ms | 9.55 ms | Solid 14.8 ms | fastest, 1.5× | tie (Solid 1.10× faster) / tie / tie |
+| Update every 10th row | 1.28 ms | 1.19 ms | petite-vue 1.25 ms | tie | tie / tie (Solid 1.11× faster) / tie |
+| Swap two rows | 1.03 ms | 1.21 ms | htmx 1.36 ms | tie (fastest) | fastest (1.14×) / tie / fastest (1.13×) |
+| Remove one row | 0.64 ms | 0.56 ms | htmx 0.68 ms | tie (fastest) | tie / tie / tie |
+| Page with 10,000 elements: ready | 18.6 ms | 7.5 ms + engine in idle time | Solid 56.9 ms | fastest, 3.1× | fastest (2.1×) / fastest (7.0×) / fastest (2.2×) |
+| First click, last of 10,000 elements | 0.21 ms | 0.08 ms (idle engine) · 23 ms (engine on use) | petite-vue 0.14 ms | tie · boot on use behind | tie / fastest / tie |
+| 10,000 writes shown by 100 elements | 3.79 ms | 6.33 ms | Lit 7.19 ms | fastest, 1.9× | fastest (1.61×) / tie / **behind Lit 3.7×** |
+| Empty page: eval + start | 15.8 ms | 5.8 ms | Preact 5.2 ms | core behind 3.1× · boot tied | tie / behind 2.2× / behind 1.19× |
+| Navigation, pointer resting on link | 4.68 ms | 4.75 ms | htmx + preload 11.6 ms | fastest, 2.5× | not measured |
+| Memory after 200 list cycles | 1.59 MB | 1.63 MB | Preact 1.35 MB | tie | js-framework-benchmark (local run): 5th of 8 |
+| Download, list page (gzip) | 30.0 KB | 5.6 KB boot (+30.5 KB engine when needed) | petite-vue 6.9 KB | behind 4.3× | |
+
+Against XON 2.0.1 in the same session (script time), 2.1.1 takes 6× less time to update every 10th row (8.11 to 1.28 ms) and 5× less to swap rows. It makes 10,000 elements ready 3.7× sooner. The first click on the last of 1,000 elements dropped from 6.0 ms to 0.28 ms. With paint counted, most of this is not visible to a user: updating every 10th row takes about 36 ms to paint in Chrome with any library.
+
+Where XON is behind:
+- **Download:** the core is 30 KB gzip, against 7–17 KB for petite-vue, Preact, Lit and htmx. In the local js-framework-benchmark run, XON is 7th of 8 on size and first paint.
+- **Empty-page start of the default core:** 15.8 ms of script time against 5.2 ms for Preact. With paint it is 2.2× behind in Firefox and 1.19× behind in WebKit, and tied in Chrome. The boot build starts tied with the fastest.
+- **Memory:** 5th of 8 in the local js-framework-benchmark run. Solid, Preact, Lit and vanillajs use less.
+- **Rows lost with paint:** in WebKit, 10,000 writes shown by 100 elements take 27.6 ms against Lit's 7.5 ms (a tie in script time; a noisy row). In Firefox, updating every 10th row is 1.11× behind Solid. In WebKit, the boot build's first click on the last of 10,000 elements takes 11.2 ms against 7.5–10.5 ms for the others.
+- **Boot build with `data-engine="use"`:** the first click must fetch and start the engine. That took 23–29 ms on this machine, and takes more on a slow network or phone.
+
+All numbers come from one machine with a local server; start-up numbers of a few milliseconds varied by up to 3× between sessions.
 
 ## 🔒 Security
 
@@ -324,9 +337,12 @@ Plain node scripts in `tools/`, no dependencies:
 
 | Command | What it does |
 | --- | --- |
-| `node tools/lint.js page.html` | checks XON words and symbols, HTML and accessibility; every problem comes with the fix |
+| `node tools/lint.js page.html` | checks XON words and symbols, HTML and accessibility; every problem comes with the fix (`--json` for editors, CI and AI assistants) |
 | `node tools/add-component.js https://…/user-card.html --sha256 …` | installs a component and checks its SHA-256 |
 | `node tools/vocab-build.js > xon.vocabulary.json` | every attribute and symbol as one JSON file, for editors and tools |
+| `node tools/schema-build.js` | the JSON Schema `dist/xon.schema.json`: every attribute, symbol and setting |
+
+**Writing XON with an AI assistant?** Point it at [AGENTS.md](AGENTS.md) (the rules, the cheat sheet, the common mistakes and copy-ready patterns) and let it check its work with `node tools/lint.js --json`. [llms.txt](llms.txt) and [llms-full.txt](llms-full.txt) hold the docs in the [llmstxt.org](https://llmstxt.org) format.
 
 ## 📚 Documentation
 

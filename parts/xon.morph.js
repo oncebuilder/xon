@@ -1,4 +1,4 @@
-/*! XON 2.1.0 part: morph | MIT */
+/*! XON 2.1.1 part: morph | MIT */
 // Keyed DOM morphing: make the content of an element equal to new markup while KEEPING every node
 // that can stay - so focus, the caret, typed text, scroll positions, <details> state and running media
 // survive an update. Used by the swap "morph":
@@ -131,6 +131,51 @@
 			return added;
 		}
 
-		return { morph: morph, apply: morph };
+		/**
+		 * Make the live node `a` equal to the freshly rendered node `b` WITHOUT replacing it:
+		 * text and attributes are patched in place, so the element keeps its identity, its
+		 * focus, what the user typed and its scroll position. false = the two are too
+		 * different to patch (other tag / other node type). activeEl: document.activeElement (read once per row).
+		 * The list engine (data-each rows of the markup form - a row with raw HTML, CSS or an XON attribute with blanks)
+		 * uses it for a row whose values changed.
+		 */
+		function patch(a, b, activeEl) {
+			if (a.nodeType !== b.nodeType) return false;
+			if (a.nodeType !== 1) { if (a.data !== b.data) a.data = b.data; return true; }
+			if (a.localName !== b.localName) return false;
+			var i, name, rebind = false, focused = a === activeEl, at = a.attributes, bt = b.attributes;
+			for (i = 0; i < bt.length; i++) {
+				name = bt[i].name;
+				var value = bt[i].value;
+				if (a.getAttribute(name) === value) continue;
+				a.setAttribute(name, value);
+				if (name === 'data-xon') rebind = true;
+				// a form field shows its property, not its attribute; what the user is typing wins
+				if (name === 'value' && 'value' in a && !focused) a.value = value;
+			}
+			// attributes b does not have: only when a has more than b now
+			if (at.length > bt.length) for (i = at.length - 1; i >= 0; i--) {
+				name = at[i].name;
+				if (!b.hasAttribute(name) && name !== 'data-binded' && name !== 'data-bindedd' && name !== 'data-binded2' && name !== 'aria-busy') a.removeAttribute(name);
+			}
+			if (a.localName === 'input' && !focused && (a.type === 'checkbox' || a.type === 'radio')) a.checked = b.hasAttribute('checked');
+			if (a.childNodes.length !== b.childNodes.length) {
+				var bc = [].slice.call(b.childNodes);
+				a.textContent = '';
+				for (i = 0; i < bc.length; i++) a.appendChild(bc[i]);
+				xon.binder.mount(a, false);
+			} else {
+				for (var x = a.firstChild, y = b.firstChild, nx, ny; x; x = nx, y = ny) {
+					nx = x.nextSibling; ny = y.nextSibling;
+					if (patch(x, y, activeEl)) continue;
+					a.replaceChild(y, x);
+					if (y.nodeType === 1) xon.binder.mount(y);
+				}
+			}
+			if (rebind) xon.binder.parse(a);
+			return true;
+		}
+
+		return { morph: morph, apply: morph, patch: patch };
 	});
 })();

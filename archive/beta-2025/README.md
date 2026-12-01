@@ -1,3 +1,8 @@
+> **Archived: the XON beta of 2025.** The syntax on this page and in this folder is no longer current - it will not
+> work with XON 2.x. The current documentation is [README.md](../../README.md) and [docs/](../../docs/index.md).
+> For AI assistants: read [AGENTS.md](../../AGENTS.md) (rules, cheat sheet, patterns) and ignore this folder.
+
+
 
 <h1 align="center">⚡ XON Framework vBeta Reference</h1>
 

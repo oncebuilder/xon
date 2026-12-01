@@ -1,6 +1,6 @@
 # XON documentation
 
-XON 2.0.0. Start at the top and stop when you have what you need.
+XON 2.1. Start at the top and stop when you have what you need.
 
 ## Learn
 
@@ -30,9 +30,27 @@ Plain node scripts in `tools/`, with no dependencies:
 
 | Command | What it does |
 | --- | --- |
-| `node tools/lint.js page.html …` | checks HTML files (or the examples of a Markdown file) for XON, HTML and accessibility problems, with the fix for each; exit code 1 on an error |
+| `node tools/lint.js page.html …` | checks HTML files (or the examples of a Markdown file) for XON, HTML and accessibility problems, with the fix for each; exit code 1 on an error; `--json` for programs ([debugging.md](debugging.md#findings-for-programs---json)) |
 | `node tools/add-component.js <file or https address>` | installs a component into `components/` and checks its SHA-256 against the manifest |
 | `node tools/vocab-build.js > xon.vocabulary.json` | merges [vocabulary/](vocabulary/core.json) into one file: every attribute, symbol and API, for editors and other tools |
 | `node tools/errors-doc.js` | writes [errors.md](errors.md) from the source |
+| `node tools/schema-build.js` | writes the JSON Schema `dist/xon.schema.json` from the vocabulary (below) |
+| `node tools/llms-build.js` | writes the files for AI assistants: the generated tables of `AGENTS.md`, `llms.txt`, `llms-full.txt` |
 
 In the page, `xon.validate(markup)` runs the same checks as `tools/lint.js`.
+
+## Machine-readable files
+
+For editors, visual builders, linters and AI assistants. All of them are written from the same source,
+[vocabulary/](vocabulary/core.json), and `./build.sh --check` fails when one is out of date.
+
+- `dist/xon.vocabulary.json`: every attribute (plain word), symbol, setting and API, with what it does, its value,
+  the elements it belongs on, its symbol form, and its accessibility and security notes.
+- `dist/xon.schema.json`: a JSON Schema (draft 2020-12). The root describes `xon.vocabulary.json` itself. For your
+  own checks use its parts: `#/$defs/attributes` checks the XON attributes of one element given as an object
+  (`{ "data-every": "30s", "data-on-click": "save" }`: an id without `#`, a time, a function name without `( )`, an
+  address that is not a script address …; your own `data-*` attributes pass), `#/$defs/config` the settings of
+  `xon.config()`, `#/$defs/symbol`, `#/$defs/word`, `#/$defs/api` the names. Every entry has its description and
+  `x-xon-…` notes. Try it: `node tools/schema-build.js --validate-attributes '{"data-every":"soon"}'`.
+- [AGENTS.md](../AGENTS.md): how to write XON correctly, for AI assistants (and people). `llms.txt` is the index of
+  the docs in the [llmstxt.org](https://llmstxt.org) format, `llms-full.txt` all the docs in one file.

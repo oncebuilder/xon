@@ -1,6 +1,6 @@
-/*! XON v2.1.0 | (c) 2026 Adam Wysocki | MIT License | docs: README.md */
+/*! XON v2.1.1 | (c) 2026 Adam Wysocki | MIT License | docs: README.md */
 /*
- * XON v2.1.0 - declarative JS framework driven by the data-xon attribute
+ * XON v2.1.1 - declarative JS framework driven by the data-xon attribute
  *
  * Copyright (C) 2026 Adam Wysocki
  *
@@ -94,7 +94,7 @@
 	// 1. MAIN XON OBJECT
 	// -------------------------------------------------------------------------
 	var xon = {
-		version: '2.1.0',
+		version: '2.1.1',
 		initialized: false,
 		/** URL prefix of the application ('' = site root, '/xonry' = the dashboard). Includes may not leave it. */
 		path: '',
@@ -232,16 +232,29 @@
 	var decoder = null;
 	var csrfToken = '';
 
-	// Trusted Types: one policy, used by the one sink below. The policy itself is a
-	// pass-through - what reaches it has been escaped / sanitized by this file.
-	var policy = null;
+	// Trusted Types: one policy "xon" (docs/security.md "Trusted Types"), and it is narrow:
+	//   createHTML / createScript accept ONLY the string XON's own code is handing over at that moment (`grant`,
+	//   set right before the call and used up by it): the one sink below - whose callers in the core parse into
+	//   inert containers only (the sanitizer's <template>, a DOMParser document, a <textarea>) - and the inline
+	//   scripts of an include the page trusts with { scripts: true } (runScripts). Any other string: XON255.
+	//   createScriptURL accepts http(s) addresses of this page's site or of the site the xon script came from -
+	//   the rule of the part loader (ours) - nothing else: XON256.
+	var policy = null, grant = null;
+	function granted(s) {
+		if (s === grant) { grant = null; return s; }
+		throw new TypeError(fmt(255, 'Trusted Types: the policy "xon" takes only markup and script text that XON itself hands over (its sanitizer and sink) - refused'));
+	}
+	/** a script address of this site or of the xon script's site (http / https): the URL, else false / undefined */
+	function ours(s) {
+		try { var u = new global.URL(s, global.location.href); return /^https?:$/.test(u.protocol) && (u.origin === global.location.origin || u.origin === coreOrigin()) && u; } catch (e) { }
+	}
+	function scriptURL(s) {
+		if (ours(s)) return s;
+		throw new TypeError(fmt(256, 'Trusted Types: not a script address of this site (or of the site of the xon script) - refused'));
+	}
 	if (HAS_DOM && global.trustedTypes && typeof global.trustedTypes.createPolicy === 'function') {
 		try {
-			policy = global.trustedTypes.createPolicy('xon', {
-				createHTML: function (s) { return s; },
-				createScriptURL: function (s) { return s; },
-				createScript: function (s) { return s; }
-			});
+			policy = global.trustedTypes.createPolicy('xon', { createHTML: granted, createScriptURL: scriptURL, createScript: granted });
 		} catch (e) { emit('error', [fmt(252, 'Trusted Types policy "xon" could not be created (allow it in the trusted-types directive)'), e]); }
 	}
 
@@ -251,7 +264,7 @@
 	 */
 	function sink(el, html, mode) {
 		html = String(html);
-		if (policy) html = policy.createHTML(html);
+		if (policy) html = policy.createHTML(grant = html);
 		if (mode === 'outer') el.outerHTML = html;
 		else if (mode === 'append') el.insertAdjacentHTML('beforeend', html);
 		else el.innerHTML = html;
@@ -578,9 +591,7 @@
 			partBase = xon.partsBase || (selfScript && selfScript.getAttribute('data-parts') ? src.replace(/\/?$/, '/') : src.replace(/[^\/]*$/, '') + 'parts/');
 		}
 		// a part is a script: from this site, or from the site the core itself came from - nowhere else
-		var url = null;
-		try { url = new global.URL(partBase + 'xon.' + name + PART_FILE, global.location.href); } catch (e) { url = null; }
-		if (url && ((url.protocol !== 'http:' && url.protocol !== 'https:') || (url.origin !== global.location.origin && url.origin !== coreOrigin()))) url = null;
+		var url = ours(partBase + 'xon.' + name + PART_FILE);
 		if (!url) return Promise.reject(new Error(fmt(231, 'the part "{0}" is not on this site: {1}', name, partBase)));
 		partsLoading++;
 		var done = function () { partsLoading--; };
@@ -642,9 +653,13 @@
 		fmt: fmt,
 		chain: chain,
 		person: person,
-		/** a script address through the one Trusted Types policy "xon" (the part "offline" registers its worker with it) */
-		scriptURL: function (s) { return policy ? policy.createScriptURL(String(s)) : s; },
-		parse: function (text) { return new global.DOMParser().parseFromString(policy ? policy.createHTML(String(text)) : String(text), 'text/html'); }
+		/** the Trusted Types policy "xon" itself (null without Trusted Types): narrow, so it may be seen - it refuses
+		 *  markup and script text it was not handed by XON (XON255) and other sites' script addresses (XON256);
+		 *  the part "offline" registers its worker with policy.createScriptURL */
+		policy: policy,
+		/** an INERT document (nothing loads or runs in it) of the text: the router reads a page with it */
+		/** (text is a string: the router's answer - under Trusted Types anything else is refused, XON255) */
+		parse: function (text) { return new global.DOMParser().parseFromString(policy ? policy.createHTML(grant = text) : text, 'text/html'); }
 	};
 
 	var writable = []; // xon.http.allowWrites(): where a request token may send a non-GET request
@@ -1074,8 +1089,8 @@
 			 * the effect e - an object with deps: [] and run() - so what it reads becomes e's dependencies;
 			 * dep(raw, key) adds one dependency of the running effect; untrack(e) drops them all.
 			 */
-			own: function (e, fn, arg) {
-				cleanup(e);
+			own: function (e, fn, arg, keep) {
+				if (!keep) cleanup(e);
 				var previous = active;
 				active = e;
 				try { return fn.call(e, arg); } finally { active = previous; }
@@ -1519,49 +1534,6 @@
 			sink(box, html);
 			return slice.call(box.content.childNodes);
 		}
-		/**
-		 * Make the live node `a` equal to the freshly rendered node `b` WITHOUT replacing it:
-		 * text and attributes are patched in place, so the element keeps its identity, its
-		 * focus, what the user typed and its scroll position. false = the two are too
-		 * different to patch (other tag / other node type).
-		 */
-		var activeEl = null; // document.activeElement, read once per list update (not once per patched node)
-		function patch(a, b) {
-			if (a.nodeType !== b.nodeType) return false;
-			if (a.nodeType !== 1) { if (a.data !== b.data) a.data = b.data; return true; }
-			if (a.localName !== b.localName) return false;
-			var i, name, rebind = false, focused = a === activeEl, at = a.attributes, bt = b.attributes;
-			for (i = 0; i < bt.length; i++) {
-				name = bt[i].name;
-				var value = bt[i].value;
-				if (a.getAttribute(name) === value) continue;
-				a.setAttribute(name, value);
-				if (name === 'data-xon') rebind = true;
-				// a form field shows its property, not its attribute; what the user is typing wins
-				if (name === 'value' && 'value' in a && !focused) a.value = value;
-			}
-			// attributes b does not have: only when a has more than b now
-			if (at.length > bt.length) for (i = at.length - 1; i >= 0; i--) {
-				name = at[i].name;
-				if (!b.hasAttribute(name) && name !== 'data-binded' && name !== 'data-bindedd' && name !== 'data-binded2' && name !== 'aria-busy') a.removeAttribute(name);
-			}
-			if (a.localName === 'input' && !focused && (a.type === 'checkbox' || a.type === 'radio')) a.checked = b.hasAttribute('checked');
-			if (a.childNodes.length !== b.childNodes.length) {
-				var bc = slice.call(b.childNodes);
-				a.textContent = '';
-				for (i = 0; i < bc.length; i++) a.appendChild(bc[i]);
-				xon.binder.mount(a, false);
-			} else {
-				for (var x = a.firstChild, y = b.firstChild, nx, ny; x; x = nx, y = ny) {
-					nx = x.nextSibling; ny = y.nextSibling;
-					if (patch(x, y)) continue;
-					a.replaceChild(y, x);
-					if (y.nodeType === 1) xon.binder.mount(y);
-				}
-			}
-			if (rebind) xon.binder.parse(a);
-			return true;
-		}
 		/** Indexes (into seq, from..to) of a longest increasing run of the values >= 0 get mark: the rows that need no move. */
 		var tails = [], prevs = [];
 		function longestRun(seq, rows, from, mark) {
@@ -1584,21 +1556,23 @@
 		// as fillValue: text as text, a URL that opens href / src ... only when it is allowed (else "#").
 		// Anything else (raw HTML {!x}, CSS, script, XON attributes, a blank inside a tag, a comment) -> the
 		// markup form: the row is rendered as a string and patched, as before.
+		var BOUND = /^data-(class-|attr-|text$|if$)/, LIVE = /<[a-z][\w]*-|\sdata-(?!(on-[\w:-]+|key|wait|once|confirm|id)=)/i;
 		var MARK = '⁣', MARKS = /⁣(\d+)⁣/, NO_TEXT = /^(script|style|textarea|title|noscript|iframe|xmp|noembed|noframes|plaintext|table|tbody|thead|tfoot|tr|colgroup|select|template)$/;
 		function directForm(compiled, raw) {
 			var html = compiled.parts[0], slots = compiled.slots, wanted = 0, sites = [], i;
 			for (i = 0; i < slots.length; i++) {
 				var s = slots[i], c = s.context;
 				if (s.literal) { html += s.literal + compiled.parts[i + 1]; continue; }
-				if (s.raw || (raw && raw.indexOf(s.key) > -1) || (c.type !== 'text' && c.type !== 'attr')) return null;
+				if (s.raw || (raw && raw.indexOf(s.key) > -1) || (c.type !== 'text' && c.type !== 'attr' && !(c.type === 'xon' && BOUND.test(c.attr)))) return null;
 				html += MARK + i + MARK + compiled.parts[i + 1];
 				wanted++;
 			}
-			var nodes = rowNodes(html), found = 0;
+			var nodes = rowNodes(html), found = 0, ok = true;
 			var site = function (text, path, name) {
-				var bits = text.split(MARKS);
-				for (var b = 1; b < bits.length; b += 2) { bits[b] = +bits[b]; found++; }
-				sites.push({ path: path, name: name, bits: bits });
+				var bits = text.split(MARKS), b = BOUND.test(name) ? xon.binder.rowBinding(name, text, MARK) : 0;
+				for (var k = 1; k < bits.length; k += 2) { bits[k] = +bits[k]; found++; }
+				if (b === null) ok = false;
+				sites.push({ path: path, name: name, bits: bits, b: b });
 			};
 			var visit = function (node, path) {
 				var k, at;
@@ -1608,16 +1582,18 @@
 					site(node.data, path, null);
 					node.data = '';
 				} else if (node.nodeType === 1) {
-					for (k = 0; k < node.attributes.length; k++) {
+					for (k = node.attributes.length - 1; k >= 0; k--) {
 						at = node.attributes[k];
-						if (at.value.indexOf(MARK) > -1) { site(at.value, path, at.name); node.setAttribute(at.name, ''); }
+						// (a plain word with blanks is bound by the list itself: it leaves the row)
+						if (at.value.indexOf(MARK) > -1) { site(at.value, path, at.name); if (BOUND.test(at.name)) node.removeAttribute(at.name); else node.setAttribute(at.name, ''); }
 					}
 					for (k = 0, at = node.firstChild; at; at = at.nextSibling, k++) if (!visit(at, path.concat(k))) return false;
 				} else if (node.nodeType === 8 && node.data.indexOf(MARK) > -1) return false;
 				return true;
 			};
 			for (i = 0; i < nodes.length; i++) if (!visit(nodes[i], [i])) return null;
-			return found === wanted ? { nodes: nodes, sites: sites } : null;
+			// live: the row still carries XON that must work without an event (a binding, a custom tag ...)
+			return ok && found === wanted ? { nodes: nodes, sites: sites, live: LIVE.test(nodes.map(function (n) { return n.outerHTML || ''; }).join('')) } : null;
 		}
 		function siteNode(nodes, path) {
 			var node = nodes[path[0]];
@@ -1641,6 +1617,7 @@
 				var site = sites[i], b, same = !!old;
 				for (b = 1; same && b < site.bits.length; b += 2) same = old[site.bits[b]] === vals[site.bits[b]];
 				if (same) continue;
+				if (site.b) { bindSite(state, row, i); continue; }
 				// a row that changes keeps its blanks' nodes (found once; a row that never changes keeps none)
 				var node = row ? (row.sn || (row.sn = []))[i] || (row.sn[i] = siteNode(nodes, site.path)) : siteNode(nodes, site.path), text = siteText(state, site, vals);
 				if (site.name === null) { if (node.data !== text) node.data = text; }
@@ -1650,6 +1627,30 @@
 					if (old && site.name === 'value' && 'value' in node && node !== document.activeElement) node.value = text;
 				}
 			}
+		}
+
+		// ---- the plain words of a row with blanks (data-class-on="{id} == app.selected"): compiled once (binder.rowBinding),
+		// ONE effect per word and list - not one per row. It follows what the condition reads beyond the row; a row
+		// evaluates it when it is made or its blanks change. When it compares the key of the list with one value, a change
+		// of that value visits the two rows it concerns (select one row of 1,000: two rows run), else every row.
+		function bindSite(state, row, at) {
+			var site = state.form.sites[at], b = site.b, el = siteNode(row.nodes, site.path), B = xon.binder;
+			// (the compared value is known: the row compares its blank with it - the effect corrects the rows when it changes)
+			if (site.sel && !state.dup) B.put(el, b, B.same(row.vals[site.sel.i], site.v) !== (b.path.op === '!='));
+			else Rx.own(state.fx[at], function () { B.put(el, b, B.evalNode(b.path, { source: el, row: row }, true)); }, 0, 1);
+		}
+		function siteEffect(state, site, at) {
+			var e = null, sel = site.sel = site.b.sel && state.compiled.slots[site.b.sel.i].key === state.key ? site.b.sel : null;
+			return (e = Rx.effect(function () {
+				var rows = state.rows, i, k;
+				if (!e) return sel && (site.v = xon.binder.evalNode(sel.e, {}, true));
+				if (!sel || state.dup) { for (i = 0; i < rows.length; i++) bindSite(state, rows[i], at); return; }
+				k = [site.v, site.v = xon.binder.evalNode(sel.e, {}, true)];
+				for (i = 0; i < 2; i++) {
+					var row = state.byKey.get(k[i]) || state.byKey.get(typeof k[i] === 'string' ? +k[i] : String(k[i]));
+					if (row && !row.off) bindSite(state, row, at);
+				}
+			}));
 		}
 
 		// ---- a row is its own effect: it reads only the fields it shows, and a change of one of them
@@ -1691,7 +1692,6 @@
 			if (this.off) return;
 			// the fields of one item are its dependencies for good: only a nested path is tracked again
 			var vals = state.nested ? this.track() : this.read(false);
-			if (!state.form) activeEl = document.activeElement;
 			this.update(vals);
 		};
 		Row.prototype.update = function (vals) {
@@ -1703,10 +1703,11 @@
 			var html = fill(state.compiled, this.item, state.opts, vals);
 			if (html === this.html) return;
 			this.html = html;
-			var fresh = rowNodes(html), host = state.host, same = fresh.length === this.nodes.length;
-			for (n = 0; same && n < fresh.length; n++) same = patch(this.nodes[n], fresh[n]);
+			// a changed row of the markup form is PATCHED in place (the part "morph", loaded with the list: focus, typed
+			// text and scroll stay); too different to patch, or without the part: the row is replaced where it stands
+			var fresh = rowNodes(html), host = state.host, P = xon.parts.morph, same = !!P && fresh.length === this.nodes.length, focused = document.activeElement;
+			for (n = 0; same && n < fresh.length; n++) same = P.patch(this.nodes[n], fresh[n], focused);
 			if (same) return;
-			// too different to patch: the row is replaced where it stands
 			var anchor = this.nodes[this.nodes.length - 1];
 			anchor = anchor && anchor.parentNode === host ? anchor.nextSibling : null;
 			for (n = 0; n < this.nodes.length; n++) if (this.nodes[n].parentNode === host) host.removeChild(this.nodes[n]);
@@ -1758,6 +1759,7 @@
 			var state = lists.get(host);
 			if (!state) return;
 			for (var i = 0; i < state.rows.length; i++) state.rows[i].stop();
+			state.fx.forEach(function (e) { e.stop(); });
 			Rx.follow(state.watch, false);
 			lists.delete(host);
 		}
@@ -1776,11 +1778,13 @@
 				// queried; event-only words (data-on-click ...) are wired by their first event
 				state = {
 					host: host, markup: markup, raw: raw, compiled: compiled, rows: [], byKey: new Map(), watch: new Map(), keys: {}, opts: { decode: false, raw: raw, index: 0 },
-					live: /<[a-z][\w]*-|\sdata-(?!(on-[\w:-]+|key|wait|once|confirm|id)=)/i.test(markup),
-					form: directForm(compiled, raw), reactive: false,
+					form: directForm(compiled, raw), reactive: false, key: options.key, fx: [],
 					index: compiled.slots.some(function (s) { return s.key === 'index'; }),
 					nested: compiled.slots.some(function (s) { return s.key.indexOf('.') > -1; })
 				};
+				state.live = state.form ? state.form.live : LIVE.test(markup);
+				if (!state.form) xon.part('morph').then(undefined, function () { }); // (the markup form patches a changed row with it)
+				if (state.form) state.form.sites.forEach(function (site, at) { if (site.b) state.fx[at] = siteEffect(state, site, at); });
 				for (i = 0; i < compiled.slots.length; i++) state.keys[compiled.slots[i].key] = 1;
 				markup.replace(/data-on-([\w:-]+)/g, function (m, type) { xon.binder.listenFor(type); });
 				lists.set(host, state);
@@ -1807,7 +1811,6 @@
 				rows[at] = row;
 				reused++;
 			};
-			activeEl = document.activeElement;
 			// the same rows at the start and at the end (an append, a removal, a swap leave most of them in place)
 			var item, k, a, b, ia, ib;
 			for (;;) {
@@ -1840,7 +1843,7 @@
 			for (i = start; i <= end; i++) {
 				item = itemAt(i); k = keyOf(item, i);
 				row = keys.get(k);
-				if (row && row.mark === mark) { k = '\u0000' + i; row = null; } // duplicate key: by position
+				if (row && row.mark === mark) { k = '\u0000' + i; row = null; state.dup = 1; } // duplicate key: by position
 				if (row) {
 					reuse(row, item, i);
 					if (row.at < last) moved = true; else last = row.at;
@@ -1870,12 +1873,12 @@
 			// new rows: cloned from the prototype (direct form), or one parse for all of them (markup form)
 			if (created.length) {
 				if (state.form) {
-					var proto = state.form.nodes || (state.form = directForm(state.compiled, raw)).nodes;
+					var proto = state.form.nodes || (state.form.nodes = directForm(state.compiled, raw).nodes);
 					for (i = 0; i < created.length; i++) {
 						row = created[i];
 						var nodes = row.nodes = new Array(proto.length);
 						for (n = 0; n < proto.length; n++) nodes[n] = proto[n].cloneNode(true);
-						writeSites(state, nodes, row.vals, null);
+						writeSites(state, nodes, row.vals, null, row);
 					}
 				} else {
 					var made = parseRows(created.map(function (r) { return (r.html = fill(state.compiled, r.item, state.opts, r.vals)); }));
@@ -2691,6 +2694,7 @@
 					if (!node.path.length) return v;
 					return WALKABLE[node.name] === 1 ? walk(v, node.path) : undefined;
 				case 'path': return readPath(node.parts, strict, node.raw);
+				case 'slot': return c.row.vals[node.i];
 			}
 			return undefined;
 		}
@@ -3121,30 +3125,56 @@
 			if (el.tagName === 'SELECT' && el.multiple) return slice.call(el.selectedOptions).map(function (o) { return o.value; });
 			return el.value;
 		}
+		/** write the value of a :text / :show / :class / :attr binding into el (a binding, or a binding of a list row) */
+		function put(el, node, v) {
+			var kind = node.kind, name = node.name, i;
+			// (text: the one text node is written in place - no new node, no childList record for the document observer;
+			// WebKit drew a frame of 100 replaced text nodes 3-4x slower)
+			if (kind === 'text') { v = (v === undefined || v === null) ? '' : String(v); i = el.firstChild; if (i && i.nodeType === 3 && !i.nextSibling) { if (i.data !== v) i.data = v; } else if (el.textContent !== v) el.textContent = v; }
+			else if (kind === 'show') { el.style.display = v ? '' : 'none'; if (v && el.hidden) el.hidden = false; }
+			else if (kind === 'class') { for (name = node.cls || (node.cls = name.split('.')), i = 0; i < name.length; i++) if (name[i]) el.classList.toggle(name[i], !!v); }
+			else {
+				var low = name.toLowerCase();
+				// aria-* states are words: false stays "false" (aria-pressed="false" means "not pressed", not "no state")
+				if (typeof v === 'boolean' && low.indexOf('aria-') === 0) v = String(v);
+				if (v === undefined || v === null || v === false) return el.removeAttribute(name);
+				v = v === true ? '' : String(v);
+				if (S.URL_ATTRIBUTES.indexOf(low) > -1 && !S.isAllowedURL(v, low === 'src' || low === 'poster')) v = '#';
+				if (el.getAttribute(name) !== v) el.setAttribute(name, v);
+			}
+		}
+		// (nor any attribute XON reads: data-on-* would let data pick the function a click calls)
+		function attrBad(name) { name = name.toLowerCase(); return /^(on|srcdoc$|style$|attributename$)/.test(name) || XON_ATTR.test(name); }
+		/**
+		 * A plain word of a list row whose condition holds blanks - data-class-on="{id} == app.selected": compiled ONCE
+		 * for the row markup, each blank a parameter (the row's value, never parsed: it can not add to the condition).
+		 * text = the attribute value with the blanks marked (MARK n MARK). null: not this form (the row is rendered as markup).
+		 */
+		function rowBinding(attr, text, mark) {
+			var w = attr.slice(5), node = { kind: w === 'if' ? 'show' : w.split('-')[0], name: w.slice(w.indexOf('-') + 1) }, p, l, j;
+			var swap = function (o) {
+				for (var k in o) {
+					var v = o[k], m;
+					if (v && typeof v === 'object') { if (v.t === 'lit' && (m = /^\u2063(\d+)\u2063$/.exec(v.v))) o[k] = { t: 'slot', i: +m[1] }; else swap(v); }
+				}
+			};
+			try { node.path = xon.parser.parseExpr(text.replace(/(['"]?)\u2063(\d+)\u2063\1/g, "'\u2063$2\u2063'")); } catch (e) { return null; }
+			swap(node);
+			p = node.path; l = p.l && p.l.t === 'slot';
+			// {id} == app.selected: when the blank is the key of the list, a change of app.selected visits two rows
+			if (p.t === 'cmp' && /^[=!]/.test(p.op) && (l || p.r.t === 'slot') && (l ? p.r : p.l).t === 'path') node.sel = { i: (l ? p.l : p.r).i, e: l ? p.r : p.l };
+			// every blank became a parameter, and nothing else holds one
+			j = JSON.stringify(p);
+			return (node.kind === 'attr' && attrBad(node.name)) || j.indexOf(mark) > -1 || j.split('"slot"').length !== (text.split(mark).length + 1) / 2 ? null : node;
+		}
 		function bindBinding(el, node) {
 			var kind = node.kind, c = { source: el, target: null, event: null }, update, path;
 			var read = function () { return evaluate(node.path, c, true); };
-			if (kind === 'text') {
-				update = function () { var v = read(), text = (v === undefined || v === null) ? '' : String(v); if (el.textContent !== text) el.textContent = text; };
+			if (kind === 'text' || kind === 'show' || kind === 'class' || kind === 'attr') {
+				if (kind === 'attr' && attrBad(node.name)) throw new Error(fmt(194, ':attr may not set {0}', node.name));
+				update = function () { put(el, node, read()); };
 			} else if (kind === 'html') {
 				update = function () { var v = read(); xon.dom.setHTML(el, (v === undefined || v === null) ? '' : String(v), { level: 'strict' }); };
-			} else if (kind === 'show') {
-				update = function () { var on = !!read(); el.style.display = on ? '' : 'none'; if (on && el.hidden) el.hidden = false; };
-			} else if (kind === 'class') {
-				update = function () { var on = !!read(); node.name.split('.').forEach(function (name) { if (name) el.classList.toggle(name, on); }); };
-			} else if (kind === 'attr') {
-				var name = node.name.toLowerCase();
-				// (nor any attribute XON reads: data-on-* would let data pick the function a click calls)
-				if (/^(on|srcdoc$|style$|attributename$)/.test(name) || XON_ATTR.test(name)) throw new Error(fmt(194, ':attr may not set {0}', node.name));
-				update = function () {
-					var v = read();
-					// aria-* states are words: false stays "false" (aria-pressed="false" means "not pressed", not "no state")
-					if (typeof v === 'boolean' && name.indexOf('aria-') === 0) v = String(v);
-					if (v === undefined || v === null || v === false) { el.removeAttribute(node.name); return; }
-					v = v === true ? '' : String(v);
-					if (S.URL_ATTRIBUTES.indexOf(name) > -1 && !S.isAllowedURL(v, name === 'src' || name === 'poster')) v = '#';
-					if (el.getAttribute(node.name) !== v) el.setAttribute(node.name, v);
-				};
 			} else if (kind === 'model') {
 				path = nodePath(node.path);
 				if (!path || path.indexOf('.') === -1) throw new Error(fmt(195, ':model needs a store path (store.value)'));
@@ -3266,7 +3296,8 @@
 			// the plain-word attributes under root, now (an explicit render does not wait)
 			if (level1.bind !== null) {
 				var words = collect(root, self, level1.selector).concat(level1.extra(root || document));
-				for (var w = 0; w < words.length; w++) guarded(level1.bind, words[w]);
+				// (an element a list took out of the page - its row markup - is not bound)
+				for (var w = 0; w < words.length; w++) if (words[w] === root || (root || document).contains(words[w])) guarded(level1.bind, words[w]);
 			}
 			return count;
 		}
@@ -3278,8 +3309,12 @@
 		 */
 		var queue = [], draining = false;
 		var clock = function () { return global.performance ? global.performance.now() : Date.now(); };
+		// (the wiring of the page waits for a moment the browser has nothing better to do: it never sits between a
+		// click and the frame that shows its result)
 		function later(fn) {
-			if (global.scheduler && typeof global.scheduler.postTask === 'function') global.scheduler.postTask(fn, { priority: 'user-visible' });
+			if (global.scheduler && typeof global.scheduler.postTask === 'function') global.scheduler.postTask(fn, { priority: 'background' });
+			// (an idle moment long enough for a slice: one between two frames that are drawn anyway is too short)
+			else if (typeof global.requestIdleCallback === 'function') global.requestIdleCallback(function idle(d) { if (d.timeRemaining() < 12 && !d.didTimeout) global.requestIdleCallback(idle, { timeout: 500 }); else fn(); }, { timeout: 500 });
 			else global.setTimeout(fn, 0);
 		}
 		function wire(el) {
@@ -3303,11 +3338,12 @@
 		/** Queue what needs wiring under node (not the event-only elements). defer: start in a later task. */
 		var scans = [];
 		function scanLater() { var list = scans; scans = []; for (var i = 0; i < list.length; i++) autoMount(list[i]); }
-		function autoMount(node, defer) {
+		function autoMount(node, defer, text) {
 			// defer: even the search waits for a later task (start-up does nothing but listen)
 			if (defer) { if (scans.push(node) === 1) later(scanLater); return; }
-			var list = collect(node, true, level1.selector ? EAGER + ',' + level1.selector : EAGER);
-			if (level1.extra !== null) list = list.concat(level1.extra(node || document));
+			// (the whole page: its plain words are found by extra)
+			var list = collect(node, true, node && level1.selector ? EAGER + ',' + level1.selector : EAGER + ',:not(:defined)');
+			if (level1.extra !== null) list = list.concat(level1.extra(node || document, text));
 			if (!list.length) return;
 			list.at = 0;
 			queue.push(list);
@@ -3342,11 +3378,14 @@
 			}
 			// the full build (dashboard) binds the page now, as its modules expect; the core build
 			// wires what needs no event after this task, in slices
-			if (classicMount) mount(null); else autoMount(null, true);
+			if (classicMount) mount(null);
+			else autoMount(null, true);
 			// a page that talks to the server gets the part "request" while it is idle - before the first click,
 			// and while it is still online (the part "offline" keeps the files for later)
 			later(function () {
 				try { if (document.querySelector('[data-xon*="#"],form[data-show-result-in],[data-load],[data-offline]')) xon.part('request').then(undefined, function () { }); } catch (e) { }
+				// (and tabs in the symbol spelling - $xon.ui.tab(...) without data-tabs - get theirs before the first click)
+				if (document.querySelector('[data-xon*="xon.ui.tab"]')) xon.part('tabs').then(undefined, function () { });
 			});
 		}
 		/** Start watching the document: bind what is added, tear down what is removed. */
@@ -3417,6 +3456,9 @@
 			resolveTargets: resolveTargets,
 			/** for the parts: evaluate a parsed argument / condition node; the pristine markup of an element */
 			evalNode: evaluate,
+			put: put,
+			same: same,
+			rowBinding: rowBinding,
 			ownMarkup: ownMarkup,
 			
 			/** counters for tests and leak checks: { listeners, effects, destroyed } + live() */
@@ -3469,7 +3511,7 @@
 			'data-enter': 'animate', 'data-leave': 'animate', 'data-move': 'animate',
 			'data-rule': 'validate', 'data-step': 'validate', 'data-error-in': 'validate', 'data-errors-in': 'validate',
 			'data-optimistic': 'optimistic', 'data-optimistic-class': 'optimistic',
-			'data-instant': 'router', 'data-load-into': 'router'
+			'data-instant': 'router', 'data-load-into': 'router', 'data-tabs': 'tabs', 'data-load': 'request'
 		};
 		var PREFIXES = { live: 1, table: 1, optimistic: 1 }; // (data-offline-status alone does not load "offline")
 		var partBinds = function (name, el) {
@@ -3528,87 +3570,20 @@
 				if (typeof el.close === 'function' && el.tagName === 'DIALOG') el.close();
 				else if (el.hasAttribute('popover') && typeof el.hidePopover === 'function') el.hidePopover();
 				else if (el.id) setShown(el.id, false);
-			},
-			/** select the tab of panel #id inside its data-tabs group */
-			tab: function (id, from) {
-				adopt(from);
-				var group = from && from.closest ? from.closest('[data-tabs]') : null;
-				if (!group) { var t = document.querySelector('[data-tab="' + id + '"]'); group = t ? t.closest('[data-tabs]') : null; }
-				if (!group) return;
-				var tabs = group.querySelectorAll('[data-tab]');
-				for (var i = 0; i < tabs.length; i++) {
-					if (tabs[i].closest('[data-tabs]') !== group) continue;
-					var on = tabs[i].getAttribute('data-tab') === id, panel = byId(tabs[i].getAttribute('data-tab'));
-					tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
-					tabs[i].tabIndex = on ? 0 : -1;
-					if (panel) panel.hidden = !on;
-				}
-			},
-			/** arrow keys, Home and End move between the tabs of a group (WAI-ARIA tabs pattern) */
-			tabKey: function (e, from) {
-				adopt(from);
-				var group = from.closest('[data-tabs]'), move = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-				if (!group || (!move && e.key !== 'Home' && e.key !== 'End')) return;
-				var tabs = [].filter.call(group.querySelectorAll('[data-tab]'), function (t) { return t.closest('[data-tabs]') === group && !t.disabled; });
-				var at = tabs.indexOf(from), next = e.key === 'Home' ? 0 : (e.key === 'End' ? tabs.length - 1 : (at + move + tabs.length) % tabs.length);
-				e.preventDefault();
-				tabs[next].focus();
-				ui.tab(tabs[next].getAttribute('data-tab'), tabs[next]);
 			}
 		};
+		// tabs are the part "tabs" (a data-tabs group loads it, xon.triggers): the first call loads it
+		['tab', 'tabKey'].forEach(function (name) { ui[name] = function () { var a = arguments; return xon.part('tabs').then(function (p) { return p[name].apply(p, a); }); }; });
 		['toggle', 'show', 'hide', 'open', 'close', 'tab', 'tabKey'].forEach(function (name) {
 			xon.registry.register('xon.ui.' + name, ui[name], { auto: true, owner: ui });
 		});
 
-		/**
-		 * The symbol spelling of tabs - buttons with only data-xon="@click$xon.ui.tab('prices', $this)" - is the same
-		 * as the plain words: the first time such a button is used, it and its sibling buttons get the data-tab they
-		 * name, their parent becomes the data-tabs group (when there is none), and the roles are set.
-		 */
-		var TAB_CALL = /xon\.ui\.tab\(\s*'([A-Za-z][\w:.-]*)'/;
-		function adopt(from) {
-			if (!from || !from.parentElement || from.hasAttribute('data-tab') || !TAB_CALL.test(from.getAttribute('data-xon') || '')) return;
-			var group = from.closest('[data-tabs]') || from.parentElement;
-			group.setAttribute('data-tabs', '');
-			[].forEach.call(group.querySelectorAll('[data-xon*="xon.ui.tab("]:not([data-tab])'), function (b) { var m = TAB_CALL.exec(b.getAttribute('data-xon')); if (m) b.setAttribute('data-tab', m[1]); });
-			tabs(group);
-		}
 		function controls(el, id, popup) {
 			var target = byId(id);
 			if (!el.hasAttribute('aria-controls')) el.setAttribute('aria-controls', id);
 			if (popup) { if (!el.hasAttribute('aria-haspopup')) el.setAttribute('aria-haspopup', 'dialog'); }
 			else if (!el.hasAttribute('aria-expanded')) el.setAttribute('aria-expanded', target && shown(target) ? 'true' : 'false');
 		}
-		/** roles and keyboard support of a data-tabs group; the tab buttons get a role="tablist" parent of their own */
-		function tabs(group) {
-			var all = [].filter.call(group.querySelectorAll('[data-tab]'), function (t) { return t.closest('[data-tabs]') === group; });
-			if (!all.length) return;
-			var parent = all[0].parentNode, list = parent;
-			var together = all.every(function (t) { return t.parentNode === parent; });
-			if (together && ![].every.call(parent.children, function (c) { return c.hasAttribute('data-tab'); })) {
-				// tabs and panels are siblings: wrap the buttons so that the list holds only tabs
-				list = document.createElement('div');
-				list.setAttribute('data-tablist', '');
-				parent.insertBefore(list, all[0]);
-				for (var i = 0; i < all.length; i++) list.appendChild(all[i]);
-			}
-			list.setAttribute('role', 'tablist');
-			var current = null;
-			all.forEach(function (tab) {
-				var id = tab.getAttribute('data-tab'), panel = byId(id);
-				tab.setAttribute('role', 'tab');
-				if (!tab.id) tab.id = 'tab-' + id;
-				tab.setAttribute('aria-controls', id);
-				if (panel) {
-					panel.setAttribute('role', 'tabpanel');
-					panel.setAttribute('aria-labelledby', tab.id);
-					if (!panel.hasAttribute('tabindex')) panel.tabIndex = 0;
-					if (!current && !panel.hidden) current = id;
-				}
-			});
-			ui.tab(current || all[0].getAttribute('data-tab'), all[0]);
-		}
-
 		/** Translate the plain-word attributes of one element and bind them. Runs once per element. */
 		function bind(el) {
 			if (wired.has(el)) return;
@@ -3641,22 +3616,10 @@
 						if (v && !ID.test(v)) { bad(el, name, v, fmt(242, 'leave it empty inside the <dialog>, or write the id to close')); break; }
 						tokens = v ? '@click$xon.ui.close(\'' + v + '\')' : '@click$xon.ui.close($this)';
 						break;
-					case 'tabs': tabs(el); break;
 					case 'tab':
-						if (TAB_CALL.test(el.getAttribute('data-xon') || '')) break; // the symbol spelling already does it
+						if (/xon\.ui\.tab\(/.test(el.getAttribute('data-xon') || '')) break; // the symbol spelling already does it
 						if (!ID.test(v)) { bad(el, name, v, fmt(243, 'write the id of the panel this tab shows, like data-tab="prices"')); break; }
 						tokens = '@click$xon.ui.tab(\'' + v + '\', $this) @keydown$xon.ui.tabKey($event, $this)';
-						break;
-					case 'load':
-						if (!URL.test(v)) { bad(el, name, v, fmt(244, 'write an address on this site, like data-load="/latest-news"')); break; }
-						if (!el.hasAttribute('aria-live')) el.setAttribute('aria-live', 'polite');
-						tokens = (el.hasAttribute('data-when-visible') ? '@visible.once' : '@load') + '#get:' + v + '~>(this)' + swapOf(el);
-						if (el.hasAttribute('data-every')) {
-							// the value goes into a token: only a time ("30s", "500ms", "2m") is accepted
-							var every = el.getAttribute('data-every').trim();
-							if (!/^\d+(\.\d+)?(ms|s|m)?$/.test(every)) bad(el, 'data-every', every, fmt(250, 'write a time, like data-every="30s", "500ms" or "2m"'));
-							else tokens += ' @every(' + every + ')#get:' + v + '~>(this)' + swapOf(el);
-						}
 						break;
 					case 'show-result-in':
 						if (tag !== 'FORM' || !ID.test(v)) { bad(el, name, v, fmt(245, 'put it on a <form> and write the id of the element that shows the answer')); break; }
@@ -3697,14 +3660,16 @@
 		// (data-on-<a common event> is left out: the document listens for those from the start and calls them itself)
 		// (data-wait / data-key / data-once / data-confirm change a data-on-*: those are bound in the wiring pass, so a
 		// mistake in them is reported at once)
-		B.level1.selector = '[data-text],[data-model],[data-each],[data-if],[data-load],[data-tabs],[data-tab],[data-toggle],[data-show],[data-hide],[data-open],[data-show-result-in],[data-swap="morph"],[data-wait],[data-key],[data-once],[data-confirm],' +
-			Object.keys(TRIGGERS).map(function (a) { return '[' + a + ']'; }).join(',') + ',:not(:defined)';
+		var WORDS = 'text model each if tab toggle show hide open show-result-in swap wait key once confirm'.split(' ').concat(Object.keys(TRIGGERS).map(function (a) { return a.slice(5); }));
+		B.level1.selector = WORDS.map(function (w) { return '[data-' + w + ']'; }) + ',:not(:defined)';
 		// The attributes found by the start of their NAME (data-attr-*, data-class-* ...): CSS can not select them, and
 		// an XPath query over 10,000 elements took 15-20 ms. The serialized markup is read once instead, the names in
 		// it collected (a mention in a text is harmless: it selects nothing), and the elements found with one CSS query.
-		var EXTRA_NAMES = new RegExp('\\sdata-(?:(?:attr|class|' + Object.keys(PREFIXES).join('|') + ')-[\\w:.-]+|on-(?!(?:click|submit|input|change|keydown|keyup|focusin|focusout|mouseover|touchstart)[=\\s>/])[\\w:.-]+|(on-[\\w:.-]+)="(?![A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*)*")([^"&{\\\\\\n]*)")(?=[=\\s>/])', 'gi');
-		B.level1.extra = function (root) {
-			var out = [], found, node, names = {}, list = [], html = root.nodeType === 9 ? root.documentElement.outerHTML : root.innerHTML;
+		// The wiring pass of the whole page finds the plain words this way too: the selector above over 10,000
+		// elements took 5-8 ms (Firefox, Chrome); a query of only the names the page uses takes next to nothing.
+		var EXTRA_NAMES = new RegExp('\\sdata-(?:(?:attr|class|' + Object.keys(PREFIXES).join('|') + ')-[\\w:.-]+|' + WORDS.join('|') + '|on-(?!(?:click|submit|input|change|keydown|keyup|focusin|focusout|mouseover|touchstart)[=\\s>/])[\\w:.-]+|(on-[\\w:.-]+)="(?![A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*)*")([^"&{\\\\\\n]*)")(?=[=\\s>/])', 'gi');
+		B.level1.extra = function (root, text) {
+			var out = [], found, node, names = {}, list = [], html = text || (root.nodeType === 9 ? root.documentElement.outerHTML : root.innerHTML);
 			// (a fragment has no innerHTML: the markup of its elements)
 			if (typeof html !== 'string') { html = ''; for (node = root.firstChild; node; node = node.nextSibling) html += node.outerHTML || ''; }
 			// (and a data-on-* of a common event whose value is not a plain name - data-on-click="hit()": bound now, so
@@ -3814,10 +3779,11 @@
 					var script = document.createElement('script');
 					for (var i = 0; i < old.attributes.length; i++) {
 						var name = old.attributes[i].name, value = old.attributes[i].value;
-						if (name === 'src') script.src = policy ? policy.createScriptURL(value) : value;
+						// (under Trusted Types: of this site only - XON256, reported; the script is left out)
+						if (name === 'src') try { script.src = policy ? policy.createScriptURL(value) : value; } catch (e) { report('security', e); return; }
 						else script.setAttribute(name, value);
 					}
-					if (!old.src) script.text = policy ? policy.createScript(old.textContent) : old.textContent;
+					if (!old.src) script.text = policy ? policy.createScript(grant = old.textContent) : old.textContent;
 					if (old.parentNode) old.parentNode.replaceChild(script, old);
 				});
 			});
@@ -4069,9 +4035,8 @@
 		if (typed('api', function (v) { return typeof v === 'string' || typeof v === 'function'; })) xon.api = options.api;
 		if (typed('parts', str)) {
 			// the parts are scripts: only from this site (or the site the core itself came from)
-			var where = null;
-			try { where = new global.URL(options.parts.replace(/\/?$/, '/'), global.location.href); } catch (e) { where = null; }
-			if (where && (where.protocol === 'http:' || where.protocol === 'https:') && (where.origin === global.location.origin || where.origin === coreOrigin())) xon.partsBase = where.href;
+			var where = ours(options.parts.replace(/\/?$/, '/'));
+			if (where) xon.partsBase = where.href;
 			else report('security', fmt(225, 'xon.config: the parts folder must be on this site - "{0}" was ignored', options.parts));
 		}
 		
