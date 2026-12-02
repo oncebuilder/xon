@@ -326,7 +326,7 @@ th button { font: inherit; background: none; border: 0; padding: 0; cursor: poin
 
 | Code | Meaning |
 |---|---|
-| `XON800` | `data-table` is not on a `<table>`. |
+| `XON800` | `data-table` is not on a `<table>`: left to other scripts (Bootstrap and older code use the name), a debug note since 2.1.2. |
 | `XON801` | The name is missing or has characters that are not allowed. |
 | `XON802` | Two tables have the same name. |
 | `XON803` | There is no `xon.data` list with the name of the table. |

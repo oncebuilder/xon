@@ -1,4 +1,4 @@
-/*! XON 2.1.1 boot | (c) 2026 Adam Wysocki | MIT License | docs: docs/parts.md (Boot build) */
+/*! XON 2.1.2 boot | (c) 2026 Adam Wysocki | MIT License | docs: docs/parts.md (Boot build) */
 /*
  * THE BOOT BUILD - dist/xon.boot.min.js, an alternative to dist/xon.min.js (which stays the default).
  *
@@ -109,11 +109,14 @@
 	}
 
 	// ---- trigger detection: does this element (or one around it) carry XON markup - a word, a symbol token, a tag?
-	var WORD = /^data-(?:xon|on-|c-on-|text$|model$|each|if$|load|tabs?$|toggle$|show|hide$|open$|close$|wait$|key$|once$|confirm$|swap$|morph$|instant$|live|offline|optimistic|table|rule$|step|errors?-in$|virtual$|enter$|leave$|move$|attr-|class-)/;
+	var WORD = /^data-(?:xon(?!-words)|on-|c-on-|text$|model$|each|if$|load|tabs?$|toggle$|show|hide$|open$|close$|wait$|key$|once$|confirm$|swap$|morph$|instant$|live|offline|optimistic|table|rule$|step|errors?-in$|virtual$|enter$|leave$|move$|attr-|class-|sortable$)/;
+	// (inside data-xon-words="off" only a symbol token or a tag counts: the plain-word names there are another library's)
+	function off(node) { var s = node.closest('[data-xon-words]'); return !!s && s.getAttribute('data-xon-words') === 'off'; }
 	function marked(node) {
+		var no = node && node.nodeType === 1 && off(node);
 		for (; node && node.nodeType === 1; node = node.parentNode) {
 			if (node.tagName.indexOf('-') > 0) return true;
-			for (var a = node.attributes, i = 0; i < a.length; i++) if (WORD.test(a[i].name)) return true;
+			for (var a = node.attributes, i = 0; i < a.length; i++) if (no ? a[i].name === 'data-xon' : WORD.test(a[i].name)) return true;
 		}
 		return false;
 	}
@@ -216,7 +219,7 @@
 	function need() { if (!E) load(); }
 	var nat = null, motion = null;
 	var x = {
-		version: '2.1.1', initialized: false, parts: {}, triggers: {}, boot: true,
+		version: '2.1.2', initialized: false, parts: {}, triggers: {}, boot: true,
 		/** xon.ready(fn) -> Promise of the engine's xon, once it started and ran what was queued (loads it now) */
 		ready: function (fn) { var p = new Promise(function (resolve) { if (started) resolve(E); else waits.push(resolve); }); need(); return fn ? p.then(fn) : p; },
 		data: store('data'), store: store('store'),
@@ -339,20 +342,31 @@
 			waits.splice(0).forEach(function (resolve) { resolve(xon); });
 		};
 		// a held link or form inside a navigation container is the router's: it is loaded first
-		if (list.some(function (r) { return r.held; }) && document.querySelector('[data-xon-boost],[data-instant],[data-load-into]')) xon.part('router').then(function (r) { r.init(); go(); }, go);
-		else go();
+		var nav = function () {
+			if (list.some(function (r) { return r.held; }) && document.querySelector('[data-xon-boost],[data-instant],[data-load-into]')) xon.part('router').then(function (r) { r.init(); go(); }, go);
+			else go();
+		};
+		// a held form with data-show-result-in is bound by the part request: it is loaded and the form bound first
+		var forms = list.filter(function (r) { return r.form && r.form.hasAttribute('data-show-result-in'); });
+		if (forms.length) xon.part('request').then(function () { forms.forEach(function (r) { xon.words.bind(r.form); }); return xon.part('request'); }).then(nav, nav);
+		else nav();
 	}
 
 	// ---- when the engine loads by itself
-	var NOW = '[data-text],[data-model],[data-each],[data-if],[data-load],[data-tabs],[data-tab],[data-toggle],[data-show],[data-hide],[data-open],[data-show-result-in],[data-swap],[data-virtual],[data-live],[data-live-ws],[data-offline],[data-table],[data-enter],[data-leave],[data-move],[data-rule],[data-step],[data-error-in],[data-errors-in],[data-optimistic],[data-instant],[data-load-into],[data-xon-boost],[data-xon-resume],[data-every],[data-when-visible],:not(:defined)';
+	var NOW = '[data-text],[data-model],[data-each],[data-if],[data-load],[data-tabs],[data-tab],[data-toggle],[data-show],[data-hide],[data-open],[data-show-result-in],[data-swap],[data-virtual],[data-live],[data-live-ws],[data-offline],[data-table],[data-enter],[data-leave],[data-move],[data-rule],[data-step],[data-error-in],[data-errors-in],[data-optimistic],[data-instant],[data-load-into],[data-xon-boost],[data-xon-resume],[data-every],[data-when-visible],[data-sortable],:not(:defined)';
 	function soon() {
 		// the page is parsed: nothing for the veil to hide - it goes now, not in the frame of the first click
 		if (!document.querySelector('[data-if],[data-each]')) unveil();
 		// (both modes wait for an idle moment: "idle" to load, "use" to look - a search of a large page is not start-up work)
 		var go = function () {
 			// a button that shows / hides a part of the page says so before the engine (the engine does the same)
-			[].forEach.call(document.querySelectorAll('[data-toggle]'), function (b) {
+			// (only with the plain words on everywhere: window.xonConfig / a queued xon.config({ words }))
+			var w = (global.xonConfig || {}).words;
+			calls.forEach(function (c) { if (c[0][0] === 'config' && c[1][0] && c[1][0].words !== undefined) w = c[1][0].words; });
+			if (w === undefined || w === true) [].forEach.call(document.querySelectorAll('[data-toggle]'), function (b) {
 				var id = b.getAttribute('data-toggle'), t = document.getElementById(id);
+				// (only for an element of this page, outside data-xon-words="off": data-toggle="tab" is Bootstrap's)
+				if (!t || off(b)) return;
 				if (!b.hasAttribute('aria-controls')) b.setAttribute('aria-controls', id);
 				if (!b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', t && !t.hidden && t.style.display !== 'none' ? 'true' : 'false');
 			});

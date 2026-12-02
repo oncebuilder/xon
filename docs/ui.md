@@ -1,6 +1,6 @@
 # The official components: tabs, menus, dialogs and more
 
-Ten ready-made tags that work with the mouse, the keyboard and a screen reader: `<xon-tabs>`, `<xon-accordion>`, `<xon-dialog>`, `<xon-menu>`, `<xon-toast>`, `<xon-tooltip>`, `<xon-combobox>`, `<xon-date>`, `<xon-pagination>` and `<xon-table>`.
+Twelve ready-made tags that work with the mouse, the keyboard and a screen reader: `<xon-tabs>`, `<xon-accordion>`, `<xon-dialog>`, `<xon-menu>`, `<xon-toast>`, `<xon-tooltip>`, `<xon-combobox>`, `<xon-multiselect>`, `<xon-date>`, `<xon-countdown>`, `<xon-pagination>` and `<xon-table>`. (To let people reorder a list, see the part [sortable](sortable.md).)
 
 Each one is an ordinary [file component](components.md): a small `.html` file and its `.js` file in the folder `components/`. You do not have to know how components work to use them. Write the tag, and XON downloads the two files the first time the page uses it.
 
@@ -21,7 +21,7 @@ Each one is an ordinary [file component](components.md): a small `.html` file an
 
 That is the whole page. Nothing else of XON is needed.
 
-What all ten have in common:
+What all twelve have in common:
 
 - **Native elements first.** The dialog is a real `<dialog>`, the menu and the tooltip are native popovers, the accordion is made of `<details>`, the date field is the browser's own `<input type="date">`, links are real links. What the browser already does well is left to the browser.
 - **The keyboard works** as the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/) describe for each pattern. Every component's keys are listed below.
@@ -341,6 +341,67 @@ GET /countries?q=fr   ->   [{ "value": "FR", "label": "France" }]
 
 The answer is data: it is read as strict JSON and shown as text. `src` must be an address on your own site.
 
+## Several values: `<xon-multiselect>`
+
+A field to choose several values from one list: typing filters the list, each chosen value becomes a chip with a button
+that removes it, and two buttons choose everything shown or nothing. It replaces libraries such as SlimSelect or
+Select2 for multiple choice. Write a native `<select multiple>` inside it: without JavaScript the page still has a
+working list, and with it the component takes the select's options, its `name`, `required` and the options that are
+`selected` (the select itself then sends nothing).
+
+```html xon-example=ui-multiselect
+<form id="post">
+  <xon-multiselect label="Tags" max="2">
+    <select name="tags[]" multiple aria-label="Tags">
+      <option value="news" selected>News</option>
+      <option value="tips">Tips</option>
+      <option value="events">Events</option>
+    </select>
+  </xon-multiselect>
+</form>
+```
+
+```text xon-expect=ui-multiselect
+count .xon-multiselect-chip = 1
+attr .xon-multiselect-chip aria-label = Remove News
+fill [role=combobox] ti
+count [role=option] = 1
+text .xon-multiselect-status = 1 option
+press ArrowDown
+press Enter
+count .xon-multiselect-chip = 2
+count input[type=hidden][name="tags[]"] = 2
+text .xon-multiselect-count = 2 chosen / 2
+attr [role=listbox] aria-multiselectable = true
+```
+
+The form receives one value per chosen option under the `name` - with `name="tags[]"` PHP reads an array, and
+`new FormData(form).getAll('tags[]')` gives the list. `el.value` is the list of chosen values; set it to choose others
+(`el.value = ['news', 'events']`).
+
+| Attribute | What it does |
+| --- | --- |
+| `label="Tags"` | the label of the field (a real `<label>`) |
+| `name="tags[]"` | the name the form sends (or the `name` of the `<select>` inside) |
+| `options="Red\|Green\|Blue"` | the options without a `<select>` |
+| `value="Red\|Blue"` | the values chosen at the start |
+| `max="3"` | at most this many: the other options are then marked unavailable, and a screen reader hears why |
+| `placeholder`, `required`, `disabled` | as on an `<input>` (`required`: at least one; the form is not sent without it) |
+| `select-all="All"`, `select-none="None"` | the words of the two buttons (default "Select all", "Clear") |
+| `count`, `count-one`, `added`, `removed`, `full`, `remove`, `chosen`, `chosen-count`, `required-message` | what a screen reader hears ("{n} options", "{label} chosen", "{label} removed", "You can choose up to {n}", "Remove {label}", "Chosen", "{n} chosen", "Choose at least one.") |
+
+| Key | What happens |
+| --- | --- |
+| typing | the list shows the options that contain the text |
+| Down / Up | opens the list and moves through it (the focus stays in the field; `aria-activedescendant` says which option is meant) |
+| Enter | chooses the option, or un-chooses it - the list stays open for the next one |
+| Esc | closes the list; a second Esc empties the filter |
+| Backspace in the empty field | removes the last chip |
+| Left in the empty field | goes to the last chip; Tab / Shift+Tab move between the chips |
+| Delete or Backspace on a chip, Enter / Space | removes that value |
+
+Events: `choose` with `{ values, labels, value, label, selected }` (and a `change` that bubbles from the tag).
+
 ## Date: `<xon-date>`
 
 The browser's own date field, with what it lacks: a label, the allowed dates in words, and a message in words when the date is outside them.
@@ -458,6 +519,41 @@ text .xon-table-status = Page 1 of 1, 1 of 3 rows
 
 Everything else - sorting, `data-table-src`, page sizes, your language - is the table part's: see [table.md](table.md).
 
+## Time left: `<xon-countdown>`
+
+The time left until a moment (`to`) or for a duration (`duration`). The visible clock is a `role="timer"`, which a
+screen reader does not read out by itself: people who use one hear the time left only at a few milestones and when the
+time is up - never every second. While the page is hidden or the tag is scrolled out of view, the clock stops ticking
+(the end still comes on time).
+
+```html xon-example=ui-countdown
+<p><xon-countdown label="Your seat is held for" duration="10m"></xon-countdown></p>
+<p><xon-countdown id="over" label="The sale ended" to="2020-01-01T00:00:00Z" done="The sale is over"></xon-countdown></p>
+```
+
+```text xon-expect=ui-countdown
+text xon-countdown time = 10:00
+attr xon-countdown [role=timer] aria-labelledby = xc1-label xc1-words
+text #over .xon-countdown-status = The sale is over
+text #over time = 00:00
+```
+
+| Attribute | What it does |
+| --- | --- |
+| `to="2026-12-31T23:59:59Z"` | the moment to count down to (a date and time; with `Z` or an offset it is the same moment everywhere) |
+| `duration="10m"` | a duration from when the tag appears: `90` (seconds), `90s`, `10m`, `1h30m`, `2d` |
+| `label="Offer ends in"` | what is counted down (part of the timer's name) |
+| `milestones="1h 10m 1m 10s"` | when the time left is said (this is the default); `milestones="off"`: only at the end |
+| `done="Time is up"` | what is said at the end (the default) |
+| `left="{time} left"` | how the time left is said at a milestone |
+| `paused` | stops a duration where it is; remove it to go on (`to` is a fixed moment and does not pause) |
+| `finished` | set by the component when the time is up (for your CSS) |
+
+`el.restart()` starts a duration again. The time is said in the language of the page (`lang`), with the browser's own
+words for days, hours, minutes and seconds.
+
+Event: `done` (once, when the time is up).
+
 ## Pages that the server renders
 
 Your server can send a component already rendered (for search engines, or so that nothing moves while the page loads). Mark the tag with `data-xon-rendered`; XON keeps what the server wrote and only adds the behaviour. For the official components, write the same markup the component file makes:
@@ -498,6 +594,8 @@ The files are yours. Copy `xon-menu.html` and `xon-menu.js` to `my-menu.html` an
 | XON450 | `<xon-combobox src>` names another site: suggestions only come from your own site |
 | XON451 | the `src` of a `<xon-combobox>` did not answer a JSON list |
 | XON455 | `<xon-table>` has no `<table data-table>` inside |
+| XON460 | the `to` of a `<xon-countdown>` is not a date and time |
+| XON461 | the `duration` of a `<xon-countdown>` is not a duration |
 
 Everything about loading the files (a missing file, a file from another site) is reported by the components part: XON400 - XON419, see [components.md](components.md#messages).
 
@@ -505,6 +603,9 @@ Everything about loading the files (a missing file, a file from another site) is
 
 - The words the components add ("Close", "Previous", "2 suggestions", the date hint) are English by default; every one of them can be replaced with an attribute.
 - `<xon-combobox>` shows at most 50 suggestions and filters by "contains". It is not a `<select>`: a person can type a value that is not in the list (check it on the server).
+- `<xon-multiselect>` filters by "contains" and shows every option that matches; for thousands of options use a
+  `<xon-combobox src>` that asks your server.
+- `<xon-countdown>` counts with the clock of the visitor's device.
 - `<xon-date>` is the browser's date field, so its look and its calendar are the browser's.
 - `<xon-menu>` and `<xon-tooltip>` place themselves under / above their control when they open; they do not follow the page while it scrolls.
 - The components are made for current browsers (native `<dialog>` and popover). In a browser without popovers, the menu and the tooltip fall back to the `hidden` attribute.

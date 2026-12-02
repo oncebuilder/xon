@@ -280,7 +280,7 @@ test('SEC-15 no demo helpers, no global keydown handler, no clearConsole; SEC-11
   const r = await page.evaluate(() => ({ demo: [typeof xon.demoComputedProperties, typeof xon.testMemoization, typeof xon.debugComputedProperties, typeof window.clearConsole, typeof xon.reactivity.demo],
     version: xon.version, globals: Object.keys(window).filter(k => /^_?xon|^state$|^bind$|^\$state$|^debug$/i.test(k)).sort() }));
   eq(r.demo, ['undefined', 'undefined', 'undefined', 'undefined', 'undefined']);
-  eq(r.version, '2.1.1');
+  eq(r.version, '2.1.2');
   eq(r.globals.filter(k => !/^(xon|xonRegister|xonRegisterVar|xonRegisterClass|xonAllowNamespace|xonRegisterNamespace)$/.test(k)), []);
   await page.keyboard.press('F1');
   eq(t.consoleLines, 0, 'a page without XON markup logs nothing');

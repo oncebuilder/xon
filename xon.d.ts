@@ -1,4 +1,4 @@
-// Type definitions for XON 2.1.1
+// Type definitions for XON 2.1.2
 // Project: https://github.com/oncebuilder/xon
 // (c) 2026 Adam Wysocki - MIT License
 //
@@ -54,6 +54,8 @@ declare namespace Xon {
     trust?: string | string[];
     allowOrigins?: string | string[];
     autoInit?: boolean;
+    /** where the plain words work: true (default; not inside data-xon-words="off"), 'scoped' (only inside data-xon-words="on"), false (nowhere) */
+    words?: boolean | 'scoped';
     assetVersion?: string | number;
     /** settings of the part "offline" (the worker address never comes from markup) */
     offline?: { worker?: string; scope?: string; [key: string]: any };

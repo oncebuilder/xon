@@ -1,4 +1,4 @@
-/*! XON 2.1.1 part: request | MIT */
+/*! XON 2.1.2 part: request | MIT */
 // THE request layer: xon.http.request (includes, navigation, forms, data-load) and xon.include.load. The core
 // keeps the rules that must hold from the first moment - xon.http.allowWrites / writeAllowed, the gesture check of
 // a write, xon.include.trust / isTrusted - and loads this part the first time something asks the server.
@@ -274,9 +274,31 @@
 		 * + data-when-visible: @visible.once; + data-every="30s": also @every(30s); + data-swap: the swap
 		 */
 		R.bind = function (el) {
+			if (el.hasAttribute('data-show-result-in')) resultIn(el);
+			if (el.hasAttribute('data-load')) load(el);
+		};
+		/**
+		 * <form action method data-show-result-in="id"> (xon.triggers): @submit#<method>:<action>~>#id + the swap of #id
+		 * (data-swap). Bound by this part since 2.1.2 (the core keeps only the trigger); the core prepares the part
+		 * while the page is idle, so it is here before the first submit.
+		 */
+		function resultIn(el) {
+			var v = el.getAttribute('data-show-result-in').trim(), ID = /^[A-Za-z][\w:.-]*$/;
+			var bad = function (attr, value, fix) { report('parse', fmt(236, '{0}="{1}" - {2}', attr, value, fix), { element: el, token: attr + '="' + value + '"' }); };
+			if (el.tagName !== 'FORM' || !ID.test(v)) return bad('data-show-result-in', v, fmt(245, 'put it on a <form> and write the id of the element that shows the answer'));
+			var action = el.getAttribute('action') || global.location.pathname, method = String(el.getAttribute('method') || 'get').toLowerCase(), u = null;
+			try { u = new global.URL(action, global.location.href); } catch (e) { u = null; }
+			if (!u || u.origin !== global.location.origin || !/^(get|post|put|patch|delete)$/.test(method) || !/^[\w\/.-]+(?:\?[\w\-.%=&+,;:@\/]*)?$/.test(u.pathname + u.search)) return bad('action', action, fmt(246, 'the form needs an action on this site and method="get" or "post"'));
+			var out = document.getElementById(v), swapper = out || el, swap = (swapper.getAttribute('data-swap') || '').trim();
+			if (out && !out.hasAttribute('role') && !out.hasAttribute('aria-live')) out.setAttribute('role', 'status');
+			xon.binder.bindTokens(el, '@submit#' + method + ':' + u.pathname + u.search + '~>#' + v + (swap && xon.parser.SWAPS.indexOf(swap) > -1 ? '|' + swap : ''), 'data-show-result-in');
+		}
+		function load(el) {
 			var v = (el.getAttribute('data-load') || '').trim(), swap = (el.getAttribute('data-swap') || '').trim(), every = el.getAttribute('data-every');
 			var bad = function (attr, value, fix) { report('parse', fmt(236, '{0}="{1}" - {2}', attr, value, fix), { element: el, token: attr + '="' + value + '"' }); };
 			swap = swap && xon.parser.SWAPS.indexOf(swap) > -1 ? '|' + swap : '';
+			// not an address: the name of a function (next to the classic data-require, or one the page offered with xon.use)
+			if (el.hasAttribute('data-require') || xon.registry.resolve(v)) return xon.debug.log(fmt(258, 'data-load="{0}" names a function, not an address - left to other scripts', v));
 			if (!/^[\w\/.-]+(?:\?[\w\-.%=&+,;:@\/]*)?$/.test(v)) return bad('data-load', v, fmt(244, 'write an address on this site, like data-load="/latest-news"'));
 			if (!el.hasAttribute('aria-live')) el.setAttribute('aria-live', 'polite');
 			var tokens = (el.hasAttribute('data-when-visible') ? '@visible.once' : '@load') + '#get:' + v + '~>(this)' + swap;
@@ -287,7 +309,7 @@
 				else tokens += ' @every(' + every + ')#get:' + v + '~>(this)' + swap;
 			}
 			xon.binder.bindTokens(el, tokens, 'data-load');
-		};
+		}
 		// from now on the calls are direct (the core's stubs only waited for this part)
 		H.request = R.request;
 		H.abort = R.abort;

@@ -11,7 +11,7 @@ const readable = m => { const x = /^XON(\d+)(?:: ([\s\S]*))?$/.exec(m); if (!x |
 const fails = (t, re) => { let e = null; try { P.parse(t); } catch (err) { e = err; } assert(e, 'expected a parse error for ' + t); assert(e.name === 'XonParseError', 'XonParseError expected'); if (re) assert(re.test(e.message) || re.test(readable(e.message)), 'message "' + e.message + '" should match ' + re); };
 
 test('loads in node without a DOM and exposes the namespaces', () => {
-  eq(xon.version, '2.1.1');
+  eq(xon.version, '2.1.2');
   for (const ns of ['parser', 'utils', 'security', 'reactivity', 'registry', 'template', 'binder', 'router', 'dom', 'include', 'http', 'loader']) assert(typeof xon[ns] === 'object', 'missing xon.' + ns);
   assert(typeof globalThis.xon === 'undefined', 'no global is defined outside a browser');
 });

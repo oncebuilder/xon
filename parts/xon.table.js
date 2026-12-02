@@ -1,4 +1,4 @@
-/*! XON 2.1.1 part: table | MIT */
+/*! XON 2.1.2 part: table | MIT */
 /**
  * Data tables in plain words. The markup is a real <table>:
  *
@@ -448,7 +448,8 @@
 			if (!table || bound.has(table)) return;
 			if (table.tagName !== 'TABLE' && !table.hasAttribute('data-table') && /\bdata-table-(?:filter|status|pager)\b/.test([].map.call(table.attributes, function (a) { return a.name; }).join(' '))) { link(table); return; }
 			var name = (table.getAttribute('data-table') || '').trim();
-			if (table.tagName !== 'TABLE') { warn('XON800: data-table belongs on a <table> element: <table data-table="orders"> ... </table>', table); return; }
+			// (on another element data-table is another library's - Bootstrap, an older script: a debug note, not an error)
+			if (table.tagName !== 'TABLE') { xon.debug.log('XON800: data-table on a <' + table.tagName.toLowerCase() + '> is not a XON table (that is <table data-table="orders"> ... </table>) - left to other scripts'); return; }
 			if (!NAME.test(name) || name.split('.').some(function (p) { return UNSAFE.test(p); })) {
 				warn('XON801: data-table="' + name + '" - give the table a name made of letters, like data-table="orders" (the name of your xon.data list)', table);
 				return;

@@ -1,6 +1,6 @@
 {
   "part": "ui",
-  "description": "The official accessible components in components/: ten file components built on native elements (dialog, details, popover, input type=date), with WAI-ARIA Authoring Practices keyboard behaviour. Optional look: components/xon-ui.css. List with SHA-256: components/manifest.json.",
+  "description": "The official accessible components in components/: twelve file components built on native elements (dialog, details, popover, input type=date), with WAI-ARIA Authoring Practices keyboard behaviour. Optional look: components/xon-ui.css. List with SHA-256: components/manifest.json.",
   "elements": [
     {
       "name": "xon-tabs",
@@ -193,18 +193,67 @@
         "xon-table.js"
       ],
       "example": "<xon-table filter=\"Filter orders\"><table data-table=\"orders\">...</table></xon-table>"
+    },
+    {
+      "name": "xon-multiselect",
+      "does": "Several values from one list: a filter field, the chosen values as chips that remove them, Select all / Clear and an optional maximum. Options: a <select multiple> inside the tag (it works without JavaScript; its name, required and selected options are taken over) or options=\"a|b\". The form gets one value per chosen option (name=\"tags[]\").",
+      "a11y": "role=combobox with aria-controls, aria-expanded, aria-activedescendant and a real <label>; role=listbox aria-multiselectable=true with aria-selected / aria-disabled options; chips are buttons named \"Remove <label>\"; a status region says what changed; the count describes the field; required uses the field's own validity.",
+      "keyboard": "Typing filters; Down/Up open and move (wrapping); Enter chooses or un-chooses; Esc closes, a second Esc empties the filter; Backspace in the empty field removes the last chip; Left in the empty field goes to the chips; Delete/Backspace on a chip removes it.",
+      "attributes": {
+        "label": "label of the field",
+        "name": "name the form sends (one value per chosen option)",
+        "options": "a|b|c",
+        "value": "start values: a|b",
+        "max": "how many can be chosen at most",
+        "placeholder / required / disabled": "as on <input>",
+        "select-all / select-none": "words of the two buttons",
+        "count / count-one / added / removed / full / remove / chosen / chosen-count / required-message": "what a screen reader hears ({n}, {label})"
+      },
+      "events": {
+        "choose": "{ values, labels, value, label, selected }"
+      },
+      "files": [
+        "xon-multiselect.html",
+        "xon-multiselect.js"
+      ],
+      "example": "<xon-multiselect label=\"Tags\" max=\"3\"><select name=\"tags[]\" multiple><option value=\"a\">Alpha</option><option value=\"b\">Beta</option></select></xon-multiselect>"
+    },
+    {
+      "name": "xon-countdown",
+      "does": "The time left until a moment (to) or for a duration; \"done\" at the end.",
+      "a11y": "The clock is role=timer (not live) named by the label and the time in words; a status region speaks only at the milestones and at the end - never every second. It stops ticking while the page is hidden or the tag is off screen.",
+      "keyboard": "Nothing to operate.",
+      "attributes": {
+        "to": "a date and time: 2026-12-31T23:59:59Z",
+        "duration": "10m, 1h30m, 2d, 90 (seconds)",
+        "label": "what is counted down",
+        "milestones": "when the time left is said: \"1h 10m 1m 10s\" (default), \"off\"",
+        "done": "what is said at the end (default \"Time is up\")",
+        "left": "\"{time} left\"",
+        "paused": "stops a duration (remove it to go on)",
+        "finished": "set by the component at the end"
+      },
+      "events": {
+        "done": "{}"
+      },
+      "files": [
+        "xon-countdown.html",
+        "xon-countdown.js"
+      ],
+      "example": "<xon-countdown label=\"Offer ends in\" to=\"2026-12-31T23:59:59Z\"></xon-countdown>"
     }
   ],
   "events": [
     {
       "name": "choose",
-      "does": "A component says what was chosen: xon-tabs { index, label }, xon-menu { index, text, value }, xon-combobox { value, label }, xon-date { value }, xon-pagination { page }. Heard with data-on-choose on the tag; it bubbles.",
+      "does": "A component says what was chosen: xon-tabs { index, label }, xon-menu { index, text, value }, xon-combobox { value, label }, xon-date { value }, xon-pagination { page }, xon-multiselect { values, labels, value, label, selected }. Heard with data-on-choose on the tag; it bubbles.",
       "elements": [
         "xon-tabs",
         "xon-menu",
         "xon-combobox",
         "xon-date",
-        "xon-pagination"
+        "xon-pagination",
+        "xon-multiselect"
       ]
     },
     {
@@ -219,6 +268,13 @@
       "does": "xon-dialog: the dialog closed, { value } (its return value).",
       "elements": [
         "xon-dialog"
+      ]
+    },
+    {
+      "name": "done",
+      "does": "xon-countdown: the time is up, {}.",
+      "elements": [
+        "xon-countdown"
       ]
     }
   ]

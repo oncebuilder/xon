@@ -1,6 +1,6 @@
-/*! XON v2.1.1 | (c) 2026 Adam Wysocki | MIT License | docs: README.md */
+/*! XON v2.1.2 | (c) 2026 Adam Wysocki | MIT License | docs: README.md */
 /*
- * XON v2.1.1 - declarative JS framework driven by the data-xon attribute
+ * XON v2.1.2 - declarative JS framework driven by the data-xon attribute
  *
  * Copyright (C) 2026 Adam Wysocki
  *
@@ -94,7 +94,7 @@
 	// 1. MAIN XON OBJECT
 	// -------------------------------------------------------------------------
 	var xon = {
-		version: '2.1.1',
+		version: '2.1.2',
 		initialized: false,
 		/** URL prefix of the application ('' = site root, '/xonry' = the dashboard). Includes may not leave it. */
 		path: '',
@@ -2915,8 +2915,14 @@
 				EAGER = refined;
 			} catch (e) { /* no :is(): every data-xon element is bound in the slices */ }
 		}
-		/** the plain-word attributes (level 1) plug in here: { selector, extra(root), bind(el), event(e, el) } */
-		var level1 = { selector: '', extra: null, bind: null, event: null };
+		/** the plain-word attributes (level 1) plug in here: { selector, extra(root), bind(el), event(e, el), off(el) } */
+		var level1 = { selector: '', extra: null, bind: null, event: null, off: function (el) {
+			// are the plain words of el switched off? The nearest data-xon-words="on|off" (or the tag of a component: its
+			// markup is XON's) decides; else xon.config({ words }): true (the default) on, 'scoped' / false off.
+			// words: false also ignores data-xon-words="on" (docs/guide.md "Using XON with other libraries")
+			var s = el.closest('[data-xon-words],:not(:defined)'), w = config.words, v = s && s.getAttribute('data-xon-words');
+			return s ? v === 'off' || (v !== null && w === false) : w === false || w === 'scoped';
+		} };
 
 		function dispatch(e) {
 			var type = e.type, node = e.target, direct = NO_BUBBLE[type] === 1;
@@ -2937,7 +2943,7 @@
 					}
 					// data-on-<event>="name" without modifiers is never bound: it is called from here (see plain)
 					var name = OWN_TRIGGER[type] === 1 ? null : node.getAttribute(word);
-					if (name !== null && (!direct || node === e.target) && plain(node, name)) callPlain(e, node, name);
+					if (name !== null && (!direct || node === e.target) && plain(node, name) && !level1.off(node)) callPlain(e, node, name);
 					// (a handler that called e.stopPropagation() ends the walk: an outer data-on-* does not run)
 					if (stopped || e.cancelBubble) return;
 				}
@@ -3497,8 +3503,10 @@
 	(function () {
 		if (!HAS_DOM) { xon.ui = {}; return; }
 		var B = xon.binder, wired = new WeakSet();
-		var ID = /^[A-Za-z][\w:.-]*$/, NAME = /^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*$/, URL = /^[\w\/.-]+(?:\?[\w\-.%=&+,;:@\/]*)?$/, WORD = /^[A-Za-z_:][\w:.-]*$/;
+		var ID = /^[A-Za-z][\w:.-]*$/, NAME = /^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*$/, WORD = /^[A-Za-z_:][\w:.-]*$/;
 		var KEYNAMES = { arrowup: 'up', arrowdown: 'down', arrowleft: 'left', arrowright: 'right', ' ': 'space', escape: 'esc' };
+		// the values Bootstrap gives data-toggle: never XON's unless an element has that id
+		var OTHERS = words('tab pill collapse dropdown modal tooltip popover button buttons offcanvas list');
 
 		// THE TRIGGER TABLE: attribute -> part. The first element that carries one loads the part, and the
 		// part's bind(element) runs for it (parts make bind safe to call again). A name listed in PREFIXES also
@@ -3511,7 +3519,7 @@
 			'data-enter': 'animate', 'data-leave': 'animate', 'data-move': 'animate',
 			'data-rule': 'validate', 'data-step': 'validate', 'data-error-in': 'validate', 'data-errors-in': 'validate',
 			'data-optimistic': 'optimistic', 'data-optimistic-class': 'optimistic',
-			'data-instant': 'router', 'data-load-into': 'router', 'data-tabs': 'tabs', 'data-load': 'request'
+			'data-instant': 'router', 'data-load-into': 'router', 'data-tabs': 'tabs', 'data-load': 'request', 'data-show-result-in': 'request', 'data-sortable': 'sortable'
 		};
 		var PREFIXES = { live: 1, table: 1, optimistic: 1 }; // (data-offline-status alone does not load "offline")
 		var partBinds = function (name, el) {
@@ -3531,11 +3539,6 @@
 			report('parse', fmt(236, '{0}="{1}" - {2}', attr, value, fix), { element: el, token: attr + '="' + value + '"' });
 		}
 		function byId(id) { return document.getElementById(id); }
-		/** data-swap="morph" (or append, prepend ...) on the element that receives the answer -> "|morph" */
-		function swapOf(el) {
-			var swap = el ? (el.getAttribute('data-swap') || '').trim() : '';
-			return swap && xon.parser.SWAPS.indexOf(swap) > -1 ? '|' + swap : '';
-		}
 		function shown(el) { return !el.hidden && el.style.display !== 'none'; }
 		/** every button that controls #id says whether it is open */
 		function expanded(id, on) {
@@ -3590,6 +3593,7 @@
 			wired.add(el);
 			var attrs = el.attributes, tag = el.tagName;
 			if (tag.indexOf('-') > 0 && !global.customElements.get(tag.toLowerCase())) partBinds('components', el);
+			if (B.level1.off(el)) return;
 			for (var i = attrs.length - 1; i >= 0; i--) {
 				var name = attrs[i].name;
 				if (name.charCodeAt(0) !== 100 || name.charCodeAt(4) !== 45 || name === 'data-xon') continue; // "data-"
@@ -3602,15 +3606,11 @@
 					case 'model': tokens = ':model(' + v + ')'; break;
 					case 'each': tokens = ':each(' + v + ')'; break;
 					case 'if': tokens = ':show(' + v + ')'; break;
-					case 'toggle': case 'show': case 'hide':
-						if (!ID.test(v)) { bad(el, name, v, fmt(240, 'write the id of the element to {0}, like {1}="menu"', word, name)); break; }
-						controls(el, v, false);
+					case 'toggle': case 'show': case 'hide': case 'open':
+						// a value that can not be an id here is another library's (data-toggle="tab", data-show="#panel"): left alone
+						if (!ID.test(v) || (OTHERS[v] && !byId(v))) { debug.log(fmt(257, '{0}="{1}" is not the id of an element - left to other scripts', name, v)); break; }
+						controls(el, v, word === 'open');
 						tokens = '@click$xon.ui.' + word + '(\'' + v + '\', $this)';
-						break;
-					case 'open':
-						if (!ID.test(v)) { bad(el, name, v, fmt(241, 'write the id of the <dialog> to open, like data-open="signup"')); break; }
-						controls(el, v, true);
-						tokens = '@click$xon.ui.open(\'' + v + '\', $this)';
 						break;
 					case 'close':
 						if (v && !ID.test(v)) { bad(el, name, v, fmt(242, 'leave it empty inside the <dialog>, or write the id to close')); break; }
@@ -3620,16 +3620,6 @@
 						if (/xon\.ui\.tab\(/.test(el.getAttribute('data-xon') || '')) break; // the symbol spelling already does it
 						if (!ID.test(v)) { bad(el, name, v, fmt(243, 'write the id of the panel this tab shows, like data-tab="prices"')); break; }
 						tokens = '@click$xon.ui.tab(\'' + v + '\', $this) @keydown$xon.ui.tabKey($event, $this)';
-						break;
-					case 'show-result-in':
-						if (tag !== 'FORM' || !ID.test(v)) { bad(el, name, v, fmt(245, 'put it on a <form> and write the id of the element that shows the answer')); break; }
-						var action = el.getAttribute('action') || global.location.pathname, method = String(el.getAttribute('method') || 'get').toLowerCase(), u = null;
-						try { u = new global.URL(action, global.location.href); } catch (e) { u = null; }
-						if (!u || u.origin !== global.location.origin || !/^(get|post|put|patch|delete)$/.test(method) || !URL.test(u.pathname + u.search)) { bad(el, 'action', action, fmt(246, 'the form needs an action on this site and method="get" or "post"')); break; }
-						var out = byId(v);
-						if (out && !out.hasAttribute('role') && !out.hasAttribute('aria-live')) out.setAttribute('role', 'status');
-						tokens = '@submit#' + method + ':' + u.pathname + u.search + '~>#' + v + swapOf(out || el);
-						xon.part('request').then(undefined, function () { }); // ready before the first submit
 						break;
 					default:
 						if (word.indexOf('attr-') === 0 && WORD.test(word.slice(5))) tokens = ':attr(' + word.slice(5) + ', ' + v + ')';
@@ -3660,7 +3650,7 @@
 		// (data-on-<a common event> is left out: the document listens for those from the start and calls them itself)
 		// (data-wait / data-key / data-once / data-confirm change a data-on-*: those are bound in the wiring pass, so a
 		// mistake in them is reported at once)
-		var WORDS = 'text model each if tab toggle show hide open show-result-in swap wait key once confirm'.split(' ').concat(Object.keys(TRIGGERS).map(function (a) { return a.slice(5); }));
+		var WORDS = 'text model each if tab toggle show hide open swap wait key once confirm'.split(' ').concat(Object.keys(TRIGGERS).map(function (a) { return a.slice(5); }));
 		B.level1.selector = WORDS.map(function (w) { return '[data-' + w + ']'; }) + ',:not(:defined)';
 		// The attributes found by the start of their NAME (data-attr-*, data-class-* ...): CSS can not select them, and
 		// an XPath query over 10,000 elements took 15-20 ms. The serialized markup is read once instead, the names in
@@ -3697,6 +3687,7 @@
 			}
 		};
 		xon.words = { bind: bind };
+		
 	})();
 
 	// -------------------------------------------------------------------------
@@ -4041,6 +4032,7 @@
 		}
 		
 		if (typed('autoInit', function (v) { return typeof v === 'boolean'; })) config.autoInit = options.autoInit;
+		if (typed('words', function (v) { return v === !!v || v === 'scoped'; })) config.words = options.words;
 		// the settings of the part "offline" (read by the part: the worker address never comes from markup)
 		if (typed('offline', U.isPlainObject)) xon.config.offline = Object.assign({}, options.offline);
 		if (typed('allow', strs)) [].concat(options.allow).forEach(function (ns) { xon.registry.allow(ns); });

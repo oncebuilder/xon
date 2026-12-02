@@ -37,7 +37,7 @@ test('WORDS data-toggle / data-show / data-hide set aria-expanded + aria-control
   eq(await page.evaluate(() => [menu.hidden, help.hidden, t.getAttribute('aria-expanded'), sh.getAttribute('aria-expanded')]), [true, true, 'false', 'false']);
   await page.focus('#t'); await page.keyboard.press('Enter');
   eq(await page.evaluate(() => menu.hidden), false, 'keyboard works: it is a real button');
-  assert((await page.evaluate(() => window.__errors.map(e => e.message))).some(m => /data-toggle/.test(m) || B_WORD.test(m)), 'a bad id is reported');
+  eq(await page.evaluate(() => window.__errors.map(e => e.message)), [], 'a value that is not an id is left to other scripts (2.1.2: a debug note, XON257)');
 });
 const B_WORD = B.codes('{0}="{1}" - {2}');
 
@@ -175,6 +175,90 @@ test('WORDS a row word with blanks (data-class-on="{id} == app.sel", data-attr-*
   // the list's effects: one per word and list, not one per row; they stop with the list
   eq(await page.evaluate(() => { const before = xon.binder.stats.effects; xon.data('app').rows = Array.from({ length: 50 }, (x, i) => ({ id: i + 10, label: 'r', n: i })); xon.flush(); return xon.binder.stats.effects - before; }), 0);
   eq(await page.evaluate(() => { xon.data('app').sel = 12; xon.flush(); return [...document.querySelectorAll('#k .on')].map(li => li.title + li.textContent).concat(document.querySelectorAll('#k li').length); }), ['rr', 50]);
+});
+
+
+// ---- 2.1.2: plain words next to other libraries (docs/guide.md "Using XON with other libraries") ----
+// (after xon.ready: in the boot build the engine brings its own xon.debug)
+const NOTES = `window.notes = []; xon.ready(function (x) { x.debug.log = function (m) { window.notes.push(String(m)); }; });`;
+
+test('WORDS other libraries: a data-toggle / data-show / data-open value that is not an id, or a Bootstrap word with no such element, is left alone (debug note XON257, no error)', async t => {
+  const page = await t.page(`<ul><li><a id="bs" href="#home" data-toggle="tab">Home</a></li><li><a id="pl" href="#p" data-toggle="pill">Pill</a></li><li id="tpl" data-show="#nav">row</li></ul>
+    <button type="button" id="dd" data-toggle="dropdown">dd</button><button type="button" id="cls" data-toggle=".x-toggle">cls</button><button type="button" id="zero" data-toggle="0">0</button>
+    <button type="button" id="sp" data-toggle="navigations crud-table info">sp</button><button type="button" id="op" data-open="modal">modal</button><button type="button" id="hi" data-hide="#x">hide</button>
+    <button type="button" id="real" data-toggle="menu">real</button><nav id="menu" hidden>menu</nav><button type="button" id="named" data-toggle="collapse">named</button><div id="collapse" hidden>c</div>`, { script: NOTES });
+  await t.until(page, () => document.getElementById('real').hasAttribute('aria-controls') && document.getElementById('named').hasAttribute('aria-controls'), null, 5000);
+  await page.evaluate(() => xon.render());
+  eq(await page.evaluate(() => ['bs', 'pl', 'tpl', 'dd', 'cls', 'zero', 'sp', 'op', 'hi'].filter(id => document.getElementById(id).hasAttribute('aria-controls') || document.getElementById(id).hasAttribute('aria-expanded'))), [], 'nothing is bound on them');
+  await page.click('#cls'); await page.click('#bs'); await page.click('#op');
+  await page.click('#real'); await page.click('#named');
+  eq(await page.evaluate(() => [menu.hidden, collapse.hidden]), [false, false], 'an id - also a Bootstrap word that IS an id here - still works');
+  eq(await page.evaluate(() => window.__errors.map(e => e.message)), [], 'no error');
+  const notes = await page.evaluate(() => window.notes.filter(n => /XON257/.test(n)));
+  eq(notes.length, 9, 'one debug note each: ' + notes.join(' / '));
+  eq(t.pageErrors, []);
+});
+
+test('WORDS data-xon-words="off" switches the plain words off for a subtree, "on" back on; symbols and components keep working', async t => {
+  const page = await t.page(`<div data-xon-words="off">
+      <button type="button" id="a" data-toggle="p">a</button><span id="tx" data-text="d.x">raw</span><button type="button" id="c" data-on-click="hit">c</button>
+      <button type="button" id="sym" data-xon="@click$hit()">sym</button><ul id="rows" data-each="d.list"><li>{$v}</li></ul>
+      <div data-xon-words="on"><button type="button" id="b" data-toggle="p">b</button><span id="tx2" data-text="d.x">raw</span></div>
+      <xon-tooltip id="tip" text="Tip"><button type="button">x</button></xon-tooltip>
+    </div><p id="p" hidden>p</p>`, { script: `xon.data('d', { x: 'X', list: [{ v: 1 }] }); window.hits = 0; xon.use(function hit() { window.hits++; });` });
+  await t.until(page, () => document.getElementById('b').hasAttribute('aria-controls') && document.getElementById('tx2').textContent === 'X', null, 5000);
+  await t.until(page, () => !!document.querySelector('#tip [role=tooltip]'), null, 6000);
+  await page.click('#c');
+  eq(await page.evaluate(() => [document.getElementById('a').hasAttribute('aria-controls'), document.getElementById('tx').textContent, window.hits, document.querySelectorAll('#rows li').length, document.querySelector('#rows li').textContent]), [false, 'raw', 0, 1, '{$v}']);
+  await page.click('#a'); eq(await page.evaluate(() => p.hidden), true, 'off: the toggle does nothing');
+  await page.click('#sym'); eq(await page.evaluate(() => window.hits), 1, 'a symbol token still works');
+  await page.click('#b'); eq(await page.evaluate(() => p.hidden), false, 'on again inside');
+  eq(await page.evaluate(() => window.__errors.map(e => e.message)), []);
+});
+
+test('WORDS xon.config({ words: "scoped" }) - only inside data-xon-words="on"; { words: false } - nowhere; a wrong value is reported', async t => {
+  const html = `<button type="button" id="a" data-toggle="p">a</button><button type="button" id="c" data-on-click="hit">c</button><section data-xon-words="on"><button type="button" id="b" data-toggle="p">b</button></section>
+    <button type="button" id="sym" data-xon="@click$xon.ui.toggle('q', $this)">sym</button><p id="p" hidden>p</p><p id="q" hidden>q</p>`;
+  const fn = `window.hits = 0; xon.use(function hit() { window.hits++; });`;
+  let page = await t.page(html, { script: fn + `xon.config({ words: 'scoped' });` });
+  await t.until(page, () => document.getElementById('b').hasAttribute('aria-controls'), null, 5000);
+  await page.click('#c'); await page.click('#a');
+  eq(await page.evaluate(() => [document.getElementById('a').hasAttribute('aria-controls'), window.hits, p.hidden]), [false, 0, true]);
+  await page.click('#b'); await page.click('#sym');
+  eq(await page.evaluate(() => [p.hidden, q.hidden]), [false, false]);
+  eq(await page.evaluate(() => window.__errors.map(e => e.message)), []);
+  page = await t.page(html, { script: fn + `xon.config({ words: false });` });
+  await page.waitForTimeout(300); await page.evaluate(() => xon.render());
+  await page.click('#c'); await page.click('#b'); await page.click('#sym');
+  eq(await page.evaluate(() => [document.getElementById('a').hasAttribute('aria-controls'), document.getElementById('b').hasAttribute('aria-controls'), window.hits, p.hidden, q.hidden]), [false, false, 0, true, false]);
+  eq(await page.evaluate(() => window.__errors.map(e => e.message)), []);
+  page = await t.page(`<p>x</p>`, { script: `xon.config({ words: 'maybe' });` });
+  const errs = await page.evaluate(() => window.__errors.map(e => e.message));
+  eq(errs.length, 1); assert(/XON224/.test(errs[0]), errs[0]);
+});
+
+test('WORDS data-load that names a function (offered with xon.use, or next to data-require) is not an address: nothing is fetched (debug note XON258)', async t => {
+  t.fragment('/f/news', '<p>news</p>', { headers: { 'X-Xon-Fragment': '1' } });
+  t.fragment('/js/mod.js', `xon.registry.register('app.init', function (el) { window.inited = (window.inited || 0) + 1; }, { auto: true });`, { type: 'application/javascript' });
+  const page = await t.page(`<div id="req" data-require="/js/mod.js" data-load="app.init"></div><div id="fn" data-load="refresh"></div><div id="news" data-load="/f/news"></div>`,
+    { script: NOTES + ` xon.include.trust('/js/'); xon.use(function refresh() { window.refreshed = 1; });` });
+  await t.until(page, () => document.getElementById('news').textContent === 'news', null, 5000);
+  await page.waitForTimeout(200);
+  eq(t.hitsFor(/^\/(app\.init|refresh)/).length, 0, 'no request for a function name');
+  eq(await page.evaluate(() => [window.__errors.map(e => e.message), window.refreshed || 0]), [[], 0]);
+  eq(await page.evaluate(() => window.notes.filter(n => /XON258/.test(n)).length), B.BUILD === 'source' || B.BUILD === 'dashboard' ? 1 : 2, 'a note for each (the dashboard build leaves data-require to its classic layer)');
+});
+
+test('[full] WORDS the dashboard build leaves elements in a classic form (data-xon="&...", data-require) to the classic layer', async t => {
+  t.fragment('/js/mod.js', `xon.registry.register('app.init', function (el) { window.inited = (window.inited || 0) + 1; }, { auto: true });`, { type: 'application/javascript' });
+  const page = await t.page(`<template id="menuTPL">{"template": ["name"], "items": [{"name": "One"}, {"name": "Two"}]}</template>
+    <ul id="nav" class="d-none"><li data-xon="&template" data-source="menuTPL" data-show="#nav" data-toggle="pill" class="item"><span>{$name}</span></li></ul>
+    <div id="req" data-require="/js/mod.js" data-load="app.init" data-toggle="tab"></div>`, { script: NOTES + ` xon.include.trust('/js/'); xon.data('d', { x: 'X' });` });
+  await t.until(page, () => window.inited === 1 && document.querySelectorAll('#nav .item').length === 2, null, 5000);
+  await page.waitForTimeout(150);
+  eq(await page.evaluate(() => [!nav.classList.contains('d-none'), [...document.querySelectorAll('#nav .item span')].map(s => s.textContent).join(), [...document.querySelectorAll('[aria-controls]')].length, window.__errors.map(e => e.message)]),
+    [true, 'One,Two', 0, []], 'the classic data-show worked; no plain word was bound; no XON236');
+  eq(t.hitsFor(/^\/app\.init/).length, 0);
 });
 
 B.start().then(() => run({ label: 'browser/words (' + B.BUILD + ')', context: B.context, after: B.stop }));

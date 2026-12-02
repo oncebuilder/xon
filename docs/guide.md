@@ -75,8 +75,8 @@ attr #help-button aria-expanded = false
 
 > **Common mistakes**
 >
-> `XON236: data-toggle="my menu" - write the id of the element to toggle, like data-toggle="menu"`
-> The value must be one `id`, without `#` and without spaces.
+> A `data-toggle="#menu"` (or `"my menu"`) that does nothing
+> The value must be one `id`, without `#` and without spaces. A value that can not be an id is left to other libraries (Bootstrap uses `data-toggle` too), so nothing is reported as an error: in debug mode the console says `XON257` (see [Using XON with other libraries](#6-using-xon-with-other-libraries)).
 >
 > `XON237: there is no element with id="menu" to show or hide`
 > No element on the page has that `id`. Check the spelling: `id="menu"` and `data-toggle="menu"` must match exactly, capital letters included.
@@ -1181,6 +1181,67 @@ visible #free
 
 ---
 
+## 6. Using XON with other libraries
+
+The plain words are ordinary `data-*` attributes, and other libraries use some of the same names: Bootstrap writes `data-toggle="tab"` and `data-table`, older code writes `data-show="#panel"` or `data-load="init"`. XON is careful with markup that is not its own, and you can tell it where its words apply.
+
+**Values that can not be XON's are left alone.** `data-toggle`, `data-show`, `data-hide` and `data-open` take the id of an element. A value that is not an id (`#panel`, `.menu`, `0`, `a b`) - or a word Bootstrap uses (`tab`, `pill`, `collapse`, `dropdown`, `modal`, `tooltip`, `popover`, `button`, `buttons`, `offcanvas`, `list`) when no element has that id - is not XON's: nothing is bound, nothing is reported as an error, and in debug mode (`xon.config({ debug: true })`) the console gets a note (`XON257`) so you can see why the attribute does nothing. `data-load` next to `data-require`, or naming a function you offered with `xon.use`, is not an address and is left alone the same way (`XON258`). `data-table` on anything but a `<table>` is left to its owner (`XON800`, a debug note).
+
+```html xon-example=guide-other-libraries
+<ul class="nav">
+  <li><a id="bs" href="#home" data-toggle="tab">Home</a></li>
+</ul>
+<button type="button" id="old" data-toggle=".menu-toggle">Old menu</button>
+<button type="button" id="mine" data-toggle="menu">Menu</button>
+<nav id="menu" hidden>Links</nav>
+```
+
+```text xon-expect=guide-other-libraries
+noattr #bs aria-controls
+noattr #old aria-controls
+attr #mine aria-controls = menu
+click #mine
+visible #menu
+```
+
+**Switch the words off where another library owns the markup.** `data-xon-words="off"` on an element switches the plain words off for it and everything inside it; `data-xon-words="on"` inside switches them on again. The nearest one wins. Symbol tokens (`data-xon="..."`) and XON's own tags (`<xon-tabs>` and your file components) are not plain words and keep working.
+
+```html xon-example=guide-words-off
+<div data-xon-words="off">
+  <button type="button" id="theirs" data-toggle="panel">Their script handles this</button>
+  <div data-xon-words="on">
+    <button type="button" id="ours" data-toggle="panel">Ours</button>
+  </div>
+</div>
+<p id="panel" hidden>Panel</p>
+```
+
+```text xon-expect=guide-words-off
+noattr #theirs aria-controls
+click #theirs
+hidden #panel
+click #ours
+visible #panel
+```
+
+**Or for the whole page**, with the setting `words`:
+
+| Setting | Plain words work |
+| --- | --- |
+| `xon.config({ words: true })` | everywhere, except inside `data-xon-words="off"` (the default) |
+| `xon.config({ words: 'scoped' })` | only inside `data-xon-words="on"` - for a page that is mostly another library's |
+| `xon.config({ words: false })` | nowhere: only symbol tokens, components and your scripts (`data-xon-words="on"` is ignored) |
+
+Write it before XON starts: in `window.xonConfig = { words: 'scoped' }` before the XON script, or in a script that runs before the page is ready. The words of an element are decided once, when XON first wires it.
+
+**The dashboard build** (`dist/xon.dashboard.min.js`, for pages written in the classic forms of the first XON) leaves every element written in a classic form - `data-xon="&template"`, `&onload` ..., or `data-require` - to the classic layer: its `data-show`, `data-load` and the rest mean what they meant there, never a plain word.
+
+> **Common mistakes**
+>
+> A Bootstrap tab that does not switch: check that Bootstrap's own script is on the page - XON leaves `data-toggle="tab"` to it.
+>
+> A XON toggle that does nothing: its value must be the id of an element, without `#`. Turn on `xon.config({ debug: true })` and look for `XON257` in the console.
+
 ## Where to go next
 
 - [words.md](words.md) - every plain word next to its symbol spelling
@@ -1188,3 +1249,4 @@ visible #free
 - [security.md](security.md) - why the rules are what they are
 - [errors.md](errors.md) - every error number
 - [parts.md](parts.md) - the optional parts and what loads them
+- [sortable.md](sortable.md) - lists people reorder by dragging or with the keyboard

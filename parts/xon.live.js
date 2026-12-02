@@ -1,4 +1,4 @@
-/*! XON 2.1.1 part: live | MIT */
+/*! XON 2.1.2 part: live | MIT */
 /**
  * LIVE - "keep this current".
  *

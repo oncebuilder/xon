@@ -1,6 +1,6 @@
 # XON
 
-> HTML that does things: plain-word data-* attributes on ordinary, valid HTML make a page react - lists from data, forms and pieces of pages from the server, menus, dialogs - with no build step and one script tag. Server-first and secure by default (markup calls only what the script offered with xon.use, writes need a real person's gesture and xon.http.allowWrites), runs under CSP script-src 'self' and Trusted Types. Version 2.1.1.
+> HTML that does things: plain-word data-* attributes on ordinary, valid HTML make a page react - lists from data, forms and pieces of pages from the server, menus, dialogs - with no build step and one script tag. Server-first and secure by default (markup calls only what the script offered with xon.use, writes need a real person's gesture and xon.http.allowWrites), runs under CSP script-src 'self' and Trusted Types. Version 2.1.2.
 
 Write XON with the rules of AGENTS.md, then check it with `node tools/lint.js --json` (every finding has a fix). The vocabulary is machine-readable: dist/xon.vocabulary.json, and the JSON Schema dist/xon.schema.json.
 
@@ -26,7 +26,7 @@ Write XON with the rules of AGENTS.md, then check it with `node tools/lint.js --
 
 - [Parts: XON only downloads what your page uses](https://github.com/oncebuilder/xon/blob/main/docs/parts.md): XON is one small core file and a folder of parts.
 - [Components: your own tags](https://github.com/oncebuilder/xon/blob/main/docs/components.md): A component is a file with blanks.
-- [The official components: tabs, menus, dialogs and more](https://github.com/oncebuilder/xon/blob/main/docs/ui.md): Ten ready-made tags that work with the mouse, the keyboard and a screen reader.
+- [The official components: tabs, menus, dialogs and more](https://github.com/oncebuilder/xon/blob/main/docs/ui.md): Twelve ready-made tags that work with the mouse, the keyboard and a screen reader.
 - [Animate: motion in plain words](https://github.com/oncebuilder/xon/blob/main/docs/animate.md): The part animate plays a short entrance when something appears, an exit when it goes, and lets the rows of a list glide to their new place.
 - [Devpanel: the debug panel](https://github.com/oncebuilder/xon/blob/main/docs/devpanel.md): The part devpanel is the small panel of debug mode.
 - [Live: keep this current](https://github.com/oncebuilder/xon/blob/main/docs/live.md): The part live keeps a piece of the page, or a `xon.data` store, up to date while the page is open.
@@ -34,6 +34,7 @@ Write XON with the rules of AGENTS.md, then check it with `node tools/lint.js --
 - [Offline: the site keeps working without a network](https://github.com/oncebuilder/xon/blob/main/docs/offline.md): The part offline saves the pages you list and the files (scripts, styles, images, fonts) a visitor has seen, shows them again when there is no network, and keeps the forms a person sends while offline until the network is back.
 - [Optimistic: update first, roll back when the server refuses](https://github.com/oncebuilder/xon/blob/main/docs/optimistic.md): The part optimistic makes a form feel instant.
 - [Resume: zero start-up work for server-rendered pages](https://github.com/oncebuilder/xon/blob/main/docs/resume.md): a server-rendered page is wired from a note the server writes (data-xon-resume) instead of a scan of the whole page.
+- [Sortable: reorder by dragging or with the keyboard](https://github.com/oncebuilder/xon/blob/main/docs/sortable.md): The part `sortable` (`parts/xon.sortable.js`, built to `dist/parts/xon.sortable.min.js`) lets people put the items of a list, or the rows of a table, in a new order.
 - [Tables: sort, filter and pages](https://github.com/oncebuilder/xon/blob/main/docs/table.md): The table part turns a normal HTML `<table>` into one that people can sort, filter and page through - with the mouse, the keyboard or a screen reader.
 - [Form rules, messages and steps](https://github.com/oncebuilder/xon/blob/main/docs/validate.md): The part "validate" adds what HTML forms lack.
 - [Virtual lists: thousands of rows, a few in the page](https://github.com/oncebuilder/xon/blob/main/docs/virtual.md): The part `virtual` (`parts/xon.virtual.js`) keeps only the rows on screen (plus a few) in the page.

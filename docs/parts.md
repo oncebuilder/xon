@@ -27,8 +27,9 @@ xon.js                           the source (core + dashboard)  -> loads parts/x
 | `data-optimistic` | optimistic | [optimistic.md](optimistic.md) |
 | `data-virtual` | virtual | |
 | `data-instant`, `data-load-into`, `data-xon-boost`, a `~/route` | router | [words.md](words.md#navigation) |
-| a request: `data-load`, `data-show-result-in`, `#get:` / `#post:` …, `#component` (also prepared while the page is idle) | request | [guide.md](guide.md) |
+| a request: `data-load`, `data-show-result-in` (both bound by this part since 2.1.2), `#get:` / `#post:` …, `#component` (also prepared while the page is idle) | request | [guide.md](guide.md) |
 | `data-swap="morph"`, `|morph`; a `data-each` list whose rows are rendered as markup (raw HTML `{!name}`, a blank in `style` or in a `data-xon` attribute): a changed row is patched in place with it | morph | [morph.md](morph.md) |
+| `data-sortable` | sortable | [sortable.md](sortable.md) |
 | `data-tabs`, or the first `$xon.ui.tab(...)` / `$xon.ui.tabKey(...)` (prepared while the page is idle) | tabs | [words.md](words.md) |
 | a `%template` token | templates | [guide.md](guide.md) |
 | `<script type="application/json" data-xon-resume>` | resume | [resume.md](resume.md) |

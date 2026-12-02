@@ -1,4 +1,4 @@
-/*! XON 2.1.1 component: xon-tooltip | MIT */
+/*! XON 2.1.2 component: xon-tooltip | MIT */
 // A tooltip (WAI-ARIA tooltip pattern + WCAG 1.4.13): it describes the first control inside the tag
 // (aria-describedby), shows on hover and on keyboard focus, stays while the pointer is on it, and Esc
 // hides it. It never holds anything to click: put that in a xon-dialog or a xon-menu.

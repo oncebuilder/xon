@@ -1,8 +1,8 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"$id": "https://xonjs.com/schema/xon.schema.json",
-	"title": "XON 2.1.1",
-	"description": "XON 2.1.1, machine-readable: every attribute (plain word), symbol, setting and API name, built from docs/vocabulary/*.json by tools/schema-build.js. The root describes dist/xon.vocabulary.json; #/$defs/attributes checks the XON attributes of one element, #/$defs/config the settings of xon.config.",
+	"title": "XON 2.1.2",
+	"description": "XON 2.1.2, machine-readable: every attribute (plain word), symbol, setting and API name, built from docs/vocabulary/*.json by tools/schema-build.js. The root describes dist/xon.vocabulary.json; #/$defs/attributes checks the XON attributes of one element, #/$defs/config the settings of xon.config.",
 	"type": "object",
 	"required": [
 		"name",
@@ -17,7 +17,7 @@
 			"const": "xon"
 		},
 		"version": {
-			"const": "2.1.1"
+			"const": "2.1.2"
 		},
 		"description": {
 			"type": "string"
@@ -63,6 +63,7 @@
 							"optimistic",
 							"resume",
 							"router",
+							"sortable",
 							"table",
 							"tabs",
 							"templates",
@@ -162,6 +163,7 @@
 							"optimistic",
 							"resume",
 							"router",
+							"sortable",
 							"table",
 							"tabs",
 							"templates",
@@ -226,6 +228,7 @@
 							"optimistic",
 							"resume",
 							"router",
+							"sortable",
 							"table",
 							"tabs",
 							"templates",
@@ -271,6 +274,7 @@
 							"optimistic",
 							"resume",
 							"router",
+							"sortable",
 							"table",
 							"tabs",
 							"templates",
@@ -307,6 +311,7 @@
 							"optimistic",
 							"resume",
 							"router",
+							"sortable",
 							"table",
 							"tabs",
 							"templates",
@@ -345,6 +350,7 @@
 							"optimistic",
 							"resume",
 							"router",
+							"sortable",
 							"table",
 							"tabs",
 							"templates",
@@ -360,6 +366,7 @@
 							"api",
 							"parts",
 							"autoInit",
+							"words",
 							"allow",
 							"trust",
 							"allowOrigins",
@@ -386,7 +393,7 @@
 			"properties": {
 				"data-toggle": {
 					"type": "string",
-					"description": "A click shows the element with this id when it is hidden and hides it when it is shown. Value: id of the element to show or hide.",
+					"description": "A click shows the element with this id when it is hidden and hides it when it is shown. A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257). Value: id of the element to show or hide.",
 					"pattern": "^[^\\s#]*$",
 					"x-xon-kind": "id",
 					"x-xon-elements": [
@@ -404,7 +411,7 @@
 				},
 				"data-show": {
 					"type": "string",
-					"description": "A click shows the element with this id. Value: id of the element to show.",
+					"description": "A click shows the element with this id. A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257). Value: id of the element to show.",
 					"pattern": "^[^\\s#]*$",
 					"x-xon-kind": "id",
 					"x-xon-elements": [
@@ -422,7 +429,7 @@
 				},
 				"data-hide": {
 					"type": "string",
-					"description": "A click hides the element with this id. Value: id of the element to hide.",
+					"description": "A click hides the element with this id. A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257). Value: id of the element to hide.",
 					"pattern": "^[^\\s#]*$",
 					"x-xon-kind": "id",
 					"x-xon-elements": [
@@ -440,7 +447,7 @@
 				},
 				"data-open": {
 					"type": "string",
-					"description": "A click opens the <dialog> with this id as a modal dialog (an element with the popover attribute opens as a popover; anything else is simply shown). Value: id of the <dialog> to open.",
+					"description": "A click opens the <dialog> with this id as a modal dialog (an element with the popover attribute opens as a popover; anything else is simply shown). A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257). Value: id of the <dialog> to open.",
 					"pattern": "^[^\\s#]*$",
 					"x-xon-kind": "id",
 					"x-xon-elements": [
@@ -495,7 +502,7 @@
 				},
 				"data-load": {
 					"type": "string",
-					"description": "Fills the element with what the address answers, when the page opens. Value: address on this site.",
+					"description": "Fills the element with what the address answers, when the page opens. Next to data-require, or naming a function offered with xon.use, it is not an address and is left alone (debug note XON258). Value: address on this site.",
 					"pattern": "^(?![\\s\\u0000-\\u001f]*(?:javascript|vbscript|data|blob|file)\\s*:)\\S*$",
 					"x-xon-kind": "url",
 					"x-xon-elements": [
@@ -709,6 +716,22 @@
 					],
 					"x-xon-part": "core",
 					"x-xon-security": "Tokens are read by XON's parser, never run as JavaScript. The same rules hold as for the plain words: only offered functions, writes only on a real click or submit to allowed addresses, HTML only from marked answers."
+				},
+				"data-xon-words": {
+					"type": "string",
+					"description": "Switches the plain words (data-toggle, data-text, data-on-click ...) off for this element and everything inside it (\"off\"), or on again inside an \"off\" area or a page with xon.config({ words: 'scoped' }) (\"on\"). The nearest one wins; symbol tokens (data-xon) and component tags keep working. For pages that mix XON with Bootstrap or other libraries. Value: off | on.",
+					"x-xon-kind": "text",
+					"x-xon-elements": [
+						"any"
+					],
+					"examples": [
+						"<div data-xon-words=\"off\"><a href=\"#home\" data-toggle=\"tab\">Home</a></div>"
+					],
+					"x-xon-part": "core",
+					"enum": [
+						"off",
+						"on"
+					]
 				},
 				"data-xon-boost": {
 					"type": "string",
@@ -1456,6 +1479,75 @@
 					"x-xon-part": "router",
 					"x-xon-security": "A GET must never change anything on the server; this is an extra guard for sites where one does."
 				},
+				"data-sortable": {
+					"type": "string",
+					"description": "Makes the element children (list items, table rows, cards) sortable by drag and by keyboard; the event \"sorted\" { from, to, order } follows a drop that changed the order. With data-each on the same element the data list is reordered (one splice). Loads the part sortable. Value: empty, horizontal or vertical.",
+					"x-xon-kind": "text",
+					"x-xon-elements": [
+						"any"
+					],
+					"x-xon-best": [
+						"ul",
+						"ol",
+						"tbody"
+					],
+					"examples": [
+						"<ul data-sortable data-on-sorted=\"saveOrder\"><li>Apples</li><li>Pears</li></ul>"
+					],
+					"x-xon-part": "sortable",
+					"x-xon-a11y": "Each item gets tabindex=\"0\" and is described by the instructions; the keyboard alternative is Space / Enter to pick up and drop, arrow keys and Home / End to move, Esc to cancel; an aria-live=\"assertive\" region says each step (\"Picked up Apples. Position 1 of 3.\")."
+				},
+				"data-sortable-handle": {
+					"type": "string",
+					"description": "Items are dragged only by the element inside them that matches this selector (a grip); it gets touch-action: none. Value: a CSS selector.",
+					"x-xon-kind": "selector",
+					"x-xon-elements": [
+						"any"
+					],
+					"examples": [
+						"<ul data-sortable data-sortable-handle=\".grip\">…</ul>"
+					],
+					"x-xon-part": "sortable",
+					"x-xon-a11y": "The keyboard works on the whole item."
+				},
+				"data-sortable-off": {
+					"type": "string",
+					"description": "Pauses sorting of the list (drag and keyboard). Value: no value.",
+					"x-xon-kind": "none",
+					"x-xon-elements": [
+						"any"
+					],
+					"examples": [
+						"<ul data-sortable data-sortable-off>…</ul>"
+					],
+					"x-xon-part": "sortable"
+				},
+				"data-sortable-label": {
+					"type": "string",
+					"description": "The name said for an item in the announcements (default: its text). Value: text.",
+					"x-xon-kind": "text",
+					"x-xon-elements": [
+						"any"
+					],
+					"examples": [
+						"<li data-sortable-label=\"Apples\">…</li>"
+					],
+					"x-xon-part": "sortable",
+					"x-xon-a11y": "Use it when the text of an item is long or has controls in it."
+				},
+				"data-sortable-help": {
+					"type": "string",
+					"description": "The instructions every item is described by, in your language (also data-sortable-grabbed, -moved, -dropped, -cancelled with {item}, {position}, {count}). Value: text.",
+					"x-xon-kind": "text",
+					"x-xon-elements": [
+						"any"
+					],
+					"examples": [
+						"<ul data-sortable data-sortable-help=\"Space: pick up, arrows: move, Space: drop\">…</ul>"
+					],
+					"x-xon-part": "sortable",
+					"x-xon-a11y": "Read by screen readers as the description of each item."
+				},
 				"data-table": {
 					"type": "string",
 					"description": "Makes the table sortable, filterable and paged, with the state announced to screen readers. Loads the part table. Value: name of the table; with a row that has blanks also the name of an xon.data list (orders, shop.orders).",
@@ -1919,6 +2011,7 @@
 				"data-key",
 				"data-confirm",
 				"data-xon",
+				"data-xon-words",
 				"data-xon-boost",
 				"data-xon-route",
 				"data-xon-key",
@@ -1979,6 +2072,11 @@
 				"data-xon-layout",
 				"data-transition",
 				"data-no-prefetch",
+				"data-sortable",
+				"data-sortable-handle",
+				"data-sortable-off",
+				"data-sortable-label",
+				"data-sortable-help",
 				"data-table",
 				"data-table-src",
 				"data-page-size",
@@ -2432,6 +2530,21 @@
 					],
 					"x-xon-part": "core"
 				},
+				"words": {
+					"anyOf": [
+						{
+							"type": "boolean"
+						},
+						{
+							"type": "string"
+						}
+					],
+					"description": "Where the plain words work: true (the default) everywhere except inside data-xon-words=\"off\"; \"scoped\" only inside data-xon-words=\"on\"; false nowhere (symbol tokens, components and scripts only). Also window.xonConfig.words.",
+					"examples": [
+						"xon.config({ words: 'scoped' })"
+					],
+					"x-xon-part": "core"
+				},
 				"allow": {
 					"anyOf": [
 						{
@@ -2620,7 +2733,9 @@
 				"xon-combobox",
 				"xon-date",
 				"xon-pagination",
-				"xon-table"
+				"xon-table",
+				"xon-multiselect",
+				"xon-countdown"
 			]
 		}
 	}

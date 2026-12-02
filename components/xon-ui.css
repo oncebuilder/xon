@@ -53,7 +53,28 @@ xon-table th, xon-table td { padding: .4em .6em; border-bottom: 1px solid var(--
 xon-table th button { font: inherit; font-weight: 600; border: 0; background: none; color: inherit; cursor: pointer; padding: 0 }
 xon-table .xon-table-pager { display: flex; flex-wrap: wrap; gap: .25em }
 
+/* multiselect */
+xon-multiselect .xon-multiselect-label { display: block; margin-bottom: .25em }
+xon-multiselect .xon-multiselect-chips { display: flex; flex-wrap: wrap; gap: .25em; margin: 0 0 .35em; padding: 0; list-style: none }
+xon-multiselect .xon-multiselect-chip { font: inherit; padding: .15em .55em; border: 1px solid var(--xon-ui-border); border-radius: 1em; background: none; color: inherit; cursor: pointer }
+xon-multiselect .xon-multiselect-list { border-radius: var(--xon-ui-radius); box-shadow: var(--xon-ui-shadow) }
+xon-multiselect [role="option"] { padding: .25em .6em; cursor: default }
+xon-multiselect .xon-multiselect-active { background: var(--xon-ui-accent); color: #fff; outline: 0 }
+xon-multiselect .xon-multiselect-all, xon-multiselect .xon-multiselect-none { font: inherit; margin-top: .35em; padding: .25em .6em; border: 1px solid var(--xon-ui-border); border-radius: var(--xon-ui-radius); background: none; color: inherit; cursor: pointer }
+xon-multiselect .xon-multiselect-count { margin-left: .5em; font-size: .875em }
+
+/* countdown */
+xon-countdown .xon-countdown-label { margin-right: .4em }
+xon-countdown .xon-countdown-time { font-weight: 600 }
+xon-countdown[finished] .xon-countdown-time { opacity: .6 }
+
+/* sortable lists (the part sortable: data-sortable) */
+[data-sortable]:not([data-sortable-handle]) > * { cursor: grab }
+.xon-sortable-active, .xon-sortable-active * { cursor: grabbing }
+.xon-sortable-dragging, .xon-sortable-grabbed { outline: 2px dashed var(--xon-ui-accent); outline-offset: 2px; background: color-mix(in srgb, var(--xon-ui-accent) 8%, transparent) }
+
 /* focus stays visible everywhere; motion only when wanted */
 xon-tabs :focus-visible, xon-accordion :focus-visible, xon-dialog :focus-visible, xon-menu :focus-visible, xon-toast :focus-visible,
-xon-combobox :focus-visible, xon-date :focus-visible, xon-pagination :focus-visible, xon-table :focus-visible { outline: 2px solid var(--xon-ui-accent); outline-offset: 2px }
+xon-combobox :focus-visible, xon-date :focus-visible, xon-pagination :focus-visible, xon-table :focus-visible, xon-multiselect :focus-visible,
+[data-sortable] > :focus-visible { outline: 2px solid var(--xon-ui-accent); outline-offset: 2px }
 @media (prefers-reduced-motion: reduce) { xon-toast .xon-toast-item { animation: none } }

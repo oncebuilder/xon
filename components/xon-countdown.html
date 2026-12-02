@@ -1,0 +1,13 @@
+<!-- xon-countdown: the time left until a moment or for a duration, without flooding screen readers. https://github.com/oncebuilder/xon (docs/ui.md) -->
+<span class="xon-countdown-label" id="{uid}-label">{label}</span>
+<span class="xon-countdown-timer" role="timer" aria-labelledby="{uid}-label {uid}-words">
+  <time class="xon-countdown-time" aria-hidden="true"></time>
+  <span class="xon-countdown-words" id="{uid}-words"></span>
+</span>
+<span class="xon-countdown-status" role="status"></span>
+<style>
+  :host { display: inline-block }
+  .xon-countdown-time { font-variant-numeric: tabular-nums }
+  .xon-countdown-words, .xon-countdown-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+</style>
+<script src="xon-countdown.js"></script>

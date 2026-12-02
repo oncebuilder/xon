@@ -134,12 +134,8 @@ something to keep the page safe), **warning** (shown in debug mode), **thrown** 
 | XON237 | run | there is no element with id="‹0›" to show or hide |
 | XON238 | run | there is no element with id="‹0›" to open |
 | XON239 | bind | xon.use() needs a named function - write function showMenu() { } or xon.use('showMenu', fn) |
-| XON240 | thrown | write the id of the element to ‹0›, like ‹1›="menu" |
-| XON241 | thrown | write the id of the <dialog> to open, like data-open="signup" |
 | XON242 | thrown | leave it empty inside the <dialog>, or write the id to close |
 | XON243 | thrown | write the id of the panel this tab shows, like data-tab="prices" |
-| XON245 | thrown | put it on a <form> and write the id of the element that shows the answer |
-| XON246 | thrown | the form needs an action on this site and method="get" or "post" |
 | XON247 | thrown | write only the name of your function, like ‹0›="showMenu" (and offer it with xon.use(showMenu)) |
 | XON248 | parse | an event needs an action ($handler, #include, %template, &event or ~/route) |
 | XON251 | thrown | write one key name, like data-key="Enter", "Escape" or "a" |
@@ -148,6 +144,7 @@ something to keep the page safe), **warning** (shown in debug mode), **thrown** 
 | XON254 | thrown | an xon.onError handler failed |
 | XON255 | thrown | Trusted Types: the policy "xon" takes only markup and script text that XON itself hands over (its sanitizer and sink) - refused |
 | XON256 | thrown | Trusted Types: not a script address of this site (or of the site of the xon script) - refused |
+| XON257 | note | ‹0›="‹1›" is not the id of an element - left to other scripts |
 
 ## Parts that print like the core
 
@@ -174,8 +171,11 @@ only the number and the values (look the number up here).
 | XON218 | security | the answer of "‹0›" is not a marked fragment (text/html + X-Xon-Fragment: 1) - inserted as text |
 | XON236 | parse | ‹0›="‹1›" - ‹2› |
 | XON244 | thrown | write an address on this site, like data-load="/latest-news" |
+| XON245 | thrown | put it on a <form> and write the id of the element that shows the answer |
+| XON246 | thrown | the form needs an action on this site and method="get" or "post" |
 | XON249 | request | refused: a #component must be sent as text/html with the header X-Xon-Fragment: 1, or come from a folder the script trusted - xon.include.trust('components/', { scripts: false }) |
 | XON250 | thrown | write a time, like data-every="30s", "500ms" or "2m" |
+| XON258 | note | data-load="‹0›" names a function, not an address - left to other scripts |
 
 ### resume (parts/xon.resume.js)
 
@@ -321,7 +321,7 @@ Each of these optional parts has its own numbers and prints its whole sentence i
 
 | Code | Message |
 | --- | --- |
-| XON800 | data-table belongs on a <table> element: <table data-table="orders"> ... </table> |
+| XON800 | data-table on a <…> is not a XON table (that is <table data-table="orders"> ... </table>) - left to other scripts |
 | XON801 | data-table="…" - give the table a name made of letters, like data-table="orders" (the name of your xon.data list) |
 | XON802 | two tables are named "…" - every table needs its own name, because the filter box, the pager and the status line find their table by it |
 | XON803 | data-table="…" - there is no list with this name yet. Make it before the table is used: xon.data('…', [ ... ]). To load the rows from the server write data-table-src="/address.json" instead. |
@@ -359,14 +359,16 @@ The accessible set of [ui.md](ui.md). Each prints its whole sentence.
 | XON450 | `<xon-combobox>` | src="…" of <xon-combobox> - suggestions only come from this site, like src="/cities" |
 | XON451 | `<xon-combobox>` | … must answer a JSON list, like ["Paris", "Rome"] or [{ "value": "FR", "label": "France" }] |
 | XON455 | `<xon-table>` | <xon-table> needs a <table data-table="orders"> inside it (docs/table.md) |
+| XON460 | `<xon-countdown>` | to="…" of <xon-countdown> is not a date and time - write one like to="2026-12-31T23:59:59Z" |
+| XON461 | `<xon-countdown>` | <xon-countdown> needs to="2026-12-31T23:59:59Z" or a duration like duration="10m", "1h30m" or "90" (seconds) - found duration="…" |
 
 ## Ranges
 
 | Numbers | Where |
 | --- | --- |
-| 100 - 256 | the core (and the parts request, resume, router, templates) |
+| 100 - 257 | the core (and the parts request, resume, router, templates) |
 | 400 - 414 | the components part |
-| 450 - 455 | the official components |
+| 450 - 461 | the official components |
 | 601 - 632 | the live part |
 | 651 - 666 | the offline part |
 | 701 - 702 | the animate part |

@@ -1,4 +1,4 @@
-/*! XON 2.1.1 part: router | MIT */
+/*! XON 2.1.2 part: router | MIT */
 // Navigation without a page load. The core loads this part the first time a page has a navigation
 // container or a route (xon.triggers), or when a script calls xon.router.go / push.
 //

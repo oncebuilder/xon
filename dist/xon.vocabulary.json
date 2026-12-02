@@ -1,7 +1,7 @@
 {
 	"name": "xon",
-	"version": "2.1.1",
-	"description": "Every attribute, symbol and API of XON 2.1.1, machine-readable: for editors, visual builders, linters and AI authoring. Built from docs/vocabulary/*.json by tools/vocab-build.js.",
+	"version": "2.1.2",
+	"description": "Every attribute, symbol and API of XON 2.1.2, machine-readable: for editors, visual builders, linters and AI authoring. Built from docs/vocabulary/*.json by tools/vocab-build.js.",
 	"parts": {
 		"core": {
 			"file": "docs/vocabulary/core.json",
@@ -61,6 +61,10 @@
 			"file": "docs/vocabulary/router.json",
 			"description": "Navigation without a page load (parts/xon.router.js): data-instant, data-load-into, data-xon-boost and ~/ routes. An answer is swapped only when the server marked it with a header (X-Xon-Fragment: 1 / X-Xon-Layout) or it comes from a location the script trusted."
 		},
+		"sortable": {
+			"file": "docs/vocabulary/sortable.json",
+			"description": "Reorder the children of an element by dragging (pointer events: mouse, pen, touch) or with the keyboard (Space picks up, arrows move, Space drops, Esc puts back), every step announced in a live region (parts/xon.sortable.js, loaded by the first data-sortable). With data-each on the same element the items of the data list are moved. docs/sortable.md."
+		},
 		"table": {
 			"file": "docs/vocabulary/table.json"
 		},
@@ -74,7 +78,7 @@
 		},
 		"ui": {
 			"file": "docs/vocabulary/ui.json",
-			"description": "The official accessible components in components/: ten file components built on native elements (dialog, details, popover, input type=date), with WAI-ARIA Authoring Practices keyboard behaviour. Optional look: components/xon-ui.css. List with SHA-256: components/manifest.json."
+			"description": "The official accessible components in components/: twelve file components built on native elements (dialog, details, popover, input type=date), with WAI-ARIA Authoring Practices keyboard behaviour. Optional look: components/xon-ui.css. List with SHA-256: components/manifest.json."
 		},
 		"validate": {
 			"file": "docs/vocabulary/validate.json",
@@ -89,7 +93,7 @@
 		{
 			"part": "core",
 			"name": "data-toggle",
-			"does": "A click shows the element with this id when it is hidden and hides it when it is shown.",
+			"does": "A click shows the element with this id when it is hidden and hides it when it is shown. A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257).",
 			"value": "id of the element to show or hide",
 			"kind": "id",
 			"elements": [
@@ -106,7 +110,7 @@
 		{
 			"part": "core",
 			"name": "data-show",
-			"does": "A click shows the element with this id.",
+			"does": "A click shows the element with this id. A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257).",
 			"value": "id of the element to show",
 			"kind": "id",
 			"elements": [
@@ -123,7 +127,7 @@
 		{
 			"part": "core",
 			"name": "data-hide",
-			"does": "A click hides the element with this id.",
+			"does": "A click hides the element with this id. A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257).",
 			"value": "id of the element to hide",
 			"kind": "id",
 			"elements": [
@@ -140,7 +144,7 @@
 		{
 			"part": "core",
 			"name": "data-open",
-			"does": "A click opens the <dialog> with this id as a modal dialog (an element with the popover attribute opens as a popover; anything else is simply shown).",
+			"does": "A click opens the <dialog> with this id as a modal dialog (an element with the popover attribute opens as a popover; anything else is simply shown). A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257).",
 			"value": "id of the <dialog> to open",
 			"kind": "id",
 			"elements": [
@@ -192,7 +196,7 @@
 		{
 			"part": "core",
 			"name": "data-load",
-			"does": "Fills the element with what the address answers, when the page opens.",
+			"does": "Fills the element with what the address answers, when the page opens. Next to data-require, or naming a function offered with xon.use, it is not an address and is left alone (debug note XON258).",
 			"value": "address on this site",
 			"kind": "url",
 			"elements": [
@@ -444,6 +448,20 @@
 			"a11y": null,
 			"example": "<button data-xon=\"@click$showMenu()\">Menu</button>",
 			"security": "Tokens are read by XON's parser, never run as JavaScript. The same rules hold as for the plain words: only offered functions, writes only on a real click or submit to allowed addresses, HTML only from marked answers."
+		},
+		{
+			"part": "core",
+			"name": "data-xon-words",
+			"does": "Switches the plain words (data-toggle, data-text, data-on-click ...) off for this element and everything inside it (\"off\"), or on again inside an \"off\" area or a page with xon.config({ words: 'scoped' }) (\"on\"). The nearest one wins; symbol tokens (data-xon) and component tags keep working. For pages that mix XON with Bootstrap or other libraries.",
+			"value": "off | on",
+			"kind": "text",
+			"elements": [
+				"any"
+			],
+			"symbol": null,
+			"a11y": null,
+			"example": "<div data-xon-words=\"off\"><a href=\"#home\" data-toggle=\"tab\">Home</a></div>",
+			"security": null
 		},
 		{
 			"part": "core",
@@ -1247,6 +1265,81 @@
 			"symbol": null,
 			"security": "A GET must never change anything on the server; this is an extra guard for sites where one does.",
 			"example": "<a href=\"/account/logout\" data-no-prefetch>Sign out</a>"
+		},
+		{
+			"part": "sortable",
+			"name": "data-sortable",
+			"does": "Makes the element children (list items, table rows, cards) sortable by drag and by keyboard; the event \"sorted\" { from, to, order } follows a drop that changed the order. With data-each on the same element the data list is reordered (one splice). Loads the part sortable.",
+			"value": "empty, horizontal or vertical",
+			"kind": "text",
+			"elements": [
+				"any"
+			],
+			"best": [
+				"ul",
+				"ol",
+				"tbody"
+			],
+			"symbol": null,
+			"a11y": "Each item gets tabindex=\"0\" and is described by the instructions; the keyboard alternative is Space / Enter to pick up and drop, arrow keys and Home / End to move, Esc to cancel; an aria-live=\"assertive\" region says each step (\"Picked up Apples. Position 1 of 3.\").",
+			"example": "<ul data-sortable data-on-sorted=\"saveOrder\"><li>Apples</li><li>Pears</li></ul>",
+			"security": null
+		},
+		{
+			"part": "sortable",
+			"name": "data-sortable-handle",
+			"does": "Items are dragged only by the element inside them that matches this selector (a grip); it gets touch-action: none.",
+			"value": "a CSS selector",
+			"kind": "selector",
+			"elements": [
+				"any"
+			],
+			"symbol": null,
+			"a11y": "The keyboard works on the whole item.",
+			"example": "<ul data-sortable data-sortable-handle=\".grip\">…</ul>",
+			"security": null
+		},
+		{
+			"part": "sortable",
+			"name": "data-sortable-off",
+			"does": "Pauses sorting of the list (drag and keyboard).",
+			"value": "no value",
+			"kind": "none",
+			"elements": [
+				"any"
+			],
+			"symbol": null,
+			"a11y": null,
+			"example": "<ul data-sortable data-sortable-off>…</ul>",
+			"security": null
+		},
+		{
+			"part": "sortable",
+			"name": "data-sortable-label",
+			"does": "The name said for an item in the announcements (default: its text).",
+			"value": "text",
+			"kind": "text",
+			"elements": [
+				"any"
+			],
+			"symbol": null,
+			"a11y": "Use it when the text of an item is long or has controls in it.",
+			"example": "<li data-sortable-label=\"Apples\">…</li>",
+			"security": null
+		},
+		{
+			"part": "sortable",
+			"name": "data-sortable-help",
+			"does": "The instructions every item is described by, in your language (also data-sortable-grabbed, -moved, -dropped, -cancelled with {item}, {position}, {count}).",
+			"value": "text",
+			"kind": "text",
+			"elements": [
+				"any"
+			],
+			"symbol": null,
+			"a11y": "Read by screen readers as the description of each item.",
+			"example": "<ul data-sortable data-sortable-help=\"Space: pick up, arrows: move, Space: drop\">…</ul>",
+			"security": null
 		},
 		{
 			"part": "table",
@@ -2436,15 +2529,24 @@
 			"does": "Tells the part that the person signs out: the offline queue and every saved copy are removed."
 		},
 		{
+			"part": "sortable",
+			"name": "sorted",
+			"does": "A drop changed the order: { from, to, order } - old and new position (from 0) and the new order (data-each-key values, else data-value / id of each item, else the old positions). Heard with data-on-sorted.",
+			"elements": [
+				"any"
+			]
+		},
+		{
 			"part": "ui",
 			"name": "choose",
-			"does": "A component says what was chosen: xon-tabs { index, label }, xon-menu { index, text, value }, xon-combobox { value, label }, xon-date { value }, xon-pagination { page }. Heard with data-on-choose on the tag; it bubbles.",
+			"does": "A component says what was chosen: xon-tabs { index, label }, xon-menu { index, text, value }, xon-combobox { value, label }, xon-date { value }, xon-pagination { page }, xon-multiselect { values, labels, value, label, selected }. Heard with data-on-choose on the tag; it bubbles.",
 			"elements": [
 				"xon-tabs",
 				"xon-menu",
 				"xon-combobox",
 				"xon-date",
-				"xon-pagination"
+				"xon-pagination",
+				"xon-multiselect"
 			]
 		},
 		{
@@ -2461,6 +2563,14 @@
 			"does": "xon-dialog: the dialog closed, { value } (its return value).",
 			"elements": [
 				"xon-dialog"
+			]
+		},
+		{
+			"part": "ui",
+			"name": "done",
+			"does": "xon-countdown: the time is up, {}.",
+			"elements": [
+				"xon-countdown"
 			]
 		},
 		{
@@ -2682,6 +2792,56 @@
 				"xon-table.js"
 			],
 			"example": "<xon-table filter=\"Filter orders\"><table data-table=\"orders\">...</table></xon-table>"
+		},
+		{
+			"part": "ui",
+			"name": "xon-multiselect",
+			"does": "Several values from one list: a filter field, the chosen values as chips that remove them, Select all / Clear and an optional maximum. Options: a <select multiple> inside the tag (it works without JavaScript; its name, required and selected options are taken over) or options=\"a|b\". The form gets one value per chosen option (name=\"tags[]\").",
+			"a11y": "role=combobox with aria-controls, aria-expanded, aria-activedescendant and a real <label>; role=listbox aria-multiselectable=true with aria-selected / aria-disabled options; chips are buttons named \"Remove <label>\"; a status region says what changed; the count describes the field; required uses the field's own validity.",
+			"keyboard": "Typing filters; Down/Up open and move (wrapping); Enter chooses or un-chooses; Esc closes, a second Esc empties the filter; Backspace in the empty field removes the last chip; Left in the empty field goes to the chips; Delete/Backspace on a chip removes it.",
+			"attributes": {
+				"label": "label of the field",
+				"name": "name the form sends (one value per chosen option)",
+				"options": "a|b|c",
+				"value": "start values: a|b",
+				"max": "how many can be chosen at most",
+				"placeholder / required / disabled": "as on <input>",
+				"select-all / select-none": "words of the two buttons",
+				"count / count-one / added / removed / full / remove / chosen / chosen-count / required-message": "what a screen reader hears ({n}, {label})"
+			},
+			"events": {
+				"choose": "{ values, labels, value, label, selected }"
+			},
+			"files": [
+				"xon-multiselect.html",
+				"xon-multiselect.js"
+			],
+			"example": "<xon-multiselect label=\"Tags\" max=\"3\"><select name=\"tags[]\" multiple><option value=\"a\">Alpha</option><option value=\"b\">Beta</option></select></xon-multiselect>"
+		},
+		{
+			"part": "ui",
+			"name": "xon-countdown",
+			"does": "The time left until a moment (to) or for a duration; \"done\" at the end.",
+			"a11y": "The clock is role=timer (not live) named by the label and the time in words; a status region speaks only at the milestones and at the end - never every second. It stops ticking while the page is hidden or the tag is off screen.",
+			"keyboard": "Nothing to operate.",
+			"attributes": {
+				"to": "a date and time: 2026-12-31T23:59:59Z",
+				"duration": "10m, 1h30m, 2d, 90 (seconds)",
+				"label": "what is counted down",
+				"milestones": "when the time left is said: \"1h 10m 1m 10s\" (default), \"off\"",
+				"done": "what is said at the end (default \"Time is up\")",
+				"left": "\"{time} left\"",
+				"paused": "stops a duration (remove it to go on)",
+				"finished": "set by the component at the end"
+			},
+			"events": {
+				"done": "{}"
+			},
+			"files": [
+				"xon-countdown.html",
+				"xon-countdown.js"
+			],
+			"example": "<xon-countdown label=\"Offer ends in\" to=\"2026-12-31T23:59:59Z\"></xon-countdown>"
 		}
 	],
 	"config": [
@@ -2720,6 +2880,13 @@
 			"type": "boolean",
 			"does": "false: XON does not start by itself when the page is ready; call xon.init(). Script tag: data-autoinit=\"false\".",
 			"example": "window.xonConfig = { autoInit: false }"
+		},
+		{
+			"part": "core",
+			"name": "words",
+			"type": "boolean|string",
+			"does": "Where the plain words work: true (the default) everywhere except inside data-xon-words=\"off\"; \"scoped\" only inside data-xon-words=\"on\"; false nowhere (symbol tokens, components and scripts only). Also window.xonConfig.words.",
+			"example": "xon.config({ words: 'scoped' })"
 		},
 		{
 			"part": "core",

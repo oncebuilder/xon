@@ -1,4 +1,4 @@
-/*! XON 2.1.1 part: lint | MIT */
+/*! XON 2.1.2 part: lint | MIT */
 // The checks behind xon.validate(), tools/lint.js and the test helpers: HTML validity (a strict,
 // documented SUBSET - this is not the W3C validator), static accessibility checks (no rendering:
 // colour contrast is out of scope) and the XON rules. ONE dependency-free file:
@@ -106,11 +106,12 @@
 	// (tests/unit/tools.test.js keeps the two in step); a vocabulary passed to checkXon() adds to this list.
 	var CORE_WORDS = 'toggle=id show=id hide=id open=id close=id tabs=none tab=id load=url every=time when-visible=none load-into=id instant=none show-result-in=id@form text=condition model=store-path@input,select,textarea each=store-path each-key=name if=condition wait=number once=none key=text confirm=text ' +
 		// attributes of the optional parts (xon.triggers) and of the core's own machinery
-		'virtual live offline table enter leave move rule step error-in optimistic xon xon-boost xon-key xon-route xon-layout';
+		'virtual live offline table enter leave move rule step error-in optimistic sortable xon xon-boost xon-key xon-route xon-layout xon-words';
 	// known, but never offered as "did you mean": what the core writes itself and the settings of its own <script> tag
 	var QUIET_WORDS = words('xon-state xon-status path allow trust debug parts autoinit tablist binded bindedd command commands query queries require');
 	var COMMON_DATA = words('id ids test testid name value type index url src href target action role state theme label title item items list row col tag date time size mode lang kind sort page user count total price');
 	var EVENTS = words('click dblclick input change submit reset keydown keyup keypress focus blur focusin focusout mouseenter mouseleave mouseover mouseout mousedown mouseup mousemove pointerdown pointerup pointermove scroll wheel touchstart touchend touchmove load error toggle invalid contextmenu drop dragstart dragend dragover paste copy cut select');
+	var BOOTSTRAP = words('tab pill collapse dropdown modal tooltip popover button buttons offcanvas list');
 	var CLICK_WORDS = ['data-on-click', 'data-toggle', 'data-show', 'data-hide', 'data-open', 'data-close', 'data-tab', 'onclick'];
 	var MODIFIERS = words('prevent stop once self passive capture outside window document confirm debounce throttle ctrl alt shift meta');
 	var KEY_MODIFIERS = words('enter esc escape space tab up down left right delete backspace');
@@ -741,6 +742,8 @@
 		c.all.forEach(function (node) {
 			var tag = node.tag, a = node.attrs, i;
 			if (node.foreign) return;
+			// inside data-xon-words="off" the plain-word names are another library's: only data-xon is checked
+			var mark = a['data-xon-words'] !== undefined ? node : up(node, function (p) { return p.attrs && p.attrs['data-xon-words'] !== undefined; }), wordsOff = !!mark && mark.attrs['data-xon-words'] === 'off';
 			if (!ELEMENTS[tag] && !custom(tag) && !OBSOLETE[tag]) add('component-name', node, '<' + tag + '> is not an HTML element, and XON only loads a component for a tag with a hyphen', 'name it with a hyphen, like <' + tag + '-box>', null, 'component');
 
 			for (i = 0; i < node.list.length; i++) {
@@ -752,6 +755,7 @@
 				if (name.indexOf('data-') !== 0) continue;
 				var word = name.slice(5), info = isKnown(name);
 				if (name === 'data-xon') { xonAttribute(node, value); continue; }
+				if (wordsOff) continue;
 				if (!info) {
 					if (word.indexOf('on-') === 0 && XON_WORD.test(word.slice(3))) {
 						if (!XON_NAME.test(value)) add('handler-name', node, name + '="' + value + '" - the value must be only the name of your function', 'write ' + name + '="' + (/^([A-Za-z_$][\w$]*)/.exec(value) || [0, 'showMenu'])[1] + '" and offer the function with xon.use(' + (/^([A-Za-z_$][\w$]*)/.exec(value) || [0, 'showMenu'])[1] + ')', name);
@@ -775,6 +779,8 @@
 						if (name === 'data-load-into') { value = value.replace(/^#/, ''); if (!XON_ID.test(value)) break; }
 						if (name === 'data-show-result-in' && tag !== 'form') { add('form-action', node, 'data-show-result-in is on a <' + tag + '>: it belongs on the <form> whose answer is shown', 'move it to the <form>', name); break; }
 						if (dynamic(value)) break;
+						// a value XON leaves to other scripts (not an id; a Bootstrap word no element has as its id): a warning
+						if (/^(toggle|show|hide|open)$/.test(word) && (!XON_ID.test(value) || (BOOTSTRAP[value] && !c.hasId(value)))) { add('target-id', node, name + '="' + value + '" is not the id of an element, so XON leaves it to other scripts', 'for XON write the id of an element, like ' + name + '="menu"; for another library mark the area with data-xon-words="off"', name, null, 'warning'); break; }
 						if (!XON_ID.test(value)) add('target-id', node, name + '="' + value + '" - the value must be the id of an element', 'write the id without # or spaces, like ' + name + '="menu"', name);
 						else if (!c.hasId(value)) add('target-id', node, name + '="' + value + '", but no element has id="' + value + '"', 'add id="' + value + '" to the element to ' + (word === 'show-result-in' ? 'show the answer in' : word.replace('-into', ' into')) + (nearest(value, c.ids, 2) ? ' - or did you mean "' + nearest(value, c.ids, 2) + '"?' : ''), name);
 						break;
@@ -878,6 +884,6 @@
 	lib.check = check;
 	lib.words = function (vocabulary) { return Object.keys(wordList(vocabulary)).sort(); };
 	lib.tables = { elements: ELEMENTS, global: GLOBAL, aria: ARIA, roles: ROLES };
-	lib.version = '2.1.1';
+	lib.version = '2.1.2';
 	return lib;
 });

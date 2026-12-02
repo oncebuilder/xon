@@ -62,17 +62,17 @@ A full token: `data-xon="@click$addToCart('tea')~>#basket|append"`. Several toke
 ### Plain words (generated)
 
 <!-- llms-build: words -->
-Plain words of the core (XON 2.1.1, from `docs/vocabulary/core.json`). Value shapes: an **id** is written without `#`; a **store path** is `name.value`; a **function** is only its name.
+Plain words of the core (XON 2.1.2, from `docs/vocabulary/core.json`). Value shapes: an **id** is written without `#`; a **store path** is `name.value`; a **function** is only its name.
 
 | Word | Value | What it does | Symbol form |
 | --- | --- | --- | --- |
-| `data-toggle` | id of the element to show or hide | A click shows the element with this id when it is hidden and hides it when it is shown. | `@click$xon.ui.toggle('menu', $this)` |
-| `data-show` | id of the element to show | A click shows the element with this id. | `@click$xon.ui.show('help', $this)` |
-| `data-hide` | id of the element to hide | A click hides the element with this id. | `@click$xon.ui.hide('help', $this)` |
-| `data-open` | id of the \<dialog> to open | A click opens the \<dialog> with this id as a modal dialog (an element with the popover attribute opens as a popover; anything else is simply shown). | `@click$xon.ui.open('signup', $this)` |
+| `data-toggle` | id of the element to show or hide | A click shows the element with this id when it is hidden and hides it when it is shown. A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257). | `@click$xon.ui.toggle('menu', $this)` |
+| `data-show` | id of the element to show | A click shows the element with this id. A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257). | `@click$xon.ui.show('help', $this)` |
+| `data-hide` | id of the element to hide | A click hides the element with this id. A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257). | `@click$xon.ui.hide('help', $this)` |
+| `data-open` | id of the \<dialog> to open | A click opens the \<dialog> with this id as a modal dialog (an element with the popover attribute opens as a popover; anything else is simply shown). A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257). | `@click$xon.ui.open('signup', $this)` |
 | `data-close` | empty inside the dialog, or the id of the dialog to close | A click closes the \<dialog> or popover the element is in (empty value), or the one with the given id. | `@click$xon.ui.close($this)` |
 | `data-tab` | id of the panel this tab shows | A tab button: a click shows the panel with this id and hides the other panels of the data-tabs group. | `@click$xon.ui.tab('one', $this) @keydown$xon.ui.tabKey($event, $this)` |
-| `data-load` | address on this site | Fills the element with what the address answers, when the page opens. | `@load#get:/latest-news~>(this)` |
+| `data-load` | address on this site | Fills the element with what the address answers, when the page opens. Next to data-require, or naming a function offered with xon.use, it is not an address and is left alone (debug note XON258). | `@load#get:/latest-news~>(this)` |
 | `data-every` | a time of at least 250ms: 30s, 500ms, 2m | With data-load: loads again after every period, while the tab is visible. | `@every(30s)#get:/latest-news~>(this)` |
 | `data-when-visible` | no value | With data-load: loads only when the element scrolls into view, once. | `@visible.once#get:/comments~>(this)` |
 | `data-show-result-in` | id of the element that shows the answer | Sends the form in the background (method and action of the form) and shows the answer in the element with this id. | `@submit#post:/subscribe~>#result` |
@@ -89,6 +89,7 @@ Plain words of the core (XON 2.1.1, from `docs/vocabulary/core.json`). Value sha
 | `data-key` | name of a key: Enter | With data-on-keydown / data-on-keyup: only for this key (Enter, Escape, ArrowUp, a letter …). | `@keydown.enter$add($event, $this)` |
 | `data-confirm` | the question to ask | With data-on-\<event> (or the .confirm modifier): asks this question first; the function runs only after OK. | `@click.confirm$removeItem($event, $this)` |
 | `data-xon` | symbol tokens | The symbol syntax (level 3): one or more tokens separated by spaces. See "symbols". |  |
+| `data-xon-words` | off \| on | Switches the plain words (data-toggle, data-text, data-on-click ...) off for this element and everything inside it ("off"), or on again inside an "off" area or a page with xon.config({ words: 'scoped' }) ("on"). The nearest one wins; symbol tokens (data-xon) and component tags keep working. For pages that mix XON with Bootstrap or other libraries. |  |
 | `data-xon-boost` | CSS selector of the element the pages load into: #content | Links and forms inside go through the router: the answer is put into the element the selector names, without a full page load (when the server marks the answer as a fragment). |  |
 | `data-xon-route` | no value | On a link outside a data-xon-boost area: XON marks it as the link of the current page (class xon-active and aria-current="page") when its address is the page shown. |  |
 | `data-xon-key` | name of a field: id | Older spelling of data-each-key (also read by % templates). | `:each(todos, id)` |
@@ -111,6 +112,7 @@ Words of the parts (each part downloads by itself the first time a page uses one
 - **optimistic**: `data-optimistic`, `data-optimistic-add`, `data-optimistic-first`, `data-optimistic-keep`, `data-optimistic-error`, `data-optimistic-class`
 - **resume**: `data-xon-resume`
 - **router**: `data-load-into`, `data-instant`, `data-xon-layout`, `data-transition`, `data-no-prefetch`
+- **sortable**: `data-sortable`, `data-sortable-handle`, `data-sortable-off`, `data-sortable-label`, `data-sortable-help`
 - **table**: `data-table`, `data-table-src`, `data-page-size`, `data-row-key`, `data-filter-fields`, `data-table-virtual`, `data-total`, `data-sort`, `data-type`, `data-value`, `data-table-filter`, `data-table-pager`, `data-table-status`
 - **tabs**: `data-tabs`
 - **validate**: `data-rule`, `data-message`, `data-message-<rule>`, `data-error-in`, `data-errors-in`, `data-errors-title`, `data-step`, `data-step-next`, `data-step-back`, `data-step-list`
@@ -179,6 +181,7 @@ Settings: `xon.config({ … })` in your script, or `window.xonConfig = { … }` 
 | `api` | `string|function` | Where #file includes are fetched: '' (files under path), an address with {file}, or a function that returns the address. |
 | `parts` | `string` | The folder of the optional parts (default: parts/ next to the xon script). Must be on this site or on the site of the xon script, else ignored and reported (XON225). Script tag: data-parts. Parts are scripts: the same rule as the Trusted Types policy - this site or the xon script's site only. |
 | `autoInit` | `boolean` | false: XON does not start by itself when the page is ready; call xon.init(). Script tag: data-autoinit="false". |
+| `words` | `boolean|string` | Where the plain words work: true (the default) everywhere except inside data-xon-words="off"; "scoped" only inside data-xon-words="on"; false nowhere (symbol tokens, components and scripts only). Also window.xonConfig.words. |
 | `allow` | `string|string[]` | Object names whose functions markup may call (as xon.registry.allow). Prefer xon.use(fn). Script tag: data-allow. Everything inside an allowed object becomes callable from markup. |
 | `trust` | `string|string[]` | Folders whose loaded HTML is inserted as it is and whose scripts run (as xon.include.trust). Script tag: data-trust. Only folders visitors can not write to. |
 | `allowOrigins` | `string|string[]` | Other sites (origins) includes and data-require may load from. Empty = this site only. Under Trusted Types a script is still loaded only from this site or the xon script's site (XON256). |
@@ -410,8 +413,18 @@ text user-card .job = Engineer
 text user-card .card = Ada Engineer Writes the first program.
 ```
 
-Ten accessible components ship with XON (`<xon-tabs>`, `<xon-dialog>`, `<xon-menu>`, `<xon-combobox>` …):
-[docs/ui.md](docs/ui.md).
+Twelve accessible components ship with XON (`<xon-tabs>`, `<xon-dialog>`, `<xon-menu>`, `<xon-combobox>`,
+`<xon-multiselect>`, `<xon-countdown>` …): [docs/ui.md](docs/ui.md). A list people reorder by dragging or with the
+keyboard is `data-sortable` (part sortable, [docs/sortable.md](docs/sortable.md)).
+
+### Pages that also use other libraries
+
+Bootstrap and older scripts use some of the same `data-*` names. A `data-toggle` / `data-show` / `data-hide` /
+`data-open` value that is not an id (`"#x"`, `".menu"`) or is a Bootstrap word (`tab`, `pill`, `dropdown` …) with no
+such element is left alone (debug note `XON257`); so is a `data-load` that names a function. Mark another library's
+area with `data-xon-words="off"` (`"on"` switches back inside), or set `xon.config({ words: 'scoped' })` (plain words
+only inside `data-xon-words="on"`) or `{ words: false }`. Symbol tokens and component tags always work.
+See [docs/guide.md](docs/guide.md#6-using-xon-with-other-libraries).
 
 ### Boot build
 

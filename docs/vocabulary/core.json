@@ -4,7 +4,7 @@
   "attributes": [
     {
       "name": "data-toggle",
-      "does": "A click shows the element with this id when it is hidden and hides it when it is shown.",
+      "does": "A click shows the element with this id when it is hidden and hides it when it is shown. A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257).",
       "value": "id of the element to show or hide",
       "kind": "id",
       "elements": [
@@ -20,7 +20,7 @@
     },
     {
       "name": "data-show",
-      "does": "A click shows the element with this id.",
+      "does": "A click shows the element with this id. A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257).",
       "value": "id of the element to show",
       "kind": "id",
       "elements": [
@@ -36,7 +36,7 @@
     },
     {
       "name": "data-hide",
-      "does": "A click hides the element with this id.",
+      "does": "A click hides the element with this id. A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257).",
       "value": "id of the element to hide",
       "kind": "id",
       "elements": [
@@ -52,7 +52,7 @@
     },
     {
       "name": "data-open",
-      "does": "A click opens the <dialog> with this id as a modal dialog (an element with the popover attribute opens as a popover; anything else is simply shown).",
+      "does": "A click opens the <dialog> with this id as a modal dialog (an element with the popover attribute opens as a popover; anything else is simply shown). A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257).",
       "value": "id of the <dialog> to open",
       "kind": "id",
       "elements": [
@@ -101,7 +101,7 @@
     },
     {
       "name": "data-load",
-      "does": "Fills the element with what the address answers, when the page opens.",
+      "does": "Fills the element with what the address answers, when the page opens. Next to data-require, or naming a function offered with xon.use, it is not an address and is left alone (debug note XON258).",
       "value": "address on this site",
       "kind": "url",
       "elements": [
@@ -337,6 +337,19 @@
       "a11y": null,
       "example": "<button data-xon=\"@click$showMenu()\">Menu</button>",
       "security": "Tokens are read by XON's parser, never run as JavaScript. The same rules hold as for the plain words: only offered functions, writes only on a real click or submit to allowed addresses, HTML only from marked answers."
+    },
+    {
+      "name": "data-xon-words",
+      "does": "Switches the plain words (data-toggle, data-text, data-on-click ...) off for this element and everything inside it (\"off\"), or on again inside an \"off\" area or a page with xon.config({ words: 'scoped' }) (\"on\"). The nearest one wins; symbol tokens (data-xon) and component tags keep working. For pages that mix XON with Bootstrap or other libraries.",
+      "value": "off | on",
+      "kind": "text",
+      "elements": [
+        "any"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "example": "<div data-xon-words=\"off\"><a href=\"#home\" data-toggle=\"tab\">Home</a></div>",
+      "security": null
     },
     {
       "name": "data-xon-boost",
@@ -959,6 +972,12 @@
       "type": "boolean",
       "does": "false: XON does not start by itself when the page is ready; call xon.init(). Script tag: data-autoinit=\"false\".",
       "example": "window.xonConfig = { autoInit: false }"
+    },
+    {
+      "name": "words",
+      "type": "boolean|string",
+      "does": "Where the plain words work: true (the default) everywhere except inside data-xon-words=\"off\"; \"scoped\" only inside data-xon-words=\"on\"; false nowhere (symbol tokens, components and scripts only). Also window.xonConfig.words.",
+      "example": "xon.config({ words: 'scoped' })"
     },
     {
       "name": "allow",

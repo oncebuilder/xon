@@ -1,4 +1,4 @@
-/*! XON 2.1.1 part: templates | MIT */
+/*! XON 2.1.2 part: templates | MIT */
 // The "%" symbol: render a JSON data island (or a store, or a JSON address) through row markup.
 // The core loads this part the first time a %token runs (data-each and {name} blanks are core).
 //

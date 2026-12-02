@@ -10,7 +10,7 @@ const B = require('../lib/browser');
 const ready = (t, page, selector) => t.until(page, sel => !!(window.xon.parts && window.xon.parts.components) && document.querySelectorAll(sel).length > 0 && [...document.querySelectorAll(sel)].every(el => xon.parts.components.has(el)), selector, 6000);
 const errors = page => page.evaluate(() => window.__errors.map(e => e.message));
 const focused = page => page.evaluate(() => { const a = document.activeElement; return a ? (a.id || a.textContent.trim()) : null; });
-const UI = ['xon-tabs', 'xon-accordion', 'xon-dialog', 'xon-menu', 'xon-toast', 'xon-tooltip', 'xon-combobox', 'xon-date', 'xon-pagination', 'xon-table'];
+const UI = ['xon-tabs', 'xon-accordion', 'xon-dialog', 'xon-menu', 'xon-toast', 'xon-tooltip', 'xon-combobox', 'xon-date', 'xon-pagination', 'xon-table', 'xon-multiselect', 'xon-countdown'];
 
 test('UI the manifest lists every component with its version, files, size and sha256 integrity (and they match the files)', async () => {
   const dir = path.join(B.ROOT, 'components'), m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
@@ -302,6 +302,107 @@ test('UI xon-table: the table part with a labelled filter, a status line, a page
   await t.until(page, () => document.querySelector('#xt .xon-table-status').textContent === 'Page 1 of 1, 1 of 3 rows');
   eq(await page.evaluate(() => document.querySelector('#xt nav').hidden), true);
   eq(await errors(page), []);
+});
+
+// ---- 2.1.2: xon-multiselect, xon-countdown ----
+/** the accessibility checks of the lint part (xon.validate) on the rendered component: no a11y / html error */
+const a11y = (page, sel) => page.evaluate(s => xon.validate(document.querySelector(s).outerHTML).then(list => list.filter(f => f.severity === 'error' && /^(a11y|html)\//.test(f.rule)).map(f => f.rule + ': ' + f.message)), sel);
+
+test('UI xon-multiselect: a <select multiple> inside is taken over; combobox + multi-select listbox; Down / Enter choose, max, chips, FormData name[]', async t => {
+  const page = await t.page(`<form id="f"><xon-multiselect id="ms" label="Tags" max="2" data-on-choose="heard">
+      <select name="tags[]" multiple><option value="a" selected>Alpha</option><option value="b">Beta</option><option value="c">&lt;b&gt;Gamma&lt;/b&gt;</option><option value="d" disabled>Delta</option></select>
+    </xon-multiselect><button id="go">Go</button></form><p id="out"></p>`, { script: `xon.use(function heard(e) { document.getElementById('out').textContent += e.detail.values.join('+') + (e.detail.selected ? '(+' : '(-') + e.detail.label + ');'; });` });
+  await ready(t, page, 'xon-multiselect');
+  const st = () => page.evaluate(() => { const h = document.getElementById('ms'), i = h.querySelector('[role=combobox]'), l = h.querySelector('[role=listbox]');
+    return { form: new FormData(document.getElementById('f')).getAll('tags[]').join(), chips: [...h.querySelectorAll('.xon-multiselect-chip')].map(c => c.getAttribute('aria-label')).join('|'), expanded: i.getAttribute('aria-expanded'),
+      sel: [...l.querySelectorAll('[role=option]')].map(o => (o.getAttribute('aria-selected') === 'true' ? '+' : '-') + (o.getAttribute('aria-disabled') ? '!' : '')).join(''), status: h.querySelector('.xon-multiselect-status').textContent, value: h.value.join() }; });
+  eq(await page.evaluate(() => { const h = document.getElementById('ms'), i = h.querySelector('[role=combobox]'), l = h.querySelector('[role=listbox]');
+    return [i.labels[0].textContent, i.getAttribute('aria-controls') === l.id, l.getAttribute('aria-multiselectable'), l.getAttribute('aria-labelledby') === i.labels[0].id, h.querySelector('select').disabled, document.getElementById(i.getAttribute('aria-describedby')).textContent]; }),
+    ['Tags', true, 'true', true, true, '1 chosen / 2']);
+  eq(await st(), { form: 'a', chips: 'Remove Alpha', expanded: 'false', sel: '+---!', status: '', value: 'a' });
+  await page.focus('#ms [role=combobox]');
+  await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown');
+  eq((await st()).expanded, 'true');
+  eq(await page.evaluate(() => document.getElementById(document.querySelector('#ms [role=combobox]').getAttribute('aria-activedescendant')).textContent), 'Beta');
+  await page.keyboard.press('Enter');
+  eq(await st(), { form: 'a,b', chips: 'Remove Alpha|Remove Beta', expanded: 'true', sel: '++-!-!', status: 'Beta chosen. You can choose up to 2', value: 'a,b' });
+  await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter');
+  eq((await st()).form, 'a,b', 'full: Gamma can not be added');
+  eq(await page.evaluate(() => document.querySelectorAll('#ms [role=option]')[2].textContent), '<b>Gamma</b>', 'labels are text');
+  await page.keyboard.press('Backspace');
+  eq((await st()).form, 'a', 'Backspace in the empty field removes the last chip');
+  await page.keyboard.type('gam');
+  eq(await page.evaluate(() => [[...document.querySelectorAll('#ms [role=option]')].map(o => o.textContent).join(), document.querySelector('#ms .xon-multiselect-status').textContent]), ['<b>Gamma</b>', '1 option']);
+  await page.keyboard.press('Escape'); eq((await st()).expanded, 'false');
+  await page.keyboard.press('Escape'); eq(await page.evaluate(() => document.querySelector('#ms [role=combobox]').value), '');
+  eq(await page.textContent('#out'), 'a+b(+Beta);a(-Beta);');
+  eq(await a11y(page, '#ms'), []);
+  eq(await errors(page), []); eq(t.pageErrors, []);
+});
+
+test('UI xon-multiselect: chips by keyboard (Left from the field, Tab, Delete / Backspace), mouse, Select all / Clear, required, reset, el.value, options=', async t => {
+  const page = await t.page(`<form id="f"><xon-multiselect id="ms" label="Colours" name="c" options="Red|Green|Blue" value="Red|Blue" required></xon-multiselect><button id="go">Go</button></form>`);
+  await ready(t, page, 'xon-multiselect');
+  const form = () => page.evaluate(() => new FormData(document.getElementById('f')).getAll('c').join());
+  eq(await form(), 'Red,Blue');
+  await page.focus('#ms [role=combobox]'); await page.keyboard.press('ArrowLeft');
+  eq(await page.evaluate(() => [document.activeElement.getAttribute('aria-label'), document.querySelector('#ms .xon-multiselect-chips').getAttribute('aria-label')]), ['Remove Blue', 'Chosen']);
+  await page.keyboard.press('Shift+Tab'); eq(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), 'Remove Red');
+  await page.keyboard.press('Delete');
+  eq([await form(), await page.evaluate(() => document.activeElement.getAttribute('aria-label'))], ['Blue', 'Remove Blue'], 'the focus stays on the chips');
+  await page.keyboard.press('Backspace');
+  eq([await form(), await page.evaluate(() => document.activeElement.getAttribute('role'))], ['', 'combobox'], 'the last chip gone: the focus goes to the field');
+  await page.evaluate(() => { document.getElementById('ms').value = 'Blue'; });
+  await page.click('#ms .xon-multiselect-all'); eq(await form(), 'Blue,Red,Green');
+  eq(await page.evaluate(() => document.querySelector('#ms .xon-multiselect-all').disabled), false);
+  await page.click('#ms .xon-multiselect-chip'); eq(await form(), 'Red,Green', 'a click on a chip removes it');
+  await page.click('#ms .xon-multiselect-none'); eq(await form(), '');
+  eq(await page.evaluate(() => [document.getElementById('f').checkValidity(), document.querySelector('#ms [role=combobox]').validationMessage]), [false, 'Choose at least one.']);
+  await page.click('#ms [role=combobox]'); await page.keyboard.press('ArrowDown');
+  await page.click('#ms [role=option]:nth-child(2)');
+  eq([await form(), await page.evaluate(() => document.getElementById('f').checkValidity())], ['Green', true]);
+  await page.evaluate(() => { document.getElementById('ms').value = ['Blue', 'nope', 'Red']; });
+  eq(await form(), 'Blue,Red');
+  await page.evaluate(() => document.getElementById('f').reset());
+  eq(await form(), 'Red,Blue', 'reset: the start values');
+  eq(await a11y(page, '#ms'), []);
+  eq(await errors(page), []);
+});
+
+test('UI xon-countdown: role=timer with words; no per-second announcement - only milestones and done; "done" once; finished', async t => {
+  const page = await t.page(`<xon-countdown id="cd" label="Offer ends in" duration="3" milestones="2s" done="Over" data-on-done="heard"></xon-countdown><p id="out"></p>`,
+    { script: `xon.use(function heard() { document.getElementById('out').textContent += 'done;'; });` });
+  await ready(t, page, 'xon-countdown');
+  await page.evaluate(() => { window.said = []; new MutationObserver(() => { const t = document.querySelector('#cd .xon-countdown-status').textContent; if (t) window.said.push(t); }).observe(document.querySelector('#cd .xon-countdown-status'), { childList: true, characterData: true, subtree: true }); });
+  eq(await page.evaluate(() => { const tm = document.querySelector('#cd [role=timer]'); return [tm.getAttribute('aria-labelledby').split(' ').map(id => document.getElementById(id).textContent).join(' | '), document.querySelector('#cd time').textContent, document.querySelector('#cd time').getAttribute('aria-hidden'), document.querySelector('#cd .xon-countdown-status').getAttribute('role'), tm.getAttribute('aria-live')]; }),
+    ['Offer ends in | 3 seconds', '00:03', 'true', 'status', null]);
+  await t.until(page, () => document.getElementById('cd').hasAttribute('finished'), null, 6000);
+  await page.waitForTimeout(300);
+  eq(await page.evaluate(() => [window.said, document.querySelector('#cd time').textContent, document.getElementById('out').textContent]), [['2 seconds left', 'Over'], '00:00', 'done;']);
+  eq(await a11y(page, '#cd'), []);
+  eq(await errors(page), []); eq(t.pageErrors, []);
+});
+
+test('UI xon-countdown: to= a date (days in words), a past date is done at once, paused, off screen it does not tick, wrong values are reported', async t => {
+  const page = await t.page(`<p lang="en"><xon-countdown id="far" label="Launch" to="2099-01-01T00:00:00Z"></xon-countdown></p>
+    <xon-countdown id="past" to="2000-01-01T00:00:00Z" data-on-done="heard"></xon-countdown>
+    <xon-countdown id="pz" duration="1m30s" paused></xon-countdown>
+    <div style="margin-top:3000px"><xon-countdown id="away" duration="2" milestones="off"></xon-countdown></div>
+    <xon-countdown id="bad" duration="soon"></xon-countdown><xon-countdown id="bad2" to="tomorrow"></xon-countdown><p id="out"></p>`,
+    { script: `xon.use(function heard() { document.getElementById('out').textContent += 'done;'; });` });
+  await ready(t, page, 'xon-countdown');
+  eq(await page.evaluate(() => [/^[\d,.\u00a0]+ days \d\d:\d\d:\d\d$/.test(document.querySelector('#far time').textContent), /days?, /.test(document.querySelector('#far .xon-countdown-words').textContent), document.querySelector('#far time').getAttribute('datetime').charAt(0)]), [true, true, 'P']);
+  await t.until(page, () => document.getElementById('out').textContent === 'done;');
+  eq(await page.evaluate(() => [document.getElementById('past').hasAttribute('finished'), document.querySelector('#past .xon-countdown-status').textContent, document.querySelector('#past .xon-countdown-label').hidden]), [true, 'Time is up', true]);
+  eq(await page.evaluate(() => document.querySelector('#pz time').textContent), '01:30');
+  await page.evaluate(() => { window.ticks = 0; new MutationObserver(() => window.ticks++).observe(document.querySelector('#away time'), { childList: true, characterData: true, subtree: true }); });
+  await page.waitForTimeout(1300);
+  eq(await page.evaluate(() => [document.querySelector('#pz time').textContent, window.ticks]), ['01:30', 0], 'paused stays; off screen no tick');
+  await t.until(page, () => document.getElementById('away').hasAttribute('finished'), null, 4000);
+  await page.evaluate(() => document.getElementById('pz').removeAttribute('paused'));
+  await t.until(page, () => document.querySelector('#pz time').textContent === '01:29', null, 3000);
+  const errs = await errors(page);
+  eq(errs.length, 2); assert(/^XON461:/.test(errs.join()) || errs.some(e => /^XON461:/.test(e)), errs.join()); assert(errs.some(e => /^XON460:/.test(e)), errs.join());
 });
 
 test('UI every component: no XON error, no page error, nothing downloaded twice, parts only on use; and nothing at all for a page without them', async t => {

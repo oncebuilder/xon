@@ -1,4 +1,4 @@
-/*! XON 2.1.1 component: xon-table | MIT */
+/*! XON 2.1.2 component: xon-table | MIT */
 // The <table data-table="..."> you write inside the tag, with what goes around it: a labelled filter
 // box, the status line (read out politely), the pager, and a scroll box that the keyboard can scroll
 // (tabindex="0", named after the caption). Sorting, filtering and pages are the table part's

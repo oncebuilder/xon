@@ -1,0 +1,85 @@
+{
+  "part": "sortable",
+  "description": "Reorder the children of an element by dragging (pointer events: mouse, pen, touch) or with the keyboard (Space picks up, arrows move, Space drops, Esc puts back), every step announced in a live region (parts/xon.sortable.js, loaded by the first data-sortable). With data-each on the same element the items of the data list are moved. docs/sortable.md.",
+  "attributes": [
+    {
+      "name": "data-sortable",
+      "does": "Makes the element children (list items, table rows, cards) sortable by drag and by keyboard; the event \"sorted\" { from, to, order } follows a drop that changed the order. With data-each on the same element the data list is reordered (one splice). Loads the part sortable.",
+      "value": "empty, horizontal or vertical",
+      "kind": "text",
+      "elements": [
+        "any"
+      ],
+      "best": [
+        "ul",
+        "ol",
+        "tbody"
+      ],
+      "symbol": null,
+      "a11y": "Each item gets tabindex=\"0\" and is described by the instructions; the keyboard alternative is Space / Enter to pick up and drop, arrow keys and Home / End to move, Esc to cancel; an aria-live=\"assertive\" region says each step (\"Picked up Apples. Position 1 of 3.\").",
+      "example": "<ul data-sortable data-on-sorted=\"saveOrder\"><li>Apples</li><li>Pears</li></ul>",
+      "security": null
+    },
+    {
+      "name": "data-sortable-handle",
+      "does": "Items are dragged only by the element inside them that matches this selector (a grip); it gets touch-action: none.",
+      "value": "a CSS selector",
+      "kind": "selector",
+      "elements": [
+        "any"
+      ],
+      "symbol": null,
+      "a11y": "The keyboard works on the whole item.",
+      "example": "<ul data-sortable data-sortable-handle=\".grip\">…</ul>",
+      "security": null
+    },
+    {
+      "name": "data-sortable-off",
+      "does": "Pauses sorting of the list (drag and keyboard).",
+      "value": "no value",
+      "kind": "none",
+      "elements": [
+        "any"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "example": "<ul data-sortable data-sortable-off>…</ul>",
+      "security": null
+    },
+    {
+      "name": "data-sortable-label",
+      "does": "The name said for an item in the announcements (default: its text).",
+      "value": "text",
+      "kind": "text",
+      "elements": [
+        "any"
+      ],
+      "symbol": null,
+      "a11y": "Use it when the text of an item is long or has controls in it.",
+      "example": "<li data-sortable-label=\"Apples\">…</li>",
+      "security": null
+    },
+    {
+      "name": "data-sortable-help",
+      "does": "The instructions every item is described by, in your language (also data-sortable-grabbed, -moved, -dropped, -cancelled with {item}, {position}, {count}).",
+      "value": "text",
+      "kind": "text",
+      "elements": [
+        "any"
+      ],
+      "symbol": null,
+      "a11y": "Read by screen readers as the description of each item.",
+      "example": "<ul data-sortable data-sortable-help=\"Space: pick up, arrows: move, Space: drop\">…</ul>",
+      "security": null
+    }
+  ],
+  "events": [
+    {
+      "name": "sorted",
+      "does": "A drop changed the order: { from, to, order } - old and new position (from 0) and the new order (data-each-key values, else data-value / id of each item, else the old positions). Heard with data-on-sorted.",
+      "elements": [
+        "any"
+      ]
+    }
+  ]
+}

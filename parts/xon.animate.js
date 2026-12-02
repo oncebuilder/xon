@@ -1,4 +1,4 @@
-/*! XON 2.1.1 part: animate | MIT */
+/*! XON 2.1.2 part: animate | MIT */
 // Motion in plain words.
 //
 //   data-enter="fade | slide | scale"   play when the element appears: inserted into the page, or shown

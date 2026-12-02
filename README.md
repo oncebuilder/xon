@@ -54,7 +54,7 @@ XON lets you build interactive pages with the HTML you already know. A button th
 ### CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/oncebuilder/xon@2.1.1/dist/xon.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/oncebuilder/xon@2.1.2/dist/xon.min.js" defer></script>
 ```
 
 Parts load from the `parts/` folder next to the core automatically, so the CDN needs nothing else.
@@ -64,8 +64,8 @@ Parts load from the `parts/` folder next to the core automatically, so the CDN n
 Download the [latest release](https://github.com/oncebuilder/xon/releases/latest) and copy the `dist/` folder to your site:
 
 ```bash
-curl -L -o xon.zip https://github.com/oncebuilder/xon/archive/refs/tags/v2.1.1.zip
-unzip xon.zip && cp -r xon-2.1.1/dist ./xon
+curl -L -o xon.zip https://github.com/oncebuilder/xon/archive/refs/tags/v2.1.2.zip
+unzip xon.zip && cp -r xon-2.1.2/dist ./xon
 ```
 
 ```html
@@ -222,7 +222,9 @@ Use it anywhere:
 <price-box title="Starter" price="£9">Good for one site.</price-box>
 ```
 
-Ten accessible components ship with XON: tabs, accordion, dialog, menu, toast, tooltip, combobox, date, pagination and table. See [docs/ui.md](docs/ui.md).
+Twelve accessible components ship with XON: tabs, accordion, dialog, menu, toast, tooltip, combobox, multiselect (several values, with chips), date, countdown, pagination and table. See [docs/ui.md](docs/ui.md). Lists that people reorder by dragging or with the keyboard: `data-sortable` ([docs/sortable.md](docs/sortable.md)).
+
+XON lives next to other libraries: values that are not XON's (Bootstrap's `data-toggle="tab"`, `data-show="#panel"`) are left alone, and `data-xon-words="off"` or `xon.config({ words: 'scoped' })` keeps the plain words out of another library's markup ([docs/guide.md](docs/guide.md#6-using-xon-with-other-libraries)).
 
 More examples in the [guide](docs/guide.md) — every one of them runs as a test before each release.
 
@@ -269,6 +271,7 @@ The core file is small and stays small. Everything optional is a **part**: a sep
 | animate (`xon.animate.min.js`) | enter, leave and move animations that respect "reduce motion" | `data-enter`, `data-leave`, `data-move` |
 | validate (`xon.validate.min.js`) | form rules, steps and error messages | `data-rule`, `data-step`, `data-error-in`, `data-errors-in` |
 | optimistic (`xon.optimistic.min.js`) | shows the result at once and takes it back if the server says no | `data-optimistic`, `data-optimistic-class` |
+| sortable (`xon.sortable.min.js`) | reorder a list or table rows by dragging or with the keyboard, announced to screen readers | `data-sortable` |
 | virtual (`xon.virtual.min.js`) | very long lists that only draw the rows on screen | `data-virtual`, `data-table-virtual` |
 | lint (`xon.lint.min.js`) | checks your markup and tells you how to fix it | `xon.validate()` |
 | devpanel (`xon.devpanel.min.js`) | a panel that shows what XON is doing on the page | debug mode (`data-debug`) |
@@ -354,7 +357,7 @@ Start with [docs/index.md](docs/index.md). The most used pages:
 | [docs/words.md](docs/words.md) | every plain word |
 | [docs/symbols.md](docs/symbols.md) | every symbol, and which plain word it equals |
 | [docs/parts.md](docs/parts.md) | the parts, and how to write one |
-| [docs/ui.md](docs/ui.md) | the ten official components |
+| [docs/ui.md](docs/ui.md) | the twelve official components |
 | [docs/security.md](docs/security.md) | the security model |
 | [docs/errors.md](docs/errors.md) | every error message, by number |
 | [docs/debugging.md](docs/debugging.md) | debug mode and the panel |

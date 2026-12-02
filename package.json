@@ -1,6 +1,6 @@
 {
   "name": "xon",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "HTML that does things: plain-word attributes, server-first, secure by default, no build step.",
   "license": "MIT",
   "author": "Adam Wysocki",

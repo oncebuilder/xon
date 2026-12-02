@@ -21,6 +21,7 @@ XON 2.1. Start at the top and stop when you have what you need.
 - [Live](live.md): updates pushed by the server (`data-live`).
 - [Offline](offline.md): pages that work without a network (`data-offline`).
 - [Animate](animate.md): enter, leave and move animations (`data-enter`, `data-leave`, `data-move`).
+- [Sortable](sortable.md): lists and table rows people reorder by dragging or with the keyboard (`data-sortable`).
 - [Optimistic](optimistic.md): show the result first, take it back when the server says no (`data-optimistic`).
 - [The debug panel](devpanel.md): what XON is doing on the page.
 

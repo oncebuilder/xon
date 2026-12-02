@@ -1,0 +1,20 @@
+<!-- xon-multiselect: several values from one list. https://github.com/oncebuilder/xon (docs/ui.md) -->
+<label class="xon-multiselect-label" id="{uid}-label" for="{uid}-input">{label}</label>
+<ul class="xon-multiselect-chips" hidden></ul>
+<div class="xon-multiselect-box">
+  <input id="{uid}-input" class="xon-multiselect-input" type="text" placeholder="{placeholder}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="{uid}-list" aria-describedby="{uid}-count" autocomplete="off">
+  <ul id="{uid}-list" class="xon-multiselect-list" role="listbox" aria-multiselectable="true" aria-labelledby="{uid}-label" hidden></ul>
+</div>
+<button type="button" class="xon-multiselect-all">{select-all}</button> <button type="button" class="xon-multiselect-none">{select-none}</button>
+<span class="xon-multiselect-count" id="{uid}-count"></span>
+<span class="xon-multiselect-values"></span>
+<span class="xon-multiselect-status" role="status"></span>
+<span class="xon-multiselect-source" hidden><slot></slot></span>
+<style>
+  .xon-multiselect-box { position: relative }
+  .xon-multiselect-list { position: absolute; z-index: 10; left: 0; top: 100%; margin: 0; padding: 0; list-style: none; min-width: 100%; max-height: 16em; overflow-y: auto; background: Canvas; color: CanvasText; border: 1px solid GrayText }
+  .xon-multiselect-list [aria-selected="true"]::before { content: "\2713  " }
+  .xon-multiselect-active { outline: 2px solid Highlight }
+  .xon-multiselect-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+</style>
+<script src="xon-multiselect.js"></script>

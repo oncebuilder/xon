@@ -304,9 +304,12 @@ test('TABLE a missing <caption> is reported with the fix; so are a bad name and 
   eq(await col(page, 0), '1', 'the table still works');
   page = await t.page(`<table id="tb" data-table="no such list!"><caption>x</caption><tbody><tr><td>{$id}</td></tr></tbody></table><table id="t2" data-table="ghosts"><caption>y</caption><tbody><tr><td>{$id}</td></tr></tbody></table>
     <div id="dv" data-table="orders"></div>`);
-  await t.until(page, () => window.__errors.length >= 3);
+  await t.until(page, () => window.__errors.length >= 2);
+  await page.waitForTimeout(150);
   e = await errors(page);
-  assert(e.some(m => /XON801/.test(m)) && e.some(m => /XON803/.test(m) && /xon\.data\('ghosts'/.test(m)) && e.some(m => /XON800/.test(m)), e.join(' / '));
+  assert(e.some(m => /XON801/.test(m)) && e.some(m => /XON803/.test(m) && /xon\.data\('ghosts'/.test(m)), e.join(' / '));
+  // (2.1.2: data-table on a <div> is another library's - a debug note XON800, not an error)
+  eq(e.filter(m => /XON800/.test(m)), [], 'data-table on a <div> is left to other scripts');
 });
 
 test('TABLE the part file is only requested by a page that has a data-table', async t => {

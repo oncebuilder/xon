@@ -109,6 +109,8 @@ These plain words belong to parts. The first use downloads the part (see [parts.
 
 XON checks the value of a plain word before it builds the token. A value that does not fit is refused with error `XON236` and a hint. Nothing is bound.
 
+Two exceptions, for pages that also use other libraries: a `data-toggle`, `data-show`, `data-hide` or `data-open` whose value can not be an id (`#panel`, `.menu`, `a b`) or is a Bootstrap word (`tab`, `pill`, `collapse`, `dropdown`, `modal` …) that no element has as its id, and a `data-load` next to `data-require` or naming a function you offered with `xon.use`, are not XON's: they are left alone with a debug note (`XON257`, `XON258`), not an error. `data-xon-words="off"` switches the plain words off for a part of the page; see [Using XON with other libraries](guide.md#6-using-xon-with-other-libraries).
+
 | In | Allowed |
 | --- | --- |
 | an `id` (`data-toggle`, `data-open`, `data-tab`, `data-show-result-in`, …) | starts with a letter; then letters, digits, `_`, `-`, `.`, `:`. No `#`, no spaces. |

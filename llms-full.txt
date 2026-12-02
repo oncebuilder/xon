@@ -1,6 +1,6 @@
-# XON 2.1.1 - the full documentation in one file
+# XON 2.1.2 - the full documentation in one file
 
-Written by tools/llms-build.js from AGENTS.md, README.md and docs/*.md (22 files). Source: https://github.com/oncebuilder/xon
+Written by tools/llms-build.js from AGENTS.md, README.md and docs/*.md (23 files). Source: https://github.com/oncebuilder/xon
 
 ================================================================================
 FILE: AGENTS.md
@@ -70,17 +70,17 @@ A full token: `data-xon="@click$addToCart('tea')~>#basket|append"`. Several toke
 ### Plain words (generated)
 
 <!-- llms-build: words -->
-Plain words of the core (XON 2.1.1, from `docs/vocabulary/core.json`). Value shapes: an **id** is written without `#`; a **store path** is `name.value`; a **function** is only its name.
+Plain words of the core (XON 2.1.2, from `docs/vocabulary/core.json`). Value shapes: an **id** is written without `#`; a **store path** is `name.value`; a **function** is only its name.
 
 | Word | Value | What it does | Symbol form |
 | --- | --- | --- | --- |
-| `data-toggle` | id of the element to show or hide | A click shows the element with this id when it is hidden and hides it when it is shown. | `@click$xon.ui.toggle('menu', $this)` |
-| `data-show` | id of the element to show | A click shows the element with this id. | `@click$xon.ui.show('help', $this)` |
-| `data-hide` | id of the element to hide | A click hides the element with this id. | `@click$xon.ui.hide('help', $this)` |
-| `data-open` | id of the \<dialog> to open | A click opens the \<dialog> with this id as a modal dialog (an element with the popover attribute opens as a popover; anything else is simply shown). | `@click$xon.ui.open('signup', $this)` |
+| `data-toggle` | id of the element to show or hide | A click shows the element with this id when it is hidden and hides it when it is shown. A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257). | `@click$xon.ui.toggle('menu', $this)` |
+| `data-show` | id of the element to show | A click shows the element with this id. A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257). | `@click$xon.ui.show('help', $this)` |
+| `data-hide` | id of the element to hide | A click hides the element with this id. A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257). | `@click$xon.ui.hide('help', $this)` |
+| `data-open` | id of the \<dialog> to open | A click opens the \<dialog> with this id as a modal dialog (an element with the popover attribute opens as a popover; anything else is simply shown). A value that is not an id (#panel, .menu, two words), or a Bootstrap word (tab, pill, collapse, dropdown, modal ...) that no element has as its id, is left to other scripts: nothing is bound (debug note XON257). | `@click$xon.ui.open('signup', $this)` |
 | `data-close` | empty inside the dialog, or the id of the dialog to close | A click closes the \<dialog> or popover the element is in (empty value), or the one with the given id. | `@click$xon.ui.close($this)` |
 | `data-tab` | id of the panel this tab shows | A tab button: a click shows the panel with this id and hides the other panels of the data-tabs group. | `@click$xon.ui.tab('one', $this) @keydown$xon.ui.tabKey($event, $this)` |
-| `data-load` | address on this site | Fills the element with what the address answers, when the page opens. | `@load#get:/latest-news~>(this)` |
+| `data-load` | address on this site | Fills the element with what the address answers, when the page opens. Next to data-require, or naming a function offered with xon.use, it is not an address and is left alone (debug note XON258). | `@load#get:/latest-news~>(this)` |
 | `data-every` | a time of at least 250ms: 30s, 500ms, 2m | With data-load: loads again after every period, while the tab is visible. | `@every(30s)#get:/latest-news~>(this)` |
 | `data-when-visible` | no value | With data-load: loads only when the element scrolls into view, once. | `@visible.once#get:/comments~>(this)` |
 | `data-show-result-in` | id of the element that shows the answer | Sends the form in the background (method and action of the form) and shows the answer in the element with this id. | `@submit#post:/subscribe~>#result` |
@@ -97,6 +97,7 @@ Plain words of the core (XON 2.1.1, from `docs/vocabulary/core.json`). Value sha
 | `data-key` | name of a key: Enter | With data-on-keydown / data-on-keyup: only for this key (Enter, Escape, ArrowUp, a letter …). | `@keydown.enter$add($event, $this)` |
 | `data-confirm` | the question to ask | With data-on-\<event> (or the .confirm modifier): asks this question first; the function runs only after OK. | `@click.confirm$removeItem($event, $this)` |
 | `data-xon` | symbol tokens | The symbol syntax (level 3): one or more tokens separated by spaces. See "symbols". |  |
+| `data-xon-words` | off \| on | Switches the plain words (data-toggle, data-text, data-on-click ...) off for this element and everything inside it ("off"), or on again inside an "off" area or a page with xon.config({ words: 'scoped' }) ("on"). The nearest one wins; symbol tokens (data-xon) and component tags keep working. For pages that mix XON with Bootstrap or other libraries. |  |
 | `data-xon-boost` | CSS selector of the element the pages load into: #content | Links and forms inside go through the router: the answer is put into the element the selector names, without a full page load (when the server marks the answer as a fragment). |  |
 | `data-xon-route` | no value | On a link outside a data-xon-boost area: XON marks it as the link of the current page (class xon-active and aria-current="page") when its address is the page shown. |  |
 | `data-xon-key` | name of a field: id | Older spelling of data-each-key (also read by % templates). | `:each(todos, id)` |
@@ -119,6 +120,7 @@ Words of the parts (each part downloads by itself the first time a page uses one
 - **optimistic**: `data-optimistic`, `data-optimistic-add`, `data-optimistic-first`, `data-optimistic-keep`, `data-optimistic-error`, `data-optimistic-class`
 - **resume**: `data-xon-resume`
 - **router**: `data-load-into`, `data-instant`, `data-xon-layout`, `data-transition`, `data-no-prefetch`
+- **sortable**: `data-sortable`, `data-sortable-handle`, `data-sortable-off`, `data-sortable-label`, `data-sortable-help`
 - **table**: `data-table`, `data-table-src`, `data-page-size`, `data-row-key`, `data-filter-fields`, `data-table-virtual`, `data-total`, `data-sort`, `data-type`, `data-value`, `data-table-filter`, `data-table-pager`, `data-table-status`
 - **tabs**: `data-tabs`
 - **validate**: `data-rule`, `data-message`, `data-message-<rule>`, `data-error-in`, `data-errors-in`, `data-errors-title`, `data-step`, `data-step-next`, `data-step-back`, `data-step-list`
@@ -187,6 +189,7 @@ Settings: `xon.config({ … })` in your script, or `window.xonConfig = { … }` 
 | `api` | `string|function` | Where #file includes are fetched: '' (files under path), an address with {file}, or a function that returns the address. |
 | `parts` | `string` | The folder of the optional parts (default: parts/ next to the xon script). Must be on this site or on the site of the xon script, else ignored and reported (XON225). Script tag: data-parts. Parts are scripts: the same rule as the Trusted Types policy - this site or the xon script's site only. |
 | `autoInit` | `boolean` | false: XON does not start by itself when the page is ready; call xon.init(). Script tag: data-autoinit="false". |
+| `words` | `boolean|string` | Where the plain words work: true (the default) everywhere except inside data-xon-words="off"; "scoped" only inside data-xon-words="on"; false nowhere (symbol tokens, components and scripts only). Also window.xonConfig.words. |
 | `allow` | `string|string[]` | Object names whose functions markup may call (as xon.registry.allow). Prefer xon.use(fn). Script tag: data-allow. Everything inside an allowed object becomes callable from markup. |
 | `trust` | `string|string[]` | Folders whose loaded HTML is inserted as it is and whose scripts run (as xon.include.trust). Script tag: data-trust. Only folders visitors can not write to. |
 | `allowOrigins` | `string|string[]` | Other sites (origins) includes and data-require may load from. Empty = this site only. Under Trusted Types a script is still loaded only from this site or the xon script's site (XON256). |
@@ -418,8 +421,18 @@ text user-card .job = Engineer
 text user-card .card = Ada Engineer Writes the first program.
 ```
 
-Ten accessible components ship with XON (`<xon-tabs>`, `<xon-dialog>`, `<xon-menu>`, `<xon-combobox>` …):
-[docs/ui.md](docs/ui.md).
+Twelve accessible components ship with XON (`<xon-tabs>`, `<xon-dialog>`, `<xon-menu>`, `<xon-combobox>`,
+`<xon-multiselect>`, `<xon-countdown>` …): [docs/ui.md](docs/ui.md). A list people reorder by dragging or with the
+keyboard is `data-sortable` (part sortable, [docs/sortable.md](docs/sortable.md)).
+
+### Pages that also use other libraries
+
+Bootstrap and older scripts use some of the same `data-*` names. A `data-toggle` / `data-show` / `data-hide` /
+`data-open` value that is not an id (`"#x"`, `".menu"`) or is a Bootstrap word (`tab`, `pill`, `dropdown` …) with no
+such element is left alone (debug note `XON257`); so is a `data-load` that names a function. Mark another library's
+area with `data-xon-words="off"` (`"on"` switches back inside), or set `xon.config({ words: 'scoped' })` (plain words
+only inside `data-xon-words="on"`) or `{ words: false }`. Symbol tokens and component tags always work.
+See [docs/guide.md](docs/guide.md#6-using-xon-with-other-libraries).
 
 ### Boot build
 
@@ -610,7 +623,7 @@ XON lets you build interactive pages with the HTML you already know. A button th
 ### CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/oncebuilder/xon@2.1.1/dist/xon.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/oncebuilder/xon@2.1.2/dist/xon.min.js" defer></script>
 ```
 
 Parts load from the `parts/` folder next to the core automatically, so the CDN needs nothing else.
@@ -620,8 +633,8 @@ Parts load from the `parts/` folder next to the core automatically, so the CDN n
 Download the [latest release](https://github.com/oncebuilder/xon/releases/latest) and copy the `dist/` folder to your site:
 
 ```bash
-curl -L -o xon.zip https://github.com/oncebuilder/xon/archive/refs/tags/v2.1.1.zip
-unzip xon.zip && cp -r xon-2.1.1/dist ./xon
+curl -L -o xon.zip https://github.com/oncebuilder/xon/archive/refs/tags/v2.1.2.zip
+unzip xon.zip && cp -r xon-2.1.2/dist ./xon
 ```
 
 ```html
@@ -778,7 +791,9 @@ Use it anywhere:
 <price-box title="Starter" price="£9">Good for one site.</price-box>
 ```
 
-Ten accessible components ship with XON: tabs, accordion, dialog, menu, toast, tooltip, combobox, date, pagination and table. See [docs/ui.md](docs/ui.md).
+Twelve accessible components ship with XON: tabs, accordion, dialog, menu, toast, tooltip, combobox, multiselect (several values, with chips), date, countdown, pagination and table. See [docs/ui.md](docs/ui.md). Lists that people reorder by dragging or with the keyboard: `data-sortable` ([docs/sortable.md](docs/sortable.md)).
+
+XON lives next to other libraries: values that are not XON's (Bootstrap's `data-toggle="tab"`, `data-show="#panel"`) are left alone, and `data-xon-words="off"` or `xon.config({ words: 'scoped' })` keeps the plain words out of another library's markup ([docs/guide.md](docs/guide.md#6-using-xon-with-other-libraries)).
 
 More examples in the [guide](docs/guide.md) — every one of them runs as a test before each release.
 
@@ -825,6 +840,7 @@ The core file is small and stays small. Everything optional is a **part**: a sep
 | animate (`xon.animate.min.js`) | enter, leave and move animations that respect "reduce motion" | `data-enter`, `data-leave`, `data-move` |
 | validate (`xon.validate.min.js`) | form rules, steps and error messages | `data-rule`, `data-step`, `data-error-in`, `data-errors-in` |
 | optimistic (`xon.optimistic.min.js`) | shows the result at once and takes it back if the server says no | `data-optimistic`, `data-optimistic-class` |
+| sortable (`xon.sortable.min.js`) | reorder a list or table rows by dragging or with the keyboard, announced to screen readers | `data-sortable` |
 | virtual (`xon.virtual.min.js`) | very long lists that only draw the rows on screen | `data-virtual`, `data-table-virtual` |
 | lint (`xon.lint.min.js`) | checks your markup and tells you how to fix it | `xon.validate()` |
 | devpanel (`xon.devpanel.min.js`) | a panel that shows what XON is doing on the page | debug mode (`data-debug`) |
@@ -910,7 +926,7 @@ Start with [docs/index.md](docs/index.md). The most used pages:
 | [docs/words.md](docs/words.md) | every plain word |
 | [docs/symbols.md](docs/symbols.md) | every symbol, and which plain word it equals |
 | [docs/parts.md](docs/parts.md) | the parts, and how to write one |
-| [docs/ui.md](docs/ui.md) | the ten official components |
+| [docs/ui.md](docs/ui.md) | the twelve official components |
 | [docs/security.md](docs/security.md) | the security model |
 | [docs/errors.md](docs/errors.md) | every error message, by number |
 | [docs/debugging.md](docs/debugging.md) | debug mode and the panel |
@@ -965,6 +981,7 @@ XON 2.1. Start at the top and stop when you have what you need.
 - [Live](live.md): updates pushed by the server (`data-live`).
 - [Offline](offline.md): pages that work without a network (`data-offline`).
 - [Animate](animate.md): enter, leave and move animations (`data-enter`, `data-leave`, `data-move`).
+- [Sortable](sortable.md): lists and table rows people reorder by dragging or with the keyboard (`data-sortable`).
 - [Optimistic](optimistic.md): show the result first, take it back when the server says no (`data-optimistic`).
 - [The debug panel](devpanel.md): what XON is doing on the page.
 
@@ -1080,8 +1097,8 @@ attr #help-button aria-expanded = false
 
 > **Common mistakes**
 >
-> `XON236: data-toggle="my menu" - write the id of the element to toggle, like data-toggle="menu"`
-> The value must be one `id`, without `#` and without spaces.
+> A `data-toggle="#menu"` (or `"my menu"`) that does nothing
+> The value must be one `id`, without `#` and without spaces. A value that can not be an id is left to other libraries (Bootstrap uses `data-toggle` too), so nothing is reported as an error: in debug mode the console says `XON257` (see [Using XON with other libraries](#6-using-xon-with-other-libraries)).
 >
 > `XON237: there is no element with id="menu" to show or hide`
 > No element on the page has that `id`. Check the spelling: `id="menu"` and `data-toggle="menu"` must match exactly, capital letters included.
@@ -2186,6 +2203,67 @@ visible #free
 
 ---
 
+## 6. Using XON with other libraries
+
+The plain words are ordinary `data-*` attributes, and other libraries use some of the same names: Bootstrap writes `data-toggle="tab"` and `data-table`, older code writes `data-show="#panel"` or `data-load="init"`. XON is careful with markup that is not its own, and you can tell it where its words apply.
+
+**Values that can not be XON's are left alone.** `data-toggle`, `data-show`, `data-hide` and `data-open` take the id of an element. A value that is not an id (`#panel`, `.menu`, `0`, `a b`) - or a word Bootstrap uses (`tab`, `pill`, `collapse`, `dropdown`, `modal`, `tooltip`, `popover`, `button`, `buttons`, `offcanvas`, `list`) when no element has that id - is not XON's: nothing is bound, nothing is reported as an error, and in debug mode (`xon.config({ debug: true })`) the console gets a note (`XON257`) so you can see why the attribute does nothing. `data-load` next to `data-require`, or naming a function you offered with `xon.use`, is not an address and is left alone the same way (`XON258`). `data-table` on anything but a `<table>` is left to its owner (`XON800`, a debug note).
+
+```html xon-example=guide-other-libraries
+<ul class="nav">
+  <li><a id="bs" href="#home" data-toggle="tab">Home</a></li>
+</ul>
+<button type="button" id="old" data-toggle=".menu-toggle">Old menu</button>
+<button type="button" id="mine" data-toggle="menu">Menu</button>
+<nav id="menu" hidden>Links</nav>
+```
+
+```text xon-expect=guide-other-libraries
+noattr #bs aria-controls
+noattr #old aria-controls
+attr #mine aria-controls = menu
+click #mine
+visible #menu
+```
+
+**Switch the words off where another library owns the markup.** `data-xon-words="off"` on an element switches the plain words off for it and everything inside it; `data-xon-words="on"` inside switches them on again. The nearest one wins. Symbol tokens (`data-xon="..."`) and XON's own tags (`<xon-tabs>` and your file components) are not plain words and keep working.
+
+```html xon-example=guide-words-off
+<div data-xon-words="off">
+  <button type="button" id="theirs" data-toggle="panel">Their script handles this</button>
+  <div data-xon-words="on">
+    <button type="button" id="ours" data-toggle="panel">Ours</button>
+  </div>
+</div>
+<p id="panel" hidden>Panel</p>
+```
+
+```text xon-expect=guide-words-off
+noattr #theirs aria-controls
+click #theirs
+hidden #panel
+click #ours
+visible #panel
+```
+
+**Or for the whole page**, with the setting `words`:
+
+| Setting | Plain words work |
+| --- | --- |
+| `xon.config({ words: true })` | everywhere, except inside `data-xon-words="off"` (the default) |
+| `xon.config({ words: 'scoped' })` | only inside `data-xon-words="on"` - for a page that is mostly another library's |
+| `xon.config({ words: false })` | nowhere: only symbol tokens, components and your scripts (`data-xon-words="on"` is ignored) |
+
+Write it before XON starts: in `window.xonConfig = { words: 'scoped' }` before the XON script, or in a script that runs before the page is ready. The words of an element are decided once, when XON first wires it.
+
+**The dashboard build** (`dist/xon.dashboard.min.js`, for pages written in the classic forms of the first XON) leaves every element written in a classic form - `data-xon="&template"`, `&onload` ..., or `data-require` - to the classic layer: its `data-show`, `data-load` and the rest mean what they meant there, never a plain word.
+
+> **Common mistakes**
+>
+> A Bootstrap tab that does not switch: check that Bootstrap's own script is on the page - XON leaves `data-toggle="tab"` to it.
+>
+> A XON toggle that does nothing: its value must be the id of an element, without `#`. Turn on `xon.config({ debug: true })` and look for `XON257` in the console.
+
 ## Where to go next
 
 - [words.md](words.md) - every plain word next to its symbol spelling
@@ -2193,6 +2271,7 @@ visible #free
 - [security.md](security.md) - why the rules are what they are
 - [errors.md](errors.md) - every error number
 - [parts.md](parts.md) - the optional parts and what loads them
+- [sortable.md](sortable.md) - lists people reorder by dragging or with the keyboard
 
 ================================================================================
 FILE: docs/words.md
@@ -2308,6 +2387,8 @@ These plain words belong to parts. The first use downloads the part (see [parts.
 ## What a value may look like
 
 XON checks the value of a plain word before it builds the token. A value that does not fit is refused with error `XON236` and a hint. Nothing is bound.
+
+Two exceptions, for pages that also use other libraries: a `data-toggle`, `data-show`, `data-hide` or `data-open` whose value can not be an id (`#panel`, `.menu`, `a b`) or is a Bootstrap word (`tab`, `pill`, `collapse`, `dropdown`, `modal` …) that no element has as its id, and a `data-load` next to `data-require` or naming a function you offered with `xon.use`, are not XON's: they are left alone with a debug note (`XON257`, `XON258`), not an error. `data-xon-words="off"` switches the plain words off for a part of the page; see [Using XON with other libraries](guide.md#6-using-xon-with-other-libraries).
 
 | In | Allowed |
 | --- | --- |
@@ -3270,12 +3351,8 @@ something to keep the page safe), **warning** (shown in debug mode), **thrown** 
 | XON237 | run | there is no element with id="‹0›" to show or hide |
 | XON238 | run | there is no element with id="‹0›" to open |
 | XON239 | bind | xon.use() needs a named function - write function showMenu() { } or xon.use('showMenu', fn) |
-| XON240 | thrown | write the id of the element to ‹0›, like ‹1›="menu" |
-| XON241 | thrown | write the id of the <dialog> to open, like data-open="signup" |
 | XON242 | thrown | leave it empty inside the <dialog>, or write the id to close |
 | XON243 | thrown | write the id of the panel this tab shows, like data-tab="prices" |
-| XON245 | thrown | put it on a <form> and write the id of the element that shows the answer |
-| XON246 | thrown | the form needs an action on this site and method="get" or "post" |
 | XON247 | thrown | write only the name of your function, like ‹0›="showMenu" (and offer it with xon.use(showMenu)) |
 | XON248 | parse | an event needs an action ($handler, #include, %template, &event or ~/route) |
 | XON251 | thrown | write one key name, like data-key="Enter", "Escape" or "a" |
@@ -3284,6 +3361,7 @@ something to keep the page safe), **warning** (shown in debug mode), **thrown** 
 | XON254 | thrown | an xon.onError handler failed |
 | XON255 | thrown | Trusted Types: the policy "xon" takes only markup and script text that XON itself hands over (its sanitizer and sink) - refused |
 | XON256 | thrown | Trusted Types: not a script address of this site (or of the site of the xon script) - refused |
+| XON257 | note | ‹0›="‹1›" is not the id of an element - left to other scripts |
 
 ## Parts that print like the core
 
@@ -3310,8 +3388,11 @@ only the number and the values (look the number up here).
 | XON218 | security | the answer of "‹0›" is not a marked fragment (text/html + X-Xon-Fragment: 1) - inserted as text |
 | XON236 | parse | ‹0›="‹1›" - ‹2› |
 | XON244 | thrown | write an address on this site, like data-load="/latest-news" |
+| XON245 | thrown | put it on a <form> and write the id of the element that shows the answer |
+| XON246 | thrown | the form needs an action on this site and method="get" or "post" |
 | XON249 | request | refused: a #component must be sent as text/html with the header X-Xon-Fragment: 1, or come from a folder the script trusted - xon.include.trust('components/', { scripts: false }) |
 | XON250 | thrown | write a time, like data-every="30s", "500ms" or "2m" |
+| XON258 | note | data-load="‹0›" names a function, not an address - left to other scripts |
 
 ### resume (parts/xon.resume.js)
 
@@ -3457,7 +3538,7 @@ Each of these optional parts has its own numbers and prints its whole sentence i
 
 | Code | Message |
 | --- | --- |
-| XON800 | data-table belongs on a <table> element: <table data-table="orders"> ... </table> |
+| XON800 | data-table on a <…> is not a XON table (that is <table data-table="orders"> ... </table>) - left to other scripts |
 | XON801 | data-table="…" - give the table a name made of letters, like data-table="orders" (the name of your xon.data list) |
 | XON802 | two tables are named "…" - every table needs its own name, because the filter box, the pager and the status line find their table by it |
 | XON803 | data-table="…" - there is no list with this name yet. Make it before the table is used: xon.data('…', [ ... ]). To load the rows from the server write data-table-src="/address.json" instead. |
@@ -3495,14 +3576,16 @@ The accessible set of [ui.md](ui.md). Each prints its whole sentence.
 | XON450 | `<xon-combobox>` | src="…" of <xon-combobox> - suggestions only come from this site, like src="/cities" |
 | XON451 | `<xon-combobox>` | … must answer a JSON list, like ["Paris", "Rome"] or [{ "value": "FR", "label": "France" }] |
 | XON455 | `<xon-table>` | <xon-table> needs a <table data-table="orders"> inside it (docs/table.md) |
+| XON460 | `<xon-countdown>` | to="…" of <xon-countdown> is not a date and time - write one like to="2026-12-31T23:59:59Z" |
+| XON461 | `<xon-countdown>` | <xon-countdown> needs to="2026-12-31T23:59:59Z" or a duration like duration="10m", "1h30m" or "90" (seconds) - found duration="…" |
 
 ## Ranges
 
 | Numbers | Where |
 | --- | --- |
-| 100 - 256 | the core (and the parts request, resume, router, templates) |
+| 100 - 257 | the core (and the parts request, resume, router, templates) |
 | 400 - 414 | the components part |
-| 450 - 455 | the official components |
+| 450 - 461 | the official components |
 | 601 - 632 | the live part |
 | 651 - 666 | the offline part |
 | 701 - 702 | the animate part |
@@ -3760,8 +3843,9 @@ xon.js                           the source (core + dashboard)  -> loads parts/x
 | `data-optimistic` | optimistic | [optimistic.md](optimistic.md) |
 | `data-virtual` | virtual | |
 | `data-instant`, `data-load-into`, `data-xon-boost`, a `~/route` | router | [words.md](words.md#navigation) |
-| a request: `data-load`, `data-show-result-in`, `#get:` / `#post:` …, `#component` (also prepared while the page is idle) | request | [guide.md](guide.md) |
+| a request: `data-load`, `data-show-result-in` (both bound by this part since 2.1.2), `#get:` / `#post:` …, `#component` (also prepared while the page is idle) | request | [guide.md](guide.md) |
 | `data-swap="morph"`, `|morph`; a `data-each` list whose rows are rendered as markup (raw HTML `{!name}`, a blank in `style` or in a `data-xon` attribute): a changed row is patched in place with it | morph | [morph.md](morph.md) |
+| `data-sortable` | sortable | [sortable.md](sortable.md) |
 | `data-tabs`, or the first `$xon.ui.tab(...)` / `$xon.ui.tabKey(...)` (prepared while the page is idle) | tabs | [words.md](words.md) |
 | a `%template` token | templates | [guide.md](guide.md) |
 | `<script type="application/json" data-xon-resume>` | resume | [resume.md](resume.md) |
@@ -4211,7 +4295,7 @@ FILE: docs/ui.md
 
 # The official components: tabs, menus, dialogs and more
 
-Ten ready-made tags that work with the mouse, the keyboard and a screen reader: `<xon-tabs>`, `<xon-accordion>`, `<xon-dialog>`, `<xon-menu>`, `<xon-toast>`, `<xon-tooltip>`, `<xon-combobox>`, `<xon-date>`, `<xon-pagination>` and `<xon-table>`.
+Twelve ready-made tags that work with the mouse, the keyboard and a screen reader: `<xon-tabs>`, `<xon-accordion>`, `<xon-dialog>`, `<xon-menu>`, `<xon-toast>`, `<xon-tooltip>`, `<xon-combobox>`, `<xon-multiselect>`, `<xon-date>`, `<xon-countdown>`, `<xon-pagination>` and `<xon-table>`. (To let people reorder a list, see the part [sortable](sortable.md).)
 
 Each one is an ordinary [file component](components.md): a small `.html` file and its `.js` file in the folder `components/`. You do not have to know how components work to use them. Write the tag, and XON downloads the two files the first time the page uses it.
 
@@ -4232,7 +4316,7 @@ Each one is an ordinary [file component](components.md): a small `.html` file an
 
 That is the whole page. Nothing else of XON is needed.
 
-What all ten have in common:
+What all twelve have in common:
 
 - **Native elements first.** The dialog is a real `<dialog>`, the menu and the tooltip are native popovers, the accordion is made of `<details>`, the date field is the browser's own `<input type="date">`, links are real links. What the browser already does well is left to the browser.
 - **The keyboard works** as the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/) describe for each pattern. Every component's keys are listed below.
@@ -4552,6 +4636,67 @@ GET /countries?q=fr   ->   [{ "value": "FR", "label": "France" }]
 
 The answer is data: it is read as strict JSON and shown as text. `src` must be an address on your own site.
 
+## Several values: `<xon-multiselect>`
+
+A field to choose several values from one list: typing filters the list, each chosen value becomes a chip with a button
+that removes it, and two buttons choose everything shown or nothing. It replaces libraries such as SlimSelect or
+Select2 for multiple choice. Write a native `<select multiple>` inside it: without JavaScript the page still has a
+working list, and with it the component takes the select's options, its `name`, `required` and the options that are
+`selected` (the select itself then sends nothing).
+
+```html xon-example=ui-multiselect
+<form id="post">
+  <xon-multiselect label="Tags" max="2">
+    <select name="tags[]" multiple aria-label="Tags">
+      <option value="news" selected>News</option>
+      <option value="tips">Tips</option>
+      <option value="events">Events</option>
+    </select>
+  </xon-multiselect>
+</form>
+```
+
+```text xon-expect=ui-multiselect
+count .xon-multiselect-chip = 1
+attr .xon-multiselect-chip aria-label = Remove News
+fill [role=combobox] ti
+count [role=option] = 1
+text .xon-multiselect-status = 1 option
+press ArrowDown
+press Enter
+count .xon-multiselect-chip = 2
+count input[type=hidden][name="tags[]"] = 2
+text .xon-multiselect-count = 2 chosen / 2
+attr [role=listbox] aria-multiselectable = true
+```
+
+The form receives one value per chosen option under the `name` - with `name="tags[]"` PHP reads an array, and
+`new FormData(form).getAll('tags[]')` gives the list. `el.value` is the list of chosen values; set it to choose others
+(`el.value = ['news', 'events']`).
+
+| Attribute | What it does |
+| --- | --- |
+| `label="Tags"` | the label of the field (a real `<label>`) |
+| `name="tags[]"` | the name the form sends (or the `name` of the `<select>` inside) |
+| `options="Red\|Green\|Blue"` | the options without a `<select>` |
+| `value="Red\|Blue"` | the values chosen at the start |
+| `max="3"` | at most this many: the other options are then marked unavailable, and a screen reader hears why |
+| `placeholder`, `required`, `disabled` | as on an `<input>` (`required`: at least one; the form is not sent without it) |
+| `select-all="All"`, `select-none="None"` | the words of the two buttons (default "Select all", "Clear") |
+| `count`, `count-one`, `added`, `removed`, `full`, `remove`, `chosen`, `chosen-count`, `required-message` | what a screen reader hears ("{n} options", "{label} chosen", "{label} removed", "You can choose up to {n}", "Remove {label}", "Chosen", "{n} chosen", "Choose at least one.") |
+
+| Key | What happens |
+| --- | --- |
+| typing | the list shows the options that contain the text |
+| Down / Up | opens the list and moves through it (the focus stays in the field; `aria-activedescendant` says which option is meant) |
+| Enter | chooses the option, or un-chooses it - the list stays open for the next one |
+| Esc | closes the list; a second Esc empties the filter |
+| Backspace in the empty field | removes the last chip |
+| Left in the empty field | goes to the last chip; Tab / Shift+Tab move between the chips |
+| Delete or Backspace on a chip, Enter / Space | removes that value |
+
+Events: `choose` with `{ values, labels, value, label, selected }` (and a `change` that bubbles from the tag).
+
 ## Date: `<xon-date>`
 
 The browser's own date field, with what it lacks: a label, the allowed dates in words, and a message in words when the date is outside them.
@@ -4669,6 +4814,41 @@ text .xon-table-status = Page 1 of 1, 1 of 3 rows
 
 Everything else - sorting, `data-table-src`, page sizes, your language - is the table part's: see [table.md](table.md).
 
+## Time left: `<xon-countdown>`
+
+The time left until a moment (`to`) or for a duration (`duration`). The visible clock is a `role="timer"`, which a
+screen reader does not read out by itself: people who use one hear the time left only at a few milestones and when the
+time is up - never every second. While the page is hidden or the tag is scrolled out of view, the clock stops ticking
+(the end still comes on time).
+
+```html xon-example=ui-countdown
+<p><xon-countdown label="Your seat is held for" duration="10m"></xon-countdown></p>
+<p><xon-countdown id="over" label="The sale ended" to="2020-01-01T00:00:00Z" done="The sale is over"></xon-countdown></p>
+```
+
+```text xon-expect=ui-countdown
+text xon-countdown time = 10:00
+attr xon-countdown [role=timer] aria-labelledby = xc1-label xc1-words
+text #over .xon-countdown-status = The sale is over
+text #over time = 00:00
+```
+
+| Attribute | What it does |
+| --- | --- |
+| `to="2026-12-31T23:59:59Z"` | the moment to count down to (a date and time; with `Z` or an offset it is the same moment everywhere) |
+| `duration="10m"` | a duration from when the tag appears: `90` (seconds), `90s`, `10m`, `1h30m`, `2d` |
+| `label="Offer ends in"` | what is counted down (part of the timer's name) |
+| `milestones="1h 10m 1m 10s"` | when the time left is said (this is the default); `milestones="off"`: only at the end |
+| `done="Time is up"` | what is said at the end (the default) |
+| `left="{time} left"` | how the time left is said at a milestone |
+| `paused` | stops a duration where it is; remove it to go on (`to` is a fixed moment and does not pause) |
+| `finished` | set by the component when the time is up (for your CSS) |
+
+`el.restart()` starts a duration again. The time is said in the language of the page (`lang`), with the browser's own
+words for days, hours, minutes and seconds.
+
+Event: `done` (once, when the time is up).
+
 ## Pages that the server renders
 
 Your server can send a component already rendered (for search engines, or so that nothing moves while the page loads). Mark the tag with `data-xon-rendered`; XON keeps what the server wrote and only adds the behaviour. For the official components, write the same markup the component file makes:
@@ -4709,6 +4889,8 @@ The files are yours. Copy `xon-menu.html` and `xon-menu.js` to `my-menu.html` an
 | XON450 | `<xon-combobox src>` names another site: suggestions only come from your own site |
 | XON451 | the `src` of a `<xon-combobox>` did not answer a JSON list |
 | XON455 | `<xon-table>` has no `<table data-table>` inside |
+| XON460 | the `to` of a `<xon-countdown>` is not a date and time |
+| XON461 | the `duration` of a `<xon-countdown>` is not a duration |
 
 Everything about loading the files (a missing file, a file from another site) is reported by the components part: XON400 - XON419, see [components.md](components.md#messages).
 
@@ -4716,6 +4898,9 @@ Everything about loading the files (a missing file, a file from another site) is
 
 - The words the components add ("Close", "Previous", "2 suggestions", the date hint) are English by default; every one of them can be replaced with an attribute.
 - `<xon-combobox>` shows at most 50 suggestions and filters by "contains". It is not a `<select>`: a person can type a value that is not in the list (check it on the server).
+- `<xon-multiselect>` filters by "contains" and shows every option that matches; for thousands of options use a
+  `<xon-combobox src>` that asks your server.
+- `<xon-countdown>` counts with the clock of the visitor's device.
 - `<xon-date>` is the browser's date field, so its look and its calendar are the browser's.
 - `<xon-menu>` and `<xon-tooltip>` place themselves under / above their control when they open; they do not follow the page while it scrolls.
 - The components are made for current browsers (native `<dialog>` and popover). In a browser without popovers, the menu and the tooltip fall back to the `hidden` attribute.
@@ -5677,6 +5862,123 @@ class per layer) into `wire`, the stores it rendered from into `data`, and write
 `</body>`.
 
 ================================================================================
+FILE: docs/sortable.md
+================================================================================
+
+# Sortable: reorder by dragging or with the keyboard
+
+The part `sortable` (`parts/xon.sortable.js`, built to `dist/parts/xon.sortable.min.js`) lets people put the items of
+a list, or the rows of a table, in a new order: by dragging them with a mouse, a pen or a finger, or with the keyboard.
+Every step is said to screen-reader users. The core loads it the first time a page has a `data-sortable` element.
+
+## Use it
+
+```html xon-example=sortable-list
+<ol id="fruit" data-sortable data-on-sorted="saved">
+  <li id="apples">Apples</li>
+  <li id="pears">Pears</li>
+  <li id="plums">Plums</li>
+</ol>
+<p id="said" role="status"></p>
+```
+
+```js xon-example=sortable-list
+function saved(event) {
+  document.getElementById('said').textContent = 'New order: ' + event.detail.order.join(', ');
+}
+xon.use(saved);
+```
+
+```text xon-expect=sortable-list
+attr #apples tabindex = 0
+click #apples
+press Space
+press ArrowDown
+press Space
+text #fruit li:first-child = Pears
+focus #apples
+text #said = New order: pears, apples, plums
+```
+
+The items are the element children of the `data-sortable` element: the `<li>`s of a list, the `<tr>`s of a `<tbody>`,
+the cards of a `<div>`.
+
+| Attribute | On | What it does |
+| --- | --- | --- |
+| `data-sortable` | the list | makes its children sortable. `data-sortable="horizontal"` / `"vertical"` says how the items are laid out (found by itself when left empty) |
+| `data-sortable-handle=".grip"` | the list | items are dragged only by the element that matches (a grip icon); without it, by any place that is not a button, link or field |
+| `data-sortable-off` | the list | sorting is paused (for example while saving) |
+| `data-sortable-label="Apples"` | an item | the name that is said for the item (default: its text) |
+| `data-value="42"` | an item | what the item is called in `event.detail.order` (else its `id`, else its old position) |
+| `data-sortable-help`, `data-sortable-grabbed`, `data-sortable-moved`, `data-sortable-dropped`, `data-sortable-cancelled` | the list | the words said, in your language. `{item}`, `{position}` and `{count}` are filled in |
+
+### With the mouse, a pen or a finger
+
+Press on an item and move: the item moves through the list as you go; let go to drop it. Esc while dragging puts it
+back. A click that ends a drag does not count as a click on the item. On a touch screen an item (or its handle) can
+not be used to scroll the page: for long lists, give the items a handle.
+
+### With the keyboard
+
+| Key | What happens |
+| --- | --- |
+| Tab | goes to the list's items (each item can take the focus) |
+| Up / Down (Left / Right) | move the focus to the item before / after |
+| Space or Enter | picks the focused item up; again: drops it |
+| Up / Down / Left / Right while picked up | move it one place |
+| Home / End while picked up | move it to the start / the end |
+| Esc (or Tab) while picked up | puts it back where it was |
+
+Each item is described by the instructions ("Press Space to pick the item up ..."), and a live region says
+"Picked up Apples. Position 1 of 3.", "Apples: position 2 of 3.", "Dropped Apples at position 2 of 3." - nothing is
+said by a list nobody is moving.
+
+## Lists made by `data-each`
+
+When the same element has `data-each`, the data is the truth: on a drop the item is moved inside the list in your data
+(one `splice`), and the list moves its row. Use `data-each-key` so that the row - and the focus - goes with its item.
+
+```html xon-example=sortable-each
+<ul id="tasks" data-sortable data-each="todo.items" data-each-key="id">
+  <li>{title}</li>
+</ul>
+```
+
+```js xon-example=sortable-each
+xon.data('todo', { items: [{ id: 1, title: 'Write' }, { id: 2, title: 'Test' }, { id: 3, title: 'Ship' }] });
+```
+
+```text xon-expect=sortable-each
+count #tasks li = 3
+click #tasks li:last-child
+press Space
+press Home
+press Enter
+text #tasks li:first-child = Ship
+text #tasks li:last-child = Test
+```
+
+`event.detail.order` is then the values of the key (`[3, 1, 2]`), ready to send to your server.
+
+## The event
+
+`sorted` on the list, after a drop that changed the order: `{ from, to, order }` - the old and the new position
+(starting at 0) and the new order. Catch it with `data-on-sorted="yourFunction"`.
+
+## Messages
+
+The part reports nothing in normal use: a list without items, or a handle selector that matches nothing, simply has
+nothing to drag.
+
+## Limits
+
+- Items move inside their own list; dragging from one list into another is not part of this part.
+- The list does not scroll by itself while an item is dragged near its edge.
+- The look of a dragged item is yours: the item has the class `xon-sortable-dragging` while it is dragged and
+  `xon-sortable-grabbed` while it is picked up with the keyboard; the list has `xon-sortable-active` during a drag
+  (`components/xon-ui.css` styles them).
+
+================================================================================
 FILE: docs/table.md
 ================================================================================
 
@@ -6008,7 +6310,7 @@ th button { font: inherit; background: none; border: 0; padding: 0; cursor: poin
 
 | Code | Meaning |
 |---|---|
-| `XON800` | `data-table` is not on a `<table>`. |
+| `XON800` | `data-table` is not on a `<table>`: left to other scripts (Bootstrap and older code use the name), a debug note since 2.1.2. |
 | `XON801` | The name is missing or has characters that are not allowed. |
 | `XON802` | Two tables have the same name. |
 | `XON803` | There is no `xon.data` list with the name of the table. |
