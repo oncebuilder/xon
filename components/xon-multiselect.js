@@ -1,4 +1,4 @@
-/*! XON 2.1.2 component: xon-multiselect | MIT */
+/*! XON 2.2.0 component: xon-multiselect | MIT */
 // Several values from one list (WAI-ARIA combobox + multi-select listbox), chips, Select all / Clear, max; options
 // from a <select multiple> inside (taken over) or options="a|b"; the form gets name=value per value. docs/ui.md
 (function () {

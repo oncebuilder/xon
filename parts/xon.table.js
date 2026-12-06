@@ -1,4 +1,4 @@
-/*! XON 2.1.2 part: table | MIT */
+/*! XON 2.2.0 part: table | MIT */
 /**
  * Data tables in plain words. The markup is a real <table>:
  *

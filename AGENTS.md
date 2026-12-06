@@ -62,7 +62,7 @@ A full token: `data-xon="@click$addToCart('tea')~>#basket|append"`. Several toke
 ### Plain words (generated)
 
 <!-- llms-build: words -->
-Plain words of the core (XON 2.1.2, from `docs/vocabulary/core.json`). Value shapes: an **id** is written without `#`; a **store path** is `name.value`; a **function** is only its name.
+Plain words of the core (XON 2.2.0, from `docs/vocabulary/core.json`). Value shapes: an **id** is written without `#`; a **store path** is `name.value`; a **function** is only its name.
 
 | Word | Value | What it does | Symbol form |
 | --- | --- | --- | --- |
@@ -117,6 +117,7 @@ Words of the parts (each part downloads by itself the first time a page uses one
 - **tabs**: `data-tabs`
 - **validate**: `data-rule`, `data-message`, `data-message-<rule>`, `data-error-in`, `data-errors-in`, `data-errors-title`, `data-step`, `data-step-next`, `data-step-back`, `data-step-list`
 - **virtual**: `data-virtual`
+- **wireframes**: `data-wireframe`, `data-wireframe-style`
 <!-- /llms-build -->
 
 ### Symbols (generated)
@@ -236,6 +237,18 @@ Settings: `xon.config({ … })` in your script, or `window.xonConfig = { … }` 
 Every message number with its sentence: [docs/errors.md](docs/errors.md). The production build prints only the
 number and the values (`XON181: save`); look the number up there. In the page, `xon.onError(fn)` receives
 `{ phase, message, token, element, url, status }`.
+
+## A site from plain files (part wireframes)
+
+Use `dist/xon.site.min.js` (core + part) when the person wants pages as files. Rules, in full in docs/wireframes.md:
+- The folder holds `index.html` (the shared head, `<script src="/xon.site.min.js" defer></script>`, `<body>` with only a `<noscript>`), one copy of it per page (`about.html` for `/about`, `guides/brewing.html` for `/guides/brewing`), `wireframes.json` and `layers/`.
+- A layer is a file in `layers/` with a real name (`nav.html`, `about.html`, `counter.js`): letters, digits, `-`, `_`, `.`; no space; never invent generated names. A layer may be in a folder of `layers/` and is listed with it (`guides/brewing.html`).
+- `wireframes.json` is `{ "layout": ["nav.html", "@page", "footer.html"], "pages": { "/": ["home.html"], "/about": ["about.html"] } }`. Every list is in `[ ]`, even with one name. `layout` needs exactly one `@page`. Keys: `layout`, `pages`, `preload`; in a page `title`, `description`, `layers`, `layout`. Another key is ignored (XON942).
+- Links and assets start with `/` and are written `/about.html` (not `/about`) unless the host also answers `/about`; on a bare host `/about` is a 404. The page title is the first `<h1>` of the page's layers.
+- No `<script>` and no `onclick` in a layer (taken out, XON947): put code in a listed `.js` layer that calls `xon.use(fn)` and write `data-on-click="fn"` in the layer. Shared style sheets go in the head of `index.html`.
+- A listed `.js` runs once, and its data stays while the visitor moves between pages. A layer is shown as written before the script runs (and with JavaScript off): write the starting value in a `data-text` element and put `hidden` on a `data-if` that starts false.
+- Add a `favicon.ico` beside `index.html`, else the console shows one harmless 404 for it. Lint: `index.html` always reports `a11y/page-h1` and `a11y/page-main` (expected for the wireframes shell); lint layers with `--fragment`.
+- `php tools/wireframes.php folder` (optional) writes complete pages into `publish/`; it needs no other setup. Pages made from data are not supported yet.
 
 ## Copy-ready patterns
 

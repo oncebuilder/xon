@@ -1,4 +1,4 @@
-/*! XON 2.1.2 part: tabs | MIT */
+/*! XON 2.2.0 part: tabs | MIT */
 // Tabs in plain words (docs/words.md "Tabs"; WAI-ARIA tabs pattern). Loaded by the first data-tabs group (xon.triggers)
 // or the first $xon.ui.tab(...) / $xon.ui.tabKey(...) call - the core keeps the words (data-tab -> @click$xon.ui.tab)
 // and calls this part:

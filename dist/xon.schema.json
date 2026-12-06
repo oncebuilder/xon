@@ -1,8 +1,8 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"$id": "https://xonjs.com/schema/xon.schema.json",
-	"title": "XON 2.1.2",
-	"description": "XON 2.1.2, machine-readable: every attribute (plain word), symbol, setting and API name, built from docs/vocabulary/*.json by tools/schema-build.js. The root describes dist/xon.vocabulary.json; #/$defs/attributes checks the XON attributes of one element, #/$defs/config the settings of xon.config.",
+	"title": "XON 2.2.0",
+	"description": "XON 2.2.0, machine-readable: every attribute (plain word), symbol, setting and API name, built from docs/vocabulary/*.json by tools/schema-build.js. The root describes dist/xon.vocabulary.json; #/$defs/attributes checks the XON attributes of one element, #/$defs/config the settings of xon.config.",
 	"type": "object",
 	"required": [
 		"name",
@@ -17,7 +17,7 @@
 			"const": "xon"
 		},
 		"version": {
-			"const": "2.1.2"
+			"const": "2.2.0"
 		},
 		"description": {
 			"type": "string"
@@ -69,7 +69,8 @@
 							"templates",
 							"ui",
 							"validate",
-							"virtual"
+							"virtual",
+							"wireframes"
 						]
 					},
 					"name": {
@@ -169,7 +170,8 @@
 							"templates",
 							"ui",
 							"validate",
-							"virtual"
+							"virtual",
+							"wireframes"
 						]
 					},
 					"form": {
@@ -234,7 +236,8 @@
 							"templates",
 							"ui",
 							"validate",
-							"virtual"
+							"virtual",
+							"wireframes"
 						]
 					},
 					"name": {
@@ -280,7 +283,8 @@
 							"templates",
 							"ui",
 							"validate",
-							"virtual"
+							"virtual",
+							"wireframes"
 						]
 					},
 					"name": {
@@ -317,7 +321,8 @@
 							"templates",
 							"ui",
 							"validate",
-							"virtual"
+							"virtual",
+							"wireframes"
 						]
 					},
 					"name": {
@@ -356,7 +361,8 @@
 							"templates",
 							"ui",
 							"validate",
-							"virtual"
+							"virtual",
+							"wireframes"
 						]
 					},
 					"name": {
@@ -1854,6 +1860,34 @@
 					"x-xon-part": "virtual",
 					"x-xon-a11y": "aria-setsize / aria-posinset on list items, aria-rowcount / aria-rowindex on table rows; focusable rows can be walked with the arrow keys, Page Up / Down, Home and End.",
 					"x-xon-security": "Rows are filled like data-each: values are text."
+				},
+				"data-wireframe": {
+					"type": "string",
+					"description": "On the one <main> of a complete page (written by the wireframes tool or by Xonry): the page is already whole, so the part fetches nothing and only takes over clicks. Its value is the address of the page. On a link or a wrapper element with the value false: the link is an ordinary link, never swapped. Value: the address of the page (/about), or false to leave links alone.",
+					"x-xon-kind": "text",
+					"x-xon-elements": [
+						"main",
+						"a",
+						"any"
+					],
+					"examples": [
+						"<main id=\"page\" data-wireframe=\"/about\" tabindex=\"-1\"><h1>About</h1></main>"
+					],
+					"x-xon-part": "wireframes",
+					"x-xon-a11y": "The part sets aria-current=\"page\" on links to the page shown, tabindex=\"-1\" on <main id=\"page\"> and focuses it after a click, and keeps an invisible polite live region (id xon-announcer) that says the new title.",
+					"x-xon-security": "Layers are the site's own files, inserted by xon.dom.setHTML at the level template: scripts, on... handlers and script URLs are removed."
+				},
+				"data-wireframe-style": {
+					"type": "string",
+					"description": "Set by the part on the <link> of a style sheet listed in wireframes.json, so it can be switched off when the visitor leaves the page that lists it. You do not write it. Value: the file name in layers/.",
+					"x-xon-kind": "text",
+					"x-xon-elements": [
+						"link"
+					],
+					"examples": [
+						"<link rel=\"stylesheet\" href=\"/layers/about.css\" data-wireframe-style=\"about.css\">"
+					],
+					"x-xon-part": "wireframes"
 				}
 			},
 			"patternProperties": {
@@ -2101,7 +2135,9 @@
 				"data-step-next",
 				"data-step-back",
 				"data-step-list",
-				"data-virtual"
+				"data-virtual",
+				"data-wireframe",
+				"data-wireframe-style"
 			]
 		},
 		"symbol": {

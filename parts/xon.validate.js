@@ -1,4 +1,4 @@
-/*! XON 2.1.2 part: validate | MIT */
+/*! XON 2.2.0 part: validate | MIT */
 // Form rules on top of the browser's own validation.
 //
 // The browser checks required / type / min / max / pattern / minlength first. This part only adds

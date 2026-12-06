@@ -1,0 +1,34 @@
+{
+  "part": "wireframes",
+  "description": "A site from plain files (parts/xon.wireframes.js): /wireframes.json lists the layer files of each page; the part shows them and swaps them on a click. No trigger: include the part (or dist/xon.site.min.js) with a script tag.",
+  "attributes": [
+    {
+      "name": "data-wireframe",
+      "does": "On the one <main> of a complete page (written by the wireframes tool or by Xonry): the page is already whole, so the part fetches nothing and only takes over clicks. Its value is the address of the page. On a link or a wrapper element with the value false: the link is an ordinary link, never swapped.",
+      "value": "the address of the page (/about), or false to leave links alone",
+      "kind": "text",
+      "elements": [
+        "main",
+        "a",
+        "any"
+      ],
+      "symbol": null,
+      "a11y": "The part sets aria-current=\"page\" on links to the page shown, tabindex=\"-1\" on <main id=\"page\"> and focuses it after a click, and keeps an invisible polite live region (id xon-announcer) that says the new title.",
+      "example": "<main id=\"page\" data-wireframe=\"/about\" tabindex=\"-1\"><h1>About</h1></main>",
+      "security": "Layers are the site's own files, inserted by xon.dom.setHTML at the level template: scripts, on... handlers and script URLs are removed."
+    },
+    {
+      "name": "data-wireframe-style",
+      "does": "Set by the part on the <link> of a style sheet listed in wireframes.json, so it can be switched off when the visitor leaves the page that lists it. You do not write it.",
+      "value": "the file name in layers/",
+      "kind": "text",
+      "elements": [
+        "link"
+      ],
+      "symbol": null,
+      "a11y": null,
+      "example": "<link rel=\"stylesheet\" href=\"/layers/about.css\" data-wireframe-style=\"about.css\">",
+      "security": null
+    }
+  ]
+}

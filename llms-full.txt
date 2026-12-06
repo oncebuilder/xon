@@ -1,6 +1,6 @@
-# XON 2.1.2 - the full documentation in one file
+# XON 2.2.0 - the full documentation in one file
 
-Written by tools/llms-build.js from AGENTS.md, README.md and docs/*.md (23 files). Source: https://github.com/oncebuilder/xon
+Written by tools/llms-build.js from AGENTS.md, README.md and docs/*.md (25 files). Source: https://github.com/oncebuilder/xon
 
 ================================================================================
 FILE: AGENTS.md
@@ -70,7 +70,7 @@ A full token: `data-xon="@click$addToCart('tea')~>#basket|append"`. Several toke
 ### Plain words (generated)
 
 <!-- llms-build: words -->
-Plain words of the core (XON 2.1.2, from `docs/vocabulary/core.json`). Value shapes: an **id** is written without `#`; a **store path** is `name.value`; a **function** is only its name.
+Plain words of the core (XON 2.2.0, from `docs/vocabulary/core.json`). Value shapes: an **id** is written without `#`; a **store path** is `name.value`; a **function** is only its name.
 
 | Word | Value | What it does | Symbol form |
 | --- | --- | --- | --- |
@@ -125,6 +125,7 @@ Words of the parts (each part downloads by itself the first time a page uses one
 - **tabs**: `data-tabs`
 - **validate**: `data-rule`, `data-message`, `data-message-<rule>`, `data-error-in`, `data-errors-in`, `data-errors-title`, `data-step`, `data-step-next`, `data-step-back`, `data-step-list`
 - **virtual**: `data-virtual`
+- **wireframes**: `data-wireframe`, `data-wireframe-style`
 <!-- /llms-build -->
 
 ### Symbols (generated)
@@ -244,6 +245,18 @@ Settings: `xon.config({ … })` in your script, or `window.xonConfig = { … }` 
 Every message number with its sentence: [docs/errors.md](docs/errors.md). The production build prints only the
 number and the values (`XON181: save`); look the number up there. In the page, `xon.onError(fn)` receives
 `{ phase, message, token, element, url, status }`.
+
+## A site from plain files (part wireframes)
+
+Use `dist/xon.site.min.js` (core + part) when the person wants pages as files. Rules, in full in docs/wireframes.md:
+- The folder holds `index.html` (the shared head, `<script src="/xon.site.min.js" defer></script>`, `<body>` with only a `<noscript>`), one copy of it per page (`about.html` for `/about`, `guides/brewing.html` for `/guides/brewing`), `wireframes.json` and `layers/`.
+- A layer is a file in `layers/` with a real name (`nav.html`, `about.html`, `counter.js`): letters, digits, `-`, `_`, `.`; no space; never invent generated names. A layer may be in a folder of `layers/` and is listed with it (`guides/brewing.html`).
+- `wireframes.json` is `{ "layout": ["nav.html", "@page", "footer.html"], "pages": { "/": ["home.html"], "/about": ["about.html"] } }`. Every list is in `[ ]`, even with one name. `layout` needs exactly one `@page`. Keys: `layout`, `pages`, `preload`; in a page `title`, `description`, `layers`, `layout`. Another key is ignored (XON942).
+- Links and assets start with `/` and are written `/about.html` (not `/about`) unless the host also answers `/about`; on a bare host `/about` is a 404. The page title is the first `<h1>` of the page's layers.
+- No `<script>` and no `onclick` in a layer (taken out, XON947): put code in a listed `.js` layer that calls `xon.use(fn)` and write `data-on-click="fn"` in the layer. Shared style sheets go in the head of `index.html`.
+- A listed `.js` runs once, and its data stays while the visitor moves between pages. A layer is shown as written before the script runs (and with JavaScript off): write the starting value in a `data-text` element and put `hidden` on a `data-if` that starts false.
+- Add a `favicon.ico` beside `index.html`, else the console shows one harmless 404 for it. Lint: `index.html` always reports `a11y/page-h1` and `a11y/page-main` (expected for the wireframes shell); lint layers with `--fragment`.
+- `php tools/wireframes.php folder` (optional) writes complete pages into `publish/`; it needs no other setup. Pages made from data are not supported yet.
 
 ## Copy-ready patterns
 
@@ -623,7 +636,7 @@ XON lets you build interactive pages with the HTML you already know. A button th
 ### CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/oncebuilder/xon@2.1.2/dist/xon.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/oncebuilder/xon@2.2.0/dist/xon.min.js" defer></script>
 ```
 
 Parts load from the `parts/` folder next to the core automatically, so the CDN needs nothing else.
@@ -633,8 +646,8 @@ Parts load from the `parts/` folder next to the core automatically, so the CDN n
 Download the [latest release](https://github.com/oncebuilder/xon/releases/latest) and copy the `dist/` folder to your site:
 
 ```bash
-curl -L -o xon.zip https://github.com/oncebuilder/xon/archive/refs/tags/v2.1.2.zip
-unzip xon.zip && cp -r xon-2.1.2/dist ./xon
+curl -L -o xon.zip https://github.com/oncebuilder/xon/archive/refs/tags/v2.2.0.zip
+unzip xon.zip && cp -r xon-2.2.0/dist ./xon
 ```
 
 ```html
@@ -960,13 +973,14 @@ FILE: docs/index.md
 
 # XON documentation
 
-XON 2.1. Start at the top and stop when you have what you need.
+XON 2.2. Start at the top and stop when you have what you need.
 
 ## Learn
 
 1. [The guide](guide.md): level 1 (plain words), level 2 (your own functions), level 3 (symbols), with examples you can try.
 2. [Plain words](words.md): every `data-…` word, what it does, what XON adds for accessibility, and its symbol spelling.
 3. [Symbols](symbols.md): every symbol of `data-xon`, and which plain word it equals.
+4. [A site from plain files in ten minutes](site-in-ten-minutes.md): layer files and one `wireframes.json`, no tool ([reference](wireframes.md)).
 
 ## Understand
 
@@ -983,6 +997,7 @@ XON 2.1. Start at the top and stop when you have what you need.
 - [Animate](animate.md): enter, leave and move animations (`data-enter`, `data-leave`, `data-move`).
 - [Sortable](sortable.md): lists and table rows people reorder by dragging or with the keyboard (`data-sortable`).
 - [Optimistic](optimistic.md): show the result first, take it back when the server says no (`data-optimistic`).
+- [Wireframes](wireframes.md): a site from layer files and one `wireframes.json` (`xon.site.min.js`).
 - [The debug panel](devpanel.md): what XON is doing on the page.
 
 ## Tools
@@ -996,6 +1011,7 @@ Plain node scripts in `tools/`, with no dependencies:
 | `node tools/vocab-build.js > xon.vocabulary.json` | merges [vocabulary/](vocabulary/core.json) into one file: every attribute, symbol and API, for editors and other tools |
 | `node tools/errors-doc.js` | writes [errors.md](errors.md) from the source |
 | `node tools/schema-build.js` | writes the JSON Schema `dist/xon.schema.json` from the vocabulary (below) |
+| `php tools/wireframes.php site-folder` | optional: writes every page of a wireframes site complete into `publish/` ([wireframes.md](wireframes.md)) |
 | `node tools/llms-build.js` | writes the files for AI assistants: the generated tables of `AGENTS.md`, `llms.txt`, `llms-full.txt` |
 
 In the page, `xon.validate(markup)` runs the same checks as `tools/lint.js`.
@@ -2272,6 +2288,252 @@ Write it before XON starts: in `window.xonConfig = { words: 'scoped' }` before t
 - [errors.md](errors.md) - every error number
 - [parts.md](parts.md) - the optional parts and what loads them
 - [sortable.md](sortable.md) - lists people reorder by dragging or with the keyboard
+
+================================================================================
+FILE: docs/site-in-ten-minutes.md
+================================================================================
+
+# A site from plain files in ten minutes
+
+You need a text editor and one file: `xon.site.min.js`. It is in the `dist/` folder of this release (`dist/xon.site.min.js`, the XON core and the part wireframes in one file); copy it into an empty folder.
+
+## 1. `index.html`: the head every page shares
+```html xon-site=ten file=index.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My site</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/xon.site.min.js" defer></script>
+</head>
+<body><noscript>This site needs JavaScript.</noscript></body>
+</html>
+```
+
+The `<link>` line is your styling: write `style.css` beside `index.html` (for example `body { font-family: sans-serif; }`).
+Put the style sheet here, in the head, and not in `wireframes.json`: the browser then has the rules before it paints.
+(A `.css` file listed in `wireframes.json` also works, for rules that belong to one page only; on a slow phone the
+first paint can then be unstyled for a moment.) Visitors also ask your site for `/favicon.ico`; if you have none, the
+browser console shows one red 404 line. That is harmless; add a `favicon.ico` file beside `index.html` to remove it.
+
+## 2. The layers: files in the folder `layers/`
+A layer is a piece of a page. `layers/nav.html`
+```html xon-site=ten file=layers/nav.html
+<nav aria-label="Main">
+  <a href="/">Home</a> <a href="/about.html">About</a>
+</nav>
+```
+`layers/home.html`
+```html xon-site=ten file=layers/home.html
+<h1>Welcome</h1>
+<p>This site is made of plain files.</p>
+```
+`layers/about.html`
+```html xon-site=ten file=layers/about.html
+<h1>About</h1>
+<p>We write every layer by hand.</p>
+```
+`layers/footer.html`
+```html xon-site=ten file=layers/footer.html
+<footer><p>Made by hand.</p></footer>
+```
+Every address you write starts with `/`: `/about.html`, `/img/cat.jpg`.
+
+## 3. `wireframes.json`: which layers make which page
+```json xon-site=ten file=wireframes.json
+{
+  "layout": ["nav.html", "@page", "footer.html"],
+  "pages": { "/": ["home.html"], "/about": ["about.html"] }
+}
+```
+`layout` is what every page has around it (here a menu above and `layers/footer.html` below), and `@page` is where the
+page's own layers go. The first `<h1>` of a page is its title. A list is always written in `[ ]`, even with one name.
+In the browser you will find what XON adds: your page layers sit inside `<main id="page">` (style it if you like), and
+there is an invisible `<div id="xon-announcer">` that tells screen readers the new title after each click. A mistake in
+`wireframes.json` (a layout that is one string, a misspelt key such as `titel`, a layout without `@page`) is
+reported in the browser console, so press F12 when something looks wrong.
+
+## 4. Each page gets a file
+Copy `index.html` and name the copy `about.html`. It goes beside `index.html`, not into `layers/`. That file is what
+opens when someone types the address of the page or reloads it, which is why links are written `/about.html`. If your
+host also answers `/about`, you may leave the ending out.
+The copy for a page in a sub-section is in a folder: `guides/brewing.html` for `/guides/brewing`. A layer may be in a folder of `layers/` too, and is listed with it: `guides/brewing.html`.
+
+## 5. Look at it
+A site needs a web server. **Double-clicking `index.html` shows an empty page**, because a browser does not let a
+page read other files from your disk. No server on your computer? Do step 6 and look at it online. If you have Python
+or PHP, run `python3 -m http.server 8000` or `php -S localhost:8000` in the folder and open http://localhost:8000.
+
+The menu stays and only the page changes. If a layer file is missing, the menu and the rest of the layout stay and
+the page area says which file. Clicking the link of the page you are already on changes nothing (a counter keeps
+its count).
+
+## 6. Put it online
+Upload the folder to your address, `example.com`. That is all. After a change, upload the changed file.
+In a sub-folder (`example.com/mysite/`) add `<meta name="xon-base" content="/mysite/">` to the head of `index.html`
+and write the folder in front of every address in `index.html` and in your layers: `/mysite/about.html`, `/mysite/style.css`. `wireframes.json` stays exactly as it is: its page names are still `/` and `/about` (and the layer names have no folder either). A page name that carries the folder (`/mysite/about`) is reported once in the browser console.
+
+## 7. A layer that does something
+`layers/counter.html` and its script, `layers/counter.js`
+```html xon-site=ten file=layers/counter.html
+<h1>Counter</h1>
+<p>Clicked <strong data-text="counter.clicks">0</strong> times.</p>
+<button type="button" data-on-click="addOne">Add one</button>
+```
+```js xon-site=ten file=layers/counter.js
+var counter = xon.data('counter', { clicks: 0 });
+function addOne() { counter.clicks++; }
+xon.use(addOne);
+```
+In `wireframes.json` add the page `"/counter": ["counter.html", "counter.js"]`, in `nav.html` the link
+`<a href="/counter.html">Counter</a>`, and make the copy `counter.html` as in step 4. Count to three, go to About and
+come back: it still says three.
+
+A layer's script runs once, before the layer is shown. It offers functions (`xon.use`), and the layer calls them
+through its attributes (`data-on-click`). A `<script>` or an `onclick` written inside a layer is taken out. A script
+that goes looking for elements when it loads will not find them yet: listen for the event `xonroutechange` instead,
+which is sent each time a page has been shown (and once when the first one is).
+
+A layer is shown as written before the script runs, and stays so with JavaScript off. That is why the counter has its
+starting value, `0`, written inside the `data-text` element, and why an element that is shown only by a condition
+starts with `hidden`: `<p data-if="counter.clicks > 0" hidden>You clicked.</p>`. Without them a visitor sees an empty
+count, or both lines of an if and an else at once, until the script has run. What a script keeps with `xon.data` stays
+while the visitor moves between pages; the script itself runs once.
+
+## 8. For search engines and visitors without JavaScript
+So far the browser builds each page, so a visitor without JavaScript and most search engines see nothing but the line
+in `index.html`. One command writes every page out complete: put `wireframes.php` (the file `tools/wireframes.php` of this release) into your
+folder, run `php wireframes.php`, and upload the folder `publish/` instead. You only ever edit your own folder;
+`publish/` is a copy you may delete at any time. With more than a handful of pages the command also saves you the
+copies of step 4. It checks your files first and tells you what is wrong, with the file name. One limit to know: at
+level 0 every page file is a copy of `index.html`, so a change in the shared head (a new stylesheet, a new `<meta>`)
+means making the copies again by hand; the command does that for you.
+
+## 9. With Xonry
+If your host runs Xonry (the PHP framework; this level needs a Xonry version that has the wireframes level, which is not part of this XON release), the same folder needs no command: Xonry writes each page at the moment
+it is asked for, answers `/about` and `/about.html` alike, answers an unknown address with your `/404` page and a
+real 404 status, and a layer may be a PHP file (`layers/clock.php`, listed like any other; it is asked for on every
+visit and never kept). A PHP file of your project outside `layers/` also runs at its own address, as in every Xonry project: keep no helper script in the folder by accident. Never upload a `.php` layer to a host without PHP. A layer that is listed but has no file spoils
+only the page that lists it (that page answers with the message and status 500); every other address is answered as usual.
+
+## What each level gives you
+
+| | Level 0: just files | Level 1: `php wireframes.php` | Level 2: Xonry |
+| --- | --- | --- | --- |
+| Without JavaScript | one line | everything | everything |
+| Search engines | those that run JavaScript | everything | everything |
+| A real 404 status | only if your host sends it | only if your host sends it | yes |
+
+## What is public
+
+**Everything you upload is public**: `wireframes.json`, `layers/`, and every other file in the folder (a `notes.txt`
+beside `index.html` is answered like the rest). A page that is not for everyone is not in the folder you upload.
+
+## What has been tried
+
+Chrome (all three levels, keyboard, no JavaScript, strict Content-Security-Policy) and Firefox (all three levels) are
+run by the tests of the prototype; the part itself and every example of this page are run in Chrome by the tests of this release. Not tried: Safari/WebKit (it cannot be started on the test machine), a real screen reader (only the
+announcements and focus are checked), and real hosts: Apache, nginx, GitHub Pages, Netlify and Cloudflare Pages are
+imitated by a small test server, not used.
+
+## Optional: faster first clicks
+Add `"preload": true` to `wireframes.json` and the browser fetches a page's layers while the pointer rests on its link (or the finger touches it, or the link gets keyboard focus), so the click finds them waiting. Without the line nothing changes; visitors with Save-Data on are left alone.
+
+================================================================================
+FILE: docs/wireframes.md
+================================================================================
+
+# Wireframes: a site from plain files
+
+The part **wireframes** (`parts/xon.wireframes.js`, new in 2.2.0) shows a page as a list of files. You write layer
+files with real names in a folder `layers/` and one small `wireframes.json` that says which layers make which page.
+XON reads it in the browser and swaps layers on a click. No tool is needed.
+
+The ten-minute guide, with every file typed out, is [A site from plain files in ten minutes](site-in-ten-minutes.md); this page is the reference.
+
+## Use it
+
+The page has no markup to trigger a part, so the part is included with a script tag. The simplest way is the joined
+file `dist/xon.site.min.js` (`xon.min.js` followed by the part):
+
+```text
+<script src="/xon.site.min.js" defer></script>
+```
+
+or the two files, the part after the core: `<script src="/xon.min.js" defer></script>` and
+`<script src="/parts/xon.wireframes.min.js" defer></script>` (`xon.part('wireframes')` also loads it from the parts folder).
+
+## wireframes.json
+
+```json xon-ref=sample file=wireframes.json
+{ "layout": ["nav.html", "@page", "footer.html"],
+  "pages": { "/": ["home.html"], "/about": ["about.html"],
+             "/counter": { "title": "Counter", "layers": ["counter.html", "counter.js"] } } }
+```
+
+- A **name** is a file in `layers/` (`.html`, `.css`, `.js`, and `.php` where a server runs it). Letters, digits, `-`, `_`, `.` and folders; no space. A layer may be in a folder of `layers/` and is listed with the folder: `layers/guides/brewing.html` is listed as `guides/brewing.html`.
+- `layout` is what every page has around it; `@page` is where the page's own layers go. A page may have its own `layout`.
+- An **address** (a key of `pages`) may be written `/about`, `/about/` or `/about.html`; `/index.html` is `/`. That is about the keys of `pages` only. **Links in layers** are written `/about.html` (`/guides/brewing.html`), because on a bare file host `/about` is a 404; write `/about` only when your host also answers it. The page file of a sub-section is a copy of `index.html` too: `guides/brewing.html` for `/guides/brewing`.
+- The title is `title`, else the first `<h1>`. Optional: `description`, and `"preload": true` (fetch a page's layers while the pointer rests on its link).
+- A site in a sub-folder says so once: `<meta name="xon-base" content="/folder/">` in the head.
+- An unknown key, a layout that is one string and a layout without `@page` are reported (XON942 to XON944). In a sub-folder, `wireframes.json` stays as it is; a page name that starts with the folder is reported once (XON948).
+
+### Every key
+
+| Key | Where | What it is |
+| --- | --- | --- |
+| `layout` | top level, or in a page | list of layer names; `@page` marks where the page's own layers go |
+| `pages` | top level | object: an address (`/`, `/about`) to a list of layers, or to an object with the keys below |
+| `preload` | top level | `true` fetches a page's layers while the pointer rests on its link; off unless written |
+| `title` | in a page | the page title; else the text of the first `<h1>` |
+| `description` | in a page | the `<meta name="description">` (written by every level; at level 0 the part sets it when the page is shown, and a page without `description` keeps the one in `index.html`, or has none) |
+| `layers` | in a page | list of layer names, the page's own |
+| `@page` | in a `layout` list | the place of the page's own layers (exactly one) |
+
+Any other key is reported and ignored (XON942).
+
+## The three levels
+
+| | Level 0: just files | Level 1: `php wireframes.php` | Level 2: Xonry |
+| --- | --- | --- | --- |
+| Without JavaScript | one line | everything | everything |
+| Search engines | those that run JavaScript | everything | everything |
+| A real 404 status | only if your host sends it | only if your host sends it | yes |
+
+Level 1 is the optional tool `tools/wireframes.php` (`php wireframes.php [site-folder]`): it reads `index.html`, `wireframes.json` and `layers/`, checks them and names the file of each mistake, and writes every page complete into `publish/` (the only thing it writes; running it twice writes the same bytes; a `publish/` it did not make is refused). A `.php` layer is refused: it needs Xonry. Level 2 needs a Xonry version with the wireframes level.
+
+## What is public
+
+Everything you upload: `wireframes.json`, `layers/` and every other file of the folder. A page that is not for everyone is not in the folder you upload.
+
+## Check and favicon
+
+- Lint the shell and the layers separately: `node tools/lint.js index.html` reports `a11y/page-h1` and `a11y/page-main` every time, as expected for the index.html of a wireframes site (its `<body>` holds a `<noscript>`; the `<h1>` and `<main>` come from the layers). Lint layers with `--fragment` (`node tools/lint.js --fragment layers/home.html`).
+- Visitors ask for `/favicon.ico`; with none, the browser console shows one 404 line on first load. It is harmless; add a `favicon.ico` beside `index.html` to remove it.
+
+## Limits, said plainly
+
+- At level 0 a visitor without JavaScript sees one line, and a search engine that does not run JavaScript sees the same.
+- Pages made from data (one layer for many addresses, a list of products) are not there yet: every page is written in `wireframes.json`.
+- At level 0 every page file is a copy of `index.html`; a change in the shared head means making the copies again (level 1 does it).
+- A real 404 status needs level 2 or a host that sends one.
+- Names: letters, digits, `-`, `_`, `.`, folders; no space; the ending is `.html`, `.css`, `.js` (or `.php` at level 2). A layer waits at most 8 seconds.
+- Not tried: Safari/WebKit and a real screen reader.
+
+## What the part does to the page
+
+- Every layer is inserted with `xon.dom.setHTML` at the level `template`: the site's own markup stays, but `<script>`, `on...` handlers, `srcdoc` and script URLs are removed (XON947 says so when a layer has one). Put code in a listed `.js` file and write `data-on-click`.
+- A listed `.js` runs once, before its layer is shown, and what it keeps (`xon.data`) stays while the visitor moves between pages (a count of 5 is still 5 after a visit to another page and back).
+- A layer is shown as written before the script runs (and stays so with JavaScript off). Write the starting value in a `data-text` element (`<strong data-text="counter.clicks">0</strong>`) and put `hidden` on a `data-if` element that starts false (`<p data-if="counter.clicks > 0" hidden>`); otherwise a visitor sees an empty count and both lines at once until the script has run.
+- Listed `.js` and `.css` files are loaded by `xon.requireScript` and `xon.loadStyle`: same site only, so `script-src 'self'; style-src 'self'` and Trusted Types need no exception. Every file is asked with `cache: 'no-cache'`: after an edit you upload the file and do nothing else.
+- It adds `<main id="page" data-wireframe="/about" tabindex="-1">`, `aria-current="page"` on links to the page shown, `data-wireframe-style` on listed style sheets, and an invisible `<div id="xon-announcer" aria-live="polite">` that says the new title. Focus moves to `#page` after a click; Back and Forward restore the scroll.
+- A page that is already complete (`<main data-wireframe>`, written by the wireframes tool or by Xonry) fetches no layers (it still reads `wireframes.json` once on load); the part only takes over clicks. `data-wireframe="false"` on a link, or on an element around links, keeps them ordinary links.
+- A layer that is missing, or a `wireframes.json` that cannot be read, is said in the page area and in the console (XON940, XON946); a click then becomes a normal page load. A layer that takes more than 8 seconds does the same (XON945).
+- `xonroutechange` is sent on `window` each time a page has been shown (`detail.path`; `detail.first` for the first one).
+
+`layers/` is public and must be writable only by the owner: its files are inserted as the site's own markup.
 
 ================================================================================
 FILE: docs/words.md
@@ -3567,6 +3829,20 @@ Each of these optional parts has its own numbers and prints its whole sentence i
 | XON723 | data-error-in="…" - there is no element with id="…" to show the message in. |
 | XON724 | data-rule, data-error-in and data-step work inside a <form>. Put this element in a form. |
 
+### wireframes (parts/xon.wireframes.js)
+
+| Code | Message |
+| --- | --- |
+| XON940 | wireframes.json could not be read: … |
+| XON941 | layers/… (…): a name has only letters, digits, - _ and . (no space) |
+| XON942 | unknown key "…" in wireframes.json is ignored (the keys are layout, pages and preload)<br>unknown key "…" in page … is ignored |
+| XON943 | a list must be written in [ ], not as one string - …: nothing of it is shown |
+| XON944 | the layout has no "@page", so the page is shown after the layout |
+| XON945 | a layer took more than 8 seconds - loading the page the normal way |
+| XON946 | a layer is missing or failed: … - loading the page the normal way<br>a layer is missing or failed: … |
+| XON947 | layers/…: a <script> or on...= in a layer is taken out; list a .js file and write data-on-click |
+| XON948 | the page name … has the folder in it. wireframes.json stays as it is: write … |
+
 ## The official components (components/)
 
 The accessible set of [ui.md](ui.md). Each prints its whole sentence.
@@ -3594,6 +3870,7 @@ The accessible set of [ui.md](ui.md). Each prints its whole sentence.
 | 800 - 821 | the table part |
 | 850 - 864 | the lint part |
 | 910 - 913 | the devpanel part |
+| 940 - 948 | the wireframes part |
 
 ================================================================================
 FILE: docs/debugging.md
@@ -3849,6 +4126,7 @@ xon.js                           the source (core + dashboard)  -> loads parts/x
 | `data-tabs`, or the first `$xon.ui.tab(...)` / `$xon.ui.tabKey(...)` (prepared while the page is idle) | tabs | [words.md](words.md) |
 | a `%template` token | templates | [guide.md](guide.md) |
 | `<script type="application/json" data-xon-resume>` | resume | [resume.md](resume.md) |
+| nothing: the page is empty, so the part is included by a script tag (or the joined file `xon.site.min.js`) | wireframes | [wireframes.md](wireframes.md) |
 | `xon.validate(markup)` | lint | [the checks](#checking-your-markup) below |
 | debug mode (`<script src="xon.core.js" data-debug>`) | devpanel | [debugging.md](debugging.md) |
 

@@ -37,6 +37,9 @@ if [ "$WHAT" != unit ]; then
     for f in $BROWSER; do XON_BUILD=$b runit node browser/$f.test.js; done
   done
 fi
+if [ "$WHAT" = all ]; then   # the joined file of the part wireframes (dist/xon.site.min.js): the same tests, no parts folder needed
+  XON_JOINED=1 XON_BUILD=min XON_MIN="$ROOT/dist/xon.site.min.js" runit node browser/wireframes.test.js
+fi
 if [ "$WHAT" = all ]; then
   echo "--- build check"; if "$ROOT/build.sh" --check; then echo "PASS dist/ is the build of the source" >> "$OUT"; else echo "FAIL dist/ differs from the build of the source" | tee -a "$OUT"; fi
 fi

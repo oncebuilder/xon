@@ -350,6 +350,20 @@ Each of these optional parts has its own numbers and prints its whole sentence i
 | XON723 | data-error-in="…" - there is no element with id="…" to show the message in. |
 | XON724 | data-rule, data-error-in and data-step work inside a <form>. Put this element in a form. |
 
+### wireframes (parts/xon.wireframes.js)
+
+| Code | Message |
+| --- | --- |
+| XON940 | wireframes.json could not be read: … |
+| XON941 | layers/… (…): a name has only letters, digits, - _ and . (no space) |
+| XON942 | unknown key "…" in wireframes.json is ignored (the keys are layout, pages and preload)<br>unknown key "…" in page … is ignored |
+| XON943 | a list must be written in [ ], not as one string - …: nothing of it is shown |
+| XON944 | the layout has no "@page", so the page is shown after the layout |
+| XON945 | a layer took more than 8 seconds - loading the page the normal way |
+| XON946 | a layer is missing or failed: … - loading the page the normal way<br>a layer is missing or failed: … |
+| XON947 | layers/…: a <script> or on...= in a layer is taken out; list a .js file and write data-on-click |
+| XON948 | the page name … has the folder in it. wireframes.json stays as it is: write … |
+
 ## The official components (components/)
 
 The accessible set of [ui.md](ui.md). Each prints its whole sentence.
@@ -377,3 +391,4 @@ The accessible set of [ui.md](ui.md). Each prints its whole sentence.
 | 800 - 821 | the table part |
 | 850 - 864 | the lint part |
 | 910 - 913 | the devpanel part |
+| 940 - 948 | the wireframes part |

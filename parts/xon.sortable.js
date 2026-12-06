@@ -1,4 +1,4 @@
-/*! XON 2.1.2 part: sortable | MIT */
+/*! XON 2.2.0 part: sortable | MIT */
 // Reorder a list or the rows of a table by dragging, or with the keyboard (docs/sortable.md). Loaded by the
 // first data-sortable (xon.triggers):
 //

@@ -1,4 +1,4 @@
-/*! XON 2.1.2 part: morph | MIT */
+/*! XON 2.2.0 part: morph | MIT */
 // Keyed DOM morphing: make the content of an element equal to new markup while KEEPING every node
 // that can stay - so focus, the caret, typed text, scroll positions, <details> state and running media
 // survive an update. Used by the swap "morph":

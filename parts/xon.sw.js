@@ -1,4 +1,4 @@
-/*! XON 2.1.2 service worker: offline | MIT */
+/*! XON 2.2.0 service worker: offline | MIT */
 // The worker behind <html data-offline>. It is a standalone file (no imports): copy it to
 // the ROOT of the site (https://example.com/xon.sw.js) - a worker only sees the pages of its
 // own folder and below. The part parts/xon.offline.js registers it and writes its options

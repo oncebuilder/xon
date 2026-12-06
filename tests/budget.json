@@ -103,5 +103,15 @@
     "target": 40,
     "limit": 120,
     "note": "boot build, data-engine=\"use\": the first click is queued, the engine is fetched (local server), run and started, then the click runs; median of 5 fresh pages"
+  },
+  "wireframesGzipBytes": {
+    "target": 4096,
+    "limit": 4608,
+    "note": "the part wireframes (dist/parts/xon.wireframes.min.js): reads wireframes.json, fetches and swaps layer files, history, focus, announcer. Prototype budget 3,300 grew to 4,500 with its fixes; 2.2.0 measures 4,555 with the XON reports (node zlib level 9, the method of tests/browser/budget.test.js; the gzip command gives other numbers); growth beyond the limit fails the build"
+  },
+  "siteGzipBytes": {
+    "target": 35000,
+    "limit": 35328,
+    "note": "the joined file dist/xon.site.min.js = xon.min.js (limit 30,720) + the part wireframes (limit 4,608): gzip level 9 of the whole file, measured by tests/browser/budget.test.js (2.2.0: 34,590)"
   }
 }

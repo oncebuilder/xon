@@ -1,12 +1,13 @@
 # XON documentation
 
-XON 2.1. Start at the top and stop when you have what you need.
+XON 2.2. Start at the top and stop when you have what you need.
 
 ## Learn
 
 1. [The guide](guide.md): level 1 (plain words), level 2 (your own functions), level 3 (symbols), with examples you can try.
 2. [Plain words](words.md): every `data-…` word, what it does, what XON adds for accessibility, and its symbol spelling.
 3. [Symbols](symbols.md): every symbol of `data-xon`, and which plain word it equals.
+4. [A site from plain files in ten minutes](site-in-ten-minutes.md): layer files and one `wireframes.json`, no tool ([reference](wireframes.md)).
 
 ## Understand
 
@@ -23,6 +24,7 @@ XON 2.1. Start at the top and stop when you have what you need.
 - [Animate](animate.md): enter, leave and move animations (`data-enter`, `data-leave`, `data-move`).
 - [Sortable](sortable.md): lists and table rows people reorder by dragging or with the keyboard (`data-sortable`).
 - [Optimistic](optimistic.md): show the result first, take it back when the server says no (`data-optimistic`).
+- [Wireframes](wireframes.md): a site from layer files and one `wireframes.json` (`xon.site.min.js`).
 - [The debug panel](devpanel.md): what XON is doing on the page.
 
 ## Tools
@@ -36,6 +38,7 @@ Plain node scripts in `tools/`, with no dependencies:
 | `node tools/vocab-build.js > xon.vocabulary.json` | merges [vocabulary/](vocabulary/core.json) into one file: every attribute, symbol and API, for editors and other tools |
 | `node tools/errors-doc.js` | writes [errors.md](errors.md) from the source |
 | `node tools/schema-build.js` | writes the JSON Schema `dist/xon.schema.json` from the vocabulary (below) |
+| `php tools/wireframes.php site-folder` | optional: writes every page of a wireframes site complete into `publish/` ([wireframes.md](wireframes.md)) |
 | `node tools/llms-build.js` | writes the files for AI assistants: the generated tables of `AGENTS.md`, `llms.txt`, `llms-full.txt` |
 
 In the page, `xon.validate(markup)` runs the same checks as `tools/lint.js`.

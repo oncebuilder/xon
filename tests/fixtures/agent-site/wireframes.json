@@ -1,0 +1,9 @@
+{
+  "layout": ["nav.html", "@page", "footer.html"],
+  "pages": {
+    "/": ["home.html"],
+    "/menu": { "title": "Our menu", "description": "Bread, buns and cakes.", "layers": ["menu.html"] },
+    "/visit": ["visit.html"],
+    "/contact": ["contact.html"]
+  }
+}

@@ -4,6 +4,7 @@
 #   dist/xon.min.js                 the core, for sites
 #   dist/xon.core.js                the SAME core, readable (comments and messages kept, no dashboard layer) - the
 #                                   file to read, debug with, or point a package "main" at; it loads dist/parts/*.min.js
+#   dist/xon.site.min.js            core (xon.min.js) + the part wireframes in ONE file: a site made of layer files (docs/wireframes.md)
 #   dist/xon.dashboard.min.js       core + the dashboard layer (classic "&" forms, 2.3 names, compat) - for Xonry
 #                                   (xon.js, the source, is this full file: core + dashboard layer)
 #   dist/parts/xon.<part>.min.js    every file of parts/, loaded by the core on first use (xon.triggers)
@@ -103,6 +104,12 @@ for p in "$TMPD"/part-*.js; do
 	# the service worker must be served from the site root: it is built next to the core, not into parts/
 	if [ "$n" = xon.sw ]; then min "part-$n.js" xon.sw.js; else min "part-$n.js" "parts__$n.min.js"; fi
 done
+# the joined file of the wireframes part (docs/wireframes.md): the core and the part in ONE file, for a site made of layer files
+# (no parts folder is needed: the part is already in it). Not a second build of anything: the two built files, one after the other.
+if [ -f "$TMPD/out-parts__xon.wireframes.min.js" ]; then
+	{ cat "$TMPD/out-xon.min.js"; printf '\n'; cat "$TMPD/out-parts__xon.wireframes.min.js"; printf '\n'; } > "$TMPD/out-xon.site.min.js"
+	node --check "$TMPD/out-xon.site.min.js"; FILES="$FILES xon.site.min.js"
+fi
 # the machine-readable vocabulary (editors, visual builders, AI authoring)
 if [ -f "$DIR/tools/build-vocabulary.js" ]; then
 	node "$DIR/tools/build-vocabulary.js" "$TMPD/out-xon.vocabulary.json" >/dev/null && FILES="$FILES xon.vocabulary.json"

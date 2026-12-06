@@ -27,6 +27,15 @@ test('BUDGET size of the production core (min + gzip)', async () => {
   check('coreGzipBytes', gz, 'bytes');
 });
 
+test('BUDGET size of the part wireframes and of the joined file xon.site.min.js (min + gzip)', async () => {
+  const gz = f => zlib.gzipSync(fs.readFileSync(path.join(B.ROOT, 'dist', f)), { level: 9 }).length;
+  check('wireframesGzipBytes', gz('parts/xon.wireframes.min.js'), 'bytes');
+  check('siteGzipBytes', gz('xon.site.min.js'), 'bytes');
+  // the joined file is the two built files one after the other, and nothing else
+  const core = fs.readFileSync(path.join(B.ROOT, 'dist', 'xon.min.js'), 'utf8'), part = fs.readFileSync(path.join(B.ROOT, 'dist', 'parts', 'xon.wireframes.min.js'), 'utf8');
+  eq(fs.readFileSync(path.join(B.ROOT, 'dist', 'xon.site.min.js'), 'utf8'), core + '\n' + part + '\n');
+});
+
 test('BUDGET script evaluation + start on an empty page', async t => {
   const page = await t.page('<p>empty</p>', { csp: INLINE });
   const runs = []; for (let i = 0; i < 9; i++) runs.push(await page.evaluate(EVAL));

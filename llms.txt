@@ -1,6 +1,6 @@
 # XON
 
-> HTML that does things: plain-word data-* attributes on ordinary, valid HTML make a page react - lists from data, forms and pieces of pages from the server, menus, dialogs - with no build step and one script tag. Server-first and secure by default (markup calls only what the script offered with xon.use, writes need a real person's gesture and xon.http.allowWrites), runs under CSP script-src 'self' and Trusted Types. Version 2.1.2.
+> HTML that does things: plain-word data-* attributes on ordinary, valid HTML make a page react - lists from data, forms and pieces of pages from the server, menus, dialogs - with no build step and one script tag. Server-first and secure by default (markup calls only what the script offered with xon.use, writes need a real person's gesture and xon.http.allowWrites), runs under CSP script-src 'self' and Trusted Types. Version 2.2.0.
 
 Write XON with the rules of AGENTS.md, then check it with `node tools/lint.js --json` (every finding has a fix). The vocabulary is machine-readable: dist/xon.vocabulary.json, and the JSON Schema dist/xon.schema.json.
 
@@ -24,6 +24,8 @@ Write XON with the rules of AGENTS.md, then check it with `node tools/lint.js --
 
 ## Parts and components
 
+- [A site from plain files in ten minutes](https://github.com/oncebuilder/xon/blob/main/docs/site-in-ten-minutes.md): build a whole site from plain layer files and one wireframes.json: every file typed out, no tool needed.
+- [Wireframes: a site from plain files](https://github.com/oncebuilder/xon/blob/main/docs/wireframes.md): reference of wireframes.json: every key, the three levels, what is public, the limits.
 - [Parts: XON only downloads what your page uses](https://github.com/oncebuilder/xon/blob/main/docs/parts.md): XON is one small core file and a folder of parts.
 - [Components: your own tags](https://github.com/oncebuilder/xon/blob/main/docs/components.md): A component is a file with blanks.
 - [The official components: tabs, menus, dialogs and more](https://github.com/oncebuilder/xon/blob/main/docs/ui.md): Twelve ready-made tags that work with the mouse, the keyboard and a screen reader.

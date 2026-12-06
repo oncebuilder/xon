@@ -23,10 +23,12 @@ const BLOB = REPO + '/blob/main/';
 const RAW = 'https://raw.githubusercontent.com/oncebuilder/xon/main/';
 const SITE = 'https://xonjs.com';
 // the order an assistant should read the docs in; the other pages of docs/ follow by name
-const FIRST = ['index', 'guide', 'words', 'symbols', 'security', 'errors', 'debugging', 'parts', 'components', 'ui'];
+const FIRST = ['index', 'guide', 'site-in-ten-minutes', 'wireframes', 'words', 'symbols', 'security', 'errors', 'debugging', 'parts', 'components', 'ui'];
 // a page whose first sentence does not say what it is about gets its line here
 const SUMMARY = {
 	'docs/index.md': 'the map of the documentation: what to read first, and the tools.',
+	'docs/site-in-ten-minutes.md': 'build a whole site from plain layer files and one wireframes.json: every file typed out, no tool needed.',
+	'docs/wireframes.md': 'reference of wireframes.json: every key, the three levels, what is public, the limits.',
 	'docs/security.md': 'the security model in plain words, then the exact rules: what markup may call, when it may write, which answers are HTML, CSP and the Trusted Types policy.',
 	'docs/resume.md': 'a server-rendered page is wired from a note the server writes (data-xon-resume) instead of a scan of the whole page.'
 };

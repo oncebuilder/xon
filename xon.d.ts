@@ -1,4 +1,4 @@
-// Type definitions for XON 2.1.2
+// Type definitions for XON 2.2.0
 // Project: https://github.com/oncebuilder/xon
 // (c) 2026 Adam Wysocki - MIT License
 //

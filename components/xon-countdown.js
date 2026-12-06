@@ -1,4 +1,4 @@
-/*! XON 2.1.2 component: xon-countdown | MIT */
+/*! XON 2.2.0 component: xon-countdown | MIT */
 // The time left until a moment (to="2026-12-31T23:59:59Z") or for a duration (duration="10m", "1h30m",
 // "90" = seconds). The visible clock is role="timer" (not read out by itself); a screen reader hears
 // the time left only at the milestones (milestones="1h 10m 1m 10s", the default) and when it is done -

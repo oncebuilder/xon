@@ -3,6 +3,25 @@
 All notable changes to XON. The version follows [Semantic Versioning](https://semver.org): one number for the
 core, the dashboard build and every part (`xon.version`, `package.json`, the banner of each file in `dist/`).
 
+## 2.2.0 - 2026-12-06
+
+### Added - the part `wireframes`: a site from plain files
+You write layer files with real names in a folder `layers/` and one small `wireframes.json` that lists each page's
+layers by name; XON reads it in the browser and swaps layers on a click. No tool, no build step (docs/wireframes.md).
+- **`parts/xon.wireframes.js`** (`dist/parts/xon.wireframes.min.js`, 4,555 bytes gzip -9 (as the budget test measures), budget `wireframesGzipBytes`). It has no
+  trigger (an empty page has no markup): include it after the core with a script tag, or use the new joined file.
+- **`dist/xon.site.min.js`** = `xon.min.js` + the part, built by `build.sh` as the two built files one after the other
+  (34,590 bytes gzip -9, as the budget test measures; budget `siteGzipBytes`). The core is unchanged: nothing is added to it and `coreGzipBytes` is as in 2.1.2.
+- Layers are inserted by `xon.dom.setHTML` at the level `template`, listed `.js` / `.css` files by `xon.requireScript` /
+  `xon.loadStyle`: same site only, so `script-src 'self'; style-src 'self'` with Trusted Types needs no exception.
+- New messages **XON940 to XON948** (docs/errors.md); new vocabulary entries `data-wireframe`, `data-wireframe-style`.
+- Documentation: `docs/site-in-ten-minutes.md` (the ten-minute guide), `docs/wireframes.md` (the reference: every key, the three levels, what is public, the limits), the optional tool `tools/wireframes.php` (level 1: writes complete pages into `publish/`), `examples/first-site`, and AGENTS.md, llms.txt, llms-full.txt regenerated. Every code sample of the two pages is run by `tests/browser/wireframes-docs.test.js`.
+- A fresh reader's corrections: the documents now say a layer is shown as written before its script runs (starting value in `data-text`, `hidden` on a `data-if` that starts false), the favicon 404, the page file `guides/brewing.html`, layers in folders, links written `/about.html` on a bare host, that a listed `.js` runs once, the two expected lint findings of the shell, and that a complete page fetches no layers. The part no longer creates an empty `<meta name="description">` on a page without a description.
+- Tests: `tests/browser/wireframes.test.js` (14 tests, run on all five builds and on the joined file).
+
+### Changed
+- The version of the core, the boot file, the dashboard build, every part and every component is 2.2.0.
+
 ## 2.1.2 - 2026-12-02
 
 ### Fixed - XON next to other libraries

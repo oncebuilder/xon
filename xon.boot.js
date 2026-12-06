@@ -1,4 +1,4 @@
-/*! XON 2.1.2 boot | (c) 2026 Adam Wysocki | MIT License | docs: docs/parts.md (Boot build) */
+/*! XON 2.2.0 boot | (c) 2026 Adam Wysocki | MIT License | docs: docs/parts.md (Boot build) */
 /*
  * THE BOOT BUILD - dist/xon.boot.min.js, an alternative to dist/xon.min.js (which stays the default).
  *
@@ -219,7 +219,7 @@
 	function need() { if (!E) load(); }
 	var nat = null, motion = null;
 	var x = {
-		version: '2.1.2', initialized: false, parts: {}, triggers: {}, boot: true,
+		version: '2.2.0', initialized: false, parts: {}, triggers: {}, boot: true,
 		/** xon.ready(fn) -> Promise of the engine's xon, once it started and ran what was queued (loads it now) */
 		ready: function (fn) { var p = new Promise(function (resolve) { if (started) resolve(E); else waits.push(resolve); }); need(); return fn ? p.then(fn) : p; },
 		data: store('data'), store: store('store'),

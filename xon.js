@@ -1,6 +1,6 @@
-/*! XON v2.1.2 | (c) 2026 Adam Wysocki | MIT License | docs: README.md */
+/*! XON v2.2.0 | (c) 2026 Adam Wysocki | MIT License | docs: README.md */
 /*
- * XON v2.1.2 - declarative JS framework driven by the data-xon attribute
+ * XON v2.2.0 - declarative JS framework driven by the data-xon attribute
  *
  * Copyright (C) 2026 Adam Wysocki
  *
@@ -103,7 +103,7 @@
 	// 1. MAIN XON OBJECT
 	// -------------------------------------------------------------------------
 	var xon = {
-		version: '2.1.2',
+		version: '2.2.0',
 		initialized: false,
 		/** URL prefix of the application ('' = site root, '/xonry' = the dashboard). Includes may not leave it. */
 		path: '',

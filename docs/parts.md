@@ -33,6 +33,7 @@ xon.js                           the source (core + dashboard)  -> loads parts/x
 | `data-tabs`, or the first `$xon.ui.tab(...)` / `$xon.ui.tabKey(...)` (prepared while the page is idle) | tabs | [words.md](words.md) |
 | a `%template` token | templates | [guide.md](guide.md) |
 | `<script type="application/json" data-xon-resume>` | resume | [resume.md](resume.md) |
+| nothing: the page is empty, so the part is included by a script tag (or the joined file `xon.site.min.js`) | wireframes | [wireframes.md](wireframes.md) |
 | `xon.validate(markup)` | lint | [the checks](#checking-your-markup) below |
 | debug mode (`<script src="xon.core.js" data-debug>`) | devpanel | [debugging.md](debugging.md) |
 
