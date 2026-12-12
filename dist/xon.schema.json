@@ -1,8 +1,8 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"$id": "https://xonjs.com/schema/xon.schema.json",
-	"title": "XON 2.2.0",
-	"description": "XON 2.2.0, machine-readable: every attribute (plain word), symbol, setting and API name, built from docs/vocabulary/*.json by tools/schema-build.js. The root describes dist/xon.vocabulary.json; #/$defs/attributes checks the XON attributes of one element, #/$defs/config the settings of xon.config.",
+	"title": "XON 2.2.1",
+	"description": "XON 2.2.1, machine-readable: every attribute (plain word), symbol, setting and API name, built from docs/vocabulary/*.json by tools/schema-build.js. The root describes dist/xon.vocabulary.json; #/$defs/attributes checks the XON attributes of one element, #/$defs/config the settings of xon.config.",
 	"type": "object",
 	"required": [
 		"name",
@@ -17,7 +17,7 @@
 			"const": "xon"
 		},
 		"version": {
-			"const": "2.2.0"
+			"const": "2.2.1"
 		},
 		"description": {
 			"type": "string"

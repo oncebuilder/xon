@@ -62,7 +62,7 @@ A full token: `data-xon="@click$addToCart('tea')~>#basket|append"`. Several toke
 ### Plain words (generated)
 
 <!-- llms-build: words -->
-Plain words of the core (XON 2.2.0, from `docs/vocabulary/core.json`). Value shapes: an **id** is written without `#`; a **store path** is `name.value`; a **function** is only its name.
+Plain words of the core (XON 2.2.1, from `docs/vocabulary/core.json`). Value shapes: an **id** is written without `#`; a **store path** is `name.value`; a **function** is only its name.
 
 | Word | Value | What it does | Symbol form |
 | --- | --- | --- | --- |
@@ -245,7 +245,7 @@ Use `dist/xon.site.min.js` (core + part) when the person wants pages as files. R
 - A layer is a file in `layers/` with a real name (`nav.html`, `about.html`, `counter.js`): letters, digits, `-`, `_`, `.`; no space; never invent generated names. A layer may be in a folder of `layers/` and is listed with it (`guides/brewing.html`).
 - `wireframes.json` is `{ "layout": ["nav.html", "@page", "footer.html"], "pages": { "/": ["home.html"], "/about": ["about.html"] } }`. Every list is in `[ ]`, even with one name. `layout` needs exactly one `@page`. Keys: `layout`, `pages`, `preload`; in a page `title`, `description`, `layers`, `layout`. Another key is ignored (XON942).
 - Links and assets start with `/` and are written `/about.html` (not `/about`) unless the host also answers `/about`; on a bare host `/about` is a 404. The page title is the first `<h1>` of the page's layers.
-- No `<script>` and no `onclick` in a layer (taken out, XON947): put code in a listed `.js` layer that calls `xon.use(fn)` and write `data-on-click="fn"` in the layer. Shared style sheets go in the head of `index.html`.
+- A `<script>` written in a layer runs (after the layer is in the page, at each showing); a strict policy blocks it with one message, XON951. No `onclick` in a layer (taken out, XON947). Better, put code in a `.js` file that calls `xon.use(fn)`, name it in the layer with `<script src="/layers/name.js" defer></script>` (own site only, loaded once; another site is XON949), and write `data-on-click="fn"` in the layer. A style sheet may be named the same way with `<link rel="stylesheet" href="/layers/name.css">`; shared ones go in the head of `index.html`.
 - A listed `.js` runs once, and its data stays while the visitor moves between pages. A layer is shown as written before the script runs (and with JavaScript off): write the starting value in a `data-text` element and put `hidden` on a `data-if` that starts false.
 - Add a `favicon.ico` beside `index.html`, else the console shows one harmless 404 for it. Lint: `index.html` always reports `a11y/page-h1` and `a11y/page-main` (expected for the wireframes shell); lint layers with `--fragment`.
 - `php tools/wireframes.php folder` (optional) writes complete pages into `publish/`; it needs no other setup. Pages made from data are not supported yet.

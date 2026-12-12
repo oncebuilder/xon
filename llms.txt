@@ -1,6 +1,6 @@
 # XON
 
-> HTML that does things: plain-word data-* attributes on ordinary, valid HTML make a page react - lists from data, forms and pieces of pages from the server, menus, dialogs - with no build step and one script tag. Server-first and secure by default (markup calls only what the script offered with xon.use, writes need a real person's gesture and xon.http.allowWrites), runs under CSP script-src 'self' and Trusted Types. Version 2.2.0.
+> HTML that does things: plain-word data-* attributes on ordinary, valid HTML make a page react - lists from data, forms and pieces of pages from the server, menus, dialogs - with no build step and one script tag. Server-first and secure by default (markup calls only what the script offered with xon.use, writes need a real person's gesture and xon.http.allowWrites), runs under CSP script-src 'self' and Trusted Types. Version 2.2.1.
 
 Write XON with the rules of AGENTS.md, then check it with `node tools/lint.js --json` (every finding has a fix). The vocabulary is machine-readable: dist/xon.vocabulary.json, and the JSON Schema dist/xon.schema.json.
 

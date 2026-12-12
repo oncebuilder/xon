@@ -354,15 +354,17 @@ Each of these optional parts has its own numbers and prints its whole sentence i
 
 | Code | Message |
 | --- | --- |
-| XON940 | wireframes.json could not be read: … |
 | XON941 | layers/… (…): a name has only letters, digits, - _ and . (no space) |
-| XON942 | unknown key "…" in wireframes.json is ignored (the keys are layout, pages and preload)<br>unknown key "…" in page … is ignored |
+| XON942 | unknown key "…" in wireframes.json is ignored (the keys are layout, pages, preload and url)<br>unknown key "…" in page … is ignored |
 | XON943 | a list must be written in [ ], not as one string - …: nothing of it is shown |
 | XON944 | the layout has no "@page", so the page is shown after the layout |
 | XON945 | a layer took more than 8 seconds - loading the page the normal way |
 | XON946 | a layer is missing or failed: … - loading the page the normal way<br>a layer is missing or failed: … |
-| XON947 | layers/…: a <script> or on...= in a layer is taken out; list a .js file and write data-on-click |
+| XON947 | layers/…: on...= and a script that is not plain JavaScript are taken out; write data-on-click |
 | XON948 | the page name … has the folder in it. wireframes.json stays as it is: write … |
+| XON949 | layers/… names …: a layer names only files of this site, an address that starts with … - it is not loaded (a style sheet from another site goes into index.html) |
+| XON950 | "url" is the address of the home page, https://example.com - no canonical, og:url or sitemap<br>the page … is not a page address: write it like /about or /a/b (no . or .. part, no \, no control character) - it is left out<br>page …: "…" is text in " ", not a list or number - it is left out<br>page …: "…" holds a control character (a character you cannot see) - it is left out<br>page …: "image" is an address that starts with / or https:// - it is left out |
+| XON951 | layers/…: the site's Content-Security-Policy or Trusted Types does not allow a script written in a layer. Move the code into a file and name it: <script src="/layers/name.js" defer></script>, or allow it in the site's policy |
 
 ## The official components (components/)
 
@@ -391,4 +393,4 @@ The accessible set of [ui.md](ui.md). Each prints its whole sentence.
 | 800 - 821 | the table part |
 | 850 - 864 | the lint part |
 | 910 - 913 | the devpanel part |
-| 940 - 948 | the wireframes part |
+| 941 - 951 | the wireframes part |

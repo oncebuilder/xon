@@ -8,7 +8,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const PORT = +(process.env.XON_TEST_PORT || 8161) + 2;
 const JOINED = path.join(ROOT, 'dist', 'xon.site.min.js');
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'application/javascript', json: 'application/json', txt: 'text/plain', ico: 'image/x-icon' };
-const CSP = "script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'; trusted-types xon";
+let CSP = "script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'; trusted-types xon";
 const mk = () => fs.mkdtempSync(path.join(os.tmpdir(), 'xon-wfdocs-'));
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
 /** { NAME: { 'path': text } } from the marked blocks of a Markdown file */
@@ -49,9 +49,9 @@ function guideSite(d) {
   const b = blocks('docs/site-in-ten-minutes.md', 'site').ten, md = read('docs/site-in-ten-minutes.md');
   const files = {};
   for (const f of Object.keys(b)) files[f] = b[f];
-  assert(md.includes('"/counter": ["counter.html", "counter.js"]'), 'the guide names the counter page line');
+  assert(md.includes('"/counter": ["counter.html"]'), 'the guide names the counter page line');
   const json = JSON.parse(files['wireframes.json']);
-  json.pages['/counter'] = ['counter.html', 'counter.js'];
+  json.pages['/counter'] = ['counter.html'];
   files['wireframes.json'] = JSON.stringify(json, null, 2);
   files['layers/nav.html'] = files['layers/nav.html'].replace('</nav>', '<a href="/counter.html">Counter</a>\n</nav>');
   files['style.css'] = 'body { font-family: sans-serif; }\n';
@@ -125,7 +125,9 @@ test('EXAMPLE examples/first-site works from its own folder, and its tool output
   eq(fs.readFileSync(path.join(d, 'xon.site.min.js')).equals(fs.readFileSync(JOINED)), true, 'the copy is the joined file of this release');
   await serve(d);
   const s = await open('/');
-  try { await s.page.click('a[href="/counter.html"]'); await shown(s.page, 'Clicked'); await s.page.click('button'); eq(await s.page.locator('strong').innerText(), '1'); eq(await errs(s), []); eq(s.bad, []); }
+  try { eq(await s.page.title(), 'My site'); eq(await s.page.evaluate(() => document.querySelector('meta[name="description"]').content), 'A site made of plain files.');
+    await s.page.click('a[href="/counter.html"]'); await shown(s.page, 'Clicked'); await s.page.click('button'); eq(await s.page.locator('strong').innerText(), '1');
+    eq(await s.page.evaluate(() => [document.title, document.querySelector('meta[name="description"]').content]), ['Counter', 'A button that counts, with its own script.']); eq(await errs(s), []); eq(s.bad, []); }
   finally { await s.ctx.close(); await unserve(); }
   eq(cp.spawnSync('php', [path.join(ROOT, 'tools/wireframes.php'), d]).status, 0);
 });
@@ -182,6 +184,43 @@ test('PART description at level 0: set on a page that has one, none made on a pa
     eq(await meta(), 'About text');
     eq(await errs(s), []); eq(s.bad, []);
   } finally { await s.ctx.close(); await unserve(); }
+});
+
+test('GUIDE step 3 metadata sentence: the page object written in the guide sets title and description', async () => {
+  const md = read('docs/site-in-ten-minutes.md'), m = md.match(/`("\/about": \{[^`]*\})`/);
+  assert(m, 'the guide has the page object'); assert(/never in a layer/.test(md), 'the guide says metadata is not in a layer');
+  const page = JSON.parse('{' + m[1] + '}')['/about'];
+  const d = mk(); guideSite(d);
+  const j = JSON.parse(fs.readFileSync(path.join(d, 'wireframes.json'), 'utf8')); j.pages['/about'] = page; fs.writeFileSync(path.join(d, 'wireframes.json'), JSON.stringify(j));
+  await serve(d);
+  const s = await open('/');
+  try { await s.page.click('nav a[href="/about.html"]'); await shown(s.page, 'by hand');
+    eq(await s.page.evaluate(() => [document.title, document.querySelector('meta[name="description"]').content]), ['About us', 'Who we are.']);
+    eq(await errs(s), []); eq(s.bad, []);
+  } finally { await s.ctx.close(); await unserve(); }
+});
+
+test('REFERENCE script rule: the inline script sample of docs/wireframes.md runs at each showing; under the strict policy of this suite it is blocked with ONE XON951', async () => {
+  const b = blocks('docs/wireframes.md', 'ref').inline; assert(b && b['layers/hello.html'], 'the sample exists');
+  const run1 = async (csp, check) => {
+    const d = mk(); const save = CSP; CSP = csp;
+    write(d, { 'index.html': read('docs/site-in-ten-minutes.md').match(/```html xon-site=ten file=index.html\n([\s\S]*?)```/)[1], 'layers/hello.html': b['layers/hello.html'], 'layers/nav.html': '<nav><a href="/">Hello</a> <a href="/other.html">Other</a></nav>', 'layers/other.html': '<h1>Other</h1>',
+      'wireframes.json': JSON.stringify({ layout: ['nav.html', '@page'], pages: { '/': ['hello.html'], '/other': ['other.html'] } }), 'style.css': '' });
+    fs.copyFileSync(JOINED, path.join(d, 'xon.site.min.js'));
+    await serve(d); const s = await open('/');
+    try { await check(s); } finally { await s.ctx.close(); await unserve(); CSP = save; }
+  };
+  await run1("script-src 'self' 'unsafe-inline'; object-src 'none'", async s => {
+    await shown(s.page, 'The script ran');
+    await s.page.click('a[href="/other.html"]'); await shown(s.page, 'Other');
+    await s.page.goBack(); await shown(s.page, 'The script ran');
+    eq(await s.page.locator('#hi').innerText(), 'The script ran'); eq(await errs(s), []);
+  });
+  await run1(CSP, async s => {
+    await s.page.waitForTimeout(800); const e = await errs(s);
+    eq(e.filter(x => /XON951/.test(x)).length, 1, JSON.stringify(e));
+    assert(/hello\.html/.test(e.join(' ')), 'names the layer');
+  });
 });
 
 (async () => {

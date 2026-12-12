@@ -2,7 +2,7 @@
   "coreGzipBytes": {
     "target": 15360,
     "limit": 30720,
-    "note": "design target 15 KB; the real floor of the 2.0 core (parser, binder, plain words, sanitizer, reactivity, template compiler, registry) is ~25 KB - router, request, templates (%), morph, virtual, resume and the dashboard layer are parts. limit raised to 30,720 by the owner (Nov 30 2026) for the 2.1 list engine and fast paths; growth beyond it fails the build"
+    "note": "design target 15 KB; the real floor of the 2.0 core (parser, binder, plain words, sanitizer, reactivity, template compiler, registry) is ~25 KB - router, request, templates (%), morph, virtual, resume and the dashboard layer are parts. limit raised to 30,720 by the owner (Nov 30 2026) for the 2.1 list engine and fast paths; growth beyond it fails the build. 8 Dec 2026, the owner: 'lets keep it as 30' after first allowing 32 KB: the limit stays 30,720 for 2.2.1 (the core is byte-identical to 2.2.0)"
   },
   "evalEmptyMs": {
     "target": 2
@@ -105,13 +105,13 @@
     "note": "boot build, data-engine=\"use\": the first click is queued, the engine is fetched (local server), run and started, then the click runs; median of 5 fresh pages"
   },
   "wireframesGzipBytes": {
-    "target": 4096,
-    "limit": 4608,
-    "note": "the part wireframes (dist/parts/xon.wireframes.min.js): reads wireframes.json, fetches and swaps layer files, history, focus, announcer. Prototype budget 3,300 grew to 4,500 with its fixes; 2.2.0 measures 4,555 with the XON reports (node zlib level 9, the method of tests/browser/budget.test.js; the gzip command gives other numbers); growth beyond the limit fails the build"
+    "target": 6144,
+    "limit": 6656,
+    "note": "the part wireframes (dist/parts/xon.wireframes.min.js): reads wireframes.json, fetches and swaps layer files, history, focus, announcer. Prototype budget 3,300 grew to 4,500 with its fixes; 2.2.0 measures 4,555 with the XON reports (node zlib level 9, the method of tests/browser/budget.test.js; the gzip command gives other numbers); growth beyond the limit fails the build. 8 Dec 2026, the owner: 'give 2kb spare room for size limit': limit 4,608 to 6,656 (target 6,144) for 2.2.1; room is not a target, bytes are spent only where a feature needs them"
   },
   "siteGzipBytes": {
-    "target": 35000,
-    "limit": 35328,
-    "note": "the joined file dist/xon.site.min.js = xon.min.js (limit 30,720) + the part wireframes (limit 4,608): gzip level 9 of the whole file, measured by tests/browser/budget.test.js (2.2.0: 34,590)"
+    "target": 36864,
+    "limit": 37376,
+    "note": "the joined file dist/xon.site.min.js = xon.min.js (limit 30,720) + the part wireframes (limit 6,656): gzip level 9 of the whole file, measured by tests/browser/budget.test.js (2.2.0: 34,590). 8 Dec 2026, the owner: 'dont worry about joined file': it is not a ceiling of its own, so its limit is the core limit plus the part limit, 30,720 + 6,656 = 37,376 (the budget test asserts the sum)"
   }
 }

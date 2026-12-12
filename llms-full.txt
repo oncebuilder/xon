@@ -1,4 +1,4 @@
-# XON 2.2.0 - the full documentation in one file
+# XON 2.2.1 - the full documentation in one file
 
 Written by tools/llms-build.js from AGENTS.md, README.md and docs/*.md (25 files). Source: https://github.com/oncebuilder/xon
 
@@ -70,7 +70,7 @@ A full token: `data-xon="@click$addToCart('tea')~>#basket|append"`. Several toke
 ### Plain words (generated)
 
 <!-- llms-build: words -->
-Plain words of the core (XON 2.2.0, from `docs/vocabulary/core.json`). Value shapes: an **id** is written without `#`; a **store path** is `name.value`; a **function** is only its name.
+Plain words of the core (XON 2.2.1, from `docs/vocabulary/core.json`). Value shapes: an **id** is written without `#`; a **store path** is `name.value`; a **function** is only its name.
 
 | Word | Value | What it does | Symbol form |
 | --- | --- | --- | --- |
@@ -253,7 +253,7 @@ Use `dist/xon.site.min.js` (core + part) when the person wants pages as files. R
 - A layer is a file in `layers/` with a real name (`nav.html`, `about.html`, `counter.js`): letters, digits, `-`, `_`, `.`; no space; never invent generated names. A layer may be in a folder of `layers/` and is listed with it (`guides/brewing.html`).
 - `wireframes.json` is `{ "layout": ["nav.html", "@page", "footer.html"], "pages": { "/": ["home.html"], "/about": ["about.html"] } }`. Every list is in `[ ]`, even with one name. `layout` needs exactly one `@page`. Keys: `layout`, `pages`, `preload`; in a page `title`, `description`, `layers`, `layout`. Another key is ignored (XON942).
 - Links and assets start with `/` and are written `/about.html` (not `/about`) unless the host also answers `/about`; on a bare host `/about` is a 404. The page title is the first `<h1>` of the page's layers.
-- No `<script>` and no `onclick` in a layer (taken out, XON947): put code in a listed `.js` layer that calls `xon.use(fn)` and write `data-on-click="fn"` in the layer. Shared style sheets go in the head of `index.html`.
+- A `<script>` written in a layer runs (after the layer is in the page, at each showing); a strict policy blocks it with one message, XON951. No `onclick` in a layer (taken out, XON947). Better, put code in a `.js` file that calls `xon.use(fn)`, name it in the layer with `<script src="/layers/name.js" defer></script>` (own site only, loaded once; another site is XON949), and write `data-on-click="fn"` in the layer. A style sheet may be named the same way with `<link rel="stylesheet" href="/layers/name.css">`; shared ones go in the head of `index.html`.
 - A listed `.js` runs once, and its data stays while the visitor moves between pages. A layer is shown as written before the script runs (and with JavaScript off): write the starting value in a `data-text` element and put `hidden` on a `data-if` that starts false.
 - Add a `favicon.ico` beside `index.html`, else the console shows one harmless 404 for it. Lint: `index.html` always reports `a11y/page-h1` and `a11y/page-main` (expected for the wireframes shell); lint layers with `--fragment`.
 - `php tools/wireframes.php folder` (optional) writes complete pages into `publish/`; it needs no other setup. Pages made from data are not supported yet.
@@ -636,7 +636,7 @@ XON lets you build interactive pages with the HTML you already know. A button th
 ### CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/oncebuilder/xon@2.2.0/dist/xon.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/oncebuilder/xon@2.2.1/dist/xon.min.js" defer></script>
 ```
 
 Parts load from the `parts/` folder next to the core automatically, so the CDN needs nothing else.
@@ -646,8 +646,8 @@ Parts load from the `parts/` folder next to the core automatically, so the CDN n
 Download the [latest release](https://github.com/oncebuilder/xon/releases/latest) and copy the `dist/` folder to your site:
 
 ```bash
-curl -L -o xon.zip https://github.com/oncebuilder/xon/archive/refs/tags/v2.2.0.zip
-unzip xon.zip && cp -r xon-2.2.0/dist ./xon
+curl -L -o xon.zip https://github.com/oncebuilder/xon/archive/refs/tags/v2.2.1.zip
+unzip xon.zip && cp -r xon-2.2.1/dist ./xon
 ```
 
 ```html
@@ -2313,9 +2313,8 @@ You need a text editor and one file: `xon.site.min.js`. It is in the `dist/` fol
 ```
 
 The `<link>` line is your styling: write `style.css` beside `index.html` (for example `body { font-family: sans-serif; }`).
-Put the style sheet here, in the head, and not in `wireframes.json`: the browser then has the rules before it paints.
-(A `.css` file listed in `wireframes.json` also works, for rules that belong to one page only; on a slow phone the
-first paint can then be unstyled for a moment.) Visitors also ask your site for `/favicon.ico`; if you have none, the
+Put it here, in the head, not in `wireframes.json`: the browser then has the rules before it paints.
+(A `.css` file listed in `wireframes.json` also works, for rules of one page; the first paint can then be unstyled for a moment.) Visitors also ask your site for `/favicon.ico`; if you have none, the
 browser console shows one red 404 line. That is harmless; add a `favicon.ico` file beside `index.html` to remove it.
 
 ## 2. The layers: files in the folder `layers/`
@@ -2350,10 +2349,11 @@ Every address you write starts with `/`: `/about.html`, `/img/cat.jpg`.
 ```
 `layout` is what every page has around it (here a menu above and `layers/footer.html` below), and `@page` is where the
 page's own layers go. The first `<h1>` of a page is its title. A list is always written in `[ ]`, even with one name.
-In the browser you will find what XON adds: your page layers sit inside `<main id="page">` (style it if you like), and
-there is an invisible `<div id="xon-announcer">` that tells screen readers the new title after each click. A mistake in
-`wireframes.json` (a layout that is one string, a misspelt key such as `titel`, a layout without `@page`) is
-reported in the browser console, so press F12 when something looks wrong.
+Your page layers sit inside `<main id="page">` (style it if you like), and an invisible `<div id="xon-announcer">` tells
+screen readers the new title after each click. A mistake in `wireframes.json` (a misspelt key such as `titel`, a layout
+without `@page`) is reported in the browser console: press F12 when something looks wrong.
+A page's title, description and share picture go here too, never in a layer: write the page as an object,
+`"/about": { "title": "About us", "description": "Who we are.", "layers": ["about.html"] }`; with `"url": "https://example.com"` at the top they also give the canonical link.
 
 ## 4. Each page gets a file
 Copy `index.html` and name the copy `about.html`. It goes beside `index.html`, not into `layers/`. That file is what
@@ -2366,9 +2366,7 @@ A site needs a web server. **Double-clicking `index.html` shows an empty page**,
 page read other files from your disk. No server on your computer? Do step 6 and look at it online. If you have Python
 or PHP, run `python3 -m http.server 8000` or `php -S localhost:8000` in the folder and open http://localhost:8000.
 
-The menu stays and only the page changes. If a layer file is missing, the menu and the rest of the layout stay and
-the page area says which file. Clicking the link of the page you are already on changes nothing (a counter keeps
-its count).
+The menu stays and only the page changes. If a layer file is missing, the page area says which file. Clicking the link of the page you are on changes nothing (a counter keeps its count).
 
 ## 6. Put it online
 Upload the folder to your address, `example.com`. That is all. After a change, upload the changed file.
@@ -2376,8 +2374,9 @@ In a sub-folder (`example.com/mysite/`) add `<meta name="xon-base" content="/mys
 and write the folder in front of every address in `index.html` and in your layers: `/mysite/about.html`, `/mysite/style.css`. `wireframes.json` stays exactly as it is: its page names are still `/` and `/about` (and the layer names have no folder either). A page name that carries the folder (`/mysite/about`) is reported once in the browser console.
 
 ## 7. A layer that does something
-`layers/counter.html` and its script, `layers/counter.js`
+`layers/counter.html` names its own script, `layers/counter.js`, with an ordinary tag
 ```html xon-site=ten file=layers/counter.html
+<script src="/layers/counter.js" defer></script>
 <h1>Counter</h1>
 <p>Clicked <strong data-text="counter.clicks">0</strong> times.</p>
 <button type="button" data-on-click="addOne">Add one</button>
@@ -2387,36 +2386,30 @@ var counter = xon.data('counter', { clicks: 0 });
 function addOne() { counter.clicks++; }
 xon.use(addOne);
 ```
-In `wireframes.json` add the page `"/counter": ["counter.html", "counter.js"]`, in `nav.html` the link
+In `wireframes.json` add the page `"/counter": ["counter.html"]`, in `nav.html` the link
 `<a href="/counter.html">Counter</a>`, and make the copy `counter.html` as in step 4. Count to three, go to About and
 come back: it still says three.
 
-A layer's script runs once, before the layer is shown. It offers functions (`xon.use`), and the layer calls them
-through its attributes (`data-on-click`). A `<script>` or an `onclick` written inside a layer is taken out. A script
-that goes looking for elements when it loads will not find them yet: listen for the event `xonroutechange` instead,
-which is sent each time a page has been shown (and once when the first one is).
+A named script is loaded once, only when a page that uses the layer is shown, from your own site only (a `<link rel="stylesheet" href="/layers/counter.css">` works the same way); it offers functions (`xon.use`) and the layer calls them through its attributes (`data-on-click`). A `<script>` with code written inside a layer runs too, each time the layer is shown; if your site's policy forbids inline scripts, one message says so: name a file instead. An `onclick` is taken out. The event `xonroutechange` is sent each time a page has been shown.
 
 A layer is shown as written before the script runs, and stays so with JavaScript off. That is why the counter has its
-starting value, `0`, written inside the `data-text` element, and why an element that is shown only by a condition
-starts with `hidden`: `<p data-if="counter.clicks > 0" hidden>You clicked.</p>`. Without them a visitor sees an empty
-count, or both lines of an if and an else at once, until the script has run. What a script keeps with `xon.data` stays
-while the visitor moves between pages; the script itself runs once.
+starting value, `0`, inside the `data-text` element, and why an element shown only by a condition starts with `hidden`:
+`<p data-if="counter.clicks > 0" hidden>You clicked.</p>`. What a script keeps with `xon.data` stays
+while the visitor moves between pages; a named script itself runs once.
 
 ## 8. For search engines and visitors without JavaScript
-So far the browser builds each page, so a visitor without JavaScript and most search engines see nothing but the line
+So far the browser builds each page, so a visitor without JavaScript and most search engines see only the line
 in `index.html`. One command writes every page out complete: put `wireframes.php` (the file `tools/wireframes.php` of this release) into your
 folder, run `php wireframes.php`, and upload the folder `publish/` instead. You only ever edit your own folder;
-`publish/` is a copy you may delete at any time. With more than a handful of pages the command also saves you the
-copies of step 4. It checks your files first and tells you what is wrong, with the file name. One limit to know: at
-level 0 every page file is a copy of `index.html`, so a change in the shared head (a new stylesheet, a new `<meta>`)
-means making the copies again by hand; the command does that for you.
+`publish/` is a copy you may delete at any time. It saves you the copies of step 4, checks your files first and names the file of each mistake. At
+level 0 every page file is a copy of `index.html`, so a change in the shared head means making the copies again by hand; the command does that for you.
 
 ## 9. With Xonry
 If your host runs Xonry (the PHP framework; this level needs a Xonry version that has the wireframes level, which is not part of this XON release), the same folder needs no command: Xonry writes each page at the moment
 it is asked for, answers `/about` and `/about.html` alike, answers an unknown address with your `/404` page and a
 real 404 status, and a layer may be a PHP file (`layers/clock.php`, listed like any other; it is asked for on every
 visit and never kept). A PHP file of your project outside `layers/` also runs at its own address, as in every Xonry project: keep no helper script in the folder by accident. Never upload a `.php` layer to a host without PHP. A layer that is listed but has no file spoils
-only the page that lists it (that page answers with the message and status 500); every other address is answered as usual.
+only the page that lists it (that page answers with the message and status 500); every other address is answered as usual. Xonry also writes each page's title, description and `sitemap.xml` as the tool does.
 
 ## What each level gives you
 
@@ -2433,8 +2426,7 @@ beside `index.html` is answered like the rest). A page that is not for everyone 
 
 ## What has been tried
 
-Chrome (all three levels, keyboard, no JavaScript, strict Content-Security-Policy) and Firefox (all three levels) are
-run by the tests of the prototype; the part itself and every example of this page are run in Chrome by the tests of this release. Not tried: Safari/WebKit (it cannot be started on the test machine), a real screen reader (only the
+Chrome (all three levels, keyboard, no JavaScript, strict Content-Security-Policy) and Firefox (all three levels), and every example of this page in Chrome, are run by the tests. Not tried: Safari/WebKit (it cannot be started on the test machine), a real screen reader (only the
 announcements and focus are checked), and real hosts: Apache, nginx, GitHub Pages, Netlify and Cloudflare Pages are
 imitated by a small test server, not used.
 
@@ -2477,6 +2469,7 @@ or the two files, the part after the core: `<script src="/xon.min.js" defer></sc
 - `layout` is what every page has around it; `@page` is where the page's own layers go. A page may have its own `layout`.
 - An **address** (a key of `pages`) may be written `/about`, `/about/` or `/about.html`; `/index.html` is `/`. That is about the keys of `pages` only. **Links in layers** are written `/about.html` (`/guides/brewing.html`), because on a bare file host `/about` is a 404; write `/about` only when your host also answers it. The page file of a sub-section is a copy of `index.html` too: `guides/brewing.html` for `/guides/brewing`.
 - The title is `title`, else the first `<h1>`. Optional: `description`, and `"preload": true` (fetch a page's layers while the pointer rests on its link).
+- **Page metadata lives in `wireframes.json`, never in a layer** (2.2.1). A page written as an object may have `title`, `description`, `keywords`, `image` (the share picture: `/img/share.jpg`, or a full `https://` address) and `robots` (each text in `" "`). The top-level `"url": "https://example.com"` is the address of the home page: with it every page gets its canonical link, `og:url` and an absolute `og:image`. The part sets `<title>`, `description`, `keywords`, `robots`, `og:title`, `og:description`, `og:image`, `og:url` and the canonical link in the head on every page change, with `setAttribute` (a value is never read as HTML), removes what the previous page set, and gives a page without a value the tag `index.html` has, or none. One tag of each kind, never two. A value that is not text, an image that is not an address, or a `url` that is not the home page address is left out and XON950 says so. Without `url` there is no canonical, no `og:url` and no relative `og:image`.
 - A site in a sub-folder says so once: `<meta name="xon-base" content="/folder/">` in the head.
 - An unknown key, a layout that is one string and a layout without `@page` are reported (XON942 to XON944). In a sub-folder, `wireframes.json` stays as it is; a page name that starts with the folder is reported once (XON948).
 
@@ -2489,6 +2482,10 @@ or the two files, the part after the core: `<script src="/xon.min.js" defer></sc
 | `preload` | top level | `true` fetches a page's layers while the pointer rests on its link; off unless written |
 | `title` | in a page | the page title; else the text of the first `<h1>` |
 | `description` | in a page | the `<meta name="description">` (written by every level; at level 0 the part sets it when the page is shown, and a page without `description` keeps the one in `index.html`, or has none) |
+| `url` | top level | the home page address (`https://example.com`): canonical link, `og:url`, absolute `og:image`, and `sitemap.xml` at levels 1 and 2 |
+| `keywords` | in a page | the `<meta name="keywords">` |
+| `image` | in a page | the share picture (`og:image`): `/img/share.jpg` or a full `https://` address |
+| `robots` | in a page | the `<meta name="robots">` (`noindex` also keeps the page out of `sitemap.xml`) |
 | `layers` | in a page | list of layer names, the page's own |
 | `@page` | in a `layout` list | the place of the page's own layers (exactly one) |
 
@@ -2502,7 +2499,7 @@ Any other key is reported and ignored (XON942).
 | Search engines | those that run JavaScript | everything | everything |
 | A real 404 status | only if your host sends it | only if your host sends it | yes |
 
-Level 1 is the optional tool `tools/wireframes.php` (`php wireframes.php [site-folder]`): it reads `index.html`, `wireframes.json` and `layers/`, checks them and names the file of each mistake, and writes every page complete into `publish/` (the only thing it writes; running it twice writes the same bytes; a `publish/` it did not make is refused). A `.php` layer is refused: it needs Xonry. Level 2 needs a Xonry version with the wireframes level.
+Level 1 is the optional tool `tools/wireframes.php` (`php wireframes.php [site-folder]`): it reads `index.html`, `wireframes.json` and `layers/`, checks them and names the file of each mistake, and writes every page complete into `publish/` (the only thing it writes; running it twice writes the same bytes; a `publish/` it did not make is refused). It writes the metadata of each page (`title`, `description`, `keywords`, `robots`, `og:*`) into its head, escaped, one tag of each kind (a tag `index.html` has for the same kind is replaced when the page has its own value), and, when `wireframes.json` has `"url"`, the canonical link, `og:url` and `publish/sitemap.xml` (pages in the order of the file, without `/404` and without `noindex`; a `sitemap.xml` you wrote is copied instead). Without `url` it prints one line saying so. A `<script>` written in a layer is written at the end of the complete page, just before `</body>`, in the order level 0 runs them (the layout's layers first, then the page's own), so it finds every element of the page, also those after it, as at level 0 (no error; in a page that has such a script the tool takes `defer` and `async` off the XON script of the head, `xon.site.min.js`, so XON exists when the script runs; your own scripts keep theirs); when `index.html` has a `Content-Security-Policy` meta with a `script-src`, the tool adds the sha256 of every script written in a layer (of this page and of the other pages, which a click or Back shows under this page's policy) to that `script-src` in the pages it writes, never in your files, and never when the policy allows `'unsafe-inline'`. Only static `.html` layers are hashed: what a `.php` layer prints (level 2) gets no hash, so a query value in it can never run under a strict policy. A policy that has only `default-src` gets a `script-src` with the same sources plus the hashes (script-src falls back to default-src); the hash is written for the text with its line breaks as the browser parses it (LF) and as the part sets it (CRLF), so a layer saved with Windows line endings works too. Under enforced Trusted Types a script written in a layer runs in the page opened by its address, not after a click (XON951 says so; XON adds no `createScript`). `on...=` and a script that is not plain JavaScript still stop the tool. A page address with a `.` or `..` part (also written `%2e`), a `\` or a control character stops the tool (level 2 leaves that page out, also of `/sitemap.xml`), and a layer or site file that is a symbolic link to a file outside the folder stops it too: the tool writes only inside `publish/`. A `.php` layer is refused: it needs Xonry. Level 2 needs a Xonry version with the wireframes level; with the 2.2.1 level (the Xonry patch of this release) it writes the same tags and answers `/sitemap.xml` from the same listed pages, and a script or style sheet a layer names must also pass the project's public rules (a file under `data/` or `vendor/` counts as missing: that page alone answers 500 with the file name).
 
 ## What is public
 
@@ -2524,12 +2521,23 @@ Everything you upload: `wireframes.json`, `layers/` and every other file of the 
 
 ## What the part does to the page
 
-- Every layer is inserted with `xon.dom.setHTML` at the level `template`: the site's own markup stays, but `<script>`, `on...` handlers, `srcdoc` and script URLs are removed (XON947 says so when a layer has one). Put code in a listed `.js` file and write `data-on-click`.
+- A script is what an ordinary page parses as one, at all three levels: a script tag inside a `<textarea>`, an attribute value, a `<template>`, `<noscript>`, `<title>`, `<xmp>`, `<style>` or a comment stays text and never runs; one inside `<svg>` (also its `<title>`) or `<select>` runs, as on any page. A page address in `wireframes.json` with a `.` or `..` part (also `%2e`), a `\` or a control character is left out (XON950), as the tool and Xonry do.
+- Every layer is inserted with `xon.dom.setHTML` at the level `template`: the site's own markup stays, but `on...` handlers, `srcdoc` and script URLs are removed (XON947 says so; XON's way is `data-on-click`). **A `<script>` written in a layer runs** (2.2.1), as on an ordinary page: after the layer is in the page (the elements below it are there, and the code is run exactly as written, HTML comments in it included), in the order it stands (the layout's layers first, then the page's own), every time the layer is shown (not twice for one showing), as a real script element, so the site's own Content-Security-Policy applies to it. Where the policy forbids inline scripts (or Trusted Types is enforced) the browser blocks it and XON reports one message, XON951, naming the layer: move the code into a file and name it with `<script src="/layers/name.js" defer></script>`, or allow it in the policy. A script tag the browser reads as text (inside a `<textarea>`, an attribute value, a `<template>`, `<noscript>`, `<title>`, `<style>` or a comment) stays text and never runs, at every level, exactly as on an ordinary page. This holds for the layers of this part only; `xon.dom.setHTML` and `data-load-into` still remove scripts.
+The layer below shows `The script ran` once its page is shown (with a policy that allows inline scripts, or at level 1 and 2 where the tool adds the hash):
+
+```html xon-ref=inline file=layers/hello.html
+<h1>Hello</h1>
+<p id="hi">Waiting</p>
+<script>document.getElementById('hi').textContent = 'The script ran';</script>
+```
+
+- **A layer names its own files** (2.2.1): `<script src="/layers/counter.js" defer></script>` and `<link rel="stylesheet" href="/layers/counter.css">` may stand anywhere in a layer (only `src`, `href`, `media`, `defer`, `async` are read; `type="module"` is not; a script with code between the tags is the one written in the layer above). The part takes the tag out of the text, and loads the file when a page that uses the layer is shown: sheets at once, scripts one after the other in the order of the layers and of the tags, just after the layer is in the page (so a script finds the elements the layer holds; a script listed in `wireframes.json` still runs before); each address once per visit, also when two layers name it, or `wireframes.json` lists it too, or `index.html` links it. The address starts with `/` (with the folder in a sub-folder site: `/mysite/layers/x.js`), has only letters, digits, `- _ .` and `/`, and ends `.js` or `.css`. Anything else (another site, `//`, `data:`, `javascript:`, no leading `/`, `..`, a query) is not loaded and XON949 says so; a style sheet from another site (a web font) goes into `index.html`. A named file that is missing is reported like a missing layer (XON946, naming the layer and the file). Listing `.js` and `.css` in `wireframes.json` keeps working.
 - A listed `.js` runs once, before its layer is shown, and what it keeps (`xon.data`) stays while the visitor moves between pages (a count of 5 is still 5 after a visit to another page and back).
 - A layer is shown as written before the script runs (and stays so with JavaScript off). Write the starting value in a `data-text` element (`<strong data-text="counter.clicks">0</strong>`) and put `hidden` on a `data-if` element that starts false (`<p data-if="counter.clicks > 0" hidden>`); otherwise a visitor sees an empty count and both lines at once until the script has run.
 - Listed `.js` and `.css` files are loaded by `xon.requireScript` and `xon.loadStyle`: same site only, so `script-src 'self'; style-src 'self'` and Trusted Types need no exception. Every file is asked with `cache: 'no-cache'`: after an edit you upload the file and do nothing else.
 - It adds `<main id="page" data-wireframe="/about" tabindex="-1">`, `aria-current="page"` on links to the page shown, `data-wireframe-style` on listed style sheets, and an invisible `<div id="xon-announcer" aria-live="polite">` that says the new title. Focus moves to `#page` after a click; Back and Forward restore the scroll.
-- A page that is already complete (`<main data-wireframe>`, written by the wireframes tool or by Xonry) fetches no layers (it still reads `wireframes.json` once on load); the part only takes over clicks. `data-wireframe="false"` on a link, or on an element around links, keeps them ordinary links.
+- A page that is already complete (`<main data-wireframe>`, written by the wireframes tool or by Xonry) fetches no layers (it still reads `wireframes.json` once on load); the part only takes over clicks.
+- **The part does nothing on an ordinary page** (2.2.1): it looks once after the page is parsed and starts only when the body holds `<main data-wireframe>` or holds nothing but `<noscript>`, `<script>`, white space and comments (the `index.html` of this guide). On any other page that loads `xon.site.min.js` there is no request for `wireframes.json` and no message. A level 0 `index.html` with a skip link or header in the body is therefore left as written: put that content into a layout layer. `data-wireframe="false"` on a link, or on an element around links, keeps them ordinary links.
 - A layer that is missing, or a `wireframes.json` that cannot be read, is said in the page area and in the console (XON940, XON946); a click then becomes a normal page load. A layer that takes more than 8 seconds does the same (XON945).
 - `xonroutechange` is sent on `window` each time a page has been shown (`detail.path`; `detail.first` for the first one).
 
@@ -3833,15 +3841,17 @@ Each of these optional parts has its own numbers and prints its whole sentence i
 
 | Code | Message |
 | --- | --- |
-| XON940 | wireframes.json could not be read: … |
 | XON941 | layers/… (…): a name has only letters, digits, - _ and . (no space) |
-| XON942 | unknown key "…" in wireframes.json is ignored (the keys are layout, pages and preload)<br>unknown key "…" in page … is ignored |
+| XON942 | unknown key "…" in wireframes.json is ignored (the keys are layout, pages, preload and url)<br>unknown key "…" in page … is ignored |
 | XON943 | a list must be written in [ ], not as one string - …: nothing of it is shown |
 | XON944 | the layout has no "@page", so the page is shown after the layout |
 | XON945 | a layer took more than 8 seconds - loading the page the normal way |
 | XON946 | a layer is missing or failed: … - loading the page the normal way<br>a layer is missing or failed: … |
-| XON947 | layers/…: a <script> or on...= in a layer is taken out; list a .js file and write data-on-click |
+| XON947 | layers/…: on...= and a script that is not plain JavaScript are taken out; write data-on-click |
 | XON948 | the page name … has the folder in it. wireframes.json stays as it is: write … |
+| XON949 | layers/… names …: a layer names only files of this site, an address that starts with … - it is not loaded (a style sheet from another site goes into index.html) |
+| XON950 | "url" is the address of the home page, https://example.com - no canonical, og:url or sitemap<br>the page … is not a page address: write it like /about or /a/b (no . or .. part, no \, no control character) - it is left out<br>page …: "…" is text in " ", not a list or number - it is left out<br>page …: "…" holds a control character (a character you cannot see) - it is left out<br>page …: "image" is an address that starts with / or https:// - it is left out |
+| XON951 | layers/…: the site's Content-Security-Policy or Trusted Types does not allow a script written in a layer. Move the code into a file and name it: <script src="/layers/name.js" defer></script>, or allow it in the site's policy |
 
 ## The official components (components/)
 
@@ -3870,7 +3880,7 @@ The accessible set of [ui.md](ui.md). Each prints its whole sentence.
 | 800 - 821 | the table part |
 | 850 - 864 | the lint part |
 | 910 - 913 | the devpanel part |
-| 940 - 948 | the wireframes part |
+| 941 - 951 | the wireframes part |
 
 ================================================================================
 FILE: docs/debugging.md

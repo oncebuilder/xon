@@ -1,4 +1,8 @@
 {
   "layout": ["nav.html", "@page", "footer.html"],
-  "pages": { "/": ["home.html"], "/about": ["about.html"], "/counter": ["counter.html", "counter.js"] }
+  "pages": {
+    "/": { "title": "My site", "description": "A site made of plain files.", "layers": ["home.html"] },
+    "/about": { "title": "About", "description": "Who writes this site.", "layers": ["about.html"] },
+    "/counter": { "title": "Counter", "description": "A button that counts, with its own script.", "layers": ["counter.html"] }
+  }
 }

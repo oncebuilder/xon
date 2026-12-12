@@ -1,7 +1,7 @@
 {
 	"name": "xon",
-	"version": "2.2.0",
-	"description": "Every attribute, symbol and API of XON 2.2.0, machine-readable: for editors, visual builders, linters and AI authoring. Built from docs/vocabulary/*.json by tools/vocab-build.js.",
+	"version": "2.2.1",
+	"description": "Every attribute, symbol and API of XON 2.2.1, machine-readable: for editors, visual builders, linters and AI authoring. Built from docs/vocabulary/*.json by tools/vocab-build.js.",
 	"parts": {
 		"core": {
 			"file": "docs/vocabulary/core.json",

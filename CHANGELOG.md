@@ -3,6 +3,48 @@
 All notable changes to XON. The version follows [Semantic Versioning](https://semver.org): one number for the
 core, the dashboard build and every part (`xon.version`, `package.json`, the banner of each file in `dist/`).
 
+## 2.2.1 - 2026-12-12
+
+The part `wireframes` grows up: a layer is plain HTML that may carry its own scripts, every page's details live in
+`wireframes.json`, and search engines get complete pages at levels 1 and 2. The core is unchanged.
+
+### Added
+- **A script written in a layer runs**, as on an ordinary page: each time its layer is shown, after the layer is in the
+  page, in order. The part creates it with `document.createElement('script')`, so the site's own Content-Security-Policy
+  decides; a policy (or enforced Trusted Types) that forbids it gives one message, **XON951**, with the two ways out. Only
+  layers of the part run scripts: `xon.dom.setHTML` and `data-load-into` still remove them. `on...=` stays removed (XON947).
+- **A layer may name its own files**: `<script src="/layers/counter.js" defer></script>` and
+  `<link rel="stylesheet" href="/layers/counter.css">`. Each loads once per visit, only when a page using the layer is
+  shown, and only from this site (anything else is refused with **XON949**). Listing `.js` and `.css` in `wireframes.json`
+  still works.
+- **Page details in `wireframes.json`**: per page `title`, `description`, `keywords`, `image` and `robots`; once per site
+  `url`, from which every page gets its canonical address and `og:url`. Level 0 sets them in the head on every page
+  change; the tool (level 1) and Xonry (level 2) write them into each complete page and write `sitemap.xml`.
+- **Strict policies at levels 1 and 2**: when `index.html` has a Content-Security-Policy meta with a `script-src`, the
+  tool and Xonry add the sha256 of each script written in a layer to the pages they write, so a strict site keeps
+  working without `'unsafe-inline'`. A policy with `'unsafe-inline'` is left alone.
+
+### Changed
+- **The part does nothing on an ordinary page.** `xon.site.min.js` used as a general XON file no longer asks for
+  `wireframes.json` and shows no message: it starts only on a wireframes page.
+- Scripts and named files are found as the browser parses the layer, so a script tag inside a `<textarea>`, a
+  `<template>`, a `<noscript>` or an attribute value stays text, at every level.
+- XON947 now speaks of `on...=` only.
+
+### Security
+- The tool refuses a page address with a `.` or `..` part (also `%2e`), a backslash or a control character (**XON950**):
+  such an address could write outside `publish/`. Level 0 leaves such a page out, and Xonry leaves it out of the site and
+  of `sitemap.xml`.
+- The tool refuses a layer that is a symbolic link out of the site's folder; Xonry never reads, runs or hashes a layer
+  that is not a file inside `layers/`.
+- A layer answered by a redirect to another site is refused; a control character in `url` or a metadata value is refused
+  (XON950); every value written into a page or `sitemap.xml` is escaped.
+- The click that comes last wins: scripts of a page that is no longer shown do not run.
+
+### Sizes (gzip, as the budget test measures)
+- Core `xon.min.js` 30,628 bytes, as in 2.2.0. Part `xon.wireframes.min.js` 6,646 (limit 6,656, raised by 2 KB for this
+  release). Joined `xon.site.min.js` 36,570.
+
 ## 2.2.0 - 2026-12-06
 
 ### Added - the part `wireframes`: a site from plain files
